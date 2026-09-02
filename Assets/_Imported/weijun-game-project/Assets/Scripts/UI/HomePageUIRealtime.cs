@@ -26,7 +26,7 @@ public partial class HomePageUI
     private static readonly Queue<RareBroadcastQueueItem> rareBroadcastQueue = new Queue<RareBroadcastQueueItem>();
     private static int rareBroadcastPlayerId;
     private Coroutine rareBroadcastPlaybackCoroutine;
-    private Text rareBroadcastText;
+    private TMP_Text rareBroadcastText;
     private bool realtimeConnected;
     private bool realtimeTransportOpen;
     private bool realtimeClosing;
@@ -289,7 +289,7 @@ public partial class HomePageUI
         Transform existing = mainPageTransform.Find("Rare Reward Broadcast");
         if (existing != null)
         {
-            rareBroadcastText = existing.GetComponent<Text>();
+            rareBroadcastText = existing.GetComponent<TMP_Text>();
         }
 
         if (rareBroadcastText == null)
@@ -310,9 +310,21 @@ public partial class HomePageUI
         rect.pivot = new Vector2(0.5f, 1f);
         rect.anchoredPosition = new Vector2(0f, -76f);
         rect.sizeDelta = new Vector2(920f, 42f);
-        rareBroadcastText.horizontalOverflow = HorizontalWrapMode.Wrap;
-        rareBroadcastText.verticalOverflow = VerticalWrapMode.Truncate;
+        rareBroadcastText.enableWordWrapping = true;
+        rareBroadcastText.overflowMode = TextOverflowModes.Truncate;
         rareBroadcastText.gameObject.SetActive(false);
+    }
+
+    private void RefreshAvatarCatalogFromRealtime()
+    {
+        avatarPresetCatalogLoaded = false;
+        if (avatarPresetCatalogLoading || !HasAuthSession() || !isActiveAndEnabled)
+        {
+            return;
+        }
+
+        StartCoroutine(RefreshPresetAvatarCatalog(
+            avatarPresetPickerObject != null && avatarPresetPickerObject.activeInHierarchy));
     }
 
     private void RouteRareCardDrawBroadcast(RealtimeEvent realtimeEvent, string json)
@@ -604,6 +616,98 @@ public partial class HomePageUI
         }
 
         return FindV37Friend((int)playerId) != null;
+    }
+
+    private void ApplyAvatarChangedRealtime(AvatarChangedRealtimeData message)
+    {
+        if (message == null || message.playerId <= 0 || message.avatarVersion <= 0)
+        {
+            Debug.LogWarning("Avatar change event did not contain a valid player or version.", this);
+            return;
+        }
+
+        bool applied = false;
+        if (message.playerId == GameSession.PlayerId)
+        {
+            if (message.avatarVersion < GetCurrentAvatarVersion())
+            {
+                return;
+            }
+
+            SaveCurrentAvatarState(
+                message.avatarUrl,
+                message.avatarSource,
+                message.avatarCode,
+                message.avatarVersion,
+                message.avatarUpdatedTime);
+            applied = true;
+            RefreshCurrentAvatarVisuals();
+        }
+
+        if (message.playerId <= int.MaxValue)
+        {
+            ServerFriendResponse friend = FindV37Friend((int)message.playerId);
+            if (friend != null && message.avatarVersion > friend.avatarVersion)
+            {
+                friend.avatarUrl = message.avatarUrl;
+                friend.avatarCode = message.avatarCode;
+                friend.avatarVersion = message.avatarVersion;
+                applied = true;
+            }
+        }
+
+        if (v37FriendSearchResult != null && v37FriendSearchResult.playerId == message.playerId
+            && message.avatarVersion > v37FriendSearchResult.avatarVersion)
+        {
+            v37FriendSearchResult.avatarUrl = message.avatarUrl;
+            v37FriendSearchResult.avatarCode = message.avatarCode;
+            v37FriendSearchResult.avatarVersion = message.avatarVersion;
+            applied = true;
+        }
+
+        UpdateAvatarInFriendRequests(message);
+
+        HomePageScenePanel panel = GetRegisteredScenePanel(HomePageScenePanelType.Friends);
+        if (applied && panel != null && panel.PanelRoot != null && panel.gameObject.activeInHierarchy)
+        {
+            RefreshServerFriendRequestPanel(panel.PanelRoot, "好友头像已更新");
+        }
+    }
+
+    private void UpdateAvatarInFriendRequests(AvatarChangedRealtimeData message)
+    {
+        for (int i = 0; i < v37IncomingRequests.Count; i++)
+        {
+            UpdateAvatarInFriendRequest(v37IncomingRequests[i], message);
+        }
+        for (int i = 0; i < v37OutgoingRequests.Count; i++)
+        {
+            UpdateAvatarInFriendRequest(v37OutgoingRequests[i], message);
+        }
+    }
+
+    private static void UpdateAvatarInFriendRequest(ServerFriendRequestResponse request, AvatarChangedRealtimeData message)
+    {
+        if (request == null || message == null)
+        {
+            return;
+        }
+
+        if (request.requesterPlayerId == message.playerId
+            && message.avatarVersion > request.requesterAvatarVersion)
+        {
+            request.requesterAvatarUrl = message.avatarUrl;
+            request.requesterAvatarCode = message.avatarCode;
+            request.requesterAvatarVersion = message.avatarVersion;
+        }
+
+        if (request.recipientPlayerId == message.playerId
+            && message.avatarVersion > request.recipientAvatarVersion)
+        {
+            request.recipientAvatarUrl = message.avatarUrl;
+            request.recipientAvatarCode = message.avatarCode;
+            request.recipientAvatarVersion = message.avatarVersion;
+        }
     }
 
     private void EnqueueRareCardDrawBroadcast(string content, string expiresAt)
@@ -1258,6 +1362,17 @@ public partial class HomePageUI
         public long playerId;
         public AvatarChangedRealtimeData data;
         public string serverTime;
+    }
+
+    [Serializable]
+    private class AvatarChangedRealtimeData
+    {
+        public long playerId;
+        public string avatarUrl;
+        public string avatarSource;
+        public string avatarCode;
+        public long avatarVersion;
+        public string avatarUpdatedTime;
     }
 
     [Serializable]

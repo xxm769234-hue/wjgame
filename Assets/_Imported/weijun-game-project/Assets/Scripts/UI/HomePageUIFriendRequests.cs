@@ -680,7 +680,7 @@ public partial class HomePageUI
         giftHint += "    " + BuildServerDailyGiftHint(friend);
         SetSceneText(root, "FriendGiftHint", giftHint);
         SetSceneObjectActive(root, "FriendsGiftButton", true);
-        SetSceneObjectActive(root, "FriendsDailyGiftButton", true);
+        SetSceneObjectActive(root, "FriendsDailyGiftButton", false);
         SetSceneObjectActive(root, "FriendsDeleteButton", true);
         SetSceneObjectActive(root, "FriendsRequestPrimaryButton", false);
         SetSceneObjectActive(root, "FriendsRequestSecondaryButton", false);
@@ -688,10 +688,10 @@ public partial class HomePageUI
         Button dailyGiftButton = FindSceneComponent<Button>(root, "FriendsDailyGiftButton");
         Button deleteButton = FindSceneComponent<Button>(root, "FriendsDeleteButton");
         if (giftButton != null) giftButton.interactable = giftEnabled;
-        bool dailyGiftedToday = friend.dailyGiftSent;
+        bool dailyGiftedToday = false;
         bool dailyGiftEnabled = serverDailyGiftStatus != null
             && serverDailyGiftStatus.enabled
-            && serverDailyGiftStatus.remainingSendCount > 0L
+            && false
             && !dailyGiftedToday
             && !interactionLocked;
         if (dailyGiftButton != null) dailyGiftButton.interactable = dailyGiftEnabled;
@@ -727,7 +727,7 @@ public partial class HomePageUI
             return "每日物品赠礼当前未开启";
         }
 
-        if (friend != null && friend.dailyGiftSent)
+        if (friend != null && false)
         {
             return "今日已向该好友赠送过物品礼";
         }
@@ -735,9 +735,9 @@ public partial class HomePageUI
         return "今日可赠送 "
             + Math.Max(0L, serverDailyGiftStatus.quantity)
             + " "
-            + FormatGiftItemKey(serverDailyGiftStatus.itemKey)
+            + FormatGiftItemKey(string.Empty)
             + "；剩"
-            + Math.Max(0L, serverDailyGiftStatus.remainingSendCount)
+            + 0L
             + " 次";
     }
 
@@ -1252,6 +1252,11 @@ public partial class HomePageUI
 
     private IEnumerator SendV34DailyGift(Transform root, int friendPlayerId)
     {
+        RefreshServerFriendRequestPanel(root, "物品赠礼功能已关闭");
+        yield break;
+
+#pragma warning disable 162
+#if false
         if (v37MutationRunning || friendPlayerId <= 0)
         {
             yield break;
@@ -1265,7 +1270,7 @@ public partial class HomePageUI
         }
 
         ServerFriendResponse friend = FindV37Friend(friendPlayerId);
-        if (friend != null && friend.dailyGiftSent)
+        if (friend != null && false)
         {
             RefreshServerFriendRequestPanel(root, "今日已向该好友发送过物品赠礼");
             yield break;
@@ -1330,8 +1335,10 @@ public partial class HomePageUI
             "已为好友赠送每日物品礼：还剩"
             + Math.Max(0L, gift.quantity)
             + " "
-            + FormatGiftItemKey(status.itemKey)
+            + FormatGiftItemKey(string.Empty)
             + replay);
+#pragma warning restore 162
+#endif
     }
 
     private List<ServerFriendResponse> GetFilteredV37Friends()

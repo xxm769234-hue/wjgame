@@ -1,11 +1,15 @@
 using System;
 using System.Collections;
 using System.Globalization;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Networking;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using Text = TMPro.TMP_Text;
+using InputField = TMPro.TMP_InputField;
+using Font = TMPro.TMP_FontAsset;
 
 public partial class GameBoot : MonoBehaviour
 {
@@ -50,7 +54,7 @@ public partial class GameBoot : MonoBehaviour
 
     private void Start()
     {
-        defaultFont = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        defaultFont = RuntimeFontAssetProvider.Resolve();
         BuildLoginUI();
         string complianceBlockedMessage = PlayerPrefs.GetString("ComplianceBlockedMessage", string.Empty);
         if (!string.IsNullOrEmpty(complianceBlockedMessage))
@@ -422,8 +426,9 @@ public partial class GameBoot : MonoBehaviour
         {
             int resolvedFontSize = ResolveFontSize(fontSize);
             label.fontSize = resolvedFontSize;
-            label.resizeTextMinSize = Mathf.Max(8, resolvedFontSize - 8);
-            label.resizeTextMaxSize = resolvedFontSize;
+            label.enableAutoSizing = true;
+            label.fontSizeMin = Mathf.Max(8, resolvedFontSize - 8);
+            label.fontSizeMax = resolvedFontSize;
         }
 
         return button;
@@ -858,8 +863,8 @@ public partial class GameBoot : MonoBehaviour
         SetRect(titleText.rectTransform, CenterAnchor(), CenterAnchor(), CenterAnchor(), new Vector2(0f, 92f), new Vector2(620f, 64f));
 
         Text messageText = CreateText("PolicyMessage", card.transform, message, 20, FontStyle.Normal, FieldTextColor, TextAnchor.MiddleCenter);
-        messageText.horizontalOverflow = HorizontalWrapMode.Wrap;
-        messageText.verticalOverflow = VerticalWrapMode.Overflow;
+        messageText.enableWordWrapping = true;
+        messageText.overflowMode = TextOverflowModes.Overflow;
         SetRect(messageText.rectTransform, CenterAnchor(), CenterAnchor(), CenterAnchor(), new Vector2(0f, 5f), new Vector2(620f, 120f));
 
         if (!string.IsNullOrWhiteSpace(updateUrl))
@@ -986,7 +991,7 @@ public partial class GameBoot : MonoBehaviour
 
     private Text CreateText(string name, Transform parent, string text, int size, FontStyle fontStyle, Color color, TextAnchor alignment)
     {
-        GameObject obj = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Text));
+        GameObject obj = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
         obj.transform.SetParent(parent, false);
 
         Text label = obj.GetComponent<Text>();
@@ -995,14 +1000,29 @@ public partial class GameBoot : MonoBehaviour
         label.font = style != null ? style.ResolveFont(defaultFont) : defaultFont;
         label.text = text;
         label.fontSize = resolvedFontSize;
-        label.fontStyle = style != null ? style.ResolveFontStyle(name, fontStyle) : fontStyle;
+        label.fontStyle = style != null ? style.ResolveFontStyle(name, fontStyle) : ConvertFontStyle(fontStyle);
         label.color = style != null ? style.ResolveTextColor(name, color) : color;
-        label.alignment = alignment;
-        label.resizeTextForBestFit = true;
-        label.resizeTextMinSize = Mathf.Clamp(resolvedFontSize - 4, 8, resolvedFontSize);
-        label.resizeTextMaxSize = resolvedFontSize;
+        label.alignment = ResolveComplianceAlignment(alignment);
+        label.enableAutoSizing = true;
+        label.fontSizeMin = Mathf.Clamp(resolvedFontSize - 4, 8, resolvedFontSize);
+        label.fontSizeMax = resolvedFontSize;
         label.raycastTarget = false;
         return label;
+    }
+
+    private static FontStyles ConvertFontStyle(FontStyle style)
+    {
+        switch (style)
+        {
+            case FontStyle.Bold:
+                return FontStyles.Bold;
+            case FontStyle.Italic:
+                return FontStyles.Italic;
+            case FontStyle.BoldAndItalic:
+                return FontStyles.Bold | FontStyles.Italic;
+            default:
+                return FontStyles.Normal;
+        }
     }
 
     private InputField CreateInputField(Transform parent, string name, string placeholder)

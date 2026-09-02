@@ -1070,7 +1070,12 @@ public partial class HomePageUI
         PlayerPrefs.SetInt("Stone", profile.stone);
         PlayerPrefs.SetInt("Iron", profile.iron);
         PlayerPrefs.SetInt("Crystal", Mathf.Max(0, profile.diamond));
-        SaveCurrentAvatarState(profile.avatarCode, profile.avatarSource, profile.avatarVersion, profile.avatarUpdatedTime);
+        SaveCurrentAvatarState(
+            profile.avatarUrl,
+            profile.avatarSource,
+            profile.avatarCode,
+            profile.avatarVersion,
+            profile.avatarUpdatedTime);
         PlayerPrefs.SetString("ProfileLastSync", DateTime.Now.ToString("yyyy-MM-dd HH:mm"));
         PlayerPrefs.Save();
         WeChatPlatformBridge.SyncFriendLevel(profile.level);
@@ -1445,6 +1450,7 @@ public partial class HomePageUI
         public int stone;
         public int iron;
         public int diamond;
+        public string avatarUrl;
         public string avatarSource;
         public string avatarCode;
         public long avatarVersion;
@@ -1562,6 +1568,7 @@ public partial class HomePageUI
         public string nickname;
         public int level;
         public string friendsSince;
+        public string avatarUrl;
         public string avatarCode;
         public long avatarVersion;
         public bool dailyStaminaGiftSent;

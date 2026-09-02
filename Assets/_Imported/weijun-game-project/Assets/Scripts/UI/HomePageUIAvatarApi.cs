@@ -24,7 +24,9 @@ public partial class HomePageUI
     private const string AvatarOwnerPlayerIdKey = "PlayerAvatarOwnerId";
     private const string LocalAvatarResourcePathKey = "PlayerAvatarResourcePath";
     private const string AvatarCodeKey = "PlayerAvatarCode";
+    private const string PlayerAvatarStateKeyPrefix = "PlayerAvatarState.";
     private readonly Dictionary<string, Sprite> avatarSpriteCache = new Dictionary<string, Sprite>();
+    private readonly Dictionary<long, object> avatarByPlayerId = new Dictionary<long, object>();
     private readonly Dictionary<Image, AvatarImageState> avatarImageStates = new Dictionary<Image, AvatarImageState>();
     private readonly List<AvatarPresetOption> presetAvatarOptions = new List<AvatarPresetOption>();
     private readonly HashSet<string> enabledPresetAvatarCodes = new HashSet<string>(StringComparer.Ordinal);
@@ -1082,6 +1084,11 @@ public partial class HomePageUI
         return long.TryParse(PlayerPrefs.GetString("PlayerAvatarVersion", "0"), NumberStyles.Integer, CultureInfo.InvariantCulture, out long version)
             ? Math.Max(0L, version)
             : 0L;
+    }
+
+    private static string GetPlayerAvatarStateKeyPrefix(long playerId)
+    {
+        return PlayerAvatarStateKeyPrefix + playerId + ".";
     }
 
     private void RefreshCurrentAvatarVisuals()

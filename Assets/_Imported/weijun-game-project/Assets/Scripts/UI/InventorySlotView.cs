@@ -15,7 +15,7 @@ public sealed class InventorySlotView : MonoBehaviour
     [SerializeField] private Image fallbackBackgroundImage;
     [SerializeField] private TMP_Text fallbackText;
     [SerializeField] private TMP_Text quantityText;
-    [SerializeField] private GameObject selectedFrame;
+    [SerializeField] private Image selectedImage;
     [SerializeField] private GameObject lockRoot;
 
     [Header("Slot Style")]
@@ -41,8 +41,23 @@ public sealed class InventorySlotView : MonoBehaviour
     public void ShowEmpty()
     {
         ResetState();
-        SetColor(backgroundImage, emptyColor);
+        SetColor(backgroundImage, backgroundImage != null && backgroundImage.sprite != null ? Color.white : emptyColor);
         SetColor(innerImage, innerColor);
+    }
+
+    public void SetSlotImages(Sprite normalSprite, Sprite selectedSprite)
+    {
+        if (backgroundImage != null && normalSprite != null)
+        {
+            backgroundImage.sprite = normalSprite;
+            backgroundImage.color = Color.white;
+        }
+
+        if (selectedImage != null && selectedSprite != null)
+        {
+            selectedImage.sprite = selectedSprite;
+            selectedImage.color = Color.white;
+        }
     }
 
     public void ShowLocked(UnityAction onClick)
@@ -63,7 +78,7 @@ public sealed class InventorySlotView : MonoBehaviour
         UnityAction onClick)
     {
         ResetState();
-        SetColor(backgroundImage, occupiedColor);
+        SetColor(backgroundImage, backgroundImage != null && backgroundImage.sprite != null ? Color.white : occupiedColor);
         SetColor(innerImage, innerColor);
 
         Sprite displaySprite = itemSprite != null ? itemSprite : prefabItemIcon;
@@ -93,7 +108,7 @@ public sealed class InventorySlotView : MonoBehaviour
             quantityText.text = Mathf.Max(0, quantity).ToString();
         }
 
-        SetActive(selectedFrame, selected);
+        SetActive(selectedImage, selected);
         BindClick(onClick);
     }
 
@@ -113,7 +128,7 @@ public sealed class InventorySlotView : MonoBehaviour
         SetActive(fallbackBackgroundImage, false);
         SetActive(fallbackText, false);
         SetActive(quantityText, false);
-        SetActive(selectedFrame, false);
+        SetActive(selectedImage, false);
         SetActive(lockRoot, false);
     }
 
@@ -246,7 +261,7 @@ public sealed class InventorySlotView : MonoBehaviour
         Image fallbackBackground,
         TMP_Text itemFallbackText,
         TMP_Text itemQuantityText,
-        GameObject selection,
+        Image selectedStateImage,
         GameObject lockedRoot)
     {
         slotButton = button;
@@ -256,7 +271,7 @@ public sealed class InventorySlotView : MonoBehaviour
         fallbackBackgroundImage = fallbackBackground;
         fallbackText = itemFallbackText;
         quantityText = itemQuantityText;
-        selectedFrame = selection;
+        selectedImage = selectedStateImage;
         lockRoot = lockedRoot;
     }
 #endif
