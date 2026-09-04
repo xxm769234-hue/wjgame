@@ -29,6 +29,11 @@ public static class HomePageScenePanelsBuilder
     private const string TaskCloseSpritePath = "Assets/_Project/Art/UI/三级界面/关闭按钮.png";
     private const string TaskActionSpritePath = "Assets/_Project/Art/UI/二级界面/仓库二级界面/按钮.png";
     private const string TaskActionDisabledSpritePath = "Assets/_Project/Art/UI/二级界面/仓库二级界面/灰阶按钮.png";
+    private const string SecondaryPanelBackgroundPath = "Assets/_Project/Art/UI/二级界面/二级界面背景.png";
+    private const string SecondaryHeaderPath = "Assets/_Project/Art/UI/二级界面/任务二级界面/顶部信息栏.png";
+    private const string SecondaryCloseSpritePath = "Assets/_Project/Art/UI/三级界面/关闭按钮.png";
+    private const string SecondaryActionSpritePath = "Assets/_Project/Art/UI/二级界面/仓库二级界面/按钮.png";
+    private const string SecondaryActionDisabledSpritePath = "Assets/_Project/Art/UI/二级界面/仓库二级界面/灰阶按钮.png";
 
     private static Font defaultFont;
     private static Font fallbackFont;
@@ -52,6 +57,27 @@ public static class HomePageScenePanelsBuilder
 
             UpdateTaskPanelStyle();
             SessionState.SetBool(taskStyleKey, true);
+        };
+    }
+
+    [InitializeOnLoadMethod]
+    private static void UpdateSecondaryPanelStyleAfterReload()
+    {
+        EditorApplication.delayCall += () =>
+        {
+            if (EditorApplication.isCompiling || EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                return;
+            }
+
+            const string secondaryPanelStyleKey = "WeiJun.HomeScenePanels.SecondaryPanelStyleCheck.1";
+            if (SessionState.GetBool(secondaryPanelStyleKey, false))
+            {
+                return;
+            }
+
+            UpdateSecondaryPanelStyles();
+            SessionState.SetBool(secondaryPanelStyleKey, true);
         };
     }
 
@@ -150,6 +176,20 @@ public static class HomePageScenePanelsBuilder
                     SessionState.SetBool(taskStyleKey, true);
                 }
 
+                string secondaryPanelStyleKey = "WeiJun.HomeScenePanels.SecondaryPanelStyleCheck.1";
+                if (registry != null
+                    && registry.SchemaVersion == ScenePanelsSchemaVersion
+                    && !SessionState.GetBool(secondaryPanelStyleKey, false))
+                {
+                    if (ApplySecondaryPanelStyles(registry))
+                    {
+                        EditorUtility.SetDirty(registry);
+                        EditorSceneManager.MarkSceneDirty(scene);
+                        EditorSceneManager.SaveScene(scene);
+                    }
+                    SessionState.SetBool(secondaryPanelStyleKey, true);
+                }
+
                 string lotteryLayoutKey = "WeiJun.HomeScenePanels.LotteryLayoutCheck.1";
                 if (registry != null
                     && registry.SchemaVersion >= MinimumComponentizedBookSchemaVersion
@@ -224,6 +264,118 @@ public static class HomePageScenePanelsBuilder
                 EditorSceneManager.CloseScene(scene, true);
             }
         }
+    }
+
+    [MenuItem("Tools/WeiJun UI/Update Role Panel Style")]
+    public static void UpdateRolePanelStyle()
+    {
+        Scene scene = SceneManager.GetSceneByPath(HomeScenePath);
+        bool openedForUpdate = !scene.IsValid() || !scene.isLoaded;
+        if (openedForUpdate)
+        {
+            scene = EditorSceneManager.OpenScene(HomeScenePath, OpenSceneMode.Additive);
+        }
+
+        try
+        {
+            GameObject canvasObject = FindRoot(scene, CanvasName);
+            HomePageScenePanels registry = canvasObject != null
+                ? canvasObject.GetComponent<HomePageScenePanels>()
+                : null;
+            HomePageScenePanel rolePanel = registry != null
+                ? registry.Get(HomePageScenePanelType.Role)
+                : null;
+            if (rolePanel == null)
+            {
+                Debug.LogWarning("RoleScenePanel was not found in HomeScene.");
+                return;
+            }
+
+            Selection.activeGameObject = rolePanel.gameObject;
+            Debug.Log("RoleScenePanel style is controlled by the Unity scene and was left unchanged.");
+        }
+        finally
+        {
+            if (openedForUpdate && scene.IsValid() && scene.isLoaded)
+            {
+                EditorSceneManager.CloseScene(scene, true);
+            }
+        }
+    }
+
+    [MenuItem("Tools/WeiJun UI/Update Equipment Lottery Friends Shop Styles")]
+    public static void UpdateSecondaryPanelStyles()
+    {
+        Scene scene = SceneManager.GetSceneByPath(HomeScenePath);
+        bool openedForUpdate = !scene.IsValid() || !scene.isLoaded;
+        if (openedForUpdate)
+        {
+            scene = EditorSceneManager.OpenScene(HomeScenePath, OpenSceneMode.Additive);
+        }
+
+        try
+        {
+            GameObject canvasObject = FindRoot(scene, CanvasName);
+            HomePageScenePanels registry = canvasObject != null
+                ? canvasObject.GetComponent<HomePageScenePanels>()
+                : null;
+            if (registry == null)
+            {
+                Debug.LogWarning("HomePanelsCanvas or HomePageScenePanels was not found in HomeScene.");
+                return;
+            }
+
+            bool changed = ApplySecondaryPanelStyles(registry);
+
+            if (changed)
+            {
+                EditorUtility.SetDirty(registry);
+                EditorSceneManager.MarkSceneDirty(scene);
+                EditorSceneManager.SaveScene(scene);
+            }
+
+            Debug.Log("Updated Equipment, Lottery, Friends and Shop panel styles without changing layout or bindings.");
+        }
+        finally
+        {
+            if (openedForUpdate && scene.IsValid() && scene.isLoaded)
+            {
+                EditorSceneManager.CloseScene(scene, true);
+            }
+        }
+    }
+
+    private static bool ApplySecondaryPanelStyles(HomePageScenePanels registry)
+    {
+        if (registry == null)
+        {
+            return false;
+        }
+
+        HomePageScenePanelType[] panelTypes =
+        {
+            HomePageScenePanelType.Equipment,
+            HomePageScenePanelType.Lottery,
+            HomePageScenePanelType.Friends,
+            HomePageScenePanelType.Shop
+        };
+
+        bool changed = false;
+        for (int i = 0; i < panelTypes.Length; i++)
+        {
+            HomePageScenePanel panel = registry.Get(panelTypes[i]);
+            if (panel == null)
+            {
+                Debug.LogWarning(panelTypes[i] + " panel was not found in HomeScene.");
+                continue;
+            }
+
+            ApplySecondaryPanelStyle(panel.transform, panelTypes[i].ToString());
+            EditorUtility.SetDirty(panel);
+            changed = true;
+        }
+
+        return changed;
     }
 
     [MenuItem("Tools/WeiJun UI/Rebuild Lottery Panel")]
@@ -333,6 +485,112 @@ public static class HomePageScenePanelsBuilder
         EditorSceneManager.SaveScene(scene);
         Selection.activeGameObject = canvasObject;
         Debug.Log("Added editable RoleScenePanel to HomeScene.");
+    }
+
+    [MenuItem("Tools/WeiJun UI/Apply RoleListRow0 Template")]
+    public static void ApplyRoleListRow0Template()
+    {
+        Scene scene = SceneManager.GetSceneByPath(HomeScenePath);
+        bool openedForUpdate = !scene.IsValid() || !scene.isLoaded;
+        if (openedForUpdate)
+        {
+            scene = EditorSceneManager.OpenScene(HomeScenePath, OpenSceneMode.Additive);
+        }
+
+        try
+        {
+            GameObject canvasObject = FindRoot(scene, CanvasName);
+            HomePageScenePanels registry = canvasObject != null
+                ? canvasObject.GetComponent<HomePageScenePanels>()
+                : null;
+            HomePageScenePanel rolePanel = registry != null
+                ? registry.Get(HomePageScenePanelType.Role)
+                : null;
+            Transform content = rolePanel == null
+                ? null
+                : FindTransformByName(rolePanel.transform, "RoleListContent");
+            Transform template = content == null ? null : FindTransformByName(content, "RoleListRow0");
+            if (content == null || template == null)
+            {
+                Debug.LogWarning("RoleListContent or RoleListRow0 was not found in HomeScene.");
+                return;
+            }
+
+            int rowIndex = 1;
+            bool changed = false;
+            while (true)
+            {
+                Transform row = content.Find("RoleListRow" + rowIndex);
+                if (row == null)
+                {
+                    break;
+                }
+
+                if (FindTransformByName(row, "HeadImage") != null)
+                {
+                    rowIndex++;
+                    continue;
+                }
+
+                RectTransform rowRect = row.GetComponent<RectTransform>();
+                Vector2 rowPosition = rowRect == null ? Vector2.zero : rowRect.anchoredPosition;
+                int siblingIndex = row.GetSiblingIndex();
+                bool wasActive = row.gameObject.activeSelf;
+                string rowName = row.name;
+                Object.DestroyImmediate(row.gameObject);
+
+                GameObject clone = Object.Instantiate(template.gameObject, content, false);
+                clone.name = rowName;
+                clone.SetActive(wasActive);
+                clone.transform.SetSiblingIndex(siblingIndex);
+                RectTransform cloneRect = clone.GetComponent<RectTransform>();
+                if (cloneRect != null)
+                {
+                    cloneRect.anchoredPosition = rowPosition;
+                }
+
+                RenameRoleRowTemplateChildren(clone.transform, rowIndex);
+                changed = true;
+                rowIndex++;
+            }
+
+            if (changed)
+            {
+                EditorUtility.SetDirty(rolePanel);
+                EditorSceneManager.MarkSceneDirty(scene);
+                EditorSceneManager.SaveScene(scene);
+            }
+
+            Selection.activeGameObject = rolePanel.gameObject;
+            Debug.Log(changed
+                ? "Applied RoleListRow0 components and HeadImage to the role list rows."
+                : "Role list rows already use the RoleListRow0 template.");
+        }
+        finally
+        {
+            if (openedForUpdate && scene.IsValid() && scene.isLoaded)
+            {
+                EditorSceneManager.CloseScene(scene, true);
+            }
+        }
+    }
+
+    private static void RenameRoleRowTemplateChildren(Transform row, int rowIndex)
+    {
+        Transform[] children = row.GetComponentsInChildren<Transform>(true);
+        for (int i = 0; i < children.Length; i++)
+        {
+            if (children[i] == row)
+            {
+                continue;
+            }
+
+            string childName = children[i].name;
+            if (childName.EndsWith("0", System.StringComparison.Ordinal))
+            {
+                children[i].name = childName.Substring(0, childName.Length - 1) + rowIndex;
+            }
+        }
     }
 
     public static void BuildHomeScene()
@@ -675,6 +933,9 @@ public static class HomePageScenePanelsBuilder
     private static RectTransform BuildBookHomeCanvas(Transform parent)
     {
         Transform existing = parent.Find("BookHomeCanvas");
+        bool hasExistingBookLayout = existing != null
+            && existing.Find("MainBookPage") != null
+            && existing.GetComponent<HomePageBookView>() != null;
         GameObject bookObject = existing != null
             ? existing.gameObject
             : CreateRectObject("BookHomeCanvas", parent);
@@ -704,7 +965,10 @@ public static class HomePageScenePanelsBuilder
         Sprite background = AssetDatabase.LoadAssetAtPath<Sprite>(HomeBackgroundPath);
         style.EditorSetDefaultSprites(background);
         homePage.EditorSetFont(defaultFont);
-        homePage.EditorRebuildBookPreview();
+        if (!hasExistingBookLayout)
+        {
+            homePage.EditorRebuildBookPreview();
+        }
         EditorUtility.SetDirty(style);
         EditorUtility.SetDirty(homePage);
         return rect;
@@ -1004,6 +1268,411 @@ public static class HomePageScenePanelsBuilder
                 Stretch(footerText.rectTransform);
                 footerText.color = new Color(0.34f, 0.22f, 0.12f, 0.82f);
                 footerText.fontStyle = FontStyles.Normal;
+            }
+        }
+    }
+
+    private static void ApplyRolePanelStyle(Transform scenePanelRoot)
+    {
+        Transform panelTransform = FindTransformByName(scenePanelRoot, "RolePanel");
+        if (panelTransform == null)
+        {
+            Debug.LogWarning("RolePanel was not found under RoleScenePanel.");
+            return;
+        }
+
+        Image panel = panelTransform.GetComponent<Image>();
+        if (panel != null)
+        {
+            SetTopLeft(panel.rectTransform, new Vector2(32f, -26f), new Vector2(1856f, 1050f));
+            panel.sprite = LoadTaskSprite(TaskPanelBackgroundPath);
+            panel.color = Color.white;
+            panel.type = Image.Type.Simple;
+        }
+
+        Transform shadowTransform = FindTransformByName(scenePanelRoot, "RolePanelShadow");
+        if (shadowTransform != null)
+        {
+            Image shadow = shadowTransform.GetComponent<Image>();
+            if (shadow != null)
+            {
+                SetTopLeft(shadow.rectTransform, new Vector2(42f, -36f), new Vector2(1836f, 1048f));
+                shadow.color = new Color(0.10f, 0.05f, 0.02f, 0.20f);
+            }
+        }
+
+        Transform paperTransform = FindTransformByName(panelTransform, "RolePaper");
+        if (paperTransform != null)
+        {
+            paperTransform.gameObject.SetActive(false);
+        }
+
+        Image header = FindImage(panelTransform, "RoleHeader");
+        if (header != null)
+        {
+            SetTopLeft(header.rectTransform, new Vector2(525f, -44f), new Vector2(810f, 116f));
+            header.sprite = LoadTaskSprite(TaskArtDirectory + "顶部信息栏.png");
+            header.color = Color.white;
+            header.type = Image.Type.Simple;
+            header.raycastTarget = false;
+        }
+
+        SetTaskTextStyle(panelTransform, "RoleTitle", new Vector2(545f, -48f), new Vector2(770f, 78f), 44, TextAnchor.MiddleCenter, new Color(0.10f, 0.05f, 0.02f, 1f));
+        SetTaskTextStyle(panelTransform, "RoleSubtitle", new Vector2(465f, -174f), new Vector2(430f, 34f), 18, TextAnchor.MiddleLeft, new Color(0.30f, 0.15f, 0.07f, 0.88f));
+        SetTaskTextStyle(panelTransform, "RoleListTitle", new Vector2(64f, -202f), new Vector2(360f, 36f), 26, TextAnchor.MiddleLeft, new Color(0.30f, 0.15f, 0.07f, 1f));
+
+        Image closeImage = FindImage(panelTransform, "RoleCloseButton");
+        if (closeImage != null)
+        {
+            SetTopLeft(closeImage.rectTransform, new Vector2(76f, -58f), new Vector2(108f, 108f));
+            closeImage.sprite = LoadTaskSprite(TaskCloseSpritePath);
+            closeImage.color = Color.white;
+            closeImage.type = Image.Type.Simple;
+            closeImage.preserveAspect = true;
+        }
+
+        ApplyRoleTabStyle(panelTransform, "RoleOwnedTab");
+        ApplyRoleTabStyle(panelTransform, "RoleCatalogTab");
+
+        ApplyRoleCardStyle(panelTransform, "RoleListCard");
+        ApplyRoleCardStyle(panelTransform, "RoleDetailCard");
+
+        Transform listCardTransform = FindTransformByName(panelTransform, "RoleListCard");
+        if (listCardTransform != null)
+        {
+            SetTopLeft(listCardTransform.GetComponent<RectTransform>(), new Vector2(42f, -188f), new Vector2(470f, 780f));
+        }
+
+        Transform detailCardTransform = FindTransformByName(panelTransform, "RoleDetailCard");
+        if (detailCardTransform != null)
+        {
+            SetTopLeft(detailCardTransform.GetComponent<RectTransform>(), new Vector2(532f, -188f), new Vector2(1290f, 780f));
+        }
+
+        Image viewport = FindImage(panelTransform, "RoleListViewport");
+        if (viewport != null)
+        {
+            SetTopLeft(viewport.rectTransform, new Vector2(56f, -244f), new Vector2(424f, 700f));
+            viewport.color = Color.clear;
+            viewport.raycastTarget = true;
+        }
+
+        Transform contentTransform = FindTransformByName(panelTransform, "RoleListContent");
+        if (contentTransform != null)
+        {
+            RectTransform contentRect = contentTransform.GetComponent<RectTransform>();
+            if (contentRect != null)
+            {
+                contentRect.sizeDelta = new Vector2(0f, RoleListRows * 108f);
+            }
+        }
+
+        for (int i = 0; i < RoleListRows; i++)
+        {
+            Transform rowTransform = FindTransformByName(panelTransform, "RoleListRow" + i);
+            if (rowTransform == null)
+            {
+                continue;
+            }
+
+            Image row = rowTransform.GetComponent<Image>();
+            if (row != null)
+            {
+                SetTopLeft(row.rectTransform, new Vector2(6f, -6f - i * 108f), new Vector2(412f, 98f));
+                row.sprite = LoadTaskSprite(TaskArtDirectory + "内容栏.png");
+                row.color = Color.white;
+                row.type = Image.Type.Simple;
+            }
+        }
+
+        Image scrollbarBackground = FindImage(panelTransform, "RoleListScrollbarBackground");
+        if (scrollbarBackground != null)
+        {
+            SetTopLeft(scrollbarBackground.rectTransform, new Vector2(486f, -244f), new Vector2(16f, 700f));
+            scrollbarBackground.sprite = LoadTaskSprite(TaskArtDirectory + "滑动条.png");
+            scrollbarBackground.color = Color.white;
+            scrollbarBackground.type = Image.Type.Simple;
+            scrollbarBackground.preserveAspect = true;
+        }
+
+        Image scrollbarHandle = FindImage(panelTransform, "RoleListScrollbarHandle");
+        if (scrollbarHandle != null)
+        {
+            scrollbarHandle.sprite = LoadTaskSprite(TaskArtDirectory + "滑动条（内）.png");
+            scrollbarHandle.color = Color.white;
+            scrollbarHandle.type = Image.Type.Simple;
+            scrollbarHandle.preserveAspect = true;
+        }
+
+        Transform detailTransform = FindTransformByName(panelTransform, "RoleDetailCard");
+        if (detailTransform != null)
+        {
+            SetTaskTextStyle(detailTransform, "RoleDetailTitle", new Vector2(28f, -18f), new Vector2(300f, 38f), 28, TextAnchor.MiddleLeft, new Color(0.30f, 0.15f, 0.07f, 1f));
+
+            Image detailIcon = FindImage(detailTransform, "RoleDetailIcon");
+            if (detailIcon != null)
+            {
+                SetTopLeft(detailIcon.rectTransform, new Vector2(34f, -76f), new Vector2(156f, 156f));
+                detailIcon.type = Image.Type.Simple;
+            }
+
+            SetTaskTextStyle(detailTransform, "RoleDetailName", new Vector2(190f, -78f), new Vector2(420f, 42f), 30, TextAnchor.MiddleLeft, new Color(0.26f, 0.12f, 0.05f, 1f));
+            SetTaskTextStyle(detailTransform, "RoleDetailQuality", new Vector2(190f, -124f), new Vector2(300f, 30f), 19, TextAnchor.MiddleLeft, new Color(0.60f, 0.25f, 0.12f, 1f));
+            SetTaskTextStyle(detailTransform, "RoleDetailStatus", new Vector2(190f, -158f), new Vector2(420f, 30f), 19, TextAnchor.MiddleLeft, new Color(0.22f, 0.46f, 0.25f, 1f));
+            SetTaskTextStyle(detailTransform, "RoleDetailLevel", new Vector2(190f, -192f), new Vector2(300f, 32f), 20, TextAnchor.MiddleLeft, new Color(0.38f, 0.18f, 0.08f, 1f));
+
+            Image divider = FindImage(detailTransform, "RoleDetailDivider");
+            if (divider != null)
+            {
+                SetTopLeft(divider.rectTransform, new Vector2(28f, -220f), new Vector2(868f, 3f));
+                divider.color = new Color(0.47f, 0.27f, 0.13f, 0.48f);
+            }
+
+            SetTaskTextStyle(detailTransform, "RoleDetailAttribute", new Vector2(34f, -240f), new Vector2(420f, 28f), 18, TextAnchor.MiddleLeft, new Color(0.34f, 0.25f, 0.16f, 1f));
+            SetTaskTextStyle(detailTransform, "RoleDetailProduction", new Vector2(670f, -240f), new Vector2(590f, 28f), 18, TextAnchor.MiddleLeft, new Color(0.34f, 0.25f, 0.16f, 1f));
+
+            TMP_Text battleStats = FindText(detailTransform, "RoleDetailBattleStats");
+            if (battleStats == null)
+            {
+                battleStats = CreateTMPText("RoleDetailBattleStats", detailTransform, "战斗属性  暂无服务器数据", 17, new Color(0.34f, 0.25f, 0.16f, 1f), TextAlignmentOptions.MidlineLeft);
+            }
+            SetTopLeft(battleStats.rectTransform, new Vector2(34f, -275f), new Vector2(1230f, 30f));
+            battleStats.fontSize = 17f;
+            battleStats.fontStyle = FontStyles.Normal;
+
+            TMP_Text equipment = FindText(detailTransform, "RoleDetailEquipment");
+            if (equipment == null)
+            {
+                equipment = CreateTMPText("RoleDetailEquipment", detailTransform, "\u5df2\u7a7f\u6234\u88c5\u5907  \u6682\u65e0\u670d\u52a1\u5668\u6570\u636e", 17, new Color(0.34f, 0.25f, 0.16f, 1f), TextAlignmentOptions.MidlineLeft);
+            }
+            SetTopLeft(equipment.rectTransform, new Vector2(34f, -310f), new Vector2(1230f, 30f));
+            equipment.fontSize = 17f;
+            equipment.fontStyle = FontStyles.Normal;
+
+            SetTaskTextStyle(detailTransform, "RoleDetailDescription", new Vector2(34f, -350f), new Vector2(1230f, 60f), 17, TextAnchor.UpperLeft, new Color(0.34f, 0.25f, 0.16f, 1f));
+            SetTaskTextStyle(detailTransform, "RoleDetailAcquisition", new Vector2(34f, -420f), new Vector2(1230f, 48f), 17, TextAnchor.UpperLeft, new Color(0.38f, 0.30f, 0.22f, 1f));
+
+            TMP_Text upgradePreview = FindText(detailTransform, "RoleDetailUpgradePreview");
+            if (upgradePreview == null)
+            {
+                upgradePreview = CreateTMPText("RoleDetailUpgradePreview", detailTransform, "升级预览  等待服务器返回...", 16, new Color(0.38f, 0.30f, 0.22f, 1f), TextAlignmentOptions.TopLeft);
+            }
+            SetTopLeft(upgradePreview.rectTransform, new Vector2(34f, -475f), new Vector2(1230f, 48f));
+            upgradePreview.fontSize = 16f;
+            upgradePreview.fontStyle = FontStyles.Normal;
+
+            ApplyRoleActionStyle(detailTransform, "RoleDetailUpgradeButton", new Vector2(60f, -540f));
+            ApplyRoleActionStyle(detailTransform, "RoleDetailAcquireButton", new Vector2(240f, -540f));
+        }
+
+        Image footerDivider = FindImage(panelTransform, "RoleFooterDivider");
+        if (footerDivider != null)
+        {
+            SetTopLeft(footerDivider.rectTransform, new Vector2(42f, -1014f), new Vector2(1416f, 4f));
+            footerDivider.color = new Color(0.47f, 0.27f, 0.13f, 0.48f);
+            footerDivider.raycastTarget = false;
+        }
+
+        SetTaskTextStyle(panelTransform, "RoleStatus", new Vector2(50f, -1030f), new Vector2(1300f, 30f), 17, TextAnchor.MiddleLeft, new Color(0.34f, 0.22f, 0.12f, 0.82f));
+        ApplyRoleTextFont(panelTransform);
+    }
+
+    private static void ApplySecondaryPanelStyle(Transform scenePanelRoot, string panelPrefix)
+    {
+        Transform panelTransform = FindTransformByName(scenePanelRoot, panelPrefix + "Panel");
+        if (panelTransform == null)
+        {
+            Debug.LogWarning(panelPrefix + "Panel was not found under " + panelPrefix + "ScenePanel.");
+            return;
+        }
+
+        Sprite panelBackground = LoadTaskSprite(SecondaryPanelBackgroundPath);
+        Image panel = panelTransform.GetComponent<Image>();
+        if (panel != null)
+        {
+            if (panelBackground != null)
+            {
+                panel.sprite = panelBackground;
+            }
+            else
+            {
+                Debug.LogWarning("Secondary panel background sprite was not found: " + SecondaryPanelBackgroundPath);
+            }
+
+            panel.color = Color.white;
+            panel.type = Image.Type.Simple;
+        }
+
+        Transform paper = FindTransformByName(panelTransform, panelPrefix + "Paper");
+        if (paper != null)
+        {
+            paper.gameObject.SetActive(false);
+        }
+
+        Image header = FindImage(panelTransform, panelPrefix + "Header");
+        if (header != null)
+        {
+            Sprite headerSprite = LoadTaskSprite(SecondaryHeaderPath);
+            if (headerSprite != null)
+            {
+                header.sprite = headerSprite;
+            }
+            else
+            {
+                Debug.LogWarning("Secondary panel header sprite was not found: " + SecondaryHeaderPath);
+            }
+
+            header.color = Color.white;
+            header.type = Image.Type.Simple;
+            header.raycastTarget = false;
+        }
+
+        Button[] buttons = panelTransform.GetComponentsInChildren<Button>(true);
+        for (int i = 0; i < buttons.Length; i++)
+        {
+            ApplySecondaryButtonStyle(buttons[i]);
+        }
+
+        Image closeImage = FindImage(panelTransform, panelPrefix + "CloseButton");
+        if (closeImage != null)
+        {
+            Sprite closeSprite = LoadTaskSprite(SecondaryCloseSpritePath);
+            if (closeSprite != null)
+            {
+                closeImage.sprite = closeSprite;
+            }
+            else
+            {
+                Debug.LogWarning("Secondary panel close sprite was not found: " + SecondaryCloseSpritePath);
+            }
+
+            closeImage.color = Color.white;
+            closeImage.type = Image.Type.Simple;
+            closeImage.preserveAspect = true;
+        }
+    }
+
+    private static void ApplySecondaryButtonStyle(Button button)
+    {
+        if (button == null)
+        {
+            return;
+        }
+
+        Image image = button.GetComponent<Image>();
+        if (image == null)
+        {
+            return;
+        }
+
+        string buttonName = button.name;
+        bool isCloseButton = buttonName.IndexOf("CloseButton", System.StringComparison.Ordinal) >= 0;
+        string spritePath = isCloseButton ? SecondaryCloseSpritePath : SecondaryActionSpritePath;
+        Sprite sprite = LoadTaskSprite(spritePath);
+        if (sprite != null)
+        {
+            image.sprite = sprite;
+        }
+        else
+        {
+            Debug.LogWarning("Secondary panel button sprite was not found: " + spritePath);
+        }
+
+        image.color = Color.white;
+        image.type = Image.Type.Simple;
+        image.preserveAspect = true;
+
+        button.transition = Selectable.Transition.SpriteSwap;
+        SpriteState spriteState = button.spriteState;
+        spriteState.disabledSprite = LoadTaskSprite(SecondaryActionDisabledSpritePath);
+        button.spriteState = spriteState;
+    }
+
+    private static void ApplyRoleTabStyle(Transform panelTransform, string name)
+    {
+        Image image = FindImage(panelTransform, name);
+        if (image == null)
+        {
+            return;
+        }
+
+        image.sprite = LoadTaskSprite(TaskActionSpritePath);
+        image.color = Color.white;
+        image.type = Image.Type.Simple;
+        image.preserveAspect = true;
+        SetTopLeft(image.rectTransform, name == "RoleOwnedTab"
+            ? new Vector2(42f, -122f)
+            : new Vector2(236f, -122f), new Vector2(180f, 78f));
+        TMP_Text label = FindText(image.transform, "Text");
+        if (label != null)
+        {
+            label.font = roleFontAsset;
+            label.fontStyle = FontStyles.Normal;
+            label.fontSize = 20f;
+        }
+    }
+
+    private static void ApplyRoleCardStyle(Transform panelTransform, string name)
+    {
+        Image image = FindImage(panelTransform, name);
+        if (image == null)
+        {
+            return;
+        }
+
+        image.sprite = LoadTaskSprite(TaskArtDirectory + "内容栏.png");
+        image.color = Color.white;
+        image.type = Image.Type.Simple;
+    }
+
+    private static void ApplyRoleActionStyle(Transform parent, string name, Vector2 position)
+    {
+        Image image = FindImage(parent, name);
+        if (image == null)
+        {
+            return;
+        }
+
+        SetTopLeft(image.rectTransform, position, new Vector2(150f, 78f));
+        image.sprite = LoadTaskSprite(TaskActionSpritePath);
+        image.color = Color.white;
+        image.type = Image.Type.Simple;
+        image.preserveAspect = true;
+
+        Button button = image.GetComponent<Button>();
+        if (button != null)
+        {
+            button.transition = Selectable.Transition.SpriteSwap;
+            SpriteState spriteState = button.spriteState;
+            spriteState.disabledSprite = LoadTaskSprite(TaskActionDisabledSpritePath);
+            button.spriteState = spriteState;
+        }
+
+        TMP_Text label = FindText(image.transform, "Text");
+        if (label != null)
+        {
+            label.font = roleFontAsset;
+            label.fontStyle = FontStyles.Normal;
+            label.fontSize = 25f;
+            label.fontSizeMin = 25f;
+            label.fontSizeMax = 25f;
+            label.enableAutoSizing = false;
+        }
+    }
+
+    private static void ApplyRoleTextFont(Transform root)
+    {
+        if (root == null || roleFontAsset == null)
+        {
+            return;
+        }
+
+        TMP_Text[] labels = root.GetComponentsInChildren<TMP_Text>(true);
+        for (int i = 0; i < labels.Length; i++)
+        {
+            if (labels[i] != null)
+            {
+                labels[i].font = roleFontAsset;
             }
         }
     }
@@ -1335,13 +2004,8 @@ public static class HomePageScenePanelsBuilder
         Transform root = scenePanel.transform;
         CreateDimmer(root);
 
-        Image shadow = CreateImage("ShopPanelShadow", root, new Color(0.08f, 0.05f, 0.03f, 0.50f));
-        SetTopLeft(shadow.rectTransform, new Vector2(236f, -116f), new Vector2(1484f, 844f));
-        shadow.raycastTarget = false;
-
         Image panel = CreateImage("ShopPanel", root, new Color(0.36f, 0.20f, 0.10f, 1f));
         SetTopLeft(panel.rectTransform, new Vector2(220f, -100f), new Vector2(1480f, 830f));
-        AddSimpleFrame(panel.transform, new Vector2(1480f, 830f), new Color(0.20f, 0.11f, 0.06f, 1f));
 
         Image header = CreateImage("ShopHeader", panel.transform, new Color(0.16f, 0.39f, 0.34f, 1f));
         SetTopLeft(header.rectTransform, new Vector2(22f, -22f), new Vector2(1436f, 76f));
@@ -1353,16 +2017,8 @@ public static class HomePageScenePanelsBuilder
         Text subtitle = CreateText("ShopSubtitle", header.transform, "选择金币或钻石购买服务器商品", 17, FontStyle.Bold, new Color(0.86f, 0.96f, 0.90f, 0.90f), TextAnchor.MiddleLeft);
         SetTopLeft(subtitle.rectTransform, new Vector2(242f, -20f), new Vector2(320f, 34f));
 
-        BuildShopResourceBadge(header.transform, "ShopGoldText", new Vector2(650f, -16f), "金币  1000", new Color(1f, 0.72f, 0.18f, 1f));
-        BuildShopResourceBadge(header.transform, "ShopCrystalText", new Vector2(850f, -16f), "钻石  0", new Color(0.30f, 0.78f, 0.95f, 1f));
-
-        Button refresh = CreateButton("ShopRefreshButton", header.transform, "刷新", new Color(0.94f, 0.72f, 0.30f, 1f), new Color(0.25f, 0.15f, 0.07f, 1f), 17);
-        SetTopLeft(refresh.GetComponent<RectTransform>(), new Vector2(1090f, -14f), new Vector2(112f, 44f));
         Button close = CreateButton("ShopCloseButton", header.transform, "X", new Color(0.88f, 0.28f, 0.22f, 1f), Color.white, 22);
         SetTopLeft(close.GetComponent<RectTransform>(), new Vector2(1356f, -13f), new Vector2(48f, 48f));
-
-        Image paper = CreateImage("ShopPaper", panel.transform, new Color(1f, 0.91f, 0.70f, 1f));
-        SetTopLeft(paper.rectTransform, new Vector2(22f, -108f), new Vector2(1436f, 650f));
 
         Image sidebar = CreateImage("ShopSidebar", panel.transform, new Color(0.80f, 0.55f, 0.26f, 1f));
         SetTopLeft(sidebar.rectTransform, new Vector2(34f, -120f), new Vector2(182f, 626f));
@@ -1379,7 +2035,7 @@ public static class HomePageScenePanelsBuilder
         SetTopLeft(note.rectTransform, new Vector2(12f, -48f), new Vector2(134f, 112f));
 
         Image catalog = CreateImage("ShopCatalog", panel.transform, new Color(0.98f, 0.86f, 0.62f, 1f));
-        SetTopLeft(catalog.rectTransform, new Vector2(228f, -120f), new Vector2(790f, 626f));
+        SetTopLeft(catalog.rectTransform, new Vector2(228f, -120f), new Vector2(1083f, 626f));
         Text resultCount = CreateText("ShopResultCount", catalog.transform, "金币  0 件商品", 20, FontStyle.Bold, new Color(0.33f, 0.18f, 0.08f, 1f), TextAnchor.MiddleLeft);
         SetTopLeft(resultCount.rectTransform, new Vector2(18f, -12f), new Vector2(300f, 34f));
         Button previous = CreateButton("ShopPreviousButton", catalog.transform, "<", new Color(0.36f, 0.58f, 0.54f, 1f), Color.white, 20);
@@ -1389,10 +2045,10 @@ public static class HomePageScenePanelsBuilder
         Button next = CreateButton("ShopNextButton", catalog.transform, ">", new Color(0.36f, 0.58f, 0.54f, 1f), Color.white, 20);
         SetTopLeft(next.GetComponent<RectTransform>(), new Vector2(730f, -10f), new Vector2(42f, 36f));
 
-        for (int i = 0; i < 6; i++)
+        for (int i = 0; i < 8; i++)
         {
-            int row = i / 3;
-            int column = i % 3;
+            int row = i / 4;
+            int column = i % 4;
             BuildShopProductCard(catalog.transform, i, new Vector2(18f + column * 254f, -62f - row * 250f));
         }
 
@@ -2264,8 +2920,7 @@ public static class HomePageScenePanelsBuilder
         Image viewportImage = viewportObject.AddComponent<Image>();
         viewportImage.color = new Color(1f, 0.91f, 0.70f, 0.72f);
         viewportImage.raycastTarget = true;
-        Mask viewportMask = viewportObject.AddComponent<Mask>();
-        viewportMask.showMaskGraphic = false;
+        viewportObject.AddComponent<RectMask2D>();
 
         GameObject contentObject = CreateRectObject("RoleListContent", viewportObject.transform);
         RectTransform contentRect = contentObject.GetComponent<RectTransform>();
@@ -2329,6 +2984,8 @@ public static class HomePageScenePanelsBuilder
         SetTopLeft(description.rectTransform, new Vector2(34f, -330f), new Vector2(846f, 76f));
         TMP_Text acquisition = CreateTMPText("RoleDetailAcquisition", detailCard.transform, "\u83b7\u53d6\u65b9\u5f0f  -", 17, new Color(0.48f, 0.39f, 0.29f, 1f), TextAlignmentOptions.TopLeft);
         SetTopLeft(acquisition.rectTransform, new Vector2(34f, -418f), new Vector2(846f, 50f));
+        TMP_Text equipment = CreateTMPText("RoleDetailEquipment", detailCard.transform, "\u5df2\u7a7f\u6234\u88c5\u5907  \u6682\u65e0\u670d\u52a1\u5668\u6570\u636e", 17, new Color(0.42f, 0.33f, 0.24f, 1f), TextAlignmentOptions.TopLeft);
+        SetTopLeft(equipment.rectTransform, new Vector2(34f, -310f), new Vector2(846f, 30f));
 
         Button upgrade = CreateTMPButton("RoleDetailUpgradeButton", detailCard.transform, "\u5347\u7ea7", new Color(0.28f, 0.64f, 0.38f, 1f), Color.white, 20);
         SetTopLeft(upgrade.GetComponent<RectTransform>(), new Vector2(34f, -492f), new Vector2(230f, 52f));
@@ -2344,6 +3001,7 @@ public static class HomePageScenePanelsBuilder
         footerDivider.raycastTarget = false;
         TMP_Text status = CreateTMPText("RoleStatus", panel.transform, "\u6b63\u5728\u7b49\u5f85\u89d2\u8272\u6570\u636e", 17, new Color(0.36f, 0.42f, 0.24f, 1f), TextAlignmentOptions.MidlineLeft);
         SetTopLeft(status.rectTransform, new Vector2(50f, -792f), new Vector2(1300f, 30f));
+        ApplyRolePanelStyle(scenePanel.transform);
         return scenePanel;
     }
 
@@ -2353,8 +3011,9 @@ public static class HomePageScenePanelsBuilder
         SetTopLeft(row.GetComponent<RectTransform>(), new Vector2(6f, -6f - index * 108f), new Vector2(412f, 98f));
         Image icon = CreateImage("RoleListRowIcon" + index, row.transform, new Color(0.28f, 0.62f, 0.76f, 1f));
         SetTopLeft(icon.rectTransform, new Vector2(12f, -10f), new Vector2(78f, 78f));
-        TMP_Text iconLabel = CreateTMPText("RoleListRowIconText" + index, icon.transform, "NPC", 14, Color.white, TextAlignmentOptions.Center);
-        Stretch(iconLabel.rectTransform);
+        Image headImage = CreateImage("HeadImage", icon.transform, Color.white);
+        SetTopLeft(headImage.rectTransform, new Vector2(4f, -4f), new Vector2(70f, 70f));
+        headImage.raycastTarget = false;
         TMP_Text name = CreateTMPText("RoleListRowName" + index, row.transform, "\u89d2\u8272\u540d\u79f0", 18, new Color(0.34f, 0.17f, 0.08f, 1f), TextAlignmentOptions.MidlineLeft);
         SetTopLeft(name.rectTransform, new Vector2(104f, -12f), new Vector2(180f, 28f));
         TMP_Text quality = CreateTMPText("RoleListRowQuality" + index, row.transform, "\u54c1\u8d28  -", 14, new Color(0.72f, 0.31f, 0.18f, 1f), TextAlignmentOptions.MidlineLeft);

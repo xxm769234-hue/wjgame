@@ -59,6 +59,11 @@ public sealed class HomePageBookStyle : MonoBehaviour
 
     public void ApplyFeatureButton(Image image)
     {
+        if (featureButtonSprite == null)
+        {
+            return;
+        }
+
         Apply(image, featureButtonSprite, featureButtonColor, true);
     }
 

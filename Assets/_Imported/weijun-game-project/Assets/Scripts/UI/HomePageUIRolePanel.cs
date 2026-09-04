@@ -1,4 +1,5 @@
 using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
@@ -31,6 +32,8 @@ public partial class HomePageUI
     private bool roleUpgradeRunning;
     private bool roleCatalogMode;
     private int roleSelectedNpcId;
+    private int roleRequestVersion;
+    private int roleSessionPlayerId;
     private string roleStatusMessage = string.Empty;
     private RoleAutoUpgradePreviewData roleAutoUpgradePreview;
     private long roleAutoUpgradePreviewNpcId;
@@ -39,6 +42,12 @@ public partial class HomePageUI
     private string roleAutoUpgradeIdempotencyKey = string.Empty;
     private string roleAutoUpgradeRequestSignature = string.Empty;
     private readonly Dictionary<string, string> roleAutoUpgradePendingKeys = new Dictionary<string, string>();
+    private int roleAutoUpgradePreviewRequestVersion;
+    private RoleLoadoutData roleLoadoutData;
+    private long roleLoadoutNpcId;
+    private bool roleLoadoutLoading;
+    private string roleLoadoutError = string.Empty;
+    private int roleLoadoutRequestVersion;
 
     private void ShowRolePanel()
     {
@@ -63,22 +72,47 @@ public partial class HomePageUI
         }
 
         rolePanelObject = panel.gameObject;
+        int currentPlayerId = GameSession.PlayerId;
+        if (roleSessionPlayerId != currentPlayerId)
+        {
+            roleAcquisitionEventIds.Clear();
+            roleSessionPlayerId = currentPlayerId;
+        }
+
+        roleRequestVersion++;
         roleCatalogMode = false;
         roleSelectedNpcId = 0;
+        roleCatalogEntries = new RoleCatalogEntry[0];
+        rolePlayerEntries = new RolePlayerEntry[0];
         rolePanelLoading = true;
         roleUpgradeRunning = false;
         ResetRoleAutoUpgradePreview();
+        ResetRoleLoadoutState();
         roleStatusMessage = HasAuthSession() ? "正在同步服务器角色数据..." : "请先登录账号后查看角色数据";
         RenderRolePanel();
 
         if (HasAuthSession())
         {
-            StartCoroutine(LoadRolePanelData());
+            StartCoroutine(LoadRolePanelData(roleRequestVersion, currentPlayerId));
         }
     }
 
-    private IEnumerator LoadRolePanelData()
+    private bool IsRoleRequestCurrent(int requestVersion, int playerId)
     {
+        return requestVersion == roleRequestVersion
+            && rolePanelObject != null
+            && rolePanelObject.activeInHierarchy
+            && HasAuthSession()
+            && GameSession.PlayerId == playerId;
+    }
+
+    private IEnumerator LoadRolePanelData(int requestVersion, int playerId)
+    {
+        if (!IsRoleRequestCurrent(requestVersion, playerId))
+        {
+            yield break;
+        }
+
         UnityWebRequest catalogRequest = CreateAuthorizedGet("/npc/catalog");
         if (catalogRequest == null)
         {
@@ -91,6 +125,11 @@ public partial class HomePageUI
         using (catalogRequest)
         {
             yield return catalogRequest.SendWebRequest();
+            if (!IsRoleRequestCurrent(requestVersion, playerId))
+            {
+                yield break;
+            }
+
             if (HandleUnauthorizedResponse(catalogRequest))
             {
                 rolePanelLoading = false;
@@ -112,9 +151,18 @@ public partial class HomePageUI
             }
 
             roleCatalogEntries = catalogResponse.data;
+            for (int i = 0; i < roleCatalogEntries.Length; i++)
+            {
+                if (roleCatalogEntries[i] != null && roleCatalogEntries[i].contractVersion > 1)
+                {
+                    rolePanelLoading = false;
+                    roleStatusMessage = "角色图鉴协议版本过高，请更新客户端";
+                    RenderRolePanel();
+                    yield break;
+                }
+            }
         }
 
-        int playerId = GameSession.PlayerId;
         UnityWebRequest playerRequest = CreateAuthorizedGet($"/npc/list/{playerId}");
         if (playerRequest == null)
         {
@@ -127,6 +175,11 @@ public partial class HomePageUI
         using (playerRequest)
         {
             yield return playerRequest.SendWebRequest();
+            if (!IsRoleRequestCurrent(requestVersion, playerId))
+            {
+                yield break;
+            }
+
             if (HandleUnauthorizedResponse(playerRequest))
             {
                 rolePanelLoading = false;
@@ -153,10 +206,22 @@ public partial class HomePageUI
         rolePanelLoading = false;
         if (roleCatalogEntries.Length > 0 && roleSelectedNpcId == 0)
         {
-            RoleDisplayEntry first = GetRoleDisplayEntries(false).Count > 0
-                ? GetRoleDisplayEntries(false)[0]
-                : null;
-            roleSelectedNpcId = first == null ? roleCatalogEntries[0].npcId : first.catalog.npcId;
+            List<RoleDisplayEntry> ownedEntries = GetRoleDisplayEntries(false);
+            if (ownedEntries.Count > 0)
+            {
+                roleSelectedNpcId = ownedEntries[0].catalog.npcId;
+            }
+            else
+            {
+                for (int i = 0; i < roleCatalogEntries.Length; i++)
+                {
+                    if (roleCatalogEntries[i] != null)
+                    {
+                        roleSelectedNpcId = roleCatalogEntries[i].npcId;
+                        break;
+                    }
+                }
+            }
         }
 
         roleStatusMessage = $"已同步 {roleCatalogEntries.Length} 个角色配置，拥有 {rolePlayerEntries.Length} 个角色";
@@ -190,7 +255,8 @@ public partial class HomePageUI
             ? $"角色图鉴  {visibleEntries.Count}"
             : $"我的角色  {visibleEntries.Count}");
 
-        for (int i = 0; i < 20; i++)
+        EnsureRoleListRows(root, visibleEntries.Count);
+        for (int i = 0; i < GetRoleListRowCount(root); i++)
         {
             Transform row = FindSceneTransform(root, "RoleListRow" + i);
             if (row == null)
@@ -229,17 +295,21 @@ public partial class HomePageUI
         }
 
         Image image = button.GetComponent<Image>();
-        if (image != null)
+        if (image == null)
         {
-            image.color = selected
-                ? new Color(0.20f, 0.56f, 0.66f, 1f)
-                : new Color(0.90f, 0.79f, 0.59f, 1f);
+            return;
         }
 
-        TMP_Text label = button.GetComponentInChildren<TMP_Text>(true);
-        if (label != null)
+        SpriteState spriteState = button.spriteState;
+        Sprite targetSprite = selected ? spriteState.selectedSprite : spriteState.disabledSprite;
+        if (targetSprite != null)
         {
-            label.color = selected ? Color.white : new Color(0.36f, 0.20f, 0.10f, 1f);
+            image.sprite = targetSprite;
+        }
+
+        if (selected)
+        {
+            button.Select();
         }
     }
 
@@ -255,7 +325,7 @@ public partial class HomePageUI
             }
 
             RolePlayerEntry player = FindPlayerRole(entry.npcId);
-            bool owned = player != null || entry.owned;
+            bool owned = entry.owned || player != null;
             if (!catalog && !owned)
             {
                 continue;
@@ -298,7 +368,9 @@ public partial class HomePageUI
     {
         SetSceneText(row, "RoleListRowName" + GetRoleRowIndex(row), entry.catalog.name ?? "未命名角色");
         SetSceneText(row, "RoleListRowQuality" + GetRoleRowIndex(row), "品质  " + FormatRoleQuality(entry.catalog.quality));
-        SetSceneText(row, "RoleListRowLevel" + GetRoleRowIndex(row), entry.player == null ? "待获得" : $"Lv.{Mathf.Max(1, entry.player.level)}");
+        SetSceneText(row, "RoleListRowLevel" + GetRoleRowIndex(row), !entry.owned || entry.player == null
+            ? "待获得"
+            : $"Lv.{Mathf.Max(1, entry.player.level)}");
         SetSceneText(row, "RoleListRowStatus" + GetRoleRowIndex(row), GetRoleStatusLabel(entry));
 
         Image icon = FindSceneComponent<Image>(row, "RoleListRowIcon" + GetRoleRowIndex(row));
@@ -312,13 +384,6 @@ public partial class HomePageUI
             RenderRolePanel();
         });
 
-        Image background = row.GetComponent<Image>();
-        if (background != null)
-        {
-            background.color = entry.catalog.npcId == roleSelectedNpcId
-                ? new Color(1f, 0.84f, 0.45f, 1f)
-                : new Color(1f, 0.95f, 0.78f, 1f);
-        }
     }
 
     private static int GetRoleRowIndex(Transform row)
@@ -338,9 +403,12 @@ public partial class HomePageUI
             SetSceneText(root, "RoleDetailStatus", rolePanelLoading ? "正在加载..." : "暂无可显示角色");
             SetSceneText(root, "RoleDetailLevel", string.Empty);
             SetSceneText(root, "RoleDetailAttribute", string.Empty);
+            SetSceneText(root, "RoleDetailBattleStats", string.Empty);
+            SetSceneText(root, "RoleDetailEquipment", string.Empty);
             SetSceneText(root, "RoleDetailProduction", string.Empty);
             SetSceneText(root, "RoleDetailDescription", string.Empty);
             SetSceneText(root, "RoleDetailAcquisition", string.Empty);
+            SetSceneText(root, "RoleDetailUpgradePreview", string.Empty);
             if (upgrade != null) upgrade.gameObject.SetActive(false);
             if (acquire != null) acquire.gameObject.SetActive(false);
             return;
@@ -349,15 +417,19 @@ public partial class HomePageUI
         SetSceneText(root, "RoleDetailName", entry.catalog.name ?? "未命名角色");
         SetSceneText(root, "RoleDetailQuality", "品质  " + FormatRoleQuality(entry.catalog.quality));
         SetSceneText(root, "RoleDetailStatus", "状态  " + GetRoleStatusLabel(entry));
-        SetSceneText(root, "RoleDetailLevel", entry.player == null
+        SetSceneText(root, "RoleDetailLevel", !entry.owned || entry.player == null
             ? "等级  待获得"
             : $"等级  Lv.{Mathf.Max(1, entry.player.level)} / {Mathf.Max(1, entry.catalog.maxLevel)}");
         SetSceneText(root, "RoleDetailAttribute", "战斗属性  " + (string.IsNullOrEmpty(entry.catalog.combatAttribute) ? "暂无" : entry.catalog.combatAttribute));
+        EnsureRoleLoadout(entry);
+        SetSceneText(root, "RoleDetailBattleStats", BuildRoleBattleStatsText(entry));
+        SetSceneText(root, "RoleDetailEquipment", BuildRoleEquipmentText(entry));
         SetSceneText(root, "RoleDetailProduction", $"产出加成  {entry.catalog.produceBonusRate * 100f:0.##}%");
         SetSceneText(root, "RoleDetailDescription", string.IsNullOrEmpty(entry.catalog.description) ? "暂无角色描述" : entry.catalog.description);
         SetSceneText(root, "RoleDetailAcquisition", BuildRoleAcquisitionText(entry));
 
         EnsureRoleAutoUpgradePreview(entry);
+        SetSceneText(root, "RoleDetailUpgradePreview", BuildRoleUpgradePreviewText(entry));
 
         Image icon = FindSceneComponent<Image>(root, "RoleDetailIcon");
         TMP_Text fallback = FindSceneComponent<TMP_Text>(root, "RoleDetailIconText");
@@ -365,14 +437,20 @@ public partial class HomePageUI
 
         if (upgrade != null)
         {
-            upgrade.gameObject.SetActive(entry.player != null);
-            bool previewMatches = entry.player != null && roleAutoUpgradePreviewNpcId == entry.player.playerNpcId;
+            upgrade.gameObject.SetActive(entry.owned && entry.player != null);
+            bool previewMatches = entry.owned && entry.player != null && roleAutoUpgradePreviewNpcId == entry.player.playerNpcId;
             bool previewLoading = previewMatches && roleAutoUpgradePreviewRunning;
-            bool maxLevelReached = previewMatches && roleAutoUpgradePreview != null
-                && roleAutoUpgradePreview.payableTargetLevel <= roleAutoUpgradePreview.currentLevel;
+            bool maxLevelReached = entry.player != null
+                && entry.catalog.maxLevel > 0
+                && entry.player.level >= entry.catalog.maxLevel;
+            if (previewMatches && roleAutoUpgradePreview != null)
+            {
+                maxLevelReached = maxLevelReached
+                    || roleAutoUpgradePreview.payableTargetLevel <= roleAutoUpgradePreview.currentLevel;
+            }
             bool useAutoUpgrade = previewMatches && roleAutoUpgradePreview != null;
-            upgrade.interactable = entry.player != null && !roleUpgradeRunning && !previewLoading && !maxLevelReached;
-            SetSceneButtonText(upgrade, entry.player == null || maxLevelReached
+            upgrade.interactable = entry.owned && entry.player != null && !roleUpgradeRunning && !previewLoading && !maxLevelReached;
+            SetSceneButtonText(upgrade, !entry.owned || entry.player == null || maxLevelReached
                 ? "已达上限"
                 : previewLoading
                     ? "读取中..."
@@ -380,7 +458,7 @@ public partial class HomePageUI
                         ? $"一键升至 Lv.{roleAutoUpgradePreview.payableTargetLevel}"
                         : "升级");
             Action upgradeAction = null;
-            if (entry.player != null && !roleUpgradeRunning && !previewLoading)
+            if (entry.owned && entry.player != null && !roleUpgradeRunning && !previewLoading)
             {
                 upgradeAction = useAutoUpgrade
                     ? (Action)(() => StartCoroutine(AutoUpgradeRole(entry.player, entry.catalog.maxLevel)))
@@ -391,9 +469,9 @@ public partial class HomePageUI
 
         if (acquire != null)
         {
-            bool canAcquire = entry.player == null && entry.catalog.acquisition != null
+            bool canAcquire = !entry.owned && entry.catalog.acquisition != null
                 && string.Equals(entry.catalog.acquisition.status, "AVAILABLE", StringComparison.OrdinalIgnoreCase);
-            acquire.gameObject.SetActive(entry.player == null);
+            acquire.gameObject.SetActive(!entry.owned);
             acquire.interactable = canAcquire && !rolePanelLoading;
             SetSceneButtonText(acquire, canAcquire && !string.IsNullOrEmpty(entry.catalog.acquisition.buttonText)
                 ? entry.catalog.acquisition.buttonText
@@ -426,10 +504,6 @@ public partial class HomePageUI
         using (request)
         {
             yield return request.SendWebRequest();
-            if (roleAutoUpgradePreviewNpcId != playerNpcId)
-            {
-                yield break;
-            }
             if (HandleUnauthorizedResponse(request))
             {
                 roleUpgradeRunning = false;
@@ -451,8 +525,9 @@ public partial class HomePageUI
         }
 
         roleUpgradeRunning = false;
+        ResetRoleLoadoutState();
         yield return RefreshGeneralInventoryAfterRoleMutation();
-        yield return LoadRolePanelData();
+        yield return LoadRolePanelData(roleRequestVersion, GameSession.PlayerId);
     }
 
     private IEnumerator RefreshGeneralInventoryAfterRoleMutation()
@@ -469,12 +544,270 @@ public partial class HomePageUI
 
     private void ResetRoleAutoUpgradePreview()
     {
+        roleAutoUpgradePreviewRequestVersion++;
         roleAutoUpgradePreview = null;
         roleAutoUpgradePreviewNpcId = 0L;
         roleAutoUpgradePreviewRunning = false;
         roleAutoUpgradePreviewError = string.Empty;
         roleAutoUpgradeIdempotencyKey = string.Empty;
         roleAutoUpgradeRequestSignature = string.Empty;
+    }
+
+    private int GetRoleListRowCount(Transform root)
+    {
+        Transform content = FindSceneTransform(root, "RoleListContent");
+        if (content == null)
+        {
+            return 0;
+        }
+
+        int count = 0;
+        while (content.Find("RoleListRow" + count) != null)
+        {
+            count++;
+        }
+
+        return count;
+    }
+
+    private void EnsureRoleListRows(Transform root, int requiredCount)
+    {
+        Transform content = FindSceneTransform(root, "RoleListContent");
+        if (content == null || requiredCount <= 0)
+        {
+            return;
+        }
+
+        Transform template = content.Find("RoleListRow0");
+        if (template == null)
+        {
+            Debug.LogWarning("RoleListRow0 is missing; cannot create additional role rows.", root);
+            return;
+        }
+
+        ApplyRoleRowTemplate(content, template);
+        RectTransform templateRect = template.GetComponent<RectTransform>();
+        float rowStep = GetRoleRowStep(content, templateRect);
+        int existingCount = GetRoleListRowCountFromContent(content);
+        for (int i = existingCount; i < requiredCount; i++)
+        {
+            GameObject clone = Instantiate(template.gameObject, content, false);
+            clone.name = "RoleListRow" + i;
+            RectTransform cloneRect = clone.GetComponent<RectTransform>();
+            if (cloneRect != null)
+            {
+                Transform previous = content.Find("RoleListRow" + (i - 1));
+                RectTransform previousRect = previous == null ? null : previous.GetComponent<RectTransform>();
+                if (previousRect != null)
+                {
+                    cloneRect.anchoredPosition = new Vector2(
+                        previousRect.anchoredPosition.x,
+                        previousRect.anchoredPosition.y - rowStep);
+                }
+            }
+            Transform[] children = clone.GetComponentsInChildren<Transform>(true);
+            for (int j = 0; j < children.Length; j++)
+            {
+                if (children[j] == clone.transform)
+                {
+                    continue;
+                }
+
+                string childName = children[j].name;
+                if (childName.EndsWith("0", StringComparison.Ordinal))
+                {
+                    children[j].name = childName.Substring(0, childName.Length - 1) + i;
+                }
+            }
+        }
+
+        RectTransform contentRect = content.GetComponent<RectTransform>();
+        if (contentRect != null && requiredCount > existingCount)
+        {
+            contentRect.sizeDelta = new Vector2(
+                contentRect.sizeDelta.x,
+                Mathf.Max(contentRect.sizeDelta.y, rowStep * Mathf.Max(1, requiredCount)));
+        }
+    }
+
+    private static int GetRoleListRowCountFromContent(Transform content)
+    {
+        if (content == null)
+        {
+            return 0;
+        }
+
+        int count = 0;
+        while (content.Find("RoleListRow" + count) != null)
+        {
+            count++;
+        }
+
+        return count;
+    }
+
+    private static void ApplyRoleRowTemplate(Transform content, Transform template)
+    {
+        if (content == null || template == null)
+        {
+            return;
+        }
+
+        int rowIndex = 1;
+        while (true)
+        {
+            Transform row = content.Find("RoleListRow" + rowIndex);
+            if (row == null)
+            {
+                break;
+            }
+
+            if (FindSceneTransform(row, "HeadImage") != null)
+            {
+                rowIndex++;
+                continue;
+            }
+
+            RectTransform rowRect = row.GetComponent<RectTransform>();
+            Vector2 rowPosition = rowRect == null ? Vector2.zero : rowRect.anchoredPosition;
+            int siblingIndex = row.GetSiblingIndex();
+            bool wasActive = row.gameObject.activeSelf;
+            string oldName = row.name;
+            row.name = "RoleListRowTemplateOld" + rowIndex;
+            row.gameObject.SetActive(false);
+
+            GameObject clone = Instantiate(template.gameObject, content, false);
+            clone.name = oldName;
+            clone.SetActive(wasActive);
+            clone.transform.SetSiblingIndex(siblingIndex);
+            RectTransform cloneRect = clone.GetComponent<RectTransform>();
+            if (cloneRect != null)
+            {
+                cloneRect.anchoredPosition = rowPosition;
+            }
+
+            RenameRoleRowTemplateChildren(clone.transform, rowIndex);
+            UnityEngine.Object.Destroy(row.gameObject);
+            rowIndex++;
+        }
+    }
+
+    private static void RenameRoleRowTemplateChildren(Transform row, int rowIndex)
+    {
+        Transform[] children = row.GetComponentsInChildren<Transform>(true);
+        for (int i = 0; i < children.Length; i++)
+        {
+            if (children[i] == row)
+            {
+                continue;
+            }
+
+            string childName = children[i].name;
+            if (childName.EndsWith("0", System.StringComparison.Ordinal))
+            {
+                children[i].name = childName.Substring(0, childName.Length - 1) + rowIndex;
+            }
+        }
+    }
+
+    private static float GetRoleRowStep(Transform content, RectTransform templateRect)
+    {
+        float fallback = templateRect == null ? 1f : Mathf.Max(1f, templateRect.rect.height);
+        if (content == null || templateRect == null)
+        {
+            return fallback;
+        }
+
+        Transform next = content.Find("RoleListRow1");
+        RectTransform nextRect = next == null ? null : next.GetComponent<RectTransform>();
+        if (nextRect == null)
+        {
+            return fallback;
+        }
+
+        float sceneStep = Mathf.Abs(templateRect.anchoredPosition.y - nextRect.anchoredPosition.y);
+        return sceneStep > 0.01f ? sceneStep : fallback;
+    }
+
+    private void ResetRoleLoadoutState()
+    {
+        roleLoadoutRequestVersion++;
+        roleLoadoutData = null;
+        roleLoadoutNpcId = 0L;
+        roleLoadoutLoading = false;
+        roleLoadoutError = string.Empty;
+    }
+
+    private void EnsureRoleLoadout(RoleDisplayEntry entry)
+    {
+        if (!HasAuthSession() || entry == null || entry.player == null || entry.player.playerNpcId <= 0L)
+        {
+            ResetRoleLoadoutState();
+            return;
+        }
+
+        long playerNpcId = entry.player.playerNpcId;
+        if (roleLoadoutNpcId == playerNpcId
+            && (roleLoadoutLoading || roleLoadoutData != null || !string.IsNullOrEmpty(roleLoadoutError)))
+        {
+            return;
+        }
+
+        roleLoadoutNpcId = playerNpcId;
+        roleLoadoutData = null;
+        roleLoadoutLoading = true;
+        roleLoadoutError = string.Empty;
+        int requestVersion = ++roleLoadoutRequestVersion;
+        StartCoroutine(LoadRoleLoadout(playerNpcId, requestVersion));
+    }
+
+    private IEnumerator LoadRoleLoadout(long playerNpcId, int requestVersion)
+    {
+        UnityWebRequest request = CreateAuthorizedGet($"/equipment/loadout/{playerNpcId}");
+        if (request == null)
+        {
+            if (requestVersion == roleLoadoutRequestVersion && roleLoadoutNpcId == playerNpcId)
+            {
+                roleLoadoutLoading = false;
+                roleLoadoutError = requestCreationError;
+                RenderRolePanel();
+            }
+            yield break;
+        }
+
+        using (request)
+        {
+            yield return request.SendWebRequest();
+            if (requestVersion != roleLoadoutRequestVersion || roleLoadoutNpcId != playerNpcId)
+            {
+                yield break;
+            }
+
+            if (HandleUnauthorizedResponse(request))
+            {
+                roleLoadoutLoading = false;
+                yield break;
+            }
+
+            RoleLoadoutApiResponse response = ParseJson<RoleLoadoutApiResponse>(request.downloadHandler.text);
+            if (request.result != UnityWebRequest.Result.Success
+                || response == null
+                || response.code != 200
+                || response.data == null)
+            {
+                roleLoadoutError = response == null
+                    ? ApiRequestUtility.GetErrorMessage(request, "请求失败")
+                    : GetApiError(response);
+            }
+            else
+            {
+                roleLoadoutData = response.data;
+                roleLoadoutError = string.Empty;
+            }
+        }
+
+        roleLoadoutLoading = false;
+        RenderRolePanel();
     }
 
     private void EnsureRoleAutoUpgradePreview(RoleDisplayEntry entry)
@@ -497,29 +830,46 @@ public partial class HomePageUI
             roleAutoUpgradeRequestSignature = string.Empty;
         }
 
+        int currentLevel = Mathf.Max(1, entry.player.level);
+        int maxLevel = entry.catalog.maxLevel > 0 ? entry.catalog.maxLevel : 100;
+        if (currentLevel >= maxLevel)
+        {
+            roleAutoUpgradePreview = null;
+            roleAutoUpgradePreviewNpcId = playerNpcId;
+            roleAutoUpgradePreviewRunning = false;
+            roleAutoUpgradePreviewError = string.Empty;
+            return;
+        }
+
         roleAutoUpgradePreview = null;
         roleAutoUpgradePreviewNpcId = playerNpcId;
         roleAutoUpgradePreviewRunning = true;
         roleAutoUpgradePreviewError = string.Empty;
-        int targetLevel = entry.catalog.maxLevel > 0 ? entry.catalog.maxLevel : entry.player.level;
-        StartCoroutine(LoadRoleAutoUpgradePreview(playerNpcId, Mathf.Max(1, targetLevel)));
+        int requestVersion = ++roleAutoUpgradePreviewRequestVersion;
+        StartCoroutine(LoadRoleAutoUpgradePreview(playerNpcId, maxLevel, requestVersion));
     }
 
-    private IEnumerator LoadRoleAutoUpgradePreview(long playerNpcId, int targetLevel)
+    private IEnumerator LoadRoleAutoUpgradePreview(long playerNpcId, int targetLevel, int requestVersion)
     {
         UnityWebRequest request = CreateAuthorizedGet($"/npc/{playerNpcId}/auto-upgrade-preview?targetLevel={Mathf.Clamp(targetLevel, 1, 100)}");
         if (request == null)
         {
-            roleAutoUpgradePreviewRunning = false;
-            roleAutoUpgradePreviewError = requestCreationError;
-            RenderRolePanel();
+            if (requestVersion == roleAutoUpgradePreviewRequestVersion && roleAutoUpgradePreviewNpcId == playerNpcId)
+            {
+                roleAutoUpgradePreviewRunning = false;
+                roleAutoUpgradePreviewError = requestCreationError;
+                RenderRolePanel();
+            }
             yield break;
         }
 
         using (request)
         {
             yield return request.SendWebRequest();
-            if (roleAutoUpgradePreviewNpcId != playerNpcId)
+            if (requestVersion != roleAutoUpgradePreviewRequestVersion
+                || roleAutoUpgradePreviewNpcId != playerNpcId
+                || rolePanelObject == null
+                || !rolePanelObject.activeInHierarchy)
             {
                 yield break;
             }
@@ -661,7 +1011,7 @@ public partial class HomePageUI
         roleUpgradeRunning = false;
         ResetRoleAutoUpgradePreview();
         yield return RefreshGeneralInventoryAfterRoleMutation();
-        yield return LoadRolePanelData();
+        yield return LoadRolePanelData(roleRequestVersion, GameSession.PlayerId);
     }
 
     private IEnumerator GetRoleAcquisitionGuide(int npcId)
@@ -695,6 +1045,7 @@ public partial class HomePageUI
 
             RoleAcquisitionGuideData guide = response.data;
             ClearPendingRoleAcquisitionRoute();
+            DateTime expiresAt = default(DateTime);
             if (guide.contractVersion > 1)
             {
                 roleStatusMessage = "角色获取协议版本过高，请更新客户端";
@@ -703,8 +1054,19 @@ public partial class HomePageUI
             }
 
             if (!string.IsNullOrEmpty(guide.instructionExpiresAt)
-                && DateTime.TryParse(guide.instructionExpiresAt, out DateTime expiresAt)
-                && DateTime.UtcNow > expiresAt.ToUniversalTime())
+                && !DateTime.TryParse(
+                    guide.instructionExpiresAt,
+                    CultureInfo.InvariantCulture,
+                    DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal,
+                    out expiresAt))
+            {
+                roleStatusMessage = "获取指引时间格式无效，请重新点击获取";
+                RenderRolePanel();
+                yield break;
+            }
+
+            if (!string.IsNullOrEmpty(guide.instructionExpiresAt)
+                && DateTime.UtcNow > expiresAt)
             {
                 roleStatusMessage = "获取指引已过期，请重新点击获取";
                 RenderRolePanel();
@@ -739,8 +1101,7 @@ public partial class HomePageUI
             return;
         }
 
-        if (!string.IsNullOrEmpty(guide.status)
-            && !string.Equals(guide.status, "AVAILABLE", StringComparison.OrdinalIgnoreCase))
+        if (!string.Equals(guide.status, "AVAILABLE", StringComparison.OrdinalIgnoreCase))
         {
             roleStatusMessage = string.IsNullOrEmpty(guide.message)
                 ? "This acquisition route is no longer available."
@@ -759,8 +1120,6 @@ public partial class HomePageUI
                     RenderRolePanel();
                     break;
                 }
-                SavePendingRoleAcquisitionRoute("CARD_DRAW", guide.routeParams, guide.instructionExpiresAt);
-                ClearPendingRoleAcquisitionRouteStorage();
                 HideRolePanel();
                 ShowLotteryContent(guide.routeParams.poolCode, guide.routeParams.highlightNpcId);
                 break;
@@ -771,8 +1130,6 @@ public partial class HomePageUI
                     RenderRolePanel();
                     break;
                 }
-                SavePendingRoleAcquisitionRoute("PLAYER_TASK", guide.routeParams, guide.instructionExpiresAt);
-                ClearPendingRoleAcquisitionRouteStorage();
                 HideRolePanel();
                 OpenServerTasks("daily", guide.routeParams.taskCode);
                 break;
@@ -783,8 +1140,6 @@ public partial class HomePageUI
                     RenderRolePanel();
                     break;
                 }
-                SavePendingRoleAcquisitionRoute("SIGN_IN", guide.routeParams, guide.instructionExpiresAt);
-                ClearPendingRoleAcquisitionRouteStorage();
                 HideRolePanel();
                 OpenServerSignIn(normalizedPlanCode);
                 break;
@@ -795,8 +1150,6 @@ public partial class HomePageUI
                     RenderRolePanel();
                     break;
                 }
-                SavePendingRoleAcquisitionRoute("MAIL", guide.routeParams, guide.instructionExpiresAt);
-                ClearPendingRoleAcquisitionRouteStorage();
                 HideRolePanel();
                 ShowMailContent(guide.routeParams.mailId);
                 break;
@@ -968,6 +1321,7 @@ public partial class HomePageUI
 
     private void HideRolePanel()
     {
+        roleRequestVersion++;
         HomePageScenePanel panel = GetRegisteredScenePanel(HomePageScenePanelType.Role);
         if (panel != null)
         {
@@ -988,7 +1342,8 @@ public partial class HomePageUI
 
         if (rolePanelObject != null && rolePanelObject.activeInHierarchy && HasAuthSession() && !rolePanelLoading)
         {
-            StartCoroutine(LoadRolePanelData());
+            roleRequestVersion++;
+            StartCoroutine(LoadRolePanelData(roleRequestVersion, GameSession.PlayerId));
         }
     }
 
@@ -1020,9 +1375,10 @@ public partial class HomePageUI
                 : candidate + ".png");
         }
 
-        image.sprite = sprite;
-        image.color = sprite == null ? new Color(0.28f, 0.62f, 0.76f, 1f) : Color.white;
-        image.preserveAspect = true;
+        if (sprite != null)
+        {
+            image.sprite = sprite;
+        }
         if (fallback != null)
         {
             fallback.gameObject.SetActive(sprite == null);
@@ -1057,6 +1413,148 @@ public partial class HomePageUI
             case "UNAVAILABLE": return "暂无途径";
             default: return "待获得";
         }
+    }
+
+    private string BuildRoleBattleStatsText(RoleDisplayEntry entry)
+    {
+        if (entry == null || entry.player == null)
+        {
+            return "战斗属性  未获得角色";
+        }
+
+        if (roleLoadoutLoading && roleLoadoutNpcId == entry.player.playerNpcId)
+        {
+            return "战斗属性  正在读取服务器数据...";
+        }
+
+        if (!string.IsNullOrEmpty(roleLoadoutError) && roleLoadoutNpcId == entry.player.playerNpcId)
+        {
+            return "战斗属性  读取失败：" + roleLoadoutError;
+        }
+
+        if (roleLoadoutData == null || roleLoadoutNpcId != entry.player.playerNpcId)
+        {
+            return "战斗属性  暂无服务器数据";
+        }
+
+        return $"战斗属性  生命 {roleLoadoutData.totalHealth}    攻击 {roleLoadoutData.totalAttack}    防御 {roleLoadoutData.totalDefense}    速度 {roleLoadoutData.totalSpeed}";
+    }
+
+    private string BuildRoleEquipmentText(RoleDisplayEntry entry)
+    {
+        if (entry == null || entry.player == null)
+        {
+            return "已穿戴装备  未获得角色";
+        }
+
+        if (roleLoadoutLoading && roleLoadoutNpcId == entry.player.playerNpcId)
+        {
+            return "已穿戴装备  正在读取服务器数据...";
+        }
+
+        if (!string.IsNullOrEmpty(roleLoadoutError) && roleLoadoutNpcId == entry.player.playerNpcId)
+        {
+            return "已穿戴装备  读取失败：" + roleLoadoutError;
+        }
+
+        if (roleLoadoutData == null || roleLoadoutNpcId != entry.player.playerNpcId)
+        {
+            return "已穿戴装备  暂无服务器数据";
+        }
+
+        if (roleLoadoutData.equipment == null || roleLoadoutData.equipment.Length == 0)
+        {
+            return "已穿戴装备  暂无装备";
+        }
+
+        List<string> equipmentLabels = new List<string>();
+        for (int i = 0; i < roleLoadoutData.equipment.Length; i++)
+        {
+            RoleLoadoutEquipmentData equipment = roleLoadoutData.equipment[i];
+            if (equipment == null)
+            {
+                continue;
+            }
+
+            string equipmentName = string.IsNullOrEmpty(equipment.name) ? equipment.equipmentKey : equipment.name;
+            if (string.IsNullOrEmpty(equipmentName))
+            {
+                equipmentName = "未命名装备";
+            }
+
+            string equipmentType = string.IsNullOrEmpty(equipment.equipmentType) ? "装备" : equipment.equipmentType;
+            equipmentLabels.Add($"{equipmentType}：{equipmentName} Lv.{Mathf.Max(1, equipment.level)}");
+        }
+
+        return equipmentLabels.Count == 0
+            ? "已穿戴装备  暂无装备"
+            : "已穿戴装备  " + string.Join("  ", equipmentLabels.ToArray());
+    }
+
+    private string BuildRoleUpgradePreviewText(RoleDisplayEntry entry)
+    {
+        if (entry == null || entry.player == null)
+        {
+            return "升级预览  未获得角色";
+        }
+
+        int currentLevel = Mathf.Max(1, entry.player.level);
+        int maxLevel = entry.catalog.maxLevel > 0 ? entry.catalog.maxLevel : 100;
+        if (currentLevel >= maxLevel)
+        {
+            return "升级预览  已达到服务器等级上限";
+        }
+
+        if (roleAutoUpgradePreviewNpcId != entry.player.playerNpcId)
+        {
+            return "升级预览  等待服务器返回...";
+        }
+
+        if (roleAutoUpgradePreviewRunning)
+        {
+            return "升级预览  正在读取服务器升级方案...";
+        }
+
+        if (!string.IsNullOrEmpty(roleAutoUpgradePreviewError))
+        {
+            return "升级预览  " + roleAutoUpgradePreviewError;
+        }
+
+        if (roleAutoUpgradePreview == null)
+        {
+            return "升级预览  暂无服务器升级方案";
+        }
+
+        string preview = $"升级预览  Lv.{roleAutoUpgradePreview.currentLevel} → Lv.{roleAutoUpgradePreview.payableTargetLevel} / 目标 Lv.{roleAutoUpgradePreview.requestedTargetLevel}";
+        if (!roleAutoUpgradePreview.targetReached && !string.IsNullOrEmpty(roleAutoUpgradePreview.stopReason))
+        {
+            preview += "  " + roleAutoUpgradePreview.stopReason;
+        }
+
+        if (roleAutoUpgradePreview.blockedRequirements != null
+            && roleAutoUpgradePreview.blockedRequirements.Length > 0)
+        {
+            RoleAutoUpgradeBlockedRequirementResponse requirement = roleAutoUpgradePreview.blockedRequirements[0];
+            if (requirement != null)
+            {
+                string requirementMessage = string.IsNullOrEmpty(requirement.message)
+                    ? requirement.requirementType
+                    : requirement.message;
+                preview += "  " + requirementMessage;
+            }
+        }
+
+        if (roleAutoUpgradePreview.upgradeSteps != null
+            && roleAutoUpgradePreview.upgradeSteps.Length > 0)
+        {
+            RoleAutoUpgradeStepResponse lastStep = roleAutoUpgradePreview.upgradeSteps[roleAutoUpgradePreview.upgradeSteps.Length - 1];
+            if (lastStep != null)
+            {
+                preview += $"\n预计属性 生命 {lastStep.afterHealth}  攻击 {lastStep.afterAttack}  防御 {lastStep.afterDefense}  速度 {lastStep.afterSpeed}";
+            }
+        }
+
+        return preview;
     }
 
     private static string BuildRoleAcquisitionText(RoleDisplayEntry entry)
@@ -1120,11 +1618,17 @@ public partial class HomePageUI
         public int npcId;
         public string npcCode;
         public string name;
+        public string quality;
         public string icon;
         public string modelKey;
+        public string description;
+        public string combatAttribute;
+        public int maxLevel;
         public int level;
         public string state;
         public long settledPlayerBuildingId;
+        public long settledSceneId;
+        public long settledPlayerLandId;
         public float produceBonusRate;
     }
 
@@ -1147,7 +1651,14 @@ public partial class HomePageUI
         public int currentLevel;
         public int requestedTargetLevel;
         public int payableTargetLevel;
+        public int upgradeLevelCount;
+        public bool targetReached;
+        public string outcome;
+        public string stopReason;
+        public int blockedLevel;
+        public RoleAutoUpgradeBlockedRequirementResponse[] blockedRequirements;
         public string planFingerprint;
+        public RoleAutoUpgradeStepResponse[] upgradeSteps;
     }
 
     [Serializable]
@@ -1172,6 +1683,8 @@ public partial class HomePageUI
         public int reachedLevel;
         public int level;
         public string outcome;
+        public bool targetReached;
+        public RoleAutoUpgradeStepResponse[] upgradeSteps;
     }
 
     [Serializable]
@@ -1180,6 +1693,37 @@ public partial class HomePageUI
         public long playerNpcId;
         public string name;
         public int level;
+    }
+
+    [Serializable]
+    private sealed class RoleAutoUpgradeBlockedRequirementResponse
+    {
+        public string requirementType;
+        public string itemKey;
+        public long itemId;
+        public long requiredAmount;
+        public long availableAmount;
+        public string message;
+    }
+
+    [Serializable]
+    private sealed class RoleAutoUpgradeStepResponse
+    {
+        public int targetLevel;
+        public long beforeHealth;
+        public long afterHealth;
+        public long beforeAttack;
+        public long afterAttack;
+        public long beforeDefense;
+        public long afterDefense;
+        public long beforeSpeed;
+        public long afterSpeed;
+        public long health;
+        public long attack;
+        public long defense;
+        public long speed;
+        public long goldCost;
+        public RoleAutoUpgradeBlockedRequirementResponse[] requirements;
     }
 
     [Serializable]
@@ -1214,6 +1758,53 @@ public partial class HomePageUI
         public int stage;
         public string poolKey;
         public long mailId;
+    }
+
+    [Serializable]
+    private sealed class RoleLoadoutApiResponse : BasicApiResponse
+    {
+        public RoleLoadoutData data;
+    }
+
+    [Serializable]
+    private sealed class RoleLoadoutData
+    {
+        public long playerNpcId;
+        public long npcId;
+        public int npcLevel;
+        public long baseHealth;
+        public long baseAttack;
+        public long baseDefense;
+        public long baseSpeed;
+        public long equipmentHealthBonus;
+        public long equipmentAttackBonus;
+        public long equipmentDefenseBonus;
+        public long equipmentSpeedBonus;
+        public long totalHealth;
+        public long totalAttack;
+        public long totalDefense;
+        public long totalSpeed;
+        public RoleLoadoutEquipmentData[] equipment;
+    }
+
+    [Serializable]
+    private sealed class RoleLoadoutEquipmentData
+    {
+        public long relationId;
+        public long playerEquipmentId;
+        public long equipmentId;
+        public string equipmentKey;
+        public string name;
+        public string equipmentType;
+        public string quality;
+        public string icon;
+        public string modelKey;
+        public int level;
+        public bool locked;
+        public long healthBonus;
+        public long attackBonus;
+        public long defenseBonus;
+        public long speedBonus;
     }
 
     private sealed class RoleDisplayEntry

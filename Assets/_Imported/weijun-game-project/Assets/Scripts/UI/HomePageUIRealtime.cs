@@ -241,9 +241,20 @@ public partial class HomePageUI
         if (realtimeEvent.type == "PLAYER_NPC_ACQUISITION_RESOLVED")
         {
             PlayerNpcAcquisitionResolvedRealtimeEvent npcEvent = ParseJson<PlayerNpcAcquisitionResolvedRealtimeEvent>(json);
-            RefreshRolePanelFromRealtime(npcEvent == null || npcEvent.data == null
-                ? string.Empty
-                : npcEvent.data.acquisitionId);
+            if (npcEvent == null || npcEvent.data == null)
+            {
+                return;
+            }
+
+            int currentPlayerId = GameSession.PlayerId;
+            if (currentPlayerId <= 0
+                || (npcEvent.playerId > 0 && npcEvent.playerId != currentPlayerId)
+                || (npcEvent.data.playerId > 0 && npcEvent.data.playerId != currentPlayerId))
+            {
+                return;
+            }
+
+            RefreshRolePanelFromRealtime(npcEvent.data.acquisitionId);
             return;
         }
 

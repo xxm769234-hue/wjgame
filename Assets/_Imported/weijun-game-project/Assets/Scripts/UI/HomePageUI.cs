@@ -26,6 +26,7 @@ public partial class HomePageUI : MonoBehaviour
     private const int InventoryColumns = 8;
     private const int InventoryRows = 5;
     private const int DefaultInventoryUnlockedSlots = 32;
+    private const float HomeFeatureButtonAlphaHitTestThreshold = 0.1f;
 
     private static readonly Color DeskColor = new Color(0.78f, 0.84f, 0.87f, 1f);
     private static readonly Color PageColor = new Color(0.97f, 0.95f, 0.90f, 1f);
@@ -170,6 +171,7 @@ public partial class HomePageUI : MonoBehaviour
     {
         boundBookView = view;
         mainPageTransform = view.MainPage;
+        ConfigureHomeFeatureButtonHitAreas(view);
         avatarButton = view.AvatarButton;
         statusText = view.StatusText;
         selectedAreaTitle = view.SelectedAreaTitle;
@@ -229,6 +231,7 @@ public partial class HomePageUI : MonoBehaviour
     {
         boundBookView = view;
         mainPageTransform = view.MainPage;
+        ConfigureHomeFeatureButtonHitAreas(view);
         avatarButton = view.AvatarButton;
         statusText = view.StatusText;
         selectedAreaTitle = view.SelectedAreaTitle;
@@ -247,6 +250,42 @@ public partial class HomePageUI : MonoBehaviour
         {
             button.onClick.AddListener(action);
         }
+    }
+
+    private static void ConfigureHomeFeatureButtonHitAreas(HomePageBookView view)
+    {
+        if (view == null)
+        {
+            Debug.LogWarning("HomePageBookView is missing; home feature button hit areas cannot be configured.");
+            return;
+        }
+
+        ConfigureIrregularButtonHitArea(view.RoleButton);
+        ConfigureIrregularButtonHitArea(view.EquipmentButton);
+        ConfigureIrregularButtonHitArea(view.TaskButton);
+        ConfigureIrregularButtonHitArea(view.LotteryButton);
+        ConfigureIrregularButtonHitArea(view.FriendsButton);
+        ConfigureIrregularButtonHitArea(view.ShopButton);
+        ConfigureIrregularButtonHitArea(view.BagButton);
+    }
+
+    private static void ConfigureIrregularButtonHitArea(Button button)
+    {
+        if (button == null)
+        {
+            return;
+        }
+
+        Image image = button.GetComponent<Image>();
+        if (image == null)
+        {
+            Debug.LogWarning("Home feature button " + button.name + " is missing its Image component.", button);
+            return;
+        }
+
+        image.alphaHitTestMinimumThreshold = image.sprite == null
+            ? 0f
+            : HomeFeatureButtonAlphaHitTestThreshold;
     }
 
     private static void SetBookMetricValue(TMP_Text[] metricTexts, int index, string value)
