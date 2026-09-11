@@ -377,14 +377,19 @@ public partial class HomePageUI
 
         if (resourceSaleDialogView == null)
         {
-            GameObject dialog = new GameObject(
-                "ResourceSaleDialog",
-                typeof(RectTransform),
-                typeof(CanvasRenderer),
-                typeof(Image),
-                typeof(ResourceSaleDialogView));
-            dialog.transform.SetParent(parent, false);
-            resourceSaleDialogView = dialog.GetComponent<ResourceSaleDialogView>();
+            resourceSaleDialogView = parent.GetComponentInChildren<ResourceSaleDialogView>(true);
+            if (resourceSaleDialogView == null)
+            {
+                GameObject dialog = new GameObject(
+                    "ResourceSaleDialog",
+                    typeof(RectTransform),
+                    typeof(CanvasRenderer),
+                    typeof(Image),
+                    typeof(ResourceSaleDialogView));
+                dialog.transform.SetParent(parent, false);
+                resourceSaleDialogView = dialog.GetComponent<ResourceSaleDialogView>();
+            }
+
             resourceSaleDialogView.EnsureBuilt(defaultFont);
         }
         else if (resourceSaleDialogView.transform.parent != parent)
@@ -454,7 +459,8 @@ public partial class HomePageUI
             SelectMaximumResourceSaleLots,
             RefreshActiveResourceSaleQuote,
             ConfirmActiveResourceSale,
-            HideResourceSaleDialog);
+            HideResourceSaleDialog,
+            option.sourceItemIcon);
     }
 
     private void ShowActiveResourceSaleQuote()

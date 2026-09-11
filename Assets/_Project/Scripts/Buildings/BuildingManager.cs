@@ -95,6 +95,12 @@ public sealed class BuildingManager : MonoBehaviour
 
     public bool TryBuildOnSlot(LandSlotController slot, BuildingConfig config, out string reason)
     {
+        if (!PlayerOnboardingInputLock.IsSlotAllowed(slot) || config == null
+            || !PlayerOnboardingInputLock.IsConfigAllowed("building", config.buildingId))
+        {
+            reason = "Please use the building and land selected by onboarding.";
+            return false;
+        }
         if (!CanBuildOnSlot(slot, config, out reason)) return false;
 
         BackendGameService service = BackendGameService.Instance;

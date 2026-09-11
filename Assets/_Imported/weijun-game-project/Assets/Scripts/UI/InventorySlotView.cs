@@ -41,30 +41,15 @@ public sealed class InventorySlotView : MonoBehaviour
     public void ShowEmpty()
     {
         ResetState();
-        SetColor(backgroundImage, backgroundImage != null && backgroundImage.sprite != null ? Color.white : emptyColor);
-        SetColor(innerImage, innerColor);
     }
 
     public void SetSlotImages(Sprite normalSprite, Sprite selectedSprite)
     {
-        if (backgroundImage != null && normalSprite != null)
-        {
-            backgroundImage.sprite = normalSprite;
-            backgroundImage.color = Color.white;
-        }
-
-        if (selectedImage != null && selectedSprite != null)
-        {
-            selectedImage.sprite = selectedSprite;
-            selectedImage.color = Color.white;
-        }
     }
 
     public void ShowLocked(UnityAction onClick)
     {
         ResetState();
-        SetColor(backgroundImage, lockedColor);
-        SetColor(innerImage, lockedInnerColor);
         SetActive(lockRoot, true);
         BindClick(onClick);
     }
@@ -78,15 +63,12 @@ public sealed class InventorySlotView : MonoBehaviour
         UnityAction onClick)
     {
         ResetState();
-        SetColor(backgroundImage, backgroundImage != null && backgroundImage.sprite != null ? Color.white : occupiedColor);
-        SetColor(innerImage, innerColor);
 
         Sprite displaySprite = itemSprite != null ? itemSprite : prefabItemIcon;
         if (itemIconImage != null)
         {
             itemIconImage.sprite = displaySprite;
             itemIconImage.enabled = displaySprite != null;
-            itemIconImage.preserveAspect = true;
         }
 
         bool useFallback = displaySprite == null;
@@ -225,14 +207,6 @@ public sealed class InventorySlotView : MonoBehaviour
             case TextAnchor.LowerCenter: return TextAlignmentOptions.Bottom;
             case TextAnchor.LowerRight: return TextAlignmentOptions.BottomRight;
             default: return TextAlignmentOptions.Center;
-        }
-    }
-
-    private static void SetColor(Graphic graphic, Color color)
-    {
-        if (graphic != null)
-        {
-            graphic.color = color;
         }
     }
 

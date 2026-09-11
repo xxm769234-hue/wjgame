@@ -103,17 +103,13 @@ public sealed class InventoryPanelView : MonoBehaviour
     [SerializeField] private Color categoryNormalTextColor = new Color(0.44f, 0.21f, 0.07f, 1f);
     [SerializeField] private Color categorySelectedTextColor = Color.white;
 
-    [Header("Side Action Style")]
-    [SerializeField] private Color sideNormalColor = new Color(0.69f, 0.38f, 0.14f, 1f);
-    [SerializeField] private Color sideSelectedColor = new Color(0.91f, 0.49f, 0.16f, 1f);
-    [SerializeField] private Color sideNormalTextColor = new Color(1f, 0.91f, 0.66f, 1f);
-    [SerializeField] private Color sideSelectedTextColor = Color.white;
-
     public int SlotCount => slots == null ? 0 : slots.Length;
     public int SchemaVersion => schemaVersion;
 
     private void Awake()
     {
+        RemoveInventoryFooter();
+        RemoveInventoryResourceBadges();
         if (fontAsset == null)
         {
             fontAsset = RuntimeFontAssetProvider.Resolve();
@@ -122,6 +118,54 @@ public sealed class InventoryPanelView : MonoBehaviour
         ResolveReferences();
         SetCategoriesVisible(false);
         EnsureResourceDetailPanel();
+    }
+
+    private void RemoveInventoryResourceBadges()
+    {
+        resources = new ResourceControl[0];
+        string[] names =
+        {
+            "InventoryResourceBadge_Gold",
+            "InventoryResourceBadge_Diamond",
+            "InventoryResourceShadow_Gold",
+            "InventoryResourceShadow_Diamond"
+        };
+
+        Transform[] children = GetComponentsInChildren<Transform>(true);
+        for (int i = 0; i < children.Length; i++)
+        {
+            Transform child = children[i];
+            if (child == transform || child == null)
+            {
+                continue;
+            }
+
+            for (int nameIndex = 0; nameIndex < names.Length; nameIndex++)
+            {
+                if (child.name == names[nameIndex])
+                {
+                    Destroy(child.gameObject);
+                    break;
+                }
+            }
+        }
+    }
+
+    private void RemoveInventoryFooter()
+    {
+        Transform footer = transform.Find("InventoryFooter");
+        if (footer == null)
+        {
+            return;
+        }
+
+        Transform organizeButton = footer.Find("InventoryOrganizeButton");
+        if (organizeButton != null)
+        {
+            organizeButton.SetParent(transform, false);
+        }
+
+        Destroy(footer.gameObject);
     }
 
     public InventorySlotView GetSlot(int index)
@@ -399,17 +443,6 @@ public sealed class InventoryPanelView : MonoBehaviour
                 continue;
             }
 
-            bool selected = control.Id == "warehouse";
-            if (control.Background != null)
-            {
-                control.Background.color = selected ? sideSelectedColor : sideNormalColor;
-            }
-
-            if (control.Label != null)
-            {
-                control.Label.color = selected ? sideSelectedTextColor : sideNormalTextColor;
-            }
-
             UnityAction action = control.Id == "warehouse" ? warehouseAction : storeAction;
             Bind(control.Button, action);
         }
@@ -425,21 +458,17 @@ public sealed class InventoryPanelView : MonoBehaviour
         UnityAction sellAction,
         UnityAction dismissAction)
     {
-        if (contextMenu == null)
-        {
-            return;
-        }
-
-        contextMenu.gameObject.SetActive(true);
-        contextMenu.anchoredPosition = anchoredPosition;
-        contextMenu.SetAsLastSibling();
-        SetText(contextNameText, string.IsNullOrEmpty(itemName) ? "物品" : itemName);
-        SetText(contextTypeText, itemType ?? string.Empty);
-        SetText(contextHintText, hint ?? string.Empty);
-        SetText(contextPrimaryLabel, primaryLabel ?? string.Empty);
-        Bind(contextPrimaryButton, primaryAction);
+        // The former context menu is intentionally no longer shown. Keep this
+        // method as a compatibility bridge for existing inventory callers and
+        // bind only the sale action that now lives under the resource detail.
         Bind(contextSellButton, sellAction);
-        Bind(contextDismissButton, dismissAction);
+        SetActive(contextSellButton, true);
+    }
+
+    public void BindSellAction(UnityAction sellAction)
+    {
+        Bind(contextSellButton, sellAction);
+        SetActive(contextSellButton, sellAction != null);
     }
 
     public void HideContextMenu()
@@ -448,6 +477,9 @@ public sealed class InventoryPanelView : MonoBehaviour
         {
             contextMenu.gameObject.SetActive(false);
         }
+
+        Bind(contextSellButton, null);
+        SetActive(contextSellButton, false);
     }
 
     private static void Bind(Button button, UnityAction action)

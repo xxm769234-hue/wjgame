@@ -50,6 +50,7 @@ public partial class HomePageUI
 
     private void Update()
     {
+        UpdateHomeStaminaCountdown();
         if (!HasAuthSession())
         {
             paymentStateLoaded = false;
@@ -89,6 +90,8 @@ public partial class HomePageUI
 
         LoadPendingPaymentState();
         StartPendingPaymentRecovery("应用恢复前台，正在补查支付订单...", 2f);
+        RefreshServerSignInStatus();
+        StartCoroutine(RefreshServerStamina());
     }
 
     private void BuildHomeMapSelector(Transform parent)
@@ -815,13 +818,19 @@ public partial class HomePageUI
         return RefreshAccountSnapshot(successMessage, false);
     }
 
-    private IEnumerator RefreshAccountSnapshot(string successMessage, bool isPaymentDeliveryRefresh)
+    private IEnumerator RefreshAccountSnapshot(string successMessage, bool isPaymentDeliveryRefresh, Action<string> onFailure = null)
     {
         bool accountRefreshSucceeded = false;
+        string requestToken = GameSession.Token;
+        Action<string> reportFailure = message =>
+        {
+            if (onFailure != null) onFailure(message);
+            else SetStatus(message);
+        };
         UnityWebRequest request = CreateAuthorizedGet("/user/me");
         if (request == null)
         {
-            SetStatus(requestCreationError);
+            reportFailure(requestCreationError);
             if (isPaymentDeliveryRefresh)
             {
                 FinishPaymentDeliveryRefresh(false);
@@ -832,6 +841,11 @@ public partial class HomePageUI
         using (request)
         {
             yield return request.SendWebRequest();
+            if (!string.Equals(requestToken, GameSession.Token, StringComparison.Ordinal))
+            {
+                if (isPaymentDeliveryRefresh) FinishPaymentDeliveryRefresh(false);
+                yield break;
+            }
             if (HandleUnauthorizedResponse(request))
             {
                 if (isPaymentDeliveryRefresh)
@@ -855,7 +869,11 @@ public partial class HomePageUI
             }
             else
             {
-                SetStatus("订单已完成，但资源刷新失败：" + ApiRequestUtility.GetErrorMessage(request, "请重新登录后查看"));
+                string prefix = isPaymentDeliveryRefresh ? "订单已完成，但资源刷新失败：" : "玩家资料刷新失败：";
+                string error = response != null && response.code != 200
+                    ? GetApiError(response)
+                    : ApiRequestUtility.GetErrorMessage(request, "请稍后重试");
+                reportFailure(prefix + error);
             }
         }
         if (isPaymentDeliveryRefresh)

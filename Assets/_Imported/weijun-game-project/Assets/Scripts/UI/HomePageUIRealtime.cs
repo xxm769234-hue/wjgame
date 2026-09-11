@@ -233,8 +233,7 @@ public partial class HomePageUI
 
         if (realtimeEvent.type == "PLAYER_ONBOARDING_UPDATED")
         {
-            PlayerOnboardingManager.EnsureInstance().RefreshCurrent();
-            SetStatus("新手引导状态已更新，请按当前提示继续");
+            PlayerOnboardingManager.EnsureInstance().HandleRealtimeHint(json);
             return;
         }
 

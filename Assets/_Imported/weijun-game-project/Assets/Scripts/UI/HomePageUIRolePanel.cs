@@ -106,7 +106,7 @@ public partial class HomePageUI
             && GameSession.PlayerId == playerId;
     }
 
-    private IEnumerator LoadRolePanelData(int requestVersion, int playerId)
+    private IEnumerator LoadRolePanelData(int requestVersion, int playerId, Action onLoaded = null)
     {
         if (!IsRoleRequestCurrent(requestVersion, playerId))
         {
@@ -226,6 +226,7 @@ public partial class HomePageUI
 
         roleStatusMessage = $"已同步 {roleCatalogEntries.Length} 个角色配置，拥有 {rolePlayerEntries.Length} 个角色";
         RenderRolePanel();
+        onLoaded?.Invoke();
     }
 
     private void RenderRolePanel()

@@ -18,6 +18,9 @@ public partial class HomePageUI
     private int serverSignPage;
     private bool serverSignOverviewRunning;
     private bool serverSignMutationRunning;
+    private bool serverSignOverviewReady;
+    private bool serverSignFocusCurrentDay;
+    private GameObject signMakeupConfirmObject;
 
     private CardDrawPoolData serverCardDrawPool;
     private bool serverCardDrawPoolRunning;
@@ -41,7 +44,7 @@ public partial class HomePageUI
         if (boundBookView != null)
         {
             SetBookMetricValue(boundBookView.MetricTexts, 0, GetHomePurificationAgent().ToString());
-            SetBookMetricValue(boundBookView.MetricTexts, 1, GetHomeStamina().ToString());
+            SetBookMetricValue(boundBookView.MetricTexts, 1, GetHomeStaminaDisplay());
             SetBookMetricValue(boundBookView.MetricTexts, 2, PlayerPrefs.GetInt("Gold", 1000).ToString());
             SetBookMetricValue(boundBookView.MetricTexts, 3, PlayerPrefs.GetInt("Crystal", 0).ToString());
         }
@@ -570,11 +573,13 @@ public partial class HomePageUI
         string normalizedPlanCode = (planCode ?? string.Empty).Trim().ToUpperInvariant();
         serverSignPlanCode = string.IsNullOrEmpty(normalizedPlanCode) ? "MONTHLY" : normalizedPlanCode;
         serverSignPage = 0;
+        serverSignOverviewReady = false;
+        serverSignFocusCurrentDay = true;
         serverSignStatus = "正在读取服务器签到配置...";
         ShowCurrentServerSignPanel();
         if (!serverSignOverviewRunning)
         {
-            StartCoroutine(GetServerSignInOverview());
+            StartCoroutine(GetServerSignInOverview(null, true));
         }
     }
 
@@ -590,48 +595,100 @@ public partial class HomePageUI
         }
     }
 
-    private IEnumerator GetServerSignInOverview()
+    private void RefreshVisibleServerSignPanel()
     {
-        serverSignOverviewRunning = true;
-        UnityWebRequest request = CreateAuthorizedGet("/sign-in/overview");
-        if (request == null)
+        if (signPanelObject == null || !signPanelObject.activeInHierarchy)
         {
-            serverSignOverviewRunning = false;
-            serverSignStatus = requestCreationError;
-            ShowCurrentServerSignPanel();
+            return;
+        }
+
+        HomePageScenePanel panel = signPanelObject.GetComponent<HomePageScenePanel>();
+        if (panel != null)
+        {
+            ConfigureServerSignScenePanel(panel.PanelRoot, serverSignPlanCode, serverSignStatus);
+        }
+    }
+
+    private void RefreshServerSignInStatus()
+    {
+        if (HasAuthSession() && isActiveAndEnabled && !serverSignOverviewRunning && !serverSignMutationRunning)
+        {
+            HideSignMakeupConfirmation();
+            StartCoroutine(GetServerSignInOverview());
+        }
+    }
+
+    private IEnumerator GetServerSignInOverview(string resultStatus = null, bool focusCurrentDay = false)
+    {
+        while (serverSignOverviewRunning)
+        {
+            yield return null;
+        }
+        if (!HasAuthSession())
+        {
             yield break;
         }
 
-        using (request)
+        serverSignOverviewRunning = true;
+        serverSignOverviewReady = false;
+        RefreshVisibleServerSignPanel();
+        string requestToken = GameSession.Token;
+        try
         {
-            yield return request.SendWebRequest();
-            if (HandleUnauthorizedResponse(request))
+            UnityWebRequest request = CreateAuthorizedGet("/sign-in/overview");
+            if (request == null)
             {
                 serverSignOverviewRunning = false;
+                serverSignStatus = string.IsNullOrEmpty(resultStatus) ? requestCreationError : resultStatus + "；概览刷新失败：" + requestCreationError;
+                RefreshVisibleServerSignPanel();
                 yield break;
             }
 
-            SignInOverviewApiResponse response = ParseJson<SignInOverviewApiResponse>(request.downloadHandler.text);
-            if (request.result != UnityWebRequest.Result.Success || response == null || response.code != 200 || response.data == null)
+            using (request)
             {
-                serverSignOverviewRunning = false;
-                serverSignStatus = "签到同步失败：" + (response == null
-                    ? ApiRequestUtility.GetErrorMessage(request, "返回数据格式错误")
-                    : GetApiError(response));
-                ShowCurrentServerSignPanel();
-                yield break;
-            }
+                yield return request.SendWebRequest();
+                if (!string.Equals(requestToken, GameSession.Token, StringComparison.Ordinal))
+                {
+                    yield break;
+                }
+                if (HandleUnauthorizedResponse(request))
+                {
+                    serverSignOverviewRunning = false;
+                    yield break;
+                }
 
-            serverSignInOverview = response.data;
+                SignInOverviewApiResponse response = ParseJson<SignInOverviewApiResponse>(request.downloadHandler.text);
+                if (request.result != UnityWebRequest.Result.Success || response == null || response.code != 200 || response.data == null)
+                {
+                    serverSignOverviewRunning = false;
+                    serverSignStatus = "签到同步失败：" + (response == null
+                        ? ApiRequestUtility.GetErrorMessage(request, "返回数据格式错误")
+                        : GetApiError(response));
+                    if (!string.IsNullOrEmpty(resultStatus)) serverSignStatus = resultStatus + "；" + serverSignStatus;
+                    RefreshVisibleServerSignPanel();
+                    yield break;
+                }
+
+                serverSignInOverview = response.data;
+                serverSignOverviewReady = true;
+                serverSignOverviewRunning = false;
+                SignInPlanResponse plan = FindServerSignPlan(serverSignPlanCode);
+                serverSignStatus = !string.IsNullOrEmpty(resultStatus) ? resultStatus : plan == null ? "当前签到计划未开放" : "签到配置已同步";
+                if ((focusCurrentDay || serverSignFocusCurrentDay) && plan != null && serverSignPlanCode == "MONTHLY" && plan.currentDay > 0)
+                {
+                    serverSignPage = Mathf.Max(0, (plan.currentDay - 1) / 14);
+                }
+                serverSignFocusCurrentDay = false;
+                ClampServerSignPage(plan);
+                RefreshVisibleServerSignPanel();
+                RefreshSignInEntryBadges();
+            }
+        }
+        finally
+        {
             serverSignOverviewRunning = false;
-            SignInPlanResponse plan = FindServerSignPlan(serverSignPlanCode);
-            serverSignStatus = plan == null ? "当前签到计划未开放" : "签到配置已同步";
-            if (plan != null && serverSignPlanCode == "MONTHLY" && plan.currentDay > 0)
-            {
-                serverSignPage = Mathf.Max(0, (plan.currentDay - 1) / 14);
-            }
-            ClampServerSignPage(plan);
-            ShowCurrentServerSignPanel();
+            RefreshVisibleServerSignPanel();
+            RefreshSignInEntryBadges();
         }
     }
 
@@ -644,6 +701,8 @@ public partial class HomePageUI
         string statusName = planCode == "NEWBIE" ? "NewbieSignStatus" : "DailySignStatus";
         int pageSize = planCode == "NEWBIE" ? 3 : 14;
         ClampServerSignPage(plan);
+
+        ConfigureServerSignRefreshButton(root, planCode);
 
         if (plan == null)
         {
@@ -682,8 +741,12 @@ public partial class HomePageUI
             string rewardName;
             string rewardAmount;
             BuildSignRewardDisplay(day.rewards, out rewardName, out rewardAmount);
-            bool highlighted = day.canClaim || day.canMakeup;
-            ConfigureSignSceneCard(card, day.rewardDay, rewardName, rewardAmount, day.claimed, highlighted);
+            bool claimed = day.claimed || string.Equals(day.status, "CLAIMED", StringComparison.OrdinalIgnoreCase);
+            bool highlighted = !claimed && (day.canClaim || CanMakeupServerSignDay(plan, day));
+            ConfigureSignSceneCard(card, day.rewardDay, rewardName, rewardAmount, claimed, highlighted);
+            SetSceneObjectActive(card, "ClaimedChip", true);
+            SetSceneObjectActive(card, "ClaimedText", true);
+            SetSceneText(card, "ClaimedText", GetServerSignDayStatus(plan, day));
 
             Button cardButton = card.GetComponent<Button>();
             if (cardButton == null)
@@ -693,7 +756,7 @@ public partial class HomePageUI
             }
 
             SignInDayResponse capturedDay = day;
-            cardButton.interactable = !serverSignMutationRunning && (capturedDay.canClaim || capturedDay.canMakeup);
+            cardButton.interactable = serverSignOverviewReady && !serverSignOverviewRunning && !serverSignMutationRunning && highlighted;
             BindSceneButton(cardButton, () => BeginServerSignClaim(plan.planCode, capturedDay));
         }
 
@@ -709,9 +772,10 @@ public partial class HomePageUI
         int pageCount = Mathf.Max(1, Mathf.CeilToInt(days.Length / (float)pageSize));
         ConfigureServerSignPaging(root, pageCount);
         string mutation = serverSignMutationRunning ? "正在提交..." : status;
-        string cost = plan.makeupCost == null
-            ? string.Empty
-            : $" · 补签 {plan.makeupCost.itemName}x{plan.makeupCost.amount}";
+        string cost = !plan.allowMakeup ? " · 补签未开放" : plan.makeupCost == null
+            ? " · 暂无补签费用配置"
+            : " · 补签消耗 " + FormatSignInCost(plan.makeupCost);
+        if (planCode == "MONTHLY") SetSceneText(root, "DailySignSubtitle", "本月签到奖励");
         SetSceneText(
             root,
             statusName,
@@ -751,19 +815,37 @@ public partial class HomePageUI
 
         previous.gameObject.SetActive(pageCount > 1);
         next.gameObject.SetActive(pageCount > 1);
-        previous.interactable = serverSignPage > 0 && !serverSignMutationRunning;
-        next.interactable = serverSignPage + 1 < pageCount && !serverSignMutationRunning;
+        previous.interactable = serverSignPage > 0 && !serverSignMutationRunning && !serverSignOverviewRunning;
+        next.interactable = serverSignPage + 1 < pageCount && !serverSignMutationRunning && !serverSignOverviewRunning;
         BindSceneButton(previous, () => ChangeServerSignPage(-1));
         BindSceneButton(next, () => ChangeServerSignPage(1));
     }
 
+    private void ConfigureServerSignRefreshButton(Transform root, string planCode)
+    {
+        Transform panel = FindSceneTransform(root, planCode == "NEWBIE" ? "NewbieSignPanel" : "DailySignPanel");
+        if (panel == null) return;
+        Button refresh = FindSceneComponent<Button>(panel, "ServerSignRefreshButton");
+        if (refresh == null)
+        {
+            refresh = CreateButton(panel, "ServerSignRefreshButton", "刷新", new Color(0.29f, 0.52f, 0.42f, 1f), Color.white);
+            Vector2 position = planCode == "NEWBIE" ? new Vector2(794f, -82f) : new Vector2(846f, -91f);
+            SetRect(refresh.GetComponent<RectTransform>(), TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), position, new Vector2(100f, 42f));
+            ConfigureClearButtonLabel(refresh, 20);
+        }
+        refresh.interactable = !serverSignMutationRunning && !serverSignOverviewRunning;
+        BindSceneButton(refresh, RefreshServerSignInStatus);
+    }
+
     private void ChangeServerSignPage(int offset)
     {
+        if (serverSignMutationRunning || serverSignOverviewRunning) return;
+        HideSignMakeupConfirmation();
         SignInPlanResponse plan = FindServerSignPlan(serverSignPlanCode);
         int count = plan != null && plan.days != null ? plan.days.Length : 0;
         int pageCount = Mathf.Max(1, Mathf.CeilToInt(count / 14f));
         serverSignPage = Mathf.Clamp(serverSignPage + offset, 0, pageCount - 1);
-        ShowCurrentServerSignPanel();
+        RefreshVisibleServerSignPanel();
     }
 
     private void ClampServerSignPage(SignInPlanResponse plan)
@@ -793,20 +875,270 @@ public partial class HomePageUI
         return null;
     }
 
+    private static SignInDayResponse FindServerSignDay(SignInPlanResponse plan, int rewardDay)
+    {
+        if (plan == null || plan.days == null) return null;
+        for (int index = 0; index < plan.days.Length; index++)
+        {
+            SignInDayResponse day = plan.days[index];
+            if (day != null && day.rewardDay == rewardDay) return day;
+        }
+        return null;
+    }
+
+    private static bool CanMakeupServerSignDay(SignInPlanResponse plan, SignInDayResponse day)
+    {
+        return plan != null && day != null && plan.allowMakeup && plan.canMakeup
+            && day.canMakeup && !day.claimed
+            && string.Equals(day.status, "MISSED", StringComparison.OrdinalIgnoreCase)
+            && day.rewardDay > 0 && day.rewardDay < plan.currentDay
+            && plan.makeupCost != null && plan.makeupCost.amount > 0
+            && !string.IsNullOrWhiteSpace(plan.makeupCost.itemKey);
+    }
+
+    private static string GetServerSignDayStatus(SignInPlanResponse plan, SignInDayResponse day)
+    {
+        if (day == null) return "暂无奖励";
+        if (day.claimed || string.Equals(day.status, "CLAIMED", StringComparison.OrdinalIgnoreCase)) return "已领取";
+        if (day.canClaim) return "可领取";
+        if (CanMakeupServerSignDay(plan, day)) return "可补签";
+        switch ((day.status ?? string.Empty).ToUpperInvariant())
+        {
+            case "MISSED": return "已错过";
+            case "LOCKED": return "未到日期";
+            case "UNAVAILABLE": return "暂无奖励";
+            default: return "不可领取";
+        }
+    }
+
+    private static string FormatSignInCost(SignInCostResponse cost)
+    {
+        if (cost == null) return string.Empty;
+        string itemName = string.IsNullOrWhiteSpace(cost.itemName)
+            ? GetRewardDisplayName("ITEM", cost.itemKey) : cost.itemName;
+        return itemName + " x" + cost.amount;
+    }
+
+    private string GetServerSignError(SignInClaimApiResponse response, UnityWebRequest request)
+    {
+        if (response == null)
+        {
+            return "请求结果未确认，正在刷新签到状态。" + ApiRequestUtility.GetErrorMessage(request, "网络请求失败");
+        }
+        switch (response.code)
+        {
+            case 6001: return "签到计划未开放，已重新查询配置";
+            case 6002: return "该日期奖励已领取，不会重复扣费或发奖";
+            case 6003: return "签到活动已结束";
+            case 6004: return "该日期暂无可领取奖励";
+            case 6005: return "奖励配置异常，暂时无法领取，请稍后再试";
+            case 6006: return "当前计划未开启补签";
+            case 6007: return "该日期当前不可补签，请按最新签到状态重新选择";
+            case 6008: return "补签所需资源不足，本次未扣费，请获取资源后重试";
+            default: return "签到操作失败：" + GetApiError(response);
+        }
+    }
+
+    private void ShowSignMakeupConfirmation(SignInPlanResponse plan, SignInDayResponse day)
+    {
+        if (!CanMakeupServerSignDay(plan, day) || signPanelObject == null || !signPanelObject.activeInHierarchy) return;
+        HideSignMakeupConfirmation();
+        Transform existing = FindSceneTransform(signPanelObject.transform, "SignMakeupConfirmation");
+        if (existing == null)
+        {
+            Image blocker = CreateImage("SignMakeupConfirmation", signPanelObject.transform, new Color(0f, 0f, 0f, 0.65f));
+            Stretch(blocker.rectTransform);
+            blocker.raycastTarget = true;
+            Image panel = CreateImage("SignMakeupContent", blocker.transform, new Color(1f, 0.94f, 0.80f, 1f));
+            SetRect(panel.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(640f, 360f));
+            TMPro.TMP_Text title = CreateText("SignMakeupTitle", panel.transform, "补签确认", 30, FontStyle.Normal, InkColor, TextAnchor.MiddleCenter);
+            SetRect(title.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(24f, -18f), new Vector2(592f, 46f));
+            TMPro.TMP_Text details = CreateText("SignMakeupDetails", panel.transform, string.Empty, 22, FontStyle.Normal, InkColor, TextAnchor.MiddleCenter);
+            SetRect(details.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(24f, -80f), new Vector2(592f, 180f));
+            Button cancel = CreateButton(panel.transform, "SignMakeupCancelButton", "取消", new Color(0.48f, 0.48f, 0.48f, 1f), Color.white);
+            SetRect(cancel.GetComponent<RectTransform>(), TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(130f, -284f), new Vector2(170f, 52f));
+            Button confirm = CreateButton(panel.transform, "SignMakeupConfirmButton", "确认补签", new Color(0.29f, 0.52f, 0.42f, 1f), Color.white);
+            SetRect(confirm.GetComponent<RectTransform>(), TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(340f, -284f), new Vector2(170f, 52f));
+            existing = blocker.transform;
+        }
+
+        signMakeupConfirmObject = existing.gameObject;
+        existing.SetAsLastSibling();
+        signMakeupConfirmObject.SetActive(true);
+        EnsureSignMakeupDetailsScroll(existing);
+        List<string> rewards = new List<string>();
+        if (day.rewards != null)
+        {
+            for (int index = 0; index < day.rewards.Length; index++)
+            {
+                SignInRewardPreview reward = day.rewards[index];
+                if (reward == null) continue;
+                string name = string.IsNullOrWhiteSpace(reward.rewardName) ? GetRewardDisplayName(reward.rewardType, reward.rewardKey) : reward.rewardName;
+                string description = name + " x" + reward.rewardAmount;
+                if (!string.IsNullOrEmpty(reward.fallbackRewardType))
+                {
+                    string fallbackName = string.IsNullOrWhiteSpace(reward.fallbackRewardName)
+                        ? GetRewardDisplayName(reward.fallbackRewardType, reward.fallbackRewardKey) : reward.fallbackRewardName;
+                    description += "（满足转换条件时：" + fallbackName + " x" + reward.fallbackRewardAmount + "）";
+                }
+                rewards.Add(description);
+            }
+        }
+        SetSceneText(existing, "SignMakeupDetails", plan.planName + " · 第" + day.rewardDay + "天\n消耗：" + FormatSignInCost(plan.makeupCost)
+            + "\n奖励：\n" + string.Join("\n", rewards.ToArray()));
+        ScrollRect detailsScroll = FindSceneComponent<ScrollRect>(existing, "SignMakeupDetailsViewport");
+        if (detailsScroll != null && detailsScroll.content != null)
+        {
+            LayoutRebuilder.ForceRebuildLayoutImmediate(detailsScroll.content);
+            detailsScroll.StopMovement();
+            detailsScroll.verticalNormalizedPosition = 1f;
+        }
+        Button cancelButton = FindSceneComponent<Button>(existing, "SignMakeupCancelButton");
+        Button confirmButton = FindSceneComponent<Button>(existing, "SignMakeupConfirmButton");
+        ConfigureSignMakeupNavigation(cancelButton, confirmButton);
+        ConfigureSignMakeupNavigation(confirmButton, cancelButton);
+        BindSceneButton(cancelButton, HideSignMakeupConfirmation);
+        BindSceneButton(FindSceneComponent<Button>(existing, "SignMakeupConfirmButton"), () =>
+        {
+            if (!serverSignMutationRunning && !serverSignOverviewRunning && HasAuthSession())
+            {
+                StartCoroutine(ConfirmServerSignMakeup(plan, day.rewardDay));
+            }
+        });
+        if (cancelButton != null && UnityEngine.EventSystems.EventSystem.current != null)
+        {
+            UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(cancelButton.gameObject);
+        }
+    }
+
+    private static void ConfigureSignMakeupNavigation(Button button, Button other)
+    {
+        if (button == null) return;
+        Navigation navigation = button.navigation;
+        navigation.mode = Navigation.Mode.Explicit;
+        navigation.selectOnLeft = other;
+        navigation.selectOnRight = other;
+        navigation.selectOnUp = other;
+        navigation.selectOnDown = other;
+        button.navigation = navigation;
+    }
+
+    private void EnsureSignMakeupDetailsScroll(Transform root)
+    {
+        if (FindSceneTransform(root, "SignMakeupDetailsViewport") != null) return;
+        TMPro.TMP_Text details = FindSceneComponent<TMPro.TMP_Text>(root, "SignMakeupDetails");
+        if (details == null) return;
+        RectTransform textRect = details.rectTransform;
+        Image viewport = CreateImage("SignMakeupDetailsViewport", textRect.parent, Color.clear);
+        SetRect(viewport.rectTransform, textRect.anchorMin, textRect.anchorMax, textRect.pivot, textRect.anchoredPosition, textRect.sizeDelta);
+        viewport.raycastTarget = true;
+        viewport.gameObject.AddComponent<RectMask2D>();
+        ScrollRect scroll = viewport.gameObject.AddComponent<ScrollRect>();
+        textRect.SetParent(viewport.transform, false);
+        SetRect(textRect, new Vector2(0f, 1f), Vector2.one, new Vector2(0.5f, 1f), Vector2.zero, Vector2.zero);
+        details.enableAutoSizing = false;
+        details.enableWordWrapping = true;
+        details.overflowMode = TMPro.TextOverflowModes.Overflow;
+        details.alignment = TMPro.TextAlignmentOptions.TopLeft;
+        details.richText = false;
+        ContentSizeFitter fitter = details.GetComponent<ContentSizeFitter>();
+        if (fitter == null) fitter = details.gameObject.AddComponent<ContentSizeFitter>();
+        fitter.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
+        fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+        scroll.viewport = viewport.rectTransform;
+        scroll.content = textRect;
+        scroll.horizontal = false;
+        scroll.vertical = true;
+        scroll.movementType = ScrollRect.MovementType.Clamped;
+        scroll.scrollSensitivity = 24f;
+    }
+
+    private void HideSignMakeupConfirmation()
+    {
+        if (signMakeupConfirmObject != null && UnityEngine.EventSystems.EventSystem.current != null)
+        {
+            GameObject selected = UnityEngine.EventSystems.EventSystem.current.currentSelectedGameObject;
+            if (selected != null && selected.transform.IsChildOf(signMakeupConfirmObject.transform))
+            {
+                UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(null);
+            }
+        }
+        if (signMakeupConfirmObject != null) signMakeupConfirmObject.SetActive(false);
+    }
+
+    private IEnumerator ConfirmServerSignMakeup(SignInPlanResponse preview, int rewardDay)
+    {
+        serverSignMutationRunning = true;
+        HideSignMakeupConfirmation();
+        string requestToken = GameSession.Token;
+        try
+        {
+            serverSignStatus = "正在核对补签日期和费用...";
+            yield return GetServerSignInOverview(serverSignStatus);
+            if (!serverSignOverviewReady || !string.Equals(requestToken, GameSession.Token, StringComparison.Ordinal)) yield break;
+            SignInPlanResponse latest = FindServerSignPlan(preview.planCode);
+            SignInDayResponse day = FindServerSignDay(latest, rewardDay);
+            if (latest == null || !string.Equals(latest.periodKey, preview.periodKey, StringComparison.Ordinal)
+                || !CanMakeupServerSignDay(latest, day))
+            {
+                serverSignStatus = "签到周期或日期状态已变化，请重新选择可补签日期";
+                yield break;
+            }
+            if (latest.makeupCost.itemKey != preview.makeupCost.itemKey || latest.makeupCost.amount != preview.makeupCost.amount)
+            {
+                serverSignStatus = "补签费用已更新，请重新确认";
+                ShowSignMakeupConfirmation(latest, day);
+                yield break;
+            }
+            yield return MakeupServerSignIn(latest.planCode, rewardDay);
+        }
+        finally
+        {
+            serverSignMutationRunning = false;
+            RefreshVisibleServerSignPanel();
+        }
+    }
+
+    private void RefreshSignInEntryBadges()
+    {
+        if (boundBookView == null) return;
+        SetSignInEntryBadge(boundBookView.DailySignButton, FindServerSignPlan("MONTHLY"));
+        SetSignInEntryBadge(boundBookView.ActivityButton, FindServerSignPlan("NEWBIE"));
+    }
+
+    private void SetSignInEntryBadge(Button button, SignInPlanResponse plan)
+    {
+        if (button == null) return;
+        bool available = serverSignOverviewReady && plan != null && (plan.canClaim || plan.canMakeup);
+        Transform badge = button.transform.Find("SignAvailableBadge");
+        if (badge == null && available)
+        {
+            Image image = CreateImage("SignAvailableBadge", button.transform, new Color(0.85f, 0.12f, 0.12f, 1f));
+            image.raycastTarget = false;
+            SetRect(image.rectTransform, Vector2.one, Vector2.one, new Vector2(0.5f, 0.5f), new Vector2(-8f, -8f), new Vector2(14f, 14f));
+            badge = image.transform;
+        }
+        if (badge != null) badge.gameObject.SetActive(available);
+    }
+
     private void BeginServerSignClaim(string planCode, SignInDayResponse day)
     {
-        if (day == null || serverSignMutationRunning)
+        if (day == null || serverSignMutationRunning || serverSignOverviewRunning || !serverSignOverviewReady || !HasAuthSession())
         {
             return;
         }
+
+        SignInPlanResponse plan = FindServerSignPlan(planCode);
+        day = FindServerSignDay(plan, day.rewardDay);
+        if (day == null || day.claimed || string.Equals(day.status, "CLAIMED", StringComparison.OrdinalIgnoreCase)) return;
 
         if (day.canClaim)
         {
             StartCoroutine(ClaimServerSignIn(planCode));
         }
-        else if (day.canMakeup)
+        else if (CanMakeupServerSignDay(plan, day))
         {
-            StartCoroutine(MakeupServerSignIn(planCode, day.rewardDay));
+            ShowSignMakeupConfirmation(plan, day);
         }
     }
 
@@ -814,7 +1146,7 @@ public partial class HomePageUI
     {
         serverSignMutationRunning = true;
         serverSignStatus = "正在领取签到奖励...";
-        ShowCurrentServerSignPanel();
+        RefreshVisibleServerSignPanel();
         SignInClaimRequest payload = new SignInClaimRequest { planCode = planCode };
         yield return SendServerSignMutation("/sign-in/claim", JsonUtility.ToJson(payload));
     }
@@ -823,64 +1155,86 @@ public partial class HomePageUI
     {
         serverSignMutationRunning = true;
         serverSignStatus = $"正在补签第 {rewardDay} 天...";
-        ShowCurrentServerSignPanel();
+        RefreshVisibleServerSignPanel();
         SignInMakeupRequest payload = new SignInMakeupRequest { planCode = planCode, rewardDay = rewardDay };
         yield return SendServerSignMutation("/sign-in/makeup", JsonUtility.ToJson(payload));
     }
 
     private IEnumerator SendServerSignMutation(string path, string json)
     {
-        if (!TryCreateAuthorizedPost(path, json, out UnityWebRequest request, out string error))
+        string requestToken = GameSession.Token;
+        try
         {
-            serverSignMutationRunning = false;
-            serverSignStatus = error;
-            ShowCurrentServerSignPanel();
-            yield break;
-        }
-
-        using (request)
-        {
-            yield return request.SendWebRequest();
-            if (HandleUnauthorizedResponse(request))
+            if (!TryCreateAuthorizedPost(path, json, out UnityWebRequest request, out string error))
             {
-                serverSignMutationRunning = false;
+                serverSignStatus = error;
                 yield break;
             }
 
-            SignInClaimApiResponse response = ParseJson<SignInClaimApiResponse>(request.downloadHandler.text);
-            if (request.result != UnityWebRequest.Result.Success || response == null || response.code != 200 || response.data == null)
+            using (request)
             {
-                serverSignMutationRunning = false;
-                serverSignStatus = "签到操作失败：" + (response == null
-                    ? ApiRequestUtility.GetErrorMessage(request, "请求失败")
-                    : GetApiError(response));
-                ShowCurrentServerSignPanel();
-                if (response != null && response.code == 6002)
+                yield return request.SendWebRequest();
+                if (!string.Equals(requestToken, GameSession.Token, StringComparison.Ordinal))
                 {
-                    StartCoroutine(GetServerSignInOverview());
+                    yield break;
                 }
-                yield break;
-            }
+                if (HandleUnauthorizedResponse(request))
+                {
+                    yield break;
+                }
 
-            if (response.data.items != null)
-            {
-                currentInventoryItems = response.data.items;
-                SyncInventoryResourceValues(response.data.items);
-            }
+                SignInClaimApiResponse response = ParseJson<SignInClaimApiResponse>(request.downloadHandler.text);
+                if (request.result != UnityWebRequest.Result.Success || response == null || response.code != 200 || response.data == null)
+                {
+                    serverSignStatus = GetServerSignError(response, request);
+                    if (response != null && response.code == 6005)
+                    {
+                        Debug.LogWarning("Sign-in reward configuration error (6005): " + response.message, this);
+                    }
+                    if (response == null || request.responseCode >= 500 || response.code == 6002 || response.code == 200)
+                    {
+                        yield return RefreshSignInRewardState(null);
+                        if (!string.Equals(requestToken, GameSession.Token, StringComparison.Ordinal)) yield break;
+                        yield return RefreshSignInAccountSnapshot();
+                        if (!string.Equals(requestToken, GameSession.Token, StringComparison.Ordinal)) yield break;
+                        RefreshHomeResourceMetrics();
+                    }
+                    yield return GetServerSignInOverview(serverSignStatus);
+                    yield break;
+                }
 
+                if (response.data.items != null)
+                {
+                    currentInventoryItems = response.data.items;
+                    SyncInventoryResourceValues(response.data.items);
+                }
+
+                serverSignStatus = BuildSignClaimResult(response.data);
+                yield return RefreshSignInRewardState(response.data);
+                if (!string.Equals(requestToken, GameSession.Token, StringComparison.Ordinal)) yield break;
+                yield return RefreshSignInAccountSnapshot();
+                if (!string.Equals(requestToken, GameSession.Token, StringComparison.Ordinal)) yield break;
+                RefreshHomeResourceMetrics();
+                yield return GetServerSignInOverview(serverSignStatus);
+            }
+        }
+        finally
+        {
             serverSignMutationRunning = false;
-            serverSignStatus = BuildSignClaimResult(response.data);
-            yield return RefreshSignInRewardState(response.data);
-            StartCoroutine(RefreshAccountSnapshot(string.Empty));
-            yield return GetServerSignInOverview();
+            if (string.Equals(requestToken, GameSession.Token, StringComparison.Ordinal))
+            {
+                RefreshVisibleServerSignPanel();
+                SetStatus(serverSignStatus);
+            }
         }
     }
 
     private IEnumerator RefreshSignInRewardState(SignInClaimData data)
     {
-        bool needsInventoryRefresh = false;
-        bool needsEquipmentRefresh = false;
-        bool needsNpcRefresh = false;
+        string requestToken = GameSession.Token;
+        bool needsInventoryRefresh = data == null || data.items != null || data.cost != null;
+        bool needsEquipmentRefresh = data == null;
+        bool needsNpcRefresh = data == null;
         if (data != null && data.rewards != null)
         {
             for (int i = 0; i < data.rewards.Length; i++)
@@ -921,12 +1275,21 @@ public partial class HomePageUI
         }
         if (needsEquipmentRefresh)
         {
+            if (!string.Equals(requestToken, GameSession.Token, StringComparison.Ordinal)) yield break;
             yield return RefreshCardDrawEquipmentState(syncedCategories, failedCategories);
         }
         if (needsNpcRefresh)
         {
+            if (!string.Equals(requestToken, GameSession.Token, StringComparison.Ordinal)) yield break;
             yield return RefreshCardDrawNpcState(syncedCategories, failedCategories);
         }
+
+        if (!string.Equals(requestToken, GameSession.Token, StringComparison.Ordinal)) yield break;
+        if (needsNpcRefresh || needsEquipmentRefresh)
+        {
+            yield return RefreshVisibleRolePanelAfterSignIn(requestToken, failedCategories);
+        }
+        if (!string.Equals(requestToken, GameSession.Token, StringComparison.Ordinal)) yield break;
 
         if (inventoryPanelObject != null && inventoryPanelObject.activeInHierarchy && needsInventoryRefresh)
         {
@@ -946,7 +1309,36 @@ public partial class HomePageUI
         }
     }
 
-    private string BuildSignClaimResult(SignInClaimData data)
+    private IEnumerator RefreshSignInAccountSnapshot()
+    {
+        yield return RefreshAccountSnapshot(string.Empty, false,
+            error => serverSignStatus += "；签到后资料同步失败：" + error);
+    }
+
+    private IEnumerator RefreshVisibleRolePanelAfterSignIn(string requestToken, List<string> failedCategories)
+    {
+        while (rolePanelObject != null && rolePanelObject.activeInHierarchy && (rolePanelLoading || roleUpgradeRunning))
+        {
+            if (!HasAuthSession() || !string.Equals(requestToken, GameSession.Token, StringComparison.Ordinal)) yield break;
+            yield return null;
+        }
+        if (rolePanelObject == null || !rolePanelObject.activeInHierarchy || !HasAuthSession()
+            || !string.Equals(requestToken, GameSession.Token, StringComparison.Ordinal)) yield break;
+
+        int requestVersion = ++roleRequestVersion;
+        int playerId = GameSession.PlayerId;
+        rolePanelLoading = true;
+        roleStatusMessage = "正在同步签到后的角色数据...";
+        RenderRolePanel();
+        bool loaded = false;
+        yield return LoadRolePanelData(requestVersion, playerId, () => loaded = true);
+        if (IsRoleRequestCurrent(requestVersion, playerId) && !loaded)
+        {
+            failedCategories.Add("角色中心（" + roleStatusMessage + "）");
+        }
+    }
+
+    private static string BuildSignClaimResult(SignInClaimData data)
     {
         if (data == null)
         {
@@ -970,7 +1362,12 @@ public partial class HomePageUI
         }
 
         string prefix = data.claimType == "MAKEUP" ? $"第{data.rewardDay}天补签成功" : $"第{data.rewardDay}天签到成功";
-        return rewards.Count == 0 ? prefix : prefix + "：" + string.Join("、", rewards.ToArray());
+        string result = rewards.Count == 0 ? prefix : prefix + "：" + string.Join("、", rewards.ToArray());
+        if (data.cost != null)
+        {
+            result += "；实际消耗 " + FormatSignInCost(data.cost);
+        }
+        return result;
     }
 
     private void BuildSignRewardDisplay(SignInRewardPreview[] rewards, out string rewardName, out string rewardAmount)
@@ -983,7 +1380,7 @@ public partial class HomePageUI
         }
 
         List<string> names = new List<string>();
-        int totalAmount = 0;
+        long singleAmount = 0;
         for (int i = 0; i < rewards.Length; i++)
         {
             SignInRewardPreview reward = rewards[i];
@@ -995,11 +1392,11 @@ public partial class HomePageUI
             names.Add(string.IsNullOrWhiteSpace(reward.rewardName)
                 ? GetRewardDisplayName(reward.rewardType, reward.rewardKey)
                 : reward.rewardName);
-            totalAmount += Mathf.Max(0, reward.rewardAmount);
+            singleAmount = Math.Max(0L, reward.rewardAmount);
         }
 
         rewardName = names.Count == 0 ? "暂无奖励" : string.Join("/", names.ToArray());
-        rewardAmount = rewards.Length == 1 ? "x" + totalAmount : rewards.Length + "项奖励";
+        rewardAmount = names.Count == 1 ? "x" + singleAmount : names.Count + "项奖励";
     }
 
     private static string GetRewardDisplayName(string rewardType, string rewardKey)
@@ -2381,7 +2778,7 @@ public partial class HomePageUI
         public string rewardName;
         public string rewardIcon;
         public string rewardCategory;
-        public int rewardAmount;
+        public long rewardAmount;
         public string fallbackCondition;
         public string fallbackRewardType;
         public string fallbackRewardKey;
@@ -2389,7 +2786,7 @@ public partial class HomePageUI
         public string fallbackRewardName;
         public string fallbackRewardIcon;
         public string fallbackRewardCategory;
-        public int fallbackRewardAmount;
+        public long fallbackRewardAmount;
     }
 
     [Serializable]
@@ -2400,7 +2797,7 @@ public partial class HomePageUI
         public string itemName;
         public string icon;
         public string itemCategory;
-        public int amount;
+        public long amount;
     }
 
     [Serializable]
@@ -2447,14 +2844,14 @@ public partial class HomePageUI
         public string configuredRewardName;
         public string configuredRewardIcon;
         public string configuredRewardCategory;
-        public int configuredRewardAmount;
+        public long configuredRewardAmount;
         public string grantedRewardType;
         public string grantedRewardKey;
         public long grantedAssetId;
         public string grantedRewardName;
         public string grantedRewardIcon;
         public string grantedRewardCategory;
-        public int grantedRewardAmount;
+        public long grantedRewardAmount;
         public bool fallbackApplied;
     }
 

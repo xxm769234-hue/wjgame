@@ -77,8 +77,17 @@ public sealed class BuildManager : MonoBehaviour
         return activePreview;
     }
 
+    /// <summary>Uses the normal placement transaction for the onboarding-selected slot and configuration.</summary>
+    public void PlaceOnboardingLand(LandSlotController slot, LandConfig config)
+    {
+        if (!PlayerOnboardingInputLock.IsTargetOnly || config == null || slot == null) return;
+        HandlePlacementRequested(slot, config);
+    }
+
     private void HandlePlacementRequested(LandSlotController slot, LandConfig config)
     {
+        if (!PlayerOnboardingInputLock.IsSlotAllowed(slot) || config == null
+            || !PlayerOnboardingInputLock.IsConfigAllowed("land", config.landId)) return;
         if (mapManager == null) mapManager = MapManager.EnsureInstance();
         string reason = "MapManager is missing.";
         if (mapManager == null || !mapManager.CanPlace(slot, config, out reason))

@@ -462,12 +462,12 @@ public sealed class LandSlotController : MonoBehaviour
 
     private void OnMouseDown()
     {
+        if (!PlayerOnboardingInputLock.IsSlotAllowed(this)) return;
         if (!PlayerOnboardingInputLock.IsTargetAllowed("FREE_LAND")
             && !PlayerOnboardingInputLock.IsTargetAllowed("LAND_SLOT")) return;
-        if (TryOpenPurificationPanel()) return;
         if (EventSystem.current != null
-            && EventSystem.current.IsPointerOverGameObject()
-            && !PlayerOnboardingInputLock.IsTargetOnly) return;
+            && EventSystem.current.IsPointerOverGameObject()) return;
+        if (TryOpenPurificationPanel()) return;
         if (currentLand == null)
         {
             if (runtimePurchaseAvailable)

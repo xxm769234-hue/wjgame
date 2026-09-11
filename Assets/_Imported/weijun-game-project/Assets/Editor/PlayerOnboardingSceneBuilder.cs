@@ -22,6 +22,7 @@ public static class PlayerOnboardingSceneBuilder
         Scene scene = SceneManager.GetActiveScene();
         if (scene.path != HomeScenePath)
         {
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
             scene = EditorSceneManager.OpenScene(HomeScenePath, OpenSceneMode.Single);
         }
 
@@ -29,9 +30,9 @@ public static class PlayerOnboardingSceneBuilder
         if (managerObject == null)
         {
             managerObject = new GameObject("PlayerOnboardingManager");
-            managerObject.AddComponent<PlayerOnboardingManager>();
             SceneManager.MoveGameObjectToScene(managerObject, scene);
         }
+        EnsureComponent<PlayerOnboardingManager>(managerObject);
 
         GameObject canvasObject = GetOrCreateChild(managerObject.transform, "PlayerOnboardingCanvas", out _);
         Canvas canvas = EnsureComponent<Canvas>(canvasObject);
@@ -173,6 +174,9 @@ public static class PlayerOnboardingSceneBuilder
         {
             image.color = new Color(0.25f, 0.48f, 0.62f, 1f);
             SetCentered(buttonObject.GetComponent<RectTransform>(), position, new Vector2(190f, 52f));
+            RectTransform rect = buttonObject.GetComponent<RectTransform>();
+            rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0f);
+            rect.anchoredPosition = new Vector2(position.x, 32f);
         }
 
         bool labelCreated;

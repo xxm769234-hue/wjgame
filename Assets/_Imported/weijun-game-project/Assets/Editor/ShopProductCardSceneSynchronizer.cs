@@ -3,10 +3,89 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using TMPro;
 
 public static class ShopProductCardSceneSynchronizer
 {
     private const string HomeScenePath = "Assets/_Project/Scenes/HomeScene.unity";
+
+    [InitializeOnLoadMethod]
+    private static void RegisterWarehouseButtonSync()
+    {
+        EditorApplication.delayCall += SyncLoadedShopWarehouseButton;
+        EditorApplication.playModeStateChanged -= OnWarehouseButtonPlayModeChanged;
+        EditorApplication.playModeStateChanged += OnWarehouseButtonPlayModeChanged;
+        EditorSceneManager.sceneOpened -= OnWarehouseButtonSceneOpened;
+        EditorSceneManager.sceneOpened += OnWarehouseButtonSceneOpened;
+    }
+
+    private static void OnWarehouseButtonPlayModeChanged(PlayModeStateChange state)
+    {
+        if (state == PlayModeStateChange.EnteredEditMode)
+        {
+            EditorApplication.delayCall += SyncLoadedShopWarehouseButton;
+        }
+    }
+
+    private static void OnWarehouseButtonSceneOpened(Scene scene, OpenSceneMode mode)
+    {
+        EditorApplication.delayCall += SyncLoadedShopWarehouseButton;
+    }
+
+    [MenuItem("Tools/WeiJun UI/Sync Shop Warehouse Button")]
+    public static void SyncLoadedShopWarehouseButton()
+    {
+        if (EditorApplication.isCompiling || EditorApplication.isPlayingOrWillChangePlaymode)
+        {
+            return;
+        }
+
+        Scene scene = SceneManager.GetSceneByPath(HomeScenePath);
+        if (!scene.IsValid() || !scene.isLoaded)
+        {
+            return;
+        }
+
+        Transform shopPanel = FindSceneTransform(scene, "ShopPanel");
+        if (shopPanel == null || FindChildTransform(shopPanel, "ShopWarehouseButton") != null)
+        {
+            return;
+        }
+
+        Transform template = FindChildTransform(shopPanel, "ShopBuyCrystalButton");
+        RectTransform templateRect = template as RectTransform;
+        if (templateRect == null || template.GetComponent<Button>() == null)
+        {
+            Debug.LogWarning("ShopBuyCrystalButton is missing; the warehouse shortcut could not be added.", shopPanel);
+            return;
+        }
+
+        GameObject shortcut = Object.Instantiate(template.gameObject, template.parent);
+        shortcut.name = "ShopWarehouseButton";
+        Undo.RegisterCreatedObjectUndo(shortcut, "Add Shop Warehouse Button");
+        RectTransform shortcutRect = shortcut.GetComponent<RectTransform>();
+        shortcutRect.anchoredPosition = templateRect.anchoredPosition + new Vector2(-88.78f, 0f);
+        shortcutRect.sizeDelta = new Vector2(80f, templateRect.sizeDelta.y);
+        shortcutRect.SetSiblingIndex(template.GetSiblingIndex() + 1);
+        Button button = shortcut.GetComponent<Button>();
+        button.onClick = new Button.ButtonClickedEvent();
+        button.interactable = true;
+        Image background = shortcut.GetComponent<Image>();
+        if (background != null)
+        {
+            background.preserveAspect = false;
+        }
+
+        TMP_Text label = shortcut.GetComponentInChildren<TMP_Text>(true);
+        if (label != null)
+        {
+            label.text = "\u4ed3\u5e93";
+        }
+
+        shortcut.SetActive(true);
+        EditorSceneManager.MarkSceneDirty(scene);
+        Debug.Log("ShopWarehouseButton added to the loaded HomeScene. Save the scene to keep this node.", shortcut);
+    }
 
     [MenuItem("Tools/WeiJun UI/Sync Shop Cards From Card 0")]
     public static void SyncHomeSceneShopCards()

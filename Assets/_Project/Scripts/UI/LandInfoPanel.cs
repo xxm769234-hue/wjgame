@@ -10,6 +10,22 @@ using UnityEngine.UI;
 /// <summary>Read-only presentation for an occupied land slot.</summary>
 public sealed class LandInfoPanel : MonoBehaviour
 {
+    private readonly Dictionary<int, Button> onboardingBuildingButtons = new Dictionary<int, Button>();
+
+    /// <summary>Opens the existing building UI for the exact server-bound land instance.</summary>
+    public RectTransform ResolveOnboardingTarget(LandSlotController slot, long buildingConfigId, bool completion)
+    {
+        if (slot == null || !slot.HasRemotePlayerLandId || panel == null) return null;
+        if (current != slot || !panel.activeInHierarchy) Show(slot);
+        if (completion)
+        {
+            return completeActionButton == null ? null : completeActionButton.GetComponent<RectTransform>();
+        }
+        if (buildingListPanel == null || !buildingListPanel.gameObject.activeInHierarchy) ShowBuildingList();
+        return buildingConfigId > 0 && buildingConfigId <= int.MaxValue
+            && onboardingBuildingButtons.TryGetValue((int)buildingConfigId, out Button button) && button != null
+            ? button.GetComponent<RectTransform>() : null;
+    }
     public static LandInfoPanel Instance { get; private set; }
     [SerializeField] private GameObject panel;
     [SerializeField] private Vector2 panelSize = new Vector2(700f, 400f);
@@ -229,6 +245,7 @@ public sealed class LandInfoPanel : MonoBehaviour
             visibleCount++;
             Button itemButton = CreateTextButton($"Building Item {visibleCount}", buildingListContent, label, new Vector2(0f, 0f), new Vector2(600f, 72f), 20f, () => SelectBuilding(captured));
             itemButton.interactable = canBuild;
+            onboardingBuildingButtons[config.buildingId] = itemButton;
             if (logButtonClicks) Debug.Log($"LandInfoPanel shown building item: {config.buildingName} type={config.buildingType} id={config.buildingId} canBuild={canBuild}", this);
         }
 
@@ -921,6 +938,7 @@ public sealed class LandInfoPanel : MonoBehaviour
 
     private void ClearBuildingList()
     {
+        onboardingBuildingButtons.Clear();
         if (buildingListContent == null) return;
 
         for (int i = buildingListContent.childCount - 1; i >= 0; i--)

@@ -255,7 +255,9 @@ public partial class HomePageUI
             return false;
         }
 
+        EnsureInventoryInputBlocker(panel.transform.parent != null ? panel.transform.parent : panel.transform);
         panel.SetVisible(true);
+        view.gameObject.SetActive(true);
         panel.transform.SetAsLastSibling();
         inventoryPanelObject = panel.gameObject;
         inventoryPanelView = view;

@@ -1,12 +1,10 @@
 # Weijun Game Project 后端接口文档
 
 重新生成时间：2026-08-28
-更新日期：2026-08-28
-同步说明：目标契约已按远端后端 `origin/sck@08b4f0c` 的玩家端、微信公共回调和 `/api/ops/**` 管理端路由复核至 Flyway V98。V94 将公告、系统邮件和系统奖励的展示业务编号与创建幂等键分离；V95 新增微信小游戏官方客服联系人、工单、消息和可靠发送 Outbox；V96 加固临时会话工单时间列与 Outbox 节点租约；V97 新增开发者固定头像编号与选择接口；V98 放宽并加固头像来源一致性约束。V1-V98 执行成功后均禁止修改，后续数据库变化从 V99 开始。
-版本提示：本地后端已按用户要求恢复为 `sck@6502a67`，数据库迁移最高为 V96；远端目标后端 `origin/sck@08b4f0c` 已到 V98。文档中标注 V93、V96 或更早版本的段落是对应功能的历史交付记录，不代表目标契约的当前最高版本；实际部署必须以运行后端提交和 `src/main/resources/db/migration` 文件为准。本次 Unity 合并不修改后端仓库或数据库。
+更新日期：2026-09-01
+同步说明：已按当前玩家端、微信公共回调和 `/api/ops/**` 管理端路由复核并同步至 Flyway V107。V97～V100 的历史头像迁移保持冻结；V101 以原始 CRC32 `1155793846` 新增数据库驱动的固定头像目录、Unity 清单验收证据、稳定编号分配、生命周期状态和多节点刷新；V102 以固定 CRC32 `-707871511` 前向加固目录与清单合同；V103 以固定 CRC32 `-172308135` 取消 `AVATAR_001` 的无摘要历史例外并无条件降为 `STAGED`；V104 使用 `V104__complete_avatar_client_version_contract.sql`，以固定 CRC32 `-37724955` 将该未验收条目的最低客户端版本号从 0 提升为 1，并收紧目录正整数约束。升级 V102 前的清单空表前置条件仍然有效，任一表非空都会安全阻断并保留原数据，不得执行 `repair` 绕过。V1-V106 执行成功后均禁止修改，后续数据库变化从 V107 开始。文中明确标注为历史交付边界的旧版本说明保留原始事实；当前头像部署和 Unity 联调以第 65 节为准。
 Unity 本次需要修改：保留既有 NPC 获取渠道改造，并新增 `GET /api/customer-service/entry` 预取；玩家点击客服按钮的 touch/click 回调中调用微信官方 `wx.openCustomerServiceConversation`，支持 `sessionFrom` 过期重拉、最低基础库 `2.0.3`、关闭状态和 SDK 失败提示。管理端工单、微信回调和 Outbox 不需要 Unity 实现。
-本次运行角色部署改造的客户端影响：Unity 与管理端接口路径、请求参数、响应 JSON、鉴权方式和错误码全部保持不变，不需要为了 API/Worker 分进程修改客户端代码。
-本次挂机冒险编队改造的客户端影响：既有 HTTP 路径和请求结构不变；Unity 可新增监听 `IDLE_ADVENTURE_FORMATION_CHANGED`，但必须把消息作为刷新提示并重新查询服务端编队，不能直接用可能乱序的事件快照覆盖本地状态。当前 master 已扩展 Unity DTO/UI，并在进入挂机冒险、登录重连或回到前台后读取独立配置、玩家 NPC、当前关卡敌人预览和权威进度。版本边界：远端 `origin/sck@08b4f0c` 已按本节目标契约返回 `stage_name`、槽位 `column/row/front_column` 以及敌人的 `icon/model_key/level`；本地后端已恢复为 `sck@6502a67`，尚不返回这些新增字段。客户端保留字段缺失时只显示关卡编号、敌人名称和数量的兼容降级。
+本次头像改造：Unity 删除微信头像授权、临时文件读取、上传和远程下载逻辑；玩家目录新增可直接传给 `Resources.Load<Sprite>` 的 `resourceKey`，旧 Unity 仍可继续按 `avatarCode` 从包内资源显式映射加载。服务端仅保存编号和资源合同，`avatarUrl` 始终为 `null`。V103 后 `AVATAR_001` 也必须重新通过真实 SHA-256 清单验收；后续头像可在管理端登记，但必须经过“待客户端发布 → Unity Editor/可信 CI 自动清单验收 → 管理员显式启用”。管理端不提供手工 JSON 导入；图片必须随对应 Unity 包发布，清单验收不会上传或下发图片。旧 Unity 不带版本头时统一使用包内默认头像，不会获得未验收目录项。
 客户端：Unity / 微信小游戏前端
 后端基础地址：`http://localhost:8080/api`
 统一 Content-Type：`application/json; charset=UTF-8`
@@ -3048,7 +3046,7 @@ V1 至 V80 数据库迁移已补充外键约束、安全清理、令牌摘要、
 
 ### 11.2 Flyway 版本迁移和测试数据边界
 
-先创建空数据库，应用启动时 Flyway 自动执行 `src/main/resources/db/migration` 下的版本脚本。当前新库依次执行 V1 至 V98（其中包含 V81.1）。`FLYWAY_BASELINE_ON_MIGRATE` 默认是 `false`。
+先创建空数据库，应用启动时 Flyway 自动执行 `src/main/resources/db/migration` 下的版本脚本。当前新库依次执行 V1 至 V104（其中包含 V81.1）。`FLYWAY_BASELINE_ON_MIGRATE` 默认是 `false`。
 
 只有“已有业务表但没有 `flyway_schema_history`”的旧库首次接入时，才在完整备份后临时设置 `FLYWAY_BASELINE_ON_MIGRATE=true`。当前 `baseline-version=0`，会先记录版本 0，再执行 V1 到最新版本。迁移成功并核对记录后必须立即恢复为 `false`，防止误连其他非空数据库时被自动基线化。已经由 Flyway 管理的环境升级时始终保持 `false`。
 
@@ -3149,12 +3147,23 @@ V1 至 V80 数据库迁移已补充外键约束、安全清理、令牌摘要、
 - `V91__cap_lifetime_task_progress.sql`：封顶历史永久累计进度并收紧永久累计进度范围约束，固定 CRC32 为 `-613092297`。
 - `V92__add_npc_acquisition_channels.sql`：增加空配置起步的 NPC 获取渠道、独立发布版本状态、路由参数约束和运行时查询索引，原始固定 CRC32 为 `1615105684`，执行后不可改写。
 - `V93__harden_npc_acquisition_channel_contract.sql`：不改写 V92，前向收紧按钮长度、优先级和配置版本，并补齐非空白、渠道类型/路由一致和启用值约束；列变窄期间临时强制 `STRICT_ALL_TABLES`，脏数据会阻断而不会静默截断，成功后恢复原会话模式；固定 CRC32 为 `-2034435388`。
+- `V94__separate_operator_business_numbers_and_idempotency.sql`：分离运营展示编号与创建幂等键，固定 CRC32 为 `-246164165`。
+- `V95__add_wechat_customer_service_workbench.sql`：增加微信小游戏官方客服联系人、工单、消息和可靠发送 Outbox，固定 CRC32 为 `-1236124090`。
+- `V96__harden_wechat_customer_service_runtime_columns.sql`：以前向迁移完善客服临时会话与多节点租约字段，固定 CRC32 为 `292469054`。
+- `V97__add_preset_avatar_code.sql`：增加固定头像编号字段及查询索引，固定 CRC32 为 `151659432`。
+- `V98__harden_preset_avatar_contract.sql`：建立固定头像来源与编号的一致性约束，固定 CRC32 为 `-2063702854`。
+- `V99__disable_remote_avatar_sources.sql`：下线远程头像来源、归一历史数据并保留可选清理 Outbox，固定 CRC32 为 `67421201`。
+- `V100__harden_system_avatar_contract.sql`：补齐注销清理原因、规范历史固定头像编号并以二进制精确 CHECK 收紧系统头像合同，固定 CRC32 为 `-880935665`。
+- `V101__add_avatar_preset_catalog.sql`：增加数据库驱动的固定头像目录、Unity 清单验收证据、稳定编号分配和生命周期状态，原始固定 CRC32 为 `1155793846`，执行成功后禁止修改或通过 `repair` 接受漂移。
+- `V102__forward_harden_avatar_preset_catalog.sql`：不改写 V101，前向加固目录身份、资源验收、清单结构版本、规范化请求指纹、唯一索引和头像序列保护，固定 CRC32 为 `-707871511`；执行前两张头像清单审计表必须均为空，任一表非空会安全阻断并保留原数据。
+- `V103__remove_legacy_avatar_resource_exception.sql`：不改写 V101/V102，以固定 CRC32 `-172308135` 取消 `AVATAR_001` 的无摘要历史兼容例外并无条件降为 `STAGED`（`minimum_client_version_code=0`）；迁移后必须重新验收真实 Unity SHA-256 清单，不能直接启用。
+- `V104__complete_avatar_client_version_contract.sql`：不改写 V103，将 V103 产生的未验收 `AVATAR_001` 最低客户端版本号从 0 提升为 1，并将目录最低客户端版本约束收紧为正整数，固定 CRC32 为 `-37724955`；保留清单字段和后续手动 `BLOCKED` 状态。
 
 ```bash
 mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS game_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
 ```
 
-V1 至 V80 一旦成功执行均禁止修改；V81、V81.1、V82、V83、V84、V85、V86、V87、V88、V89、V90、V91、V92、V93 发布后同样禁止修改。下一次数据库变化必须新增 V94。以下脚本仅作为无法启动 Spring Boot 时的 V1 手工恢复兼容入口：
+V1 至 V80 一旦成功执行均禁止修改；V81、V81.1、V82 至 V104 发布后同样禁止修改。下一次数据库变化必须新增 V105。以下脚本仅作为无法启动 Spring Boot 时的 V1 手工恢复兼容入口：
 
 ```bash
 mysql -u root -p < src/main/resources/db/init.sql
@@ -3168,7 +3177,7 @@ mysql -u root -p < src/main/resources/db/dev-seed.sql
 
 `dev-seed.sql` 会创建使用 BCrypt 密码散列的测试账号，以及对应背包、NPC、地图、地块和建筑数据。生产环境禁止执行该文件。
 
-已有数据库升级时不要手工执行任何版本迁移；保持 `FLYWAY_ENABLED=true`，只启动一个新版本实例完成迁移到 V93 后再启动其他实例。已经执行 V83 的环境必须保持其校验和为 `1070104245`，由 Flyway 正常执行 V84、V85、V86、V87、V88、V89、V90、V91、V92、V93，不需要也不得执行 `repair`；V85、V86、V87、V88、V89、V90、V91、V92、V93 校验和必须分别为 `-1472509603`、`-179532443`、`-1481082424`、`-892889675`、`-1964148448`、`-319452238`、`-613092297`、`1615105684`、`-2034435388`。已应用 V92 的数据库会先校验其原始脚本，再自动执行 V93；如果 V92 渠道脏数据不符合新约束，V93 会明确失败而不会截断数据。手工执行 `init.sql` 后数据库已经非空，首次启动也必须临时开启一次 baseline，成功后再关闭。V1 至 V80 成功执行后禁止修改；V81、V81.1、V82、V83、V84、V85、V86、V87、V88、V89、V90、V91、V92、V93 执行成功后同样冻结，后续正式变化从 V94 开始新增迁移。旧迁移中的 MySQL `VALUES()` 弃用警告不能通过修改历史文件消除，新迁移必须使用别名语法。
+已有数据库升级时不要手工执行任何版本迁移；保持 `FLYWAY_ENABLED=true`，停止旧版本 API/Worker 写入并备份数据库，执行 V102 前确认 `avatar_resource_manifest_import` 和 `avatar_resource_manifest_item` 均为空，再只启动一个新版本实例完成迁移到 V104，最后启动其他实例。任一清单表非空时 V102 会在持久化结构变更前安全失败并保留原数据，必须停止发布并准备专门兼容迁移，不得删除记录或执行 `repair` 绕过。V103 成功后 `AVATAR_001` 无条件为 `STAGED/resourceVerified=false/legacyCompatible=false/minimumClientVersionCode=0`；V104 成功后最低客户端版本号为 1，重新导入真实 Unity 清单并由管理员发布为 `ACTIVE` 后才能供玩家选择。已经执行 V83 的环境必须保持其校验和为 `1070104245`，由 Flyway 正常执行 V84 至 V104；V85 至 V104 校验和必须与仓库 `src/main/resources/db/migration` 和 `docs/database-script-guide.md` 中记录的固定值一致，其中 V101 原始校验和为 `1155793846`、V102 校验和为 `-707871511`、V103 校验和为 `-172308135`、V104 校验和为 `-37724955`，均已冻结且不得 `repair`。已应用 V92 的数据库会先校验其原始脚本，再自动执行 V93 至 V104；如果 V92 渠道脏数据不符合新约束，V93 会明确失败而不会截断数据。手工执行 `init.sql` 后数据库已经非空，首次启动也必须临时开启一次 baseline，成功后再关闭。V1 至 V104 执行成功后同样冻结，后续正式变化从 V105 开始新增迁移。旧迁移中的 MySQL `VALUES()` 弃用警告不能通过修改历史文件消除，新迁移必须使用别名语法。
 
 ## 12. 当前实现注意事项
 
@@ -4054,7 +4063,7 @@ Unity 需要继续遵守：升级前用 `GET /api/equipment/{playerEquipmentId}/
 | `GET` | `/api/ops/auth/me` | 当前运营账号 |
 | `POST` | `/api/ops/auth/logout` | 注销当前运营 token |
 | `PUT` | `/api/ops/auth/password` | 验证旧密码并修改本人密码；成功后注销全部会话 |
-| `GET` | `/api/ops/config/modules` | 可管理模块和配置键目录 |
+| `GET` | `/api/ops/config/modules` | 可管理模块和配置键目录；每项返回后端真实的 `adminOnlyWrite` 与 `genericRollbackSupported` 权限/回滚能力 |
 | `GET` | `/api/ops/config/dictionaries` | 已启用物品、装备和 NPC 选择字典 |
 | `GET` | `/api/ops/config/asset-references/npcs` | 批量查询 NPC 本体和专属碎片引用统计 |
 | `GET` | `/api/ops/config/{moduleCode}/{configKey}` | 正式配置、草稿、版本和实时指纹 |
@@ -4108,7 +4117,20 @@ Authorization: Bearer <operator-token>
 
 界面将地块/建筑类型、装备部位/品质、曲线适用类型和字典名称显示为中文，但请求和数据库仍使用稳定编码。V24 只转换仍等于系统英文默认值的名称，不覆盖已由运营自定义的名称。
 
-`ITEM_CATALOG`、`EQUIPMENT_CATALOG`、`NPC_CATALOG`、`SYSTEM_REWARD`、`PLAYER_FRIEND_GIFT`、`PLAYER_FRIEND_REQUEST` 和 `RESOURCE_SALE` 标记为敏感配置。`CONFIG_VIEWER` 与 `CONFIG_EDITOR` 可以读取，只有 `CONFIG_ADMIN` 可以保存、发布、丢弃或创建回滚草稿。
+模块目录响应中的 `adminOnlyWrite=true` 是写权限唯一真源：`CONFIG_VIEWER` 与 `CONFIG_EDITOR` 只能读取，只有 `CONFIG_ADMIN` 可以保存、发布或丢弃草稿；`adminOnlyWrite=false` 的模块允许 `CONFIG_EDITOR` 按通用流程编辑。`genericRollbackSupported=false` 表示历史版本仅供查看，不能创建整份回滚草稿（当前固定头像目录即如此）。页面只把这些字段作为界面提示，后端仍会在每个写接口再次校验权限。
+
+`GET /api/ops/config/modules` 的单项响应示例：
+
+```json
+{
+  "moduleCode": "AVATAR_CATALOG",
+  "displayName": "固定头像目录",
+  "description": "登记Unity固定头像合同；编号和资源路径由系统生成，验收后才允许启用",
+  "adminOnlyWrite": true,
+  "genericRollbackSupported": false,
+  "keys": [{ "configKey": "PRESETS", "displayName": "固定头像目录" }]
+}
+```
 
 ### 17.3 草稿、发布和并发参数
 
@@ -4147,7 +4169,7 @@ Authorization: Bearer <operator-token>
 
 审计列表支持 `moduleCode/configKey/action/operatorId/beforeId/limit`，其中 `action` 为 `CREATE_DRAFT/SAVE_DRAFT/PUBLISH/DISCARD/ROLLBACK`。审计记录只读，不提供更新或删除接口。运营接口统一返回 `Cache-Control: no-store`、`X-Frame-Options: DENY` 和 `X-Content-Type-Options: nosniff` 等安全头。
 
-当前实现是真实本地运营账号安全链路，没有伪造 SSO、WebAuthn 或 TOTP 按钮。生产环境必须通过 HTTPS、可信反向代理和网络访问控制暴露管理端；`OPERATOR_TRUSTED_PROXY_ADDRESSES` 只填写真实直接代理地址。
+当前实现是真实本地运营账号安全链路，不包含伪造的 SSO 或 WebAuthn 入口；TOTP 多因素认证已通过“账号安全与多因素认证”弹窗提供。运营人员先调用 `POST /api/ops/auth/mfa/setup` 生成一次性设置密钥，管理端在浏览器本地将返回的 `provisioningUri` 渲染为二维码，也保留手动密钥和导入地址；再使用认证器生成的 6 位验证码调用 `POST /api/ops/auth/mfa/confirm` 完成启用。二维码和明文密钥只保留在当前页面内存，弹窗关闭后清理；二维码生成失败时可使用手动方式。生产环境必须通过 HTTPS、可信反向代理和网络访问控制暴露管理端；`OPERATOR_TRUSTED_PROXY_ADDRESSES` 只填写真实直接代理地址。
 
 ## 18. Idle Adventure 接口文档
 
@@ -4176,7 +4198,7 @@ Idle Adventure 对 Unity 保留原 26 条 `snake_case` 接口，并新增体力�
 | 17 | `POST` | `/api/idle-adventure/players/{playerId}/sessions/{sessionKey}/resume` | 恢复会话 |
 | 18 | `POST` | `/api/idle-adventure/players/{playerId}/sessions/{sessionKey}/end` | 结束并结算奖励 |
 | 19 | `POST` | `/api/idle-adventure/players/{playerId}/sessions/{sessionKey}/rounds/resolve` | 权威结算一回合 |
-| 20 | `POST` | `/api/idle-adventure/players/{playerId}/sessions/{sessionKey}/buffs/apply` | 行为与后端版本相关：远端目标版本拒绝 403/6515，本地 `sck@6502a67` 仍会施加配置 Buff；见 64.5 |
+| 20 | `POST` | `/api/idle-adventure/players/{playerId}/sessions/{sessionKey}/buffs/apply` | 应用后端配置的额外 buff |
 | 21 | `POST` | `/api/idle-adventure/players/{playerId}/sessions/{sessionKey}/stages/continue` | 继续下一关 |
 | 22 | `POST` | `/api/idle-adventure/players/{playerId}/sessions/{sessionKey}/stages/retry` | 重试当前关 |
 | 23 | `GET` | `/api/idle-adventure/players/{playerId}/progress` | 获取权威进度 |
@@ -4185,25 +4207,6 @@ Idle Adventure 对 Unity 保留原 26 条 `snake_case` 接口，并新增体力�
 | 26 | `POST` | `/api/idle-adventure/players/{playerId}/afk-reward/collect` | 领取挂机奖励 |
 | 27 | `GET` | `/api/idle-adventure/players/{playerId}/stamina` | 刷新并获取当前体力与恢复倒计时 |
 | 28 | `POST` | `/api/idle-adventure/players/{playerId}/afk-reward/accelerate` | 消耗体力领取一份完整挂机上限奖励 |
-
-### 18.1 Unity 当前调用闭环（master）
-
-登录或重连完成后，客户端先读取首页和独立体力快照，再读取 `/progress`，把服务端的 `highest_stage`/`last_stage` 同步到本地关卡进度和挂机收益源。进入挂机冒险页面、应用回到前台或网络重连时，客户端会按当前目标关卡读取以下独立只读接口：
-
-```text
-GET /api/idle-adventure/config
-GET /api/idle-adventure/buff-presets
-GET /api/idle-adventure/skills
-GET /api/idle-adventure/field-buffs?stage={stage}
-GET /api/idle-adventure/attribute-restraints
-GET /api/idle-adventure/stage-rewards
-GET /api/idle-adventure/players/{playerId}/npcs
-GET /api/idle-adventure/stages/{stage}/enemies
-```
-
-这些请求均沿用玩家 `Authorization`，不会修改玩家状态；其中 `field-buffs` 的 `stage` 可以省略，客户端只在目标关卡已确定时传入。配置、技能、Buff、克制和奖励快照用于展示及版本核对，战斗结算仍以会话接口的服务端响应为准，不能在客户端自行推导奖励或属性。敌人预览缺少新字段时允许降级显示名称/数量，但不得用本地公式覆盖服务端战斗属性。
-
-`IDLE_ADVENTURE_FORMATION_CHANGED`、WebSocket 重连和回到前台只触发重新查询，不直接套用事件快照；本地存在未提交编队编辑时，刷新结果不得覆盖编辑中的内容。独立配置读取属于展示和防止旧缓存的增强能力，首页、体力、进度、编队、会话、挂机领取等核心流程仍按上方 28 条接口的既有顺序执行。
 
 ## 19. 玩家经验、任务和好友接口（V25-V29、V81/V81.1/V82）
 
@@ -4844,14 +4847,14 @@ LIMIT 100;
 
 上线规则：
 
-1. 完整备份数据库，停写或进入维护窗口；若当前停在 V83，先执行仓库 `docs/database-script-guide.md` 的 V84 只读预检，结果符合要求后只启动一个应用实例执行 Flyway 至 V98。
+1. 完整备份数据库，停写或进入维护窗口；若当前停在 V83，先执行仓库 `docs/database-script-guide.md` 的 V84 只读预检，结果符合要求后只启动一个应用实例执行 Flyway 至 V104。
 2. V25 自带等级范围断言；存在 1 至 100 之外的历史等级时迁移直接失败，不静默降级。
 3. V25 先为每名历史玩家写入一条 `SYSTEM_BACKFILL / V25_PLAYER_LEVEL_BACKFILL` 流水，再把累计经验回填为其原等级最低门槛。
 4. BI 的“正常经验产出”必须过滤 `SYSTEM_BACKFILL`，避免把迁移创建的基准经验计入运营产出。
 5. V26 的 `building_task.experience_reward` 默认值为 0；历史进行中和已完成任务不补发。
-6. V81 创建任务与失败明细表；V81.1 回填请求键和触发来源、允许系统任务不绑定运营员并增加公平失败重试索引；V82 在改结构前检查所有玩家快照能否由当前只追加曲线解释，并拒绝超过 JavaScript 安全整数上限的玩家经验、曲线门槛、经验流水及奖励来源；V83 创建默认关闭的冻结 v1；V84 保留 v1、归一化终态、加固约束并切换未来分配到兼容 v2；V85 增加 NPC/装备一键升级批次、逐级流水关联和初始装备材料约束；V86 前向把整批同款材料上限放宽到 5000；V87 增加指定资源收获次数任务；V88 前向加固其历史快照、约束和依赖查询索引；V89 增加按场景开辟指定格数的永久宝箱里程碑；V90 增加永久累计成就；V91 加固永久累计进度上限；V92 增加 NPC 获取渠道和独立发布版本状态；V93 不改写 V92，前向加固渠道数据库契约并防止列变窄时静默截断。
-7. 迁移完成后确认 `flyway_schema_history` 中 V81、V81.1、V82、V83、V84、V85、V86、V87、V88、V89、V90、V91、V92、V93 均为 `success=1`，其中 V85-V93 校验和依次为 `-1472509603`、`-179532443`、`-1481082424`、`-892889675`、`-1964148448`、`-319452238`、`-613092297`、`1615105684`、`-2034435388`；再核对任务/失败表、成长 CHECK、新手引导 v1/v2、批量升级表、材料索引、整批上限 5000、资源任务目标快照与 NULL 安全约束、场景成就三元唯一键及 1～32 边界、永久累计统计表与唯一身份索引、`player_task_lifetime_stat.progress_amount` 的 `0..9000000000000000` 约束，以及 V93 后 NPC 获取渠道的最终列定义和 CHECK，依次启动其他节点并观察曲线 revision 与自动任务状态。
-8. V1-V80 已冻结；V81、V81.1、V82、V83、V84、V85、V86、V87、V88、V89、V90、V91、V92、V93 发布后同样禁止修改或用 `repair` 掩盖漂移，下一次正式数据库变化从 V94 新增。
+6. V81 创建任务与失败明细表；V81.1 回填请求键和触发来源、允许系统任务不绑定运营员并增加公平失败重试索引；V82 在改结构前检查所有玩家快照能否由当前只追加曲线解释，并拒绝超过 JavaScript 安全整数上限的玩家经验、曲线门槛、经验流水及奖励来源；V83 创建默认关闭的冻结 v1；V84 保留 v1、归一化终态、加固约束并切换未来分配到兼容 v2；V85 增加 NPC/装备一键升级批次、逐级流水关联和初始装备材料约束；V86 前向把整批同款材料上限放宽到 5000；V87 增加指定资源收获次数任务；V88 前向加固其历史快照、约束和依赖查询索引；V89 增加按场景开辟指定格数的永久宝箱里程碑；V90 增加永久累计成就；V91 加固永久累计进度上限；V92 增加 NPC 获取渠道和独立发布版本状态；V93 不改写 V92，前向加固渠道数据库契约并防止列变窄时静默截断；V94 分离运营编号与幂等键；V95/V96 完善微信客服工作台；V97/V98 建立固定头像编号与来源约束；V99 归一历史远程头像并下线远程来源；V100 补齐清理原因并收紧系统头像合同；V101 交付固定头像正式目录与 Unity 清单证据；V102 不改写 V101，前向加固目录与清单合同；V103 取消 `AVATAR_001` 无摘要历史例外并将其无条件降为 `STAGED`；V104 将未验收版本号提升为 1并收紧正整数约束。
+7. 升级 V102 前必须停止旧版本写入、备份数据库，并确认 `avatar_resource_manifest_import` 和 `avatar_resource_manifest_item` 均为空；任一表非空时迁移会安全阻断并保留原数据，必须停止发布且不得 `repair`。迁移完成后确认 `flyway_schema_history` 中 V81、V81.1、V82、V83、V84、V85、V86、V87、V88、V89、V90、V91、V92、V93、V94、V95、V96、V97、V98、V99、V100、V101、V102、V103、V104 均为 `success=1`，其中 V85-V104 校验和必须分别为 `-1472509603`、`-179532443`、`-1481082424`、`-892889675`、`-1964148448`、`-319452238`、`-613092297`、`1615105684`、`-2034435388`、`-246164165`、`-1236124090`、`292469054`、`151659432`、`-2063702854`、`67421201`、`-880935665`、`1155793846`、`-707871511`、`-172308135`、`-37724955`；再核对任务/失败表、成长 CHECK、新手引导 v1/v2、批量升级表、材料索引、整批上限 5000、资源任务目标快照与 NULL 安全约束、场景成就三元唯一键及 1～32 边界、永久累计统计表与唯一身份索引、`player_task_lifetime_stat.progress_amount` 的 `0..9000000000000000` 约束，以及 V93 后 NPC 获取渠道、V102 后头像目录与清单约束、V104 后 `AVATAR_001` 的 `STAGED` 状态，依次启动其他节点并观察曲线 revision 与自动任务状态。
+8. V1-V104 已冻结，发布后禁止修改或用 `repair` 掩盖漂移，下一次正式数据库变化从 V105 开始。
 
 ### 19.10 新增业务错误码
 
@@ -4933,14 +4936,6 @@ npm.cmd --prefix admin-web run build
 | `wx.createPageManager` / `PageManager` | 小游戏客户端 | 加载和展示微信 OPENLINK 原生页面 |
 
 `wx.createPageManager` 从基础库 3.6.7 开始支持；好友送礼状态和发送接口从基础库 3.11.2 开始支持，因此本功能统一最低基础库版本为 `3.11.2`。低版本必须隐藏赠礼入口或显示升级微信提示，不能降级为客户端自发奖励。
-
-#### 20.2.1 当前 master 的 Unity 接入边界
-
-当前仓库的主域 Unity 流程是：点击好友面板入口后请求 `/api/wechat/friend-gifts/catalog`，只使用服务端返回的 `giftPackages[0]` 和 `pageManagerOpenlink`，同步当前玩家的 `player_level`，再通过 `PageManager` 打开微信官方 OPENLINK 页面；主域不读取微信好友列表，也不在本地发放奖励。对应入口和回调为 `WeChatPlatformBridge.OpenFriendGiftPage`、`OnWeChatFriendGiftPageOpened` 和 `OnWeChatFriendGiftPageFailed`。
-
-仓库同时提供给开放数据域适配层使用的桥接方法：`GetFriendCloudStorage`（回调 `OnWeChatFriendCloudStorageSucceeded/Failed`）、`GetFriendSendGiftStatus`（回调 `OnWeChatFriendSendGiftStatusSucceeded/Failed`）、`SendGiftToFriend`（回调 `OnWeChatSendGiftToFriendSucceeded/Failed`）以及 `PostFriendGiftRenderMessage`（回调 `OnWeChatOpenDataMessageSucceeded/Failed`）。这些方法仅负责校验参数、基础库版本和转发官方 API；每次调用最多触发一次成功或失败回调，失败时必须禁用对应操作并展示平台错误。
-
-当前仓库没有另一个可直接发布的开放数据域好友列表渲染包，因而不能把上述桥接方法描述成主域已经完成的自定义好友列表。若采用自定义列表，必须由独立开放数据域代码读取 `player_level`、按 `blockSend/blockCode/blockReason` 展示状态，并只通过 `giftId + openid` 发起赠送；不得把服务端 token、奖励数量、回调密钥或任意场景数据传入开放数据域。无论采用官方 OPENLINK 还是自定义列表，资源到账都只认服务端 `minigame_deliver_goods` 回调和 `OrderId` 幂等流水。
 
 官方参考：
 
@@ -7035,139 +7030,95 @@ PRESENCE_EVENT_PUBLISH_FIXED_DELAY_MS=100
 仓库中的独立维护文档：`docs/friend-presence-api.md`。
 
 
-## 28. 玩家头像（V39/V97/V98）
+## 28. 玩家系统资源头像（V39/V97/V98/V99/V100/V101/V102/V103/V104）
 
-本文档对应 Flyway `V39__add_player_avatar_system.sql`、`V97__add_preset_avatar_code.sql` 和 `V98__harden_preset_avatar_contract.sql`。系统支持微信选择头像和开发者固定头像两种正式来源，不接收网络 URL，也不开放未经内容审核的自定义头像。
+本章是当前头像功能的唯一生效协议。头像图片随 Unity 客户端发布，服务端只保存固定编号；不提供微信头像授权、头像同步、图片上传或远程头像下载。
 
-基础地址：`http://localhost:8080/api`
+基础地址：`http://localhost:8080/api`（生产环境使用实际 HTTPS 域名）。
 
-### 28.1 最终业务效果
+### 28.1 当前业务效果
 
-1. 玩家在微信客户端主动选择头像后，客户端读取临时文件字节并上传到服务端。
-2. 服务端不信任原文件名和 `Content-Type`，会按真实图片内容解码、居中裁剪，并统一重编码为 256×256 JPEG。
-3. 更新成功后，登录响应、`GET /api/user/me`、好友列表、玩家搜索和好友申请都会返回最新头像。
-4. 玩家恢复默认头像后，接口返回 `avatarUrl = null`，Unity 使用包内默认头像资源。
-5. `avatarVersion` 在头像状态实际变化时单调递增，Unity 可用它丢弃乱序响应并管理本地缓存。
-6. 更换与删除旧头像采用可靠 Outbox 清理，存储服务短暂异常不会让数据库重新指向旧对象。
+1. Unity 登录后调用 `GET /api/user/avatar/presets` 获取固定头像目录；响应包含 `enabled` 状态，客户端只把启用项作为可选项。头像业务总开关关闭时目录仍返回，但所有项的 `enabled=false`；已停用或已拥有的头像仍可按编号在本地展示。
+2. 玩家选择编号后调用 `PUT /api/user/avatar/preset`，服务端在事务内校验并保存 `avatarSource=PRESET`、`avatarCode`。
+3. 登录、个人资料、好友列表、玩家搜索和好友申请响应返回头像编号与版本。
+4. `avatarUrl` 是协议兼容字段，当前始终为 `null`；Unity 只能从包内资源加载。
+5. `DELETE /api/user/avatar` 恢复 Unity 包内默认头像。
+6. 同编号重复选择幂等，不增加版本和每日次数；实际切换才消耗一次每日额度。
+7. V99 将历史旧来源归一为默认头像；V100 再规范固定头像编号、补齐注销清理原因并收紧精确 CHECK；历史对象只进入一次性清理 Outbox。
 
-### 28.2 首次登录头像引导（最小方案）
+> 旧版客户端调用 `PUT /api/user/avatar` 上传接口会收到 404/405。该接口已下线，不能继续实现或调用。
 
-首次登录或当前头像为默认头像时，Unity 可以在登录成功后显示一次游戏内引导，邀请玩家选择微信头像。玩家点击“同意并设置”后，按本节上传接口提交；上传成功后立即使用返回的 `avatarUrl`。玩家点击“暂不设置”、取消授权或上传失败时，不阻塞进入游戏，直接显示 Unity 包内默认头像。
-
-引导仅由 Unity 控制显示频率（建议首次登录提示一次，之后可从头像设置页主动重试），微信授权界面必须由玩家主动点击触发，服务端不能静默获取或强制授权。拒绝不会写入永久禁止状态，玩家以后仍可在头像设置页再次尝试。
-
-### 28.3 第一版边界
-
-- 允许上传真实 JPEG 或 PNG，服务端最终只保存 JPEG。
-- 单文件最大 2 MB，宽高均不得超过 4096，像素总数不得超过 1600 万。
-- 每名玩家北京时间自然日最多成功更换 5 次，`00:00:00` 重置。
-- 恢复默认头像不占用每日更换次数；已经是默认头像时重复删除保持幂等。
-- 不接收微信头像 URL、任意远程 URL、Base64 JSON 或对象存储键，避免 SSRF 和越权引用。
-- `CUSTOM` 仅为后续内容审核状态机预留，第一版没有对外上传入口。
-- 服务端只能验证图片安全性，不能从 multipart 字节证明图片一定来自微信。客户端必须只在微信授权选择流程后调用上传接口。
-- 玩家拒绝或取消微信头像授权时，客户端使用包内默认头像；服务端保持 `avatarSource=DEFAULT`、`avatarUrl=null`。
-- 固定头像目录由后端代码登记，图片随 Unity 客户端发布；管理端只能调整头像业务策略，不能上传、删除或排序固定头像。
-- `avatarSource=PRESET` 时必须有非空 `avatarCode`；客户端找不到编号时必须回退包内默认头像，不得尝试下载 `avatarUrl`。
-
-### 28.4 头像字段统一约定
-
-| 字段 | 类型 | 可空 | 说明 |
-| --- | --- | --- | --- |
-| `avatarUrl` | string | 是 | 当前头像访问地址；为 `null` 时展示 Unity 内置默认头像 |
-| `avatarSource` | string | 否 | `DEFAULT`、`WECHAT_SELECTED` 或 `PRESET`；`CUSTOM` 为后续版本预留 |
-| `avatarCode` | string | 是 | 固定头像编号；仅 `PRESET` 来源有值 |
-| `avatarVersion` | long | 否 | 头像状态单调版本，默认从 0 开始 |
-| `avatarUpdatedTime` | datetime | 是 | 最近一次头像状态变化的北京时间 |
-
-开发环境默认返回相对地址，例如：
-
-```text
-/api/media/avatars/10001/550e8400-e29b-41d4-a716-446655440000.jpg
-```
-
-Unity 需要把相对地址拼到服务器源站 `http://localhost:8080`。生产环境应通过 `OBJECT_STORAGE_PUBLIC_BASE_URL` 返回完整 CDN HTTPS 地址，例如：
-
-```text
-https://cdn.example.com/game-media/avatars/10001/550e8400-e29b-41d4-a716-446655440000.jpg
-```
-
-数据库只保存稳定的对象键，不保存 CDN 域名。客户端不得自行拼对象键，也不得依赖 URL 的目录结构。
-
-### 28.5 更新当前玩家头像
+### 28.2 头像目录
 
 ```http
-PUT /api/user/avatar
+GET /api/user/avatar/presets
 Authorization: Bearer <player-token>
-Content-Type: multipart/form-data; boundary=<boundary>
 ```
-
-multipart 字段：
-
-| 字段 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| `file` | binary | 是 | 微信选择后读取出的 JPEG 或 PNG 字节，最大 2 MB |
-
-不要把请求发送成 JSON，也不要只发送临时文件路径。微信临时路径只在客户端本地有效，必须先读取为字节。
-
-成功响应：
 
 ```json
 {
   "code": 200,
-  "message": "头像更新成功",
+  "message": "操作成功",
+  "data": [
+    {"avatarCode": "AVATAR_001", "displayName": "默认头像一", "resourceKey": "Avatars/avatar_001", "enabled": true}
+  ]
+}
+```
+
+固定映射（路径不含扩展名）：
+
+| avatarCode | 服务端正式路径 | 玩家目录 `resourceKey` |
+| --- | --- | --- |
+| `AVATAR_001` | `Resources/Avatars/avatar_001` | `Avatars/avatar_001` |
+
+`DEFAULT` 不携带 `avatarCode`；Unity 使用客户端内置的默认 Sprite 常量（默认资源路径由 Unity 项目维护，服务端不下发、不拼接）。
+
+`resourceKey` 是服务端从不可变 `unityResourcePath` 派生的 Resources 相对键，不含 `Resources/` 前缀、文件扩展名或前导斜杠。新 Unity 直接调用 `Resources.Load<Sprite>(resourceKey)`，禁止自行拼接路径；该字段是向后兼容的新增 JSON 字段，旧 Unity 忽略它后可继续使用大小写敏感的 `avatarCode → Sprite` 映射。当前正式目录只有 `AVATAR_001`。后端固定目录是玩家接口和管理端的唯一数据源，但服务端不能读取或实时扫描 Unity 安装包；新增、下架、改名或换图必须同步更新后端目录和 Unity 包，联合验收后随对应版本窗口发布。
+
+### 28.3 选择固定头像
+
+```http
+PUT /api/user/avatar/preset
+Authorization: Bearer <player-token>
+Content-Type: application/json
+```
+
+```json
+{"avatarCode":"AVATAR_001"}
+```
+
+成功响应中的 `avatarUrl` 始终为 `null`：
+
+```json
+{
+  "code": 200,
+  "message": "头像设置成功",
   "data": {
-    "avatarUrl": "https://cdn.example.com/game-media/avatars/10001/550e8400-e29b-41d4-a716-446655440000.jpg",
-    "avatarSource": "WECHAT_SELECTED",
-    "avatarVersion": 6,
-    "avatarUpdatedTime": "2026-07-29 14:30:00"
+    "avatarUrl": null,
+    "avatarSource": "PRESET",
+    "avatarCode": "AVATAR_001",
+    "avatarVersion": 9,
+    "avatarUpdatedTime": "2026-08-27 14:30:00"
   }
 }
 ```
 
-只有 `code = 200` 才能替换本地头像。HTTP 状态非 2xx 时仍应尝试解析统一 JSON 响应，以便显示具体业务错误。
+服务端只接受目录中的启用编号。默认每名玩家每天（北京时间）最多切换 5 次，管理端可配置为 1～100 次；恢复默认不占额度。已停用编号不会再被新选择，但已拥有玩家仍可按编号展示本地资源。
 
-### 28.6 恢复默认头像
+### 28.4 恢复默认头像
 
 ```http
 DELETE /api/user/avatar
 Authorization: Bearer <player-token>
 ```
 
-不需要请求体。成功响应：
+成功状态为 `avatarSource=DEFAULT`、`avatarCode=null`、`avatarUrl=null`；如果头像状态确实发生变化，`avatarVersion` 在当前值基础上递增 1。重复恢复默认头像仍成功且不无意义递增版本。
 
-```json
-{
-  "code": 200,
-  "message": "已恢复默认头像",
-  "data": {
-    "avatarUrl": null,
-    "avatarSource": "DEFAULT",
-    "avatarVersion": 7,
-    "avatarUpdatedTime": "2026-07-29 14:35:00"
-  }
-}
-```
+### 28.5 好友及公开资料
 
-已经是默认头像时重复调用仍返回成功，版本不会无意义递增。Unity 收到 `avatarUrl = null` 后应立即释放或取消当前远程头像引用并展示内置默认头像。
+登录、`GET /api/user/me`、`GET /api/friends`、`GET /api/friends/search` 和好友申请响应直接携带头像编号与版本；`avatarUrl` 始终为 `null`。
 
-### 28.7 好友头像读取
-
-#### 28.7.1 推荐：直接使用好友相关接口字段
-
-以下现有响应已经直接包含头像，不需要再逐个请求：
-
-| 接口 | 头像字段 |
-| --- | --- |
-| 登录和 `GET /api/user/me` | `avatarUrl/avatarSource/avatarCode/avatarVersion/avatarUpdatedTime` |
-| `GET /api/friends` | `avatarUrl/avatarCode/avatarVersion` |
-| `GET /api/friends/search` | `avatarUrl/avatarCode/avatarVersion` |
-| 好友申请创建、列表和处理响应 | `requesterAvatarUrl/requesterAvatarCode/requesterAvatarVersion`、`recipientAvatarUrl/recipientAvatarCode/recipientAvatarVersion` |
-
-好友列表头像和公开资料通过同一页 SQL 联表返回，不存在按好友逐条查询数据库的 N+1 问题。
-
-#### 28.7.2 可选：按当前好友页批量刷新
-
-仅当页面停留期间需要主动刷新头像时调用：
+需要主动刷新当前好友页时，可批量调用：
 
 ```http
 POST /api/friends/avatars/batch
@@ -7175,21 +7126,47 @@ Authorization: Bearer <player-token>
 Content-Type: application/json
 ```
 
-```json
-{
-  "playerIds": [20002, 20003, 20004]
-}
+`playerIds` 必须包含 1～100 名正式好友；重复 ID 去重并保持首次顺序，禁止按好友逐个请求。
+
+### 28.6 Unity 接入要求
+
+1. 登录后读取目录；请求失败不阻塞进入游戏，使用包内默认图片。
+2. 新 Unity 使用目录下发的大小写敏感 `resourceKey` 直接调用 `Resources.Load<Sprite>(resourceKey)`，不自行截取或拼接路径；旧 Unity 可保留已有 `avatarCode` 固定字典。
+3. 只有 HTTP 2xx 且业务 `code=200` 才更新本地状态；收到更小的 `avatarVersion` 时丢弃。
+4. `PRESET` 按编号加载固定资源，`DEFAULT` 或编号为空加载默认资源。
+5. 编号不存在、资源加载失败、头像业务关闭或目录请求失败时回退默认图片。
+6. 不实现微信授权按钮、临时文件读取、multipart 上传、远程 URL 下载和对象存储逻辑。
+7. 头像设置页可从个人中心再次打开；首次选择引导由 Unity 控制显示频率。
+8. `resourceKey` 只是包内定位键，不是图片下载地址。新头像图片必须位于 `Assets/**/Resources/Avatars/` 并随对应 Unity 包发布；后端配置或清单验收不能向旧包补发图片。
+
+### 28.7 错误码
+
+| HTTP | code | 含义 | 客户端处理 |
+| ---: | ---: | --- | --- |
+| 400 | `400` | 编号为空、格式错误或不存在 | 刷新目录并保留当前头像 |
+| 429 | `7306` | 今日切换次数已达上限 | 提示北京时间次日再试 |
+| 409 | `7307` | 头像状态并发变化 | 刷新 `/user/me` 后重试 |
+| 503 | `7308` | 头像业务已关闭 | 隐藏选择入口并显示默认头像 |
+| 401 | `401` | 未登录或令牌过期 | 重新登录 |
+
+当前不再提供旧上传接口对应的 `7301`～`7305` 业务路径。
+
+### 28.8 管理端配置
+
+管理端模块：`AVATAR_POLICY / BUSINESS`，仅 `CONFIG_ADMIN` 可发布。
+
+| 字段 | 说明 |
+| --- | --- |
+| `enabled` | 头像业务总开关；关闭后不能选择固定头像，但仍可读取目录和恢复默认 |
+| `dailyUpdateLimit` | 北京时间每日成功切换次数，范围 1～100 |
+| `configVersion` | 系统维护的乐观锁版本，不允许手工修改 |
+
+固定头像目录由管理端打开编辑器时调用以下只读接口动态加载：
+
+```http
+GET /api/ops/config/avatar-presets
+Authorization: Bearer <operator-token>
 ```
-
-规则：
-
-- 单次 1 至 100 个正整数玩家 ID。
-- 所有目标都必须是当前玩家的正式游戏好友；任意一个不是好友时整次请求返回 `6702`。
-- 重复 ID 会去重，结果保持每个 ID 第一次出现的顺序。
-- 目标账号不存在时返回 `2001`。
-- 禁止 Unity 为每名好友分别调用该接口。
-
-成功响应：
 
 ```json
 {
@@ -7197,251 +7174,40 @@ Content-Type: application/json
   "message": "操作成功",
   "data": [
     {
-      "playerId": 20002,
-      "avatarUrl": "https://cdn.example.com/game-media/avatars/20002/a.jpg",
-      "avatarVersion": 9
-    },
-    {
-      "playerId": 20003,
-      "avatarUrl": null,
-      "avatarVersion": 2
+      "avatarCode": "AVATAR_001",
+      "displayName": "默认头像一",
+      "unityResourcePath": "Resources/Avatars/avatar_001",
+      "resourceKey": "Avatars/avatar_001",
+      "enabled": true
     }
   ]
 }
 ```
 
-### 28.7 Unity 调用示例
+本节保留 V39/V97～V100 的兼容字段说明；当前固定头像登记、生命周期和资源验收以第 65 章及 V103/V104 规则为准。管理端可通过 `AVATAR_CATALOG / PRESETS` 新增登记和调整状态，但不提供 JSON 文本框、文件上传或手工清单导入。页面只读展示 Unity Editor/可信 CI 自动验收结果；读取失败时显示明确错误，不得用前端旧清单冒充实时结果。“动态加载”不代表服务端能够扫描 Unity 包，资源是否存在仍须在客户端构建中验收。
+策略发布成功后由各 API 节点定时刷新本地快照，通常在 30 秒内生效；确认新开关或每日额度生效前不要重复发布同一配置。
 
-下面示例使用 Unity 自带 `UnityWebRequest`，无需额外网络库。`apiBaseUrl` 应为包含 `/api` 的地址，`serverOrigin` 只包含协议、域名和端口。
+### 28.9 数据库迁移与部署
 
-```csharp
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Text;
-using UnityEngine;
-using UnityEngine.Networking;
+- V97 新增 `users.avatar_code` 和索引。
+- V98 建立 `PRESET + avatarCode` 的过渡一致性约束。
+- V99 将历史旧来源归一为 `DEFAULT`，清空旧对象键和远程策略字段，并把 `users` 约束收紧为只允许 `DEFAULT/PRESET`；固定 CRC32 为 `67421201`。V100 补齐 `ACCOUNT_CLOSURE` 清理原因、规范固定头像编号并以二进制精确 CHECK 收紧来源/编号合同；固定 CRC32 为 `-880935665`。
+- `users.avatar_object_key`、策略表旧字段和清理 Outbox 仅为历史数据兼容保留，当前业务不读取、不写入。
 
-[Serializable]
-public sealed class AvatarDto
-{
-    public string avatarUrl;
-    public string avatarSource;
-    public long avatarVersion;
-    public string avatarUpdatedTime;
-}
+正常固定头像业务完全不需要对象存储、S3 或 CDN。历史对象如需删除，可临时设置 `AVATAR_CLEANUP_ENABLED=true` 并启动清理 Worker；清理完成后恢复 `false`。API 进程默认不加载对象存储。
 
-[Serializable]
-public sealed class AvatarApiResult
-{
-    public int code;
-    public string message;
-    public AvatarDto data;
-}
+### 28.10 上线验收
 
-public sealed class AvatarApiClient : MonoBehaviour
-{
-    [SerializeField] private string apiBaseUrl = "http://localhost:8080/api";
-    [SerializeField] private string serverOrigin = "http://localhost:8080";
+- [ ] Flyway 顺序执行到 V104；V97～V104 在 `flyway_schema_history` 中均为 `success=1`，V103 checksum 为 `-172308135`，V104 checksum 为 `-37724955`。
+- [ ] V103 无条件将 `AVATAR_001` 置为 `STAGED/resourceVerified=false/minimumClientVersionCode=0`；V104 后最低客户端版本号为 1。完成目标 Unity 清单验收并由管理员发布 `ACTIVE` 后，`GET /api/user/avatar/presets` 和 `GET /api/ops/config/avatar-presets` 才返回可选项，且编号能在目标 Unity 包中加载。
+- [ ] 未登记的 `AVATAR_002` 不能被选择，管理端目录读取失败时不会展示前端静态兜底数据。
+- [ ] 选择固定头像返回正确 `avatarCode`、递增版本和 `avatarUrl=null`。
+- [ ] 同编号重试幂等，超过每日额度返回 `7306`，关闭业务返回 `7308`。
+- [ ] 登录、好友、搜索和申请响应均不返回远程头像地址或对象键。
+- [ ] Unity 找不到编号或资源加载失败时显示默认图片且不发起网络下载。
+- [ ] 若存在历史对象，清理完成后关闭 `AVATAR_CLEANUP_ENABLED`。
 
-    public IEnumerator UploadWechatAvatar(
-        byte[] imageBytes,
-        string token,
-        Action<AvatarDto> onSuccess,
-        Action<int, string> onFailure)
-    {
-        var sections = new List<IMultipartFormSection>
-        {
-            new MultipartFormFileSection(
-                "file", imageBytes, "avatar.jpg", "image/jpeg")
-        };
-        byte[] boundary = UnityWebRequest.GenerateBoundary();
-        byte[] body = UnityWebRequest.SerializeFormSections(sections, boundary);
-
-        using (var request = new UnityWebRequest(apiBaseUrl + "/user/avatar", "PUT"))
-        {
-            request.uploadHandler = new UploadHandlerRaw(body);
-            request.downloadHandler = new DownloadHandlerBuffer();
-            request.timeout = 20;
-            request.SetRequestHeader("Authorization", "Bearer " + token);
-            request.SetRequestHeader(
-                "Content-Type",
-                "multipart/form-data; boundary=" + Encoding.UTF8.GetString(boundary));
-
-            yield return request.SendWebRequest();
-            HandleAvatarResponse(request, onSuccess, onFailure);
-        }
-    }
-
-    public IEnumerator ResetAvatar(
-        string token,
-        Action<AvatarDto> onSuccess,
-        Action<int, string> onFailure)
-    {
-        using (var request = new UnityWebRequest(apiBaseUrl + "/user/avatar", "DELETE"))
-        {
-            request.downloadHandler = new DownloadHandlerBuffer();
-            request.timeout = 15;
-            request.SetRequestHeader("Authorization", "Bearer " + token);
-
-            yield return request.SendWebRequest();
-            HandleAvatarResponse(request, onSuccess, onFailure);
-        }
-    }
-
-    public string ResolveAvatarUrl(string avatarUrl)
-    {
-        if (string.IsNullOrEmpty(avatarUrl))
-        {
-            return null;
-        }
-        if (Uri.TryCreate(avatarUrl, UriKind.Absolute, out Uri absolute))
-        {
-            return absolute.ToString();
-        }
-        return new Uri(new Uri(serverOrigin), avatarUrl).ToString();
-    }
-
-    private static void HandleAvatarResponse(
-        UnityWebRequest request,
-        Action<AvatarDto> onSuccess,
-        Action<int, string> onFailure)
-    {
-        AvatarApiResult response = null;
-        string json = request.downloadHandler == null
-            ? string.Empty
-            : request.downloadHandler.text;
-        if (!string.IsNullOrEmpty(json))
-        {
-            try
-            {
-                response = JsonUtility.FromJson<AvatarApiResult>(json);
-            }
-            catch (ArgumentException)
-            {
-                response = null;
-            }
-        }
-
-        if (response != null && response.code == 200 && response.data != null)
-        {
-            onSuccess?.Invoke(response.data);
-            return;
-        }
-
-        int code = response == null ? (int)request.responseCode : response.code;
-        string message = response == null
-            ? request.error ?? "头像请求失败"
-            : response.message;
-        onFailure?.Invoke(code, message);
-    }
-}
-```
-
-Unity 接入规则：
-
-1. 微信选择组件返回临时路径后，通过微信小游戏桥接层读取字节，再调用 `UploadWechatAvatar`。
-2. 上传前可在客户端压缩以改善体验，但服务端仍会独立验证和重编码。
-3. 本地保存每名玩家最近的 `avatarVersion`；收到更小版本时丢弃，避免慢请求覆盖新头像。
-4. 远程纹理缓存至少按 `playerId + avatarVersion` 隔离，并同时保存当时的 `avatarUrl`；版本或 URL 任意一个变化都必须重新下载。切换 CDN 域名不会批量增加玩家头像版本。
-5. `avatarUrl = null` 时禁止发起图片下载，直接显示包内默认头像。
-6. 好友页面优先使用列表内已有头像；只有页面内批量刷新才调用 `/friends/avatars/batch`。
-7. 登录后仅当 `avatarUrl` 为空时展示头像引导；用户拒绝、取消或上传失败时加载包内默认头像，不要把失败响应覆盖成空头像。
-
-### 28.8 错误码与 HTTP 状态
-
-| HTTP | code | message | Unity 处理 |
-| ---: | ---: | --- | --- |
-| 400 | `7301` | 请选择要上传的头像图片 | 检查 multipart 字段名必须为 `file` |
-| 413 | `7302` | 头像文件大小超过限制 | 压缩到 2 MB 以下后重试 |
-| 400 | `7303` | 仅支持真实的JPEG或PNG图片 | 重新选择或正确编码图片 |
-| 400 | `7304` | 头像图片尺寸或像素数量超过限制 | 缩小图片后重试 |
-| 503 | `7305` | 头像存储服务暂时不可用，请稍后重试 | 保留旧头像并延迟重试 |
-| 429 | `7306` | 今日头像更换次数已达上限 | 等待北京时间次日重置 |
-| 409 | `7307` | 头像状态已变化，请重试 | 先刷新 `/user/me` 再重试 |
-| 401 | `401` | 未登录或登录已过期 | 重新登录，不要继续上传 |
-
-错误响应的 `data` 为 `null`。`7305` 表示存储故障，不代表头像对象不存在，客户端不得自动改为默认头像。
-
-### 28.9 存储部署与供应商切换
-
-开发环境默认写入 `./data/media`，并通过 `/api/media/**` 访问。生产环境使用 AWS SDK v2 `S3Client` 和私有桶，公开读取地址由带回源鉴权或防盗链的 CDN 提供。
-
-生产环境核心变量：
-
-```text
-OBJECT_STORAGE_TYPE=s3
-OBJECT_STORAGE_PUBLIC_BASE_URL=https://cdn.example.com/game-media
-OBJECT_STORAGE_ENDPOINT=
-OBJECT_STORAGE_REGION=ap-southeast-1
-OBJECT_STORAGE_BUCKET=game-avatar-production
-OBJECT_STORAGE_CREDENTIALS_MODE=STATIC
-OBJECT_STORAGE_ACCESS_KEY=...
-OBJECT_STORAGE_SECRET_KEY=...
-OBJECT_STORAGE_PATH_STYLE_ACCESS_ENABLED=false
-OBJECT_STORAGE_CHUNKED_ENCODING_ENABLED=true
-```
-
-切换规则：
-
-- 同一供应商仅轮换访问密钥，且 endpoint、region、bucket、CDN 都不变时，只需要更换密钥或云主机角色。
-- 更换供应商通常还必须调整 endpoint、region、bucket、路径风格、分块编码和 CDN 地址，不能只改密钥。
-- 切换前要把旧桶中的 `avatars/**` 对象按原对象键完整迁移到新桶；对象键保持不变时无需更新 `users` 表。
-- 切换前先等待 `player_avatar_cleanup_outbox` 中旧供应商清理任务处理完成，避免新配置去错误供应商删除旧对象。
-- 切换后接口会按新的 `OBJECT_STORAGE_PUBLIC_BASE_URL` 立即组装新 URL，但 `avatarVersion` 不会因此变化；Unity 必须同时比较 URL，旧 CDN 也建议保留一个客户端过渡周期。
-- 各厂商 S3 兼容行为不同，MinIO 等服务通常需要路径风格并关闭分块编码；最终值必须以供应商当前官方文档和测试环境验证为准。
-- 业务层只依赖 `ObjectStorageService`，正确完成配置和对象迁移后不需要修改头像业务代码。
-
-存储桶不要开放公共列举权限。生产 CDN 域名必须使用 HTTPS，并在微信后台加入合法下载域名。
-
-固定头像-only 模式不代表可以删除对象存储配置：当前版本仍保留微信头像兼容上传接口，生产 profile 会创建并校验 S3 存储 Bean。若确定永久移除微信头像能力，必须另行发布代码和前向迁移，不能只关闭管理端开关后删除 S3 参数。
-
-### 28.10 数据库与可靠性
-
-V39、V97、V98 新增或扩展：
-
-| 表或字段 | 用途 |
-| --- | --- |
-| `users.avatar_object_key` | 当前头像对象键；默认头像为空 |
-| `users.avatar_source` | `DEFAULT/WECHAT_SELECTED/PRESET/CUSTOM` |
-| `users.avatar_code` | 固定头像编号；PRESET 来源时有值 |
-| `users.avatar_version` | 乐观更新和客户端乱序保护版本 |
-| `users.avatar_updated_time` | 最近头像状态变化时间 |
-| `player_avatar_daily_usage` | 北京时间每日成功更换次数，主键为 `(player_id, usage_date)` |
-| `player_avatar_cleanup_outbox` | 替换、重置或事务补偿后的可靠对象删除任务 |
-
-更新顺序为：安全处理图片、上传新对象、锁定玩家并切换数据库、事务内登记旧对象 Outbox、提交后异步删除旧对象。数据库事务失败时会立即补偿删除新对象；补偿失败时同样进入 Outbox 重试。
-
-### 28.11 上线验收
-
-1. 单节点执行 Flyway 至 V98，确认头像字段、固定头像编号、PRESET 一致性约束、每日次数表和清理 Outbox 已创建。
-2. 开发环境验证相对 URL 能经 `/api/media/**` 下载；生产环境验证私有桶不能匿名访问且 CDN 可正常回源。
-3. 验证伪造扩展名、伪造 Content-Type、非图片、超大文件、超大尺寸均被拒绝。
-4. 验证透明 PNG 会生成白色背景的 256×256 JPEG，输出不保留 EXIF。
-5. 验证每日第 6 次更换返回 `7306`，恢复默认不计次数，次日北京时间重置。
-6. 验证登录、本人资料、好友列表、搜索和申请响应均携带一致版本的头像字段。
-7. 验证替换与恢复默认后旧对象最终删除，临时存储故障会重试且不影响当前数据库头像。
-8. 验证 Unity 对 `null`、相对 URL、绝对 CDN URL和乱序版本都能正确处理。
-9. 验证 `GET /api/user/avatar/presets` 返回的编号均能映射到当前 Unity 包资源；未知编号回退默认头像。
-10. 验证 `PUT /api/user/avatar/preset` 在头像业务关闭时拒绝请求，同编号重复选择幂等，切换微信头像时旧对象进入 Outbox。
-
-验证命令：
-
-```powershell
-mvn -q test
-$env:RUN_MYSQL_INTEGRATION_TESTS='true'; mvn -q test
-git diff --check
-```
-
-本次验证结果（2026-07-29，Asia/Shanghai）：
-
-| 验证项 | 结果 |
-| --- | --- |
-| 头像专项测试 | 图片处理、事务、批量好友头像、本地/S3存储和 Outbox 测试全部通过 |
-| 后端全量测试 | 487 项，0 failure，0 error；59 项外部环境用例按条件跳过 |
-| 真实 MySQL 8 | 39 个版本校验通过，V17 至 V39 执行 23 个迁移，重复执行为 0 |
-| 真实 MySQL 业务 | 42 项全部通过；头像 6 路并发严格得到 2 次成功和 4 次限额拒绝 |
-| 补丁格式 | `git diff --check` 通过 |
+详细字段、测试命令和后端实现见仓库 `docs/avatar-api.md`。
 
 ## 29. 金币商城（V40）
 
@@ -8628,7 +8394,7 @@ V48 完成七项运营能力，V49 补强客户端版本上报和阻断语义：
 | 客户端版本与维护 | Unity/微信小游戏启动查询版本策略，登录入口再次强制校验 |
 | 通知提醒策略 | 管理站内通知、微信订阅消息、资源提醒和建筑完成提醒业务参数 |
 | 经济安全阈值 | 限制系统奖励单次数量、活动人数和每日金币/钻石投放 |
-| 头像业务策略 | 管理头像启停、微信同步、每日次数和默认头像 |
+| 头像业务策略 | 管理固定头像启停、每日切换次数和配置版本（目录只读） |
 | 公告/邮件模板 | 公告、普通邮件和奖励邮件可选择模板填充表单 |
 | 统一活动日历 | 汇总正式配置，展示生效状态、即将到期和时间冲突 |
 
@@ -8747,7 +8513,7 @@ Unity 推荐流程：
 | `CLIENT_RUNTIME` | `POLICIES` | `platform/channelCode/versionReportMode/minimumVersionCode/latestVersionCode/forceUpdate/updateUrl/maintenance*` |
 | `NOTIFICATION_POLICY` | `BUSINESS` | 通知开关、离线分钟数、冷却、模板 ID、跳转页面 |
 | `ECONOMY_SAFETY` | `LIMITS` | 单次奖励、活动人数、每日金币/钻石阈值和阻断方式 |
-| `AVATAR_POLICY` | `BUSINESS` | `enabled/wechatSyncEnabled/dailyUpdateLimit/defaultAvatarUrl` |
+| `AVATAR_POLICY` | `BUSINESS` | `enabled/dailyUpdateLimit/configVersion`（固定头像目录从后端只读接口动态展示） |
 | `MESSAGE_TEMPLATE` | `TEMPLATES` | 模板编码、类型、标题、正文、发件人和默认有效期 |
 
 客户端策略中的 `OPTIONAL` 表示缺少版本号仍兼容登录，`REQUIRED` 表示缺少版本号立即按 HTTP 426 阻断。Unity 启用版本更新、强更或强制上报时必须先配置完整 HTTPS 更新地址；微信小游戏可使用微信原生更新能力。维护开启且起止时间都为空表示立即进入无限期维护，管理端会在发布前明确提示。
@@ -8791,9 +8557,9 @@ V48 迁移写入的默认业务配置会立即生效，但不会伪造运营发�
 
 头像策略：
 
-- 默认头像只能是 HTTPS 地址或以 `/` 开头的站内地址。
-- 图片字节、像素和解码限制、JPEG 重编码参数、对象存储密钥仍在服务端。
-- 恢复默认头像始终允许；上传和微信同步受业务开关控制。
+- 默认头像来自 Unity 包内资源，不配置 HTTPS 地址、站内 URL 或对象存储路径。
+- 头像图片随 Unity 客户端发布，服务端不接收图片、微信头像或远程地址；管理端通过 `/api/ops/config/avatar-presets` 动态只读展示后端目录，服务端不会扫描 Unity 包。
+- 恢复默认头像始终允许；固定头像选择受头像业务总开关控制。
 - 发布后各节点最多 30 秒刷新完整不可变快照。
 
 内容模板：
@@ -8878,7 +8644,7 @@ V49 新增或补强：
 - 内部公告/邮件后台密钥。
 - 调度线程、扫描批次、租约和清理任务基础设施参数。
 
-该段记录 V64 发布时的迁移边界；当前 V1 至 V80 以及 V81、V81.1、V82、V83、V84、V85、V86、V87、V88、V89、V90、V91、V92、V93 已发布迁移禁止修改，下一次数据库变化必须新增 V94。
+该段记录 V64 发布时的迁移边界；相关迁移属于历史验收记录并已冻结。当前 V1 至 V104 已发布迁移均禁止修改，下一次数据库变化必须新增 V105。
 
 ### 35.10 本次验收
 
@@ -8915,7 +8681,7 @@ V50 只删除两项经过完整证据链确认的普通重复索引：
 
 验收结果：本地 `game_db` 已应用 V50，Flyway 校验和为 `-659852229`；数据库仍为 128 张表；后端全量测试 562 项，0 failure、0 error，63 项条件用例跳过；MySQL 8 临时库 V1 至 V50 迁移及重复执行检查通过。
 
-V50 不改变任何 HTTP/WebSocket 字段、路径或业务语义，Unity、微信小游戏和管理端无需调整。该段记录的是 V50 当时的验收事实；当前 V51 至 V80 以及 V81、V81.1、V82、V83、V84、V85、V86、V87、V88、V89、V90、V91、V92、V93 已执行且同样禁止修改，下一次数据库变化从 V94 开始。详细证据见仓库 `docs/database-index-audit.md`。
+V50 不改变任何 HTTP/WebSocket 字段、路径或业务语义，Unity、微信小游戏和管理端无需调整。该段记录的是 V50 当时的验收事实；当前 V51 至 V104 已执行且同样禁止修改，下一次数据库变化从 V105 开始。详细证据见仓库 `docs/database-index-audit.md`。
 
 ## 37. V51/V52 挂机冒险体力与随机奖励
 
@@ -9345,7 +9111,7 @@ Authorization: Bearer <operator-token>
 | V62 | 创建多场景进度、逐场景价格及生产收取幂等快照 | `-1155339352` |
 | V63 | 回填单建筑收取场景快照并严格约束收取范围与场景字段 | `-2076174813` |
 
-V1-V80 以及 V81、V81.1、V82、V83、V84、V85、V86、V87、V88、V89、V90、V91、V92、V93 禁止修改，下一次数据库变化使用 V94。V59 是玩家昵称管理迁移，接口见 [`nickname-api.md`](nickname-api.md)。
+V1-V104 禁止修改，下一次数据库变化使用 V105。V59 是玩家昵称管理迁移，接口见 [`nickname-api.md`](nickname-api.md)。
 
 ### 七、验证记录
 
@@ -9544,7 +9310,7 @@ GROUP BY LOWER(TRIM(nickname))
 HAVING COUNT(*) > 1;
 ```
 
-结果必须为空。生产发布时停止旧版本写流量、备份数据库、启动一个当前版本节点并由 Flyway 迁移至仓库当前最高版本 V96，验证注册、微信登录、policy、改名和玩家任务接口后再恢复全部节点。V1-V96 已发布迁移禁止修改，下一次数据库变化使用 V97。
+结果必须为空。生产发布时停止旧版本写流量、备份数据库，按第 65.7 节确认两张头像清单审计表为空后，启动一个当前版本节点并由 Flyway 迁移至仓库当前最高版本 V104，验证注册、微信登录、policy、改名和玩家任务接口后再恢复全部节点。V1-V104 已发布迁移禁止修改，下一次数据库变化使用 V105。
 
 验证记录：真实 MySQL 8 已从 V1 完整迁移到 V61；后端全量测试、昵称定向测试、管理端 TypeScript 检查和生产构建均通过。
 
@@ -10080,7 +9846,7 @@ NPC 品质可在宝箱正式版本发布前通过 `NPC_CATALOG` 修改。正式�
 
 ### 42.6 数据库边界
 
-V64 新增正式固定奖励、正式随机 NPC 池、玩家权益快照和实际发放流水四张表，并扩展任务配置/实例为永久成就。V89 不修改 V64/V87/V88，而是新增 `SCENE_SLOT_UNLOCK_COUNT`，把场景成就唯一键扩展为 `(objective_type, target_scene_id, target_amount)`，并同步加固配置、实例和进度事件的 CHECK；固定 CRC32 为 `-1964148448`。V64 固定 CRC32 为 `51817526`；当前 V1-V80 以及 V81、V81.1、V82、V83、V84、V85、V86、V87、V88、V89、V90、V91、V92、V93 已冻结，下一份数据库迁移必须从 V94 开始，禁止执行 `flyway repair` 掩盖漂移。
+V64 新增正式固定奖励、正式随机 NPC 池、玩家权益快照和实际发放流水四张表，并扩展任务配置/实例为永久成就。V89 不修改 V64/V87/V88，而是新增 `SCENE_SLOT_UNLOCK_COUNT`，把场景成就唯一键扩展为 `(objective_type, target_scene_id, target_amount)`，并同步加固配置、实例和进度事件的 CHECK；固定 CRC32 为 `-1964148448`。V64 固定 CRC32 为 `51817526`；当前 V1-V104 已冻结，下一份数据库迁移必须从 V105 开始，禁止执行 `flyway repair` 掩盖漂移。
 
 ### 42.7 实施验收
 
@@ -10122,7 +9888,7 @@ V64 新增正式固定奖励、正式随机 NPC 池、玩家权益快照和实�
 
 V65 不内置虚假的默认政策。首次部署必须先在管理端发布正式政策，否则政策查询和登录返回 `7701`。
 
-V65 只建立基础状态与表结构，固定校验和为 `-1144973114`；V66 在不修改 V65 的前提下回填注销请求指纹，并增加 HTTPS、UUID 和头像注销清理约束，固定校验和为 `-1142994506`。V66 不改变任何 Unity 请求或响应字段。V67-V80、V81、V81.1、V82、V83、V84、V85、V86、V87、V88、V89、V90、V91、V92、V93 已分别交付后续功能且均已冻结；下一次数据库变化必须从 V94 新建迁移。
+V65 只建立基础状态与表结构，固定校验和为 `-1144973114`；V66 在不修改 V65 的前提下回填注销请求指纹，并增加 HTTPS、UUID 和头像注销清理约束，固定校验和为 `-1142994506`。V66 不改变任何 Unity 请求或响应字段。V67-V104 已分别交付后续功能且均已冻结；下一次数据库变化必须从 V105 新建迁移。
 
 ### 二、公开政策接口
 
@@ -10603,7 +10369,7 @@ EnterGame(loginData.user);
 
 首次上线操作顺序：
 
-1. 备份数据库，只启动一个当前版本后端节点并让 Flyway 从数据库现有版本迁移至当前最高版本 V93；已有 V92 数据库会先校验原始 CRC32 `1615105684`，再自动执行 V93，禁止使用 `repair`。
+1. 备份数据库，停止旧版本写入并按第 65.7 节确认两张头像清单审计表为空，只启动一个当前版本后端节点并让 Flyway 从数据库现有版本迁移至当前最高版本 V104；已有 V92 数据库会先校验原始 CRC32 `1615105684`，再自动执行 V93 至 V104，禁止使用 `repair`。
 2. 登录管理端，进入“客户端与通知 > 隐私与账号注销”。
 3. 填写经过审核的真实主体、邮箱和正文，保存草稿并校验。
 4. 发布后验证两个公开政策接口均返回 200，SHA-256 一致。
@@ -10854,10 +10620,6 @@ Content-Type: application/json
 
 入口为“配置中心 -> 挂机冒险”，模块和配置键均为 `IDLE_ADVENTURE`。仍按“编辑 -> 校验 -> 保存草稿 -> 发布”执行，草稿不影响线上版本。
 
-管理端基础规则页会明确区分两个可变开关和一个只读状态：`staminaEnabled`（闯关体力扣除）控制开始、继续和失败重试是否扣体力；`afkAccelerationEnabled`（挂机加速按钮）控制是否允许消耗体力领取完整挂机上限奖励，普通挂机自然产出不受影响；`enabled/status/active_marker`（玩法版本状态）由服务端要求正式版本必须启用，页面显示“必须启用”，不能用它停运玩法。启用挂机加速前必须先启用体力规则，关闭开关前页面会二次确认。
-
-误操作恢复顺序：未保存时点击“撤销页面修改”；已保存但未发布时点击“丢弃”并确认；已发布时从“版本历史”选择目标版本执行“回滚”，系统先生成回滚草稿，核对发布预览后再发布。`CLIENT_RUNTIME` 是全局客户端登录/维护策略，不是挂机冒险专用停运开关，不能用来替代本玩法停运。
-
 | 字段 | 规则 |
 | --- | --- |
 | `afkAccelerationEnabled` | 是否开放加速，默认关闭 |
@@ -10916,7 +10678,7 @@ Unity 需要给奖励类型枚举增加 `STAMINA` 分支。购买仍按 `rewardQ
 
 ### 46.3 Flyway 防错
 
-V70 文件为 `V70__add_diamond_shop_stamina_reward.sql`，固定 CRC32 为 `1183825380`。该文件已经由校验和测试冻结，不得继续编辑；V71-V93 已由后续独立迁移交付，下一次数据库变化新建 V94。
+V70 文件为 `V70__add_diamond_shop_stamina_reward.sql`，固定 CRC32 为 `1183825380`。该文件已经由校验和测试冻结，不得继续编辑；V71-V104 已由后续独立迁移交付，下一次数据库变化新建 V105。
 
 上线顺序：备份数据库，停止旧版本写流量，只启动一个新版本节点执行 Flyway；确认 `flyway_schema_history` 中 `version=70`、`success=1`、`checksum=1183825380` 后，再启动其他节点。不要提前手工执行 V70 SQL，也不要用 `repair` 掩盖历史文件不一致。完整预检 SQL 见仓库 `docs/database-script-guide.md`。
 
@@ -11166,7 +10928,7 @@ configKey  = GLOBAL
 - 当前后端没有向 Unity 主动推送 `BUILDING_PRODUCTION_CONFIG_UPDATED` WebSocket 事件。页面长时间保持打开时可每 30 至 60 秒刷新一次；未来增加推送时也只发送版本失效通知，完整配置仍通过上述 GET 接口获取。
 - 工作策略和补充物品发布后影响后续查询与消耗，但不会截断玩家已有剩余工作时间；默认配方发布后不追溯覆盖已有建筑快照。
 
-V71 新增 9 张表，并为建筑等级、玩家建筑、建造任务和生产行增加配方或逻辑工作时钟快照。迁移文件为 `V71__add_building_fuel_clock_and_recipes.sql`，固定 CRC32 为 `1008907161`。V71 已冻结，禁止修改或使用 Flyway `repair` 掩盖差异；V72-V93 已由后续独立迁移交付，下一次数据库变化必须新建 V94。
+V71 新增 9 张表，并为建筑等级、玩家建筑、建造任务和生产行增加配方或逻辑工作时钟快照。迁移文件为 `V71__add_building_fuel_clock_and_recipes.sql`，固定 CRC32 为 `1008907161`。V71 已冻结，禁止修改或使用 Flyway `repair` 掩盖差异；V72-V104 已由后续独立迁移交付，下一次数据库变化必须新建 V105。
 
 ### 47.10 最终验收
 
@@ -11630,7 +11392,7 @@ Authorization: Bearer <operator-token>
 - `anti_addiction_provider_outbox`
 - `anti_addiction_audit_log`
 
-V72 还为 `auth_token` 增加 `access_scope`，并为 `operator_account.role` 增加 `COMPLIANCE_ADMIN`。V73 为 `anti_addiction_game_session` 增加 `session_generation`，并增加日历发布事务锁；当前 V1 至 V96 已发布迁移全部冻结。已有数据库启动当前应用时由 Flyway 迁移至仓库当前最高版本 V96，下一次数据库变化从 V97 新建迁移；禁止用 `repair` 掩盖已执行脚本漂移。
+V72 还为 `auth_token` 增加 `access_scope`，并为 `operator_account.role` 增加 `COMPLIANCE_ADMIN`。V73 为 `anti_addiction_game_session` 增加 `session_generation`，并增加日历发布事务锁；当前 V1 至 V104 已发布迁移全部冻结。已有数据库按第 65.7 节完成 V102 前置空表检查后，启动当前应用时由 Flyway 迁移至仓库当前最高版本 V104，下一次数据库变化从 V105 新建迁移；禁止用 `repair` 掩盖已执行脚本漂移。
 
 ## 十、生产配置与启用顺序
 
@@ -11920,7 +11682,7 @@ OPERATOR_MFA_ENCRYPTION_KEY_BASE64=32字节随机密钥的Base64文本
 OPERATOR_MFA_ALLOWED_CLOCK_SKEW_WINDOWS=1
 ```
 
-V77-V78 是该工作台首次交付时的历史迁移边界。当前上线应先备份数据库，只启动一个当前版本实例并由 Flyway 迁移至仓库当前最高版本 V96，再启动其余实例；后续数据库变化从 V97 开始。Redis 用于实时在线人数和 DAU；生产必须正确配置 `OPERATOR_TRUSTED_PROXY_ADDRESSES`。MFA 加密密钥上线后不得随意更换。
+V77-V78 是该工作台首次交付时的历史迁移边界。当前上线应先停止旧版本写入、备份数据库并按第 65.7 节完成 V102 前置空表检查，只启动一个当前版本实例并由 Flyway 迁移至仓库当前最高版本 V104，再启动其余实例；后续数据库变化从 V105 开始。Redis 用于实时在线人数和 DAU；生产必须正确配置 `OPERATOR_TRUSTED_PROXY_ADDRESSES`。MFA 加密密钥上线后不得随意更换。
 
 本节全部是 `/api/ops/**`、后台指标任务和 `admin-web` 管理端能力。Unity 使用的玩家接口路径、请求体和成功响应没有变化，Unity 不需要修改。
 
@@ -12033,7 +11795,7 @@ REDIS_HEALTH_ENABLED=true
 
 V79 文件为 `V79__add_unique_special_buildings_and_purification_agent.sql`，固定 CRC32 为 `1556615827`。迁移增加单例组配置与建造快照、`(player_id, singleton_group_snapshot)` 唯一索引、净化策略与历史消耗快照、`purification_agent` 物品、两座建筑及默认配方、地块准入和钻石产出审计表。
 
-以下是 V79 首次交付时的历史验收边界：确认 `version=79`、`success=1`、`checksum=1556615827`，并核对两座建筑、净化剂、唯一索引、净化策略字段和审计表。当前上线应先备份数据库，只启动一个当前版本节点由 Flyway 迁移至仓库当前最高版本 V96，再启动其余节点；V1-V96 已发布迁移禁止修改，下一次数据库变化从 V97 开始。
+以下是 V79 首次交付时的历史验收边界：确认 `version=79`、`success=1`、`checksum=1556615827`，并核对两座建筑、净化剂、唯一索引、净化策略字段和审计表。当前上线应先停止旧版本写入、备份数据库并按第 65.7 节完成 V102 前置空表检查，只启动一个当前版本节点由 Flyway 迁移至仓库当前最高版本 V104，再启动其余节点；V1-V104 已发布迁移禁止修改，下一次数据库变化从 V105 开始。
 
 ### 54.5 验证结果
 
@@ -12150,9 +11912,7 @@ Authorization: Bearer <player-token>
 4. 在游戏顶部公屏或跑马灯区域展示 `data.content`；`data.rewards` 只用于可选文字摘要、埋点或详情展示，不提供图标、品质或资产定位能力，也不能重复发奖。
 5. 场景切换时保留内存队列，退出登录时清空队列与该账号临时去重状态；断线重连后不请求历史通报。
 
-当前 master 已包含 Unity 主域接入：`HomePageUIRealtime` 只接受 `CARD_DRAW_RARE_BROADCAST` 公共消息，按 `eventId` 做有界去重，解析 `expiresAt`/`expires_at`（Unix 秒或日期字符串），丢弃过期消息，并把未过期消息放入最多 512 条的静态 FIFO 队列；顶部文本轮播每条默认展示 5 秒，剩余有效期不足 5 秒时按剩余时间展示。队列和去重历史在场景切换、应用回到前台及 WebSocket 重连期间保留；退出登录或鉴权失效时清空，并按账号切换隔离，断线重连不请求历史补发。
-
-该 Unity 接入只展示服务端 `data.content`，不会根据 `data.rewards` 发奖、推导图标或覆盖背包；服务端抽卡 HTTP 响应仍是扣费、奖励和到账的唯一权威。队列是内存 best-effort 展示，不能据此证明所有在线会话已收到消息；服务端仍需按本节 Outbox/Redis 规则投递，客户端继续按 `eventId` 去重。
+当前仓库不包含 Unity 工程，因此本次交付的是后端、管理端和完整协议；Unity 顶部轮播 UI、动画及队列需要客户端按本节接入。
 
 ### 55.5 Outbox 重试边界、数据库与上线
 
@@ -12172,7 +11932,7 @@ V80 新增 `card_draw_pool.broadcast_enabled`、`card_draw_pool.broadcast_templa
 
 还应监控订阅节点与会话侧健康度；不能仅凭 Outbox 终态判断端到端送达。
 
-上线前保持全部卡池 `broadcastEnabled=false`。先备份数据库，只启动一个节点执行 Flyway 至 V93，核对 V80、V81、V81.1、V82、V83、V84、V85、V86、V87、V88、V89、V90、V91、V92、V93 均为 `success=1`、抽卡 Outbox 索引、成长对账任务/失败表、V82 成长约束、V85 批量升级表和材料索引、V86 最终材料约束、V87 资源收获任务基础结构、V88 前向加固、V89 场景里程碑约束、V90 永久累计统计与唯一身份约束、V91 永久累计进度封顶约束、V92 NPC 获取渠道首发结构与独立发布版本状态、V93 最终渠道约束，以及 V83/V84 默认关闭且 v1/v2 兼容的新手引导；随后把包含公共 payload、Redis `BROADCAST`、成长持久任务、批量升级和逐会话鉴权逻辑的应用版本滚动升级到全部实时节点。确认所有节点版本一致、Redis 订阅及 Worker 指标正常后，才可由管理端开启 `broadcastEnabled`。只要仍有旧节点就不得提前开启。V1-V80 禁止修改，V81、V81.1、V82、V83、V84、V85、V86、V87、V88、V89、V90、V91、V92、V93 发布后同样冻结，下一次数据库变化从 V94 开始。
+上线前保持全部卡池 `broadcastEnabled=false`。先停止旧版本写入并备份数据库，确认 `avatar_resource_manifest_import` 和 `avatar_resource_manifest_item` 均为空；任一表非空时 V102 会安全阻断并保留原数据，必须停止发布且不得 `repair`。只启动一个节点执行 Flyway 至 V104，核对 V80、V81、V81.1、V82 至 V104 均为 `success=1`、抽卡 Outbox 索引、成长对账任务/失败表、V82 成长约束、V85 批量升级表和材料索引、V86 最终材料约束、V87 资源收获任务基础结构、V88 前向加固、V89 场景里程碑约束、V90 永久累计统计与唯一身份约束、V91 永久累计进度封顶约束、V92 NPC 获取渠道首发结构与独立发布版本状态、V93 最终渠道约束、V94 运营编号与幂等键、V95/V96 客服结构、V97/V98 固定头像约束、V99 历史远程头像归一、V100 系统头像合同、V101 固定头像正式目录与 Unity 清单证据、V102 前向加固合同、V103 默认头像重新验收前置状态和 V104 最低客户端版本约束，以及 V83/V84 默认关闭且 v1/v2 兼容的新手引导；随后把包含公共 payload、Redis `BROADCAST`、成长持久任务、批量升级、固定头像和逐会话鉴权逻辑的应用版本滚动升级到全部实时节点。确认所有节点版本一致、Redis 订阅及 Worker 指标正常后，才可由管理端开启 `broadcastEnabled`。只要仍有旧节点就不得提前开启。V1-V104 发布后均冻结，下一次数据库变化从 V105 开始。
 
 ### 55.6 验收清单
 
@@ -12367,7 +12127,7 @@ HTTP 状态为 409。其他同配置地块或建筑不能代替绑定实例推�
 
 `LAND_BUILDING / PLAYER_BOOTSTRAP / LAND_SCENE_CATALOG / ITEM_CATALOG` 的即时与定时发布统一执行反向依赖保护。接受新分配期间，候选配置必须保持完整流程、HOME 首场景、1级首格和开局资源可达；存在在途玩家时，只保护各冻结版本最早未完成步骤及之后的依赖，禁止停用、提级、涨价或破坏兼容性，名称、图标、降价及已全部通过的历史步骤仍可正常调整。关闭“接受新分配”可以解除未来开局资源约束，但不会绕过在途玩家剩余地块、建筑和场景保护；总开关关闭也只是暂停展示。已绑定版本和历史步骤不得删除。
 
-V83 创建 `onboarding_policy`、`onboarding_plan_version`、`onboarding_step_config`、`player_onboarding_progress`、`player_onboarding_step_record`、`player_onboarding_request` 六张表，预置默认关闭的七步冻结 v1，固定 CRC32 为 `1070104245`。V84 不改写 V83：它保留已绑定玩家的 v1，归一化终态暂停标记，增加稳定锚点/动作、`ARROW`、同地块/同建筑实例引用和更严格约束，最后才把未来分配切换到兼容 v2；固定 CRC32 为 `1114405186`。V85 创建 NPC/装备一键升级完成态批次、逐级流水关联和初始材料约束，固定 CRC32 为 `-1472509603`；V86 不改写 V85，前向把整批同款材料上限放宽到 5000，固定 CRC32 为 `-179532443`；V87 增加资源收获次数任务，固定 CRC32 为 `-1481082424`；V88 不改写 V87，前向修复历史空快照、重建显式 NULL 安全约束并增加当前资源任务依赖索引，固定 CRC32 为 `-892889675`；V89 增加场景开辟里程碑并扩展三元唯一键，固定 CRC32 为 `-1964148448`；V90 增加三种事件驱动永久累计成就、永久累计统计表和统一成就唯一身份，固定 CRC32 为 `-319452238`；V91 不改写 V90，先封顶历史永久累计进度，再将 `player_task_lifetime_stat.progress_amount` 约束收紧为 `0..9000000000000000`，固定 CRC32 为 `-613092297`。仍停在 V83 的环境必须在启动前独立执行只读预检，再由 Flyway 顺序升级至 V93。V83、V84、V85、V86、V87、V88、V89、V90、V91、V92、V93 一旦执行成功都不得修改，后续数据库变化从 V94 开始，禁止用 Flyway `repair` 掩盖校验和漂移。
+V83 创建 `onboarding_policy`、`onboarding_plan_version`、`onboarding_step_config`、`player_onboarding_progress`、`player_onboarding_step_record`、`player_onboarding_request` 六张表，预置默认关闭的七步冻结 v1，固定 CRC32 为 `1070104245`。V84 不改写 V83：它保留已绑定玩家的 v1，归一化终态暂停标记，增加稳定锚点/动作、`ARROW`、同地块/同建筑实例引用和更严格约束，最后才把未来分配切换到兼容 v2；固定 CRC32 为 `1114405186`。V85 创建 NPC/装备一键升级完成态批次、逐级流水关联和初始材料约束，固定 CRC32 为 `-1472509603`；V86 不改写 V85，前向把整批同款材料上限放宽到 5000，固定 CRC32 为 `-179532443`；V87 增加资源收获次数任务，固定 CRC32 为 `-1481082424`；V88 不改写 V87，前向修复历史空快照、重建显式 NULL 安全约束并增加当前资源任务依赖索引，固定 CRC32 为 `-892889675`；V89 增加场景开辟里程碑并扩展三元唯一键，固定 CRC32 为 `-1964148448`；V90 增加三种事件驱动永久累计成就、永久累计统计表和统一成就唯一身份，固定 CRC32 为 `-319452238`；V91 不改写 V90，先封顶历史永久累计进度，再将 `player_task_lifetime_stat.progress_amount` 约束收紧为 `0..9000000000000000`，固定 CRC32 为 `-613092297`。仍停在 V83 的环境必须在启动前独立执行只读预检，并在升级 V102 前停止写入、备份且确认两张头像清单审计表为空，再由 Flyway 顺序升级至 V104；V103 成功后 `AVATAR_001` 处于 `STAGED`，V104 成功后其最低客户端版本号为 1，需重新导入 Unity 清单并显式发布。V83 至 V104 一旦执行成功都不得修改，后续数据库变化从 V105 开始，禁止用 Flyway `repair` 掩盖校验和漂移。
 
 完整 Unity 锚点白名单、管理端发布细则和联调验收见仓库 `docs/player-onboarding-api.md`。
 
@@ -12519,7 +12279,7 @@ FLYWAY_ENABLED=true
 FLYWAY_BASELINE_ON_MIGRATE=false
 ```
 
-应用会自动从数据库当前版本顺序升级到 V93；已经应用 V87 的数据库顺序执行 V88、V89、V90、V91、V92、V93，已经应用 V88 的数据库顺序执行 V89、V90、V91、V92、V93，已经应用 V89 的数据库顺序执行 V90、V91、V92、V93，已经应用 V90 的数据库顺序执行 V91、V92、V93，已经应用 V91 的数据库顺序执行 V92、V93，已经应用 V92 的数据库只执行 V93。不要提前手工执行迁移，也不要使用 `flyway repair` 掩盖校验和问题。多节点环境先启动一个新版本节点，确认 `flyway_schema_history` 中 V87/V88/V89/V90/V91/V92/V93 均为 `success=1`，且校验和分别为 `-1481082424`、`-892889675`、`-1964148448`、`-319452238`、`-613092297`、`1615105684`、`-2034435388`，再滚动启动其余节点。
+停止旧版本写入、备份数据库并确认 `avatar_resource_manifest_import` 和 `avatar_resource_manifest_item` 均为空后，应用会自动从数据库当前版本顺序升级到 V104；已经应用 V87 的数据库顺序执行 V88 至 V104，已经应用 V88 的数据库顺序执行 V89 至 V104，已经应用 V89 的数据库顺序执行 V90 至 V104，已经应用 V90 的数据库顺序执行 V91 至 V104，已经应用 V91 的数据库顺序执行 V92 至 V104，已经应用 V92 的数据库顺序执行 V93 至 V104。任一清单表非空时 V102 会安全失败并保留原数据，必须停止发布且不得执行 `repair`。不要提前手工执行迁移，也不要使用 `flyway repair` 掩盖校验和问题。多节点环境先启动一个新版本节点，确认 `flyway_schema_history` 中 V87/V88/V89/V90/V91/V92/V93/V94/V95/V96/V97/V98/V99/V100/V101/V102/V103/V104 均为 `success=1`，且校验和分别为 `-1481082424`、`-892889675`、`-1964148448`、`-319452238`、`-613092297`、`1615105684`、`-2034435388`、`-246164165`、`-1236124090`、`292469054`、`151659432`、`-2063702854`、`67421201`、`-880935665`、`1155793846`、`-707871511`、`-172308135`、`-37724955`，再滚动启动其余节点。V103 完成后 `AVATAR_001` 为 `STAGED/minimumClientVersionCode=0`；V104 完成后版本号为 1，必须重新导入真实 Unity 清单并由管理员发布 `ACTIVE`。
 
 本次实现已覆盖并验证：
 
@@ -12527,12 +12287,12 @@ FLYWAY_BASELINE_ON_MIGRATE=false
 - 木材/铁矿目标隔离、空收取、无匹配任务、幂等重放和事件冲突。
 - 权威目标快照、非生产产物拒绝、玩家实例冻结与 Unity 返回字段。
 - 管理端 `productionItems` 包含木材、铁矿、钻石、净化剂，并排除 NPC 碎片。
-- V86 旧库可连续迁移到 V92；已应用正确 V87 且存在历史 NULL 场景/资源快照的测试库会先由 V88 前向修复，再由 V89 增加场景里程碑、V90 增加永久累计统计与唯一身份约束、V91 封顶并约束永久累计进度，最后由 V92 增加 NPC 获取渠道结构；错误 CHECK/FK/唯一键及超限进度写入会被拒绝。
-- V87 校验和保持数据库已应用值 `-1481082424`；用户手动启动当前后端时由 Flyway 按现有数据库版本顺序执行尚未应用的 V88、V89、V90、V91、V92、V93，无需也不得执行 `repair`。
-- 真实 MySQL 双事务并发测试确认：物化事务持有配置 `FOR SHARE` 时运营停用更新会等待；运营停用先提交时，后续锁定当前读不会返回已停用配置。
-- 管理端 TypeScript/Vite 生产构建、专项单测、真实 MySQL Flyway 顺序迁移和非法写入测试均通过；最终发布仍以本次全量测试和差异检查退出码 0 为准。
+- V86 旧库可连续迁移到 V104；已应用正确 V87 且存在历史 NULL 场景/资源快照的测试库会先由 V88 前向修复，再由 V89 增加场景里程碑、V90 增加永久累计统计与唯一身份约束、V91 封顶并约束永久累计进度、V92/V93 增加并加固 NPC 获取渠道、V94 分离运营编号、V95/V96 完善客服结构、V97～V102 加固头像合同，最后由 V103 取消默认头像历史兼容例外；错误 CHECK/FK/唯一键及超限进度写入会被拒绝。
+- V87 校验和保持数据库已应用值 `-1481082424`；用户手动启动当前后端时由 Flyway 按现有数据库版本顺序执行尚未应用的 V88 至 V104，无需也不得执行 `repair`。
+- 真实 MySQL 双事务并发测试应在发布前启用并确认：物化事务持有配置 `FOR SHARE` 时运营停用更新会等待；运营停用先提交时，后续锁定当前读不会返回已停用配置。本地未启用外部环境时，该项按条件跳过，不能记为通过。
+- 本次可重复验证的管理端 TypeScript/Vite 生产构建、头像专项测试和 Flyway 脚本合同测试通过；真实 MySQL 顺序迁移、双事务并发和目标 Unity LTS 构建仍需在对应环境执行，最终发布不能用条件跳过替代。
 
-仓库详细说明见 `docs/player-task-achievement-api.md`、`docs/building-production-api.md`、`docs/operator-config-center.md` 和 `docs/database-script-guide.md`。当前最高迁移文件为 V93；V87/V88/V89/V90/V91/V92/V93 固定 CRC32 分别为 `-1481082424`、`-892889675`、`-1964148448`、`-319452238`、`-613092297`、`1615105684`、`-2034435388`，执行成功后均禁止修改，下一次数据库结构变化使用 V94。
+仓库详细说明见 `docs/player-task-achievement-api.md`、`docs/building-production-api.md`、`docs/operator-config-center.md` 和 `docs/database-script-guide.md`。当前最高迁移文件为 V104；V87/V88/V89/V90/V91/V92/V93/V94/V95/V96/V97/V98/V99/V100/V101/V102/V103/V104 固定 CRC32 分别为 `-1481082424`、`-892889675`、`-1964148448`、`-319452238`、`-613092297`、`1615105684`、`-2034435388`、`-246164165`、`-1236124090`、`292469054`、`151659432`、`-2063702854`、`67421201`、`-880935665`、`1155793846`、`-707871511`、`-172308135`、`-37724955`。V101 原始脚本已经冻结且不得通过 `repair` 接受漂移；V102 不改写 V101，只以前向迁移加固头像目录与清单合同；V103 取消默认头像无摘要历史例外并无条件降为 `STAGED`；V104 将未验收版本号提升为 1并收紧正整数约束。四者执行成功后均禁止修改，下一次数据库结构变化使用 V105。
 
 ## 58. V89 按场景开辟格数宝箱
 
@@ -12578,7 +12338,7 @@ Unity 继续调用 `GET /api/tasks` 查询，继续调用 `POST /api/tasks/{play
 - 两种场景成就都必须冻结完整场景快照，且不能夹带资源收获目标物品快照。
 - 进度事件目标枚举同步识别新类型；客户端仍不能直接写入进度。
 
-V89 固定 CRC32 为 `-1964148448`。用户手动启动后端前保持 `FLYWAY_ENABLED=true`、`FLYWAY_BASELINE_ON_MIGRATE=false`；正常启动会由 Flyway 自动顺序升级，不得手工执行脚本，也不得使用 `flyway repair`。V89 的历史能力和校验和保持不变；当前最高迁移为 V93，下一次数据库变化必须新增 V94。
+V89 固定 CRC32 为 `-1964148448`。用户手动启动后端前保持 `FLYWAY_ENABLED=true`、`FLYWAY_BASELINE_ON_MIGRATE=false`；按第 65.7 节完成 V102 前置空表检查后，正常启动会由 Flyway 自动顺序升级，不得手工执行脚本，也不得使用 `flyway repair`。V89 的历史能力和校验和保持不变；当前仓库最高迁移为 V104，下一次数据库变化必须新增 V105。
 
 ## 59. V90 三类永久累计成就
 
@@ -12649,7 +12409,7 @@ V90 只迁移可审计的历史证据，不猜测玩家真实历史总次数：
 - `player_task_lifetime_stat` 永久保存玩家按目标维度累计的可信总量；`uk_player_task_lifetime_stat_dimension` 保证同一玩家、目标类型和维度只有一行累计值，`idx_player_task_lifetime_stat_objective` 支持目标查询。
 - 可信事件账本、永久累计统计和日常/周常/永久任务实例在同一业务事务内更新，任何一步失败均整体回滚。
 - V90 固定 CRC32 为 `-319452238`，已发布迁移禁止修改，也不得用 `flyway repair` 掩盖校验和漂移。
-- V90 是本节能力首次交付时的历史迁移边界；当前最高迁移为 V93，下一次数据库变化必须新增 V94。
+- V90 是本节能力首次交付时的历史迁移边界；当前仓库最高迁移为 V104，下一次数据库变化必须新增 V105。
 
 ## 60. V91 永久累计进度上限加固
 
@@ -12658,7 +12418,7 @@ V91 不修改 V90 已发布脚本，也不改变任何 HTTP/WebSocket 路径、�
 - 先将 `player_task_lifetime_stat.progress_amount > 9000000000000000` 的历史值封顶为 `9000000000000000`，确保后续约束可以在已有数据库安全建立。
 - 重建 `chk_player_task_lifetime_stat_progress`，要求 `progress_amount` 始终位于 `0..9000000000000000`，与 JavaScript 安全整数上限及运行时封顶累加保持一致。
 - V91 固定 CRC32 为 `-613092297`；V90 固定 CRC32 保持 `-319452238`，两份迁移执行成功后均禁止修改，也不得使用 `flyway repair` 掩盖漂移。
-- 用户手动启动后端前保持 `FLYWAY_ENABLED=true`、`FLYWAY_BASELINE_ON_MIGRATE=false`；已应用 V90 的数据库由 Flyway 顺序执行 V91、V92、V93。当前最高迁移为 V93，下一次数据库变化必须新增 V94。
+- 用户手动启动后端前保持 `FLYWAY_ENABLED=true`、`FLYWAY_BASELINE_ON_MIGRATE=false`；按第 65.7 节完成 V102 前置空表检查后，已应用 V90 的数据库由 Flyway 顺序执行 V91 至 V104。当前仓库最高迁移为 V104，下一次数据库变化必须新增 V105。
 
 ## 61. V92 NPC 图鉴与服务端获取指引
 
@@ -12921,7 +12681,7 @@ Authorization: Bearer <operator-token>
 
 `V92__add_npc_acquisition_channels.sql` 空配置起步，只创建 NPC 获取渠道表和独立发布版本状态，不预置任何业务渠道。原始固定 CRC32 为 `1615105684`，执行成功后禁止修改，也不得使用 Flyway `repair` 掩盖漂移。
 
-`V93__harden_npc_acquisition_channel_contract.sql` 不改写 V92，只以前向迁移将按钮文案收紧为 32 字符、移除渠道 `config_version` 默认值、限定优先级与发布版本范围，并补齐文本非空白、渠道类型/路由一致和启用值 CHECK。迁移保存当前会话 `sql_mode`，在列变窄期间临时强制 `STRICT_ALL_TABLES`，因此不合规历史数据会阻断迁移而不会被静默截断；成功后恢复原会话模式。V93 固定 CRC32 为 `-2034435388`，当前最高迁移为 V93，下一次数据库变化必须新增 V94。
+`V93__harden_npc_acquisition_channel_contract.sql` 不改写 V92，只以前向迁移将按钮文案收紧为 32 字符、移除渠道 `config_version` 默认值、限定优先级与发布版本范围，并补齐文本非空白、渠道类型/路由一致和启用值 CHECK。迁移保存当前会话 `sql_mode`，在列变窄期间临时强制 `STRICT_ALL_TABLES`，因此不合规历史数据会阻断迁移而不会被静默截断；成功后恢复原会话模式。V93 固定 CRC32 为 `-2034435388`；这是 NPC 渠道章节的历史边界，当前仓库最高迁移为 V104，下一次数据库变化必须新增 V105。
 
 用户手动启动后端前保持：
 
@@ -12930,7 +12690,7 @@ FLYWAY_ENABLED=true
 FLYWAY_BASELINE_ON_MIGRATE=false
 ```
 
-已有 `flyway_schema_history` 的数据库直接启动当前版本，由 Flyway 先验证历史脚本再按顺序执行到仓库当前最高版本 V96；不要手工执行 V92-V96。迁移完成后确认版本 `92` 的 `success=1`、脚本名为 `V92__add_npc_acquisition_channels.sql`、校验和为 `1615105684`，并确认版本 `93` 的 `success=1`、脚本名为 `V93__harden_npc_acquisition_channel_contract.sql`、校验和为 `-2034435388`。V92 初次迁移后渠道表为空、发布版本为 `0` 属于正常状态，运营发布第一份正式配置后玩家图鉴才会出现静态获取入口。已执行 V92 的旧库无需 `repair`，正常启动会自动继续执行 V93-V96；V94-V96 的具体校验值和客服结构核对见后续微信客服章节。
+已有 `flyway_schema_history` 的数据库应先停止旧版本写入并备份，升级 V102 前确认 `avatar_resource_manifest_import` 和 `avatar_resource_manifest_item` 均为空，再直接启动当前版本，由 Flyway 先验证历史脚本并按顺序执行到仓库当前最高版本 V104；不要手工执行 V92-V104。任一清单表非空时 V102 会安全阻断并保留原数据，必须停止发布，不得执行 `repair`。迁移完成后确认版本 `92` 的 `success=1`、脚本名为 `V92__add_npc_acquisition_channels.sql`、校验和为 `1615105684`，并确认版本 `93` 的 `success=1`、脚本名为 `V93__harden_npc_acquisition_channel_contract.sql`、校验和为 `-2034435388`。V92 初次迁移后渠道表为空、发布版本为 `0` 属于正常状态，运营发布第一份正式配置后玩家图鉴才会出现静态获取入口。已执行 V92 的旧库无需 `repair`，满足 V102 空表前置条件时正常启动会自动继续执行 V93-V104；V103 固定 CRC32 为 `-172308135`，执行后 `AVATAR_001` 为 `STAGED`，必须重新验收 Unity 清单并显式发布。V94-V104 的具体校验值和客服、固定头像结构核对见后续章节。
 
 完整字段与异常边界见仓库 `docs/npc-acquisition-api.md`；数据库核对 SQL 见 `docs/database-script-guide.md`。
 
@@ -13063,11 +12823,12 @@ WECHAT_MINI_GAME_APP_SECRET=<AppSecret>
 WECHAT_CUSTOMER_SERVICE_ENABLED=true
 ```
 
-V95 新增 `wechat_customer_service_contact`、`wechat_customer_service_ticket`、`wechat_customer_service_message`、`wechat_customer_service_send_outbox`，原始固定 CRC32 为 `-1236124090`。V96 不修改接口契约，只以前向迁移将 `wechat_customer_service_ticket.last_player_message_time` 放宽为可空，并将 `wechat_customer_service_send_outbox.claimed_by` 固定为区分大小写的 `utf8mb4_bin`；V96 固定 CRC32 为 `292469054`。当前最高迁移为 V96，下一次数据库变化必须新增 V97。
+V95 新增 `wechat_customer_service_contact`、`wechat_customer_service_ticket`、`wechat_customer_service_message`、`wechat_customer_service_send_outbox`，原始固定 CRC32 为 `-1236124090`。V96 不修改接口契约，只以前向迁移将 `wechat_customer_service_ticket.last_player_message_time` 放宽为可空，并将 `wechat_customer_service_send_outbox.claimed_by` 固定为区分大小写的 `utf8mb4_bin`；V96 固定 CRC32 为 `292469054`。V97 新增 `users.avatar_code` 及查询索引，固定 CRC32 为 `151659432`；V98 重新建立头像来源与 `PRESET` 编号一致性约束，固定 CRC32 为 `-2063702854`；V99 归一历史远程头像并收紧为 `DEFAULT/PRESET`，固定 CRC32 为 `67421201`；V100 补齐注销清理原因并收紧系统头像合同，固定 CRC32 为 `-880935665`；V101 新增数据库驱动固定头像目录和 Unity 完整清单验收，原始固定 CRC32 为 `1155793846`，执行成功后已冻结，禁止修改或通过 `repair` 接受漂移。V102 不改写 V101，以固定 CRC32 `-707871511` 前向加固目录身份、资源验收和清单审计合同；升级时两张头像清单审计表必须均为空，任一表非空都会安全阻断并保留原数据，不得 `repair`。V103 不改写 V101/V102，以固定 CRC32 `-172308135` 取消 `AVATAR_001` 的无摘要历史兼容例外并要求重新验收；当前最高迁移为 V104，后续数据库变化必须新增 V105，不得修改已执行迁移。
 
-保持 `FLYWAY_ENABLED=true`、`FLYWAY_BASELINE_ON_MIGRATE=false`，用户手动启动后由 Flyway 自动升级到 V96；已经执行 V95 的数据库只会继续执行 V96，无需且不得 `flyway repair`。不要手工执行迁移，也不要修改 V95/V96。客服开启且明文关闭时，启动会校验 EncodingAESKey 恰好 43 字符且 Base64 解码为 32 字节。多节点环境先启动一个新节点，确认 V95、V96 均为 `success=1` 且校验和分别为 `-1236124090`、`292469054`，再完成 AES 回调验收；确认服务器 NTP 正常、明文开关为 `false` 后，才滚动启动其他节点。
+保持 `FLYWAY_ENABLED=true`、`FLYWAY_BASELINE_ON_MIGRATE=false`，先停止旧版本写入、备份数据库并确认 `avatar_resource_manifest_import` 和 `avatar_resource_manifest_item` 均为空，用户手动启动后由 Flyway 自动升级到 V104；已经执行 V95/V96 的数据库只会继续执行后续版本。任一清单表非空时 V102 会在持久化结构变更前安全失败并保留原数据，必须停止发布并准备专门兼容迁移，无需且不得 `flyway repair`。不要手工执行迁移，也不要修改已执行的 V95～V104。客服开启且明文关闭时，启动会校验 EncodingAESKey 恰好 43 字符且 Base64 解码为 32 字节。多节点环境先启动一个新节点，确认 V95～V104 均为 `success=1`，并确认 V97、V98、V99、V100、V101、V102、V103、V104 校验和依次为 `151659432`、`-2063702854`、`67421201`、`-880935665`、`1155793846`、`-707871511`、`-172308135`、`-37724955`，再完成 AES 回调验收；确认服务器 NTP 正常、明文开关为 `false` 后，才滚动启动其他节点。
 
 完整官方约束、字段、错误处理、环境变量和验收清单见仓库 `docs/wechat-customer-service-api.md`。
+头像协议已统一收录在第 28 章“玩家系统资源头像（V39/V97/V98/V99/V100/V101/V102/V103/V104）”，本处不再重复维护旧版头像示例。
 
 ## 63. 单 JAR API / Worker 运行角色部署
 
@@ -13085,7 +12846,7 @@ Unity / 微信小游戏 / 管理端 / 微信回调
                     |
              MySQL + Redis
                     |
-           APP_ROLE=worker
+             APP_ROLE=worker
    异步消费、定时扫描、重试、对账和清理
 ```
 
@@ -13137,7 +12898,7 @@ Unity 和管理端不需要知道请求由哪个 API 进程处理，也不能直
 
 `MANAGEMENT_SERVER_ADDRESS=127.0.0.1` 是监听网卡地址，不是 HTTPS 域名，不要改成证书域名。HTTPS 仍只在 Nginx 终止。
 
-每个进程必须使用不同的 `APP_INSTANCE_ID` 和 `LOG_INSTANCE_ID`。API 与 Worker 必须连接同一 MySQL、Redis、对象存储和实时频道，并使用同一版本化 JAR；不能让两个进程长期混跑不同代码版本。
+每个进程必须使用不同的 `APP_INSTANCE_ID` 和 `LOG_INSTANCE_ID`。API 与 Worker 必须连接同一 MySQL、Redis 和实时频道，并使用同一版本化 JAR；若部署历史头像清理或其他上传业务，相关 Worker 还需访问同一对象存储。固定头像正常链路不要求对象存储。不能让两个进程长期混跑不同代码版本。
 
 ### 63.5 健康检查与优雅停机
 
@@ -13167,7 +12928,7 @@ GET http://127.0.0.1:18082/actuator/health/readiness
 
 ### 63.6 Flyway 与版本化 JAR
 
-本次运行角色改造没有新增 Flyway 文件，数据库最高版本仍为 V96，V1-V96 的历史 SQL 和校验和均未修改。
+本节记录运行角色改造交付时的历史边界：当时没有新增 Flyway 文件且最高版本为 V100。当前仓库已新增并冻结 V101/V102/V103/V104：V101 原始固定 CRC32 为 `1155793846`，禁止修改或通过 `repair` 接受漂移；V102 不改写 V101，以固定 CRC32 `-707871511` 前向加固头像目录与清单合同；V103 以固定 CRC32 `-172308135` 取消默认头像无摘要历史例外并要求重新验收。后续数据库变化从 V105 开始。
 
 正式发布必须：
 
@@ -13178,13 +12939,13 @@ GET http://127.0.0.1:18082/actuator/health/readiness
 5. 只让一个指定 API 或独立迁移节点执行 Flyway；确认迁移成功和 API readiness 后再启动 Worker。
 6. 禁止覆盖 Windows 正在运行的 JAR，禁止修改已执行迁移或使用 `flyway repair` 掩盖漂移。
 
-标准发布顺序：构建与测试 → 复制版本化 JAR并校验 → 备份数据库 → 停 Worker → API 摘流并停止 → 切换两个角色的 JAR 路径 → 启动唯一 API 迁移节点 → 恢复 Nginx → 启动 Worker → 核对角色、实例 ID、JAR SHA 和任务积压。
+标准发布顺序：构建与测试 → 复制版本化 JAR 并校验 → 备份数据库 → 停 Worker → API 摘流并停止 → 切换两个角色的 JAR 路径 → 启动唯一 API 迁移节点 → 恢复 Nginx → 启动 Worker → 核对角色、实例 ID、JAR SHA 和任务积压。
 
 ### 63.7 异步消息和恢复边界
 
 支付 Redis Stream 新消息携带 `contractVersion=1`，历史未携带版本的消息按 V1 读取。Worker 遇到无法识别的显式版本或事件类型时会记录错误并保留 pending，不会直接 ACK 丢弃；部署支持该契约的新 Worker 后再接管。
 
-数据库状态机、事务、唯一键、幂等键、租约和重试共同降低重复副作用风险，但不能把 MySQL、Redis 和微信外部接口组合成一个跨系统原子事务。Worker 异常退出后，先确认旧进程已结束，再使用与 API 相同 SHA 的 JAR恢复；长时间积压应逐步观察和消化，不要直接放大连接池与批次。
+数据库状态机、事务、唯一键、幂等键、租约和重试共同降低重复副作用风险，但不能把 MySQL、Redis 和微信外部接口组合成一个跨系统原子事务。Worker 异常退出后，先确认旧进程已结束，再使用与 API 相同 SHA 的 JAR 恢复；长时间积压应逐步观察和消化，不要直接放大连接池与批次。
 
 仓库完整部署说明：`docs/runtime-role-deployment.md`。systemd 模板位于 `deploy/systemd`，Windows 启停脚本位于 `deploy/windows`。
 
@@ -13269,11 +13030,11 @@ POST /api/idle-adventure/players/{player_id}/afk-reward/collect
 POST /api/idle-adventure/players/{player_id}/sessions/{session_key}/buffs/apply
 ```
 
-该路径的行为取决于后端版本。远端 `origin/sck@08b4f0c` 在尚未具备服务端授权凭证、消费流水和防重放校验前统一返回 HTTP 403、业务码 `6515`，不会修改战斗会话；本地已恢复的 `sck@6502a67` 会读取服务端配置并实际施加来源为 `OTHER` 的 Buff。客户端幂等键不能替代玩家获得 Buff 的业务资格，因此本地旧行为不能作为安全授权闭环。
+在尚未具备服务端授权凭证、消费流水和防重放校验前，该旧路径统一返回 HTTP 403、业务码 `6515`，不会修改战斗会话。客户端幂等键不能替代玩家获得 Buff 的业务资格。
 
 ### 64.6 数据库与兼容性
 
-本次没有新增 Flyway 迁移，数据库最高版本仍为 V96，也没有修改任何已执行 SQL 或校验和。既有 Unity 挂机冒险 HTTP 路径、请求字段和主要响应结构保持不变；新增内容仅包括运营只读接口、本人 WebSocket 刷新事件，以及服务端并发与失效数据防护。
+本节记录挂机冒险改造交付时的历史边界：当时没有新增 Flyway 迁移且最高版本为 V100。当前仓库已新增并冻结 V101/V102/V103/V104：V101 原始固定 CRC32 为 `1155793846`，禁止修改或通过 `repair` 接受漂移；V102 不改写 V101，以固定 CRC32 `-707871511` 前向加固头像目录与清单合同；V103 以固定 CRC32 `-172308135` 取消默认头像无摘要历史例外并要求重新验收。后续数据库变化从 V105 开始。既有 Unity 挂机冒险 HTTP 路径、请求字段和主要响应结构保持不变；新增内容仅包括运营只读接口、本人 WebSocket 刷新事件，以及服务端并发与失效数据防护。
 
 完整的 28 条玩家端接口、字段示例、错误码、体力、奖励和战斗规则见仓库 `docs/idle-adventure-api.md`，桌面专项文档 `IdleAdventure模式接口文档.md` 已同步同一版本。
 
@@ -13286,7 +13047,7 @@ GET /api/idle-adventure/stages/{stage}/enemies
 Authorization: Bearer <player-token>
 ```
 
-下列为远端 `origin/sck@08b4f0c` 的目标响应字段；本地已恢复的 `sck@6502a67` 仍返回固定六个槽位及敌人基础字段，但不返回 `stage_name`、槽位坐标和敌人的资源键/等级：
+响应继续返回固定六个槽位，并新增以下只读字段：
 
 - `stage_name`：当前已发布关卡名称；
 - `column`、`row`、`front_column`：槽位布局信息；
@@ -13294,51 +13055,559 @@ Authorization: Bearer <player-token>
 - `enemy.level`：该关卡槽位最终生效等级；
 - `enemy.max_health`、`attack`、`defense`、`speed`：该槽位最终生效属性。
 
-空槽位仍返回 `enemy: null`。目标版本的新增字段不改变 URL、鉴权、请求方式或既有字段，旧 Unity 可兼容；当前 master 已具备接收这些字段的 DTO，并在字段缺失时降级显示。客户端不得根据等级自行推算属性。
+空槽位仍返回 `enemy: null`。新增字段不改变 URL、鉴权、请求方式或既有字段，旧 Unity 可兼容；新 Unity 若需要展示这些信息，需在敌人响应模型中增加字段并在 UI 中使用 `stage_name`、等级、属性和资源标识。客户端不得根据等级自行推算属性。
 
 管理端路径为“配置中心 -> 挂机冒险 -> 关卡配置”。展开关卡后，敌方阵容编辑表下方显示“阵容属性预览”，固定展示六槽位、前后排、等级、战斗属性、技能、图标、模型以及生命/攻击/防御合计和速度总和（仅用于配置核对）。该预览只读计算，不写回配置；正式发布仍由后端严格校验。
 
 当前敌人配置没有品质字段，项目也没有统一战斗力公式，因此接口和管理端不返回推测的 `quality` 或 `combat_power`。本次没有新增 Flyway 迁移，也不需要修改数据库结构。
 
-## 固定头像库（V97/V98，详见第28节）
+## 65. V101～V104 固定头像管理端登记与 Unity 资源验收
 
-固定头像图片随 Unity 客户端发布，后端只保存 `avatarCode`，不使用对象存储；当前目录由后端代码登记，管理端显示只读目录并可控制头像业务开关，不能上传、删除或排序固定头像。V98 加固 `users` 表的 `PRESET` 来源一致性约束。目录变更需要同步后端和 Unity 客户端并重新发布。
+V101 把固定头像从 Java 静态清单迁移到数据库正式目录。V102 补齐清单指纹和数据库合同；V103 取消 `AVATAR_001` 的无摘要历史例外并将其降为 `STAGED`，等待重新验收；V104 将该未验收条目的最低客户端版本号提升为 1，并收紧目录正整数约束。图片仍只存在于 Unity 包内，后端和管理端不上传图片、不保存图片文件、不使用对象存储，也不恢复微信头像能力。
 
-### 获取头像目录
+### 65.1 最终效果
+
+- 管理员可在配置中心 `AVATAR_CATALOG / PRESETS` 新增头像登记，只填写显示名称、目标最低 Unity 数字版本和排序。
+- 首次发布后端自动生成稳定编号和路径，例如 `AVATAR_002`、`Resources/Avatars/avatar_002`；管理员不能手工填写或修改。
+- 新条目固定先进入 `STAGED`，玩家看不到也不能选择。
+- Unity 按生成路径加入图片并生成目标包；Unity Editor 或可信 CI 自动上报完整资源清单，只完成路径/SHA-256 验收，不自动启用。管理端不提供手工 JSON 导入。
+- 管理员重新创建草稿，把验收通过的条目改为 `ACTIVE` 并发布，满足版本门槛的玩家才会看到。
+- `RETIRED` 禁止新选择但保留历史玩家展示；Unity 后续版本不得删除对应资源。
+- `BLOCKED` 用于紧急屏蔽，玩家公开资料会回退默认头像；解除屏蔽必须重新完成同摘要清单验收。
+- 已发布编号、路径和图片摘要永久不可原地替换；换图必须登记新编号，因此不会发生“一换图片所有玩家一起变化”。
+
+生命周期：
+
+| 状态 | 玩家目录 | 可新选择 | 历史玩家展示 |
+| --- | --- | --- | --- |
+| `STAGED` | 不返回 | 否 | 否 |
+| `ACTIVE` | 版本满足时返回 | 是 | 是 |
+| `RETIRED` | 版本满足时返回 | 否 | 是 |
+| `BLOCKED` | 不返回 | 否 | 回退默认头像 |
+
+### 65.2 玩家目录
 
 ```http
 GET /api/user/avatar/presets
 Authorization: Bearer <player-token>
+X-Client-Version-Code: 10002
 ```
 
-成功响应示例：
+`X-Client-Version-Code` 使用与客户端运行策略相同的单调递增数字版本。旧 Unity 不带该请求头时按版本 `0` 处理；V104 后正式头像最低版本必须为正整数，因此旧客户端不会收到目录项，应使用包内默认头像。
 
 ```json
 {
   "code": 200,
   "message": "操作成功",
   "data": [
-    {"avatarCode": "AVATAR_001", "displayName": "默认头像一", "enabled": true},
-    {"avatarCode": "AVATAR_002", "displayName": "默认头像二", "enabled": true},
-    {"avatarCode": "AVATAR_003", "displayName": "默认头像三", "enabled": true}
+    {
+      "avatarCode": "AVATAR_001",
+      "displayName": "默认头像一",
+      "resourceKey": "Avatars/avatar_001",
+      "enabled": true,
+      "minimumClientVersionCode": 10002
+    },
+    {
+      "avatarCode": "AVATAR_002",
+      "displayName": "田园少年",
+      "resourceKey": "Avatars/avatar_002",
+      "enabled": true,
+      "minimumClientVersionCode": 10002
+    }
   ]
 }
 ```
 
-Unity 必须使用显式、大小写敏感的映射表：`AVATAR_001` → `Resources/Avatars/avatar_001`、`AVATAR_002` → `Resources/UI/AvatarPresets/微信图片_20260812141117_70_71`、`AVATAR_003` → `Resources/UI/AvatarPresets/微信图片_20260812141246_71_71`（路径不含扩展名）。加载失败或编号未知时回退包内默认头像，不得尝试下载 `avatarUrl`；`enabled=false` 的项不得展示为可选项。
+业务总开关关闭时仍返回当前版本可渲染目录，但全部 `enabled=false`。`resourceKey` 是从正式 `unityResourcePath` 派生的 Resources 相对键，不含 `Resources/` 前缀、扩展名或前导斜杠；新 Unity 直接传给 `Resources.Load<Sprite>(resourceKey)`。这是向后兼容的新增字段，旧 Unity 忽略它后可继续使用 `avatarCode → Sprite` 映射。Unity 只展示 `enabled=true` 的可选择项；未知编号、本地 Sprite 缺失或业务失败时必须回退包内默认头像。`resourceKey` 不是下载地址，图片必须位于 `Assets/**/Resources/Avatars/` 并随对应 Unity 包发布。
 
-### 选择固定头像
+### 65.3 选择头像
 
 ```http
 PUT /api/user/avatar/preset
+Authorization: Bearer <player-token>
+X-Client-Version-Code: 10002
+Content-Type: application/json
+
+{"avatarCode":"AVATAR_002"}
+```
+
+服务端先检查本地只读目录，再在玩家事务中按“锁玩家 → 锁正式头像行”重新校验 `ACTIVE`、资源验收状态和最低客户端版本，避免紧急屏蔽后的缓存窗口继续写入。相同编号重复选择幂等。
+
+```json
+{
+  "code": 200,
+  "message": "头像设置成功",
+  "data": {
+    "avatarUrl": null,
+    "avatarSource": "PRESET",
+    "avatarCode": "AVATAR_002",
+    "avatarVersion": 3,
+    "avatarUpdatedTime": "2026-08-28 18:00:00"
+  }
+}
+```
+
+错误处理：
+
+| HTTP | 业务码 | Unity 处理 |
+| ---: | ---: | --- |
+| 400 | `400` | 编号未知或不可选，刷新目录并保留当前头像 |
+| 426 | `7310` | 当前客户端版本不支持目标头像，进入统一更新提示 |
+| 429 | `7306` | 当日切换次数已达上限 |
+| 409 | `7307` | 头像状态并发变化，刷新本人资料 |
+| 503 | `7308` | 头像业务关闭，隐藏选择入口 |
+
+恢复默认接口保持不变：
+
+```http
+DELETE /api/user/avatar
+Authorization: Bearer <player-token>
+```
+
+### 65.4 管理端目录配置
+
+管理端进入“配置中心 → 社交与玩家 → 固定头像目录”。只有 `CONFIG_ADMIN` 可以保存、发布或丢弃草稿；历史版本仅供查看，不支持整份回滚。需要恢复某个历史状态时，必须在当前目录上逐项修改，重新完成 Unity 清单验收后再发布。其他配置角色只读。页面不提供 JSON 文本框、文件上传或“导入 Unity 清单”按钮，只读展示 Editor/CI 自动验收状态、版本、摘要和审计结果。
+
+目录条目主要字段：
+
+| 字段 | 来源 |
+| --- | --- |
+| `displayName`、`sortOrder` | 运营填写；已发布后仍可按规则调整 |
+| `minimumClientVersionCode` | 登记时填写；仅 `STAGED` 且未验收时可修正，Editor/CI 验收后冻结 |
+| `status` | 已发布条目按生命周期调整 |
+| `avatarId`、`avatarCode`、`unityResourcePath` | 首次发布由服务端生成 |
+| `resourceSha256`、`manifestVersion`、`resourceVerified` | Unity Editor/可信 CI 自动清单验收写入；运营不能手工勾选、修改或粘贴 JSON |
+| `configVersion`、`catalogVersion` | 服务端并发控制和多节点刷新版本 |
+
+新增完整流程：
+
+1. 新增登记，填写名称、目标版本、唯一排序，状态保持“待客户端发布”。
+2. 保存草稿、校验、预览、发布，重新读取生成的编号和路径。
+3. Unity 按路径把图片加入 `Assets/**/Resources/Avatars/`，生成目标包和完整清单；不得覆盖已发布编号的图片。
+4. Unity Editor 或可信 CI 使用受控的 `CONFIG_ADMIN` 构建凭证自动调用清单验收接口。有配置草稿时接口会拒绝验收；不得通过人工粘贴 JSON 绕过。
+5. 自动验收成功后，管理员在页面确认验收结果、重新读取目录，另建草稿将目标改为“已启用”，再预览发布。只有图片已随对应 Unity 包发布后才能启用。
+
+`AVATAR_POLICY / BUSINESS` 继续只管理头像总开关和每日切换次数，不再承载头像目录。
+
+### 65.5 Unity Editor/CI 自动清单验收
+
+构建工具先读取正式目录，禁止根据本地约定猜测编号或使用管理端草稿：
+
+```http
+GET /api/ops/config/AVATAR_CATALOG/PRESETS
+Authorization: Bearer <CONFIG_ADMIN-editor-or-ci-token>
+```
+
+使用响应中的 `currentPayload.entries` 生成清单。目标客户端版本必须包含所有
+`minimumClientVersionCode <= clientVersionCode` 的 `ACTIVE/RETIRED` 头像，以及本次已经
+放入包内、准备验收的 `STAGED` 头像；排除 `BLOCKED` 和未进入当前包的 `STAGED` 头像。
+如果响应中存在 `draftPayload`，构建工具必须停止验收并提示管理员先发布或丢弃草稿。
+
+```http
+POST /api/ops/config/avatar-presets/manifests/report
+Authorization: Bearer <CONFIG_ADMIN-editor-or-ci-token>
+Content-Type: application/json
+```
+
+该 JSON 是 Unity Editor 或可信 CI 生成并直接提交的机器合同，不是管理端表单。管理员不需要也不应手工编辑、粘贴或上传该 JSON。自动化凭证必须受控、可轮换并只供 Editor/CI 使用，禁止放入 Unity 运行时代码、游戏包、玩家设备或公开仓库。
+
+`POST /api/ops/config/avatar-presets/manifests/report` 是 Editor/CI 新工具的推荐地址。旧工具使用的 `POST /api/ops/config/avatar-presets/manifests/import` 仅作兼容别名保留，请求体、权限、幂等、冲突校验和审计语义与 `/report` 完全一致；管理端不会调用两个地址中的任何一个。
+
+```json
+{
+  "schemaVersion": 1,
+  "platform": "WECHAT_MINIGAME",
+  "channelCode": "DEFAULT",
+  "clientVersionCode": 10002,
+  "clientVersionName": "1.0.2",
+  "manifestVersion": "wechat-default-10002",
+  "manifestSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "items": [
+    {
+      "avatarCode": "AVATAR_001",
+      "unityResourcePath": "Resources/Avatars/avatar_001",
+      "resourceSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    {
+      "avatarCode": "AVATAR_002",
+      "unityResourcePath": "Resources/Avatars/avatar_002",
+      "resourceSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ]
+}
+```
+
+每个 `resourceSha256` 是 Unity 项目中对应头像源图片文件原始字节的 SHA-256。建议 Editor/CI
+按 `avatarCode` 排序，把客户端版本和每项 `avatarCode/unityResourcePath/resourceSha256`
+写入独立构建证据文件，再把该文件的 SHA-256 填入 `manifestSha256` 并归档；不要对包含
+`manifestSha256` 自身的请求 JSON 做循环自哈希。
+
+成功响应：
+
+```json
+{
+  "code": 200,
+  "message": "Unity头像资源清单自动验收成功",
+  "data": {
+    "catalogVersion": 6,
+    "manifestVersion": "wechat-default-10002",
+    "matchedCount": 2,
+    "verifiedCount": 1,
+    "skippedLegacyCount": 0,
+    "replayed": false,
+    "entries": [
+      {
+        "avatarId": 2,
+        "avatarCode": "AVATAR_002",
+        "displayName": "田园少年",
+        "unityResourcePath": "Resources/Avatars/avatar_002",
+        "resourceSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "minimumClientVersionCode": 10002,
+        "manifestVersion": "wechat-default-10002",
+        "resourceVerified": true,
+        "legacyCompatible": false,
+        "status": "STAGED",
+        "sortOrder": 20,
+        "configVersion": 6
+      }
+    ]
+  }
+}
+```
+
+Editor/CI 必须同时检查 HTTP 状态和外层 `code`。网络超时或 HTTP 5xx 可使用完全相同的
+清单身份和请求体重试，成功重放返回 `replayed=true`。HTTP 400 表示字段、路径或摘要格式
+错误，HTTP 401/403 表示构建凭证不可用，HTTP 409 表示目录草稿、版本或资源身份冲突；
+这些错误不能无限重试，应重新读取正式目录并提示开发人员处理。
+
+清单是目标客户端构建的完整快照，必须包含该版本应继续渲染的全部 `ACTIVE/RETIRED` 头像和本次准备验收的 `STAGED` 头像。遗漏历史可渲染资源、路径不一致或已验证图片摘要变化都会整单拒绝。V103 后 `AVATAR_001` 也必须提供真实 SHA-256 和正整数最低客户端版本；不再接受无摘要历史例外。清单严格校验编号、路径、SHA-256 三元组，且不得包含 `BLOCKED` 头像。
+
+首版只接受 `WECHAT_MINIGAME / DEFAULT`，同一客户端数字版本号只能对应一份清单。同一 `(platform, channelCode, manifestVersion)`、同内容重放幂等，不推进目录版本；同身份异内容返回 HTTP 409。自动验收只绑定 `STAGED` 资源证据，不会自动改为 `ACTIVE`，并同时写入头像清单审计和配置中心统一审计。
+
+`manifestSha256` 是 Unity Editor 或可信 CI 输出的源资源清单/构建证据文件摘要，不是对包含 `manifestSha256` 字段的这段 JSON 再做自哈希；运营人员不得手工编造。服务端另行保存规范化请求指纹，用于严格判断幂等重放。
+
+目录事务提交并完成本机缓存刷新后，在线客户端会收到只含版本提示的实时消息：
+
+```json
+{
+  "type": "AVATAR_CATALOG_CHANGED",
+  "eventId": "avatar-catalog:7",
+  "data": { "catalogVersion": 7 }
+}
+```
+
+Unity 收到后重新调用 `GET /api/user/avatar/presets`，不能把 WebSocket 消息当作目录正文。消息丢失不影响最终正确性；登录、重连、回到前台和进入头像页时仍应主动通过 HTTP 查询权威目录。
+
+### 65.6 Unity 必须修改的内容
+
+首次只使用 `AVATAR_001` 的旧客户端仍可运行，但 V104 后未携带版本头的客户端只使用包内默认头像；真正新增或重新启用头像前，Unity 必须完成：
+
+1. 所有头像目录和选择请求携带 `X-Client-Version-Code`。
+2. 新 Unity 在玩家目录 DTO 中增加 `resourceKey`，并直接调用 `Resources.Load<Sprite>(resourceKey)`；禁止根据编号自行拼路径。旧 Unity 可继续使用大小写敏感的 `avatarCode → Sprite` 显式字典。
+3. 把新图片放到后端生成的精确 Resources 路径，不得覆盖旧编号文件。
+4. 未知编号、缺少 Sprite、`BLOCKED` 回退或接口失败时统一显示包内默认头像。
+5. Unity Editor/CI 导出包含平台、渠道、客户端版本、清单摘要和每项资源摘要的完整 JSON 清单，并使用受控构建凭证自动上报；该凭证不得进入玩家包。
+6. 已发布资源只追加、不删除、不覆盖；`RETIRED` 资源仍需保留，以便历史玩家展示。
+
+Unity 目录 DTO 和本地加载建议直接按以下方式实现，加载失败时不得留下空头像：
+
+```csharp
+using System;
+using UnityEngine;
+
+[Serializable]
+public sealed class PresetAvatarDto
+{
+    public string avatarCode;
+    public string displayName;
+    public string resourceKey;
+    public bool enabled;
+    public long minimumClientVersionCode;
+}
+
+public static Sprite LoadPresetOrDefault(PresetAvatarDto item, Sprite defaultSprite)
+{
+    if (item == null || string.IsNullOrWhiteSpace(item.resourceKey))
+    {
+        return defaultSprite;
+    }
+
+    Sprite loaded = Resources.Load<Sprite>(item.resourceKey);
+    return loaded != null ? loaded : defaultSprite;
+}
+```
+
+Unity 运行时不需要实现管理端草稿、发布、清单验收或数据库版本刷新；清单上报只存在于 Editor 工具或 CI 流水线，不得进入玩家运行时代码。图片必须随 Unity 包发布，对象存储仍不需要配置。
+
+### 65.7 数据库与部署
+
+V101 原始迁移新增：
+
+- `avatar_preset_catalog_state`：目录聚合版本；
+- `avatar_preset_catalog`：稳定资源合同和生命周期；
+- `avatar_resource_manifest_import`：每次 Unity Editor/CI 自动清单验收的摘要与调用身份审计；
+- `avatar_resource_manifest_item`：逐项验证证据；
+- `config_asset_id_sequence.AVATAR`：服务端编号序列，至少从 2 开始，并自动跳过历史玩家已经使用的纯数字头像后缀，避免未来复用旧编号。
+
+V101 原始固定 CRC32 为 `1155793846`，执行成功后已经冻结，禁止修改脚本或通过 `flyway repair` 接受漂移。V102 不改写 V101，以固定 CRC32 `-707871511` 前向补齐目录身份、资源验收、清单结构版本、规范化请求指纹、唯一索引和头像序列保护。V103 不改写前述迁移，以固定 CRC32 `-172308135` 移除 `AVATAR_001` 无摘要历史例外：保留编号和路径，清除旧验收字段并无条件降为 `STAGED`，必须重新验收真实 Unity 资源后才能启用。V104 不改写 V103，以固定 CRC32 `-37724955` 将该未验收条目的最低客户端版本号提升为 1，并收紧目录最低客户端版本正整数约束；V103/V104 执行成功后均禁止修改，下一次数据库变化从 V105 开始。
+
+部署时保持 `FLYWAY_ENABLED=true`，停止旧版本 API/Worker 写流量并备份数据库。若数据库最后成功版本低于 V99，先按仓库 `docs/database-script-guide.md` 执行 `ACCOUNT_CLOSURE` 头像清理记录只读预检；计数大于 0 时必须停止启动并完成受控桥接，不能修改历史迁移或执行 `repair`。执行 V102 前必须确认 `avatar_resource_manifest_import` 和 `avatar_resource_manifest_item` 均为空；原始 V101 无法为既有清单记录真实反推规范化请求指纹，因此任一表非空时 V102 会在持久化结构变更前安全失败并保留全部原数据。此时必须停止发布并准备专门兼容迁移，不得删除记录、修改 `flyway_schema_history` 或执行 `repair` 绕过。V103 仅在 V102 成功后执行，并将 `AVATAR_001` 安全降为 `STAGED`，不能跳过重新验收。
+
+全部预检通过后只启动一个新版本节点，让 Flyway 从当前版本迁移至 V104；确认 `version=101`、`success=1`、`checksum=1155793846`，`version=102`、`success=1`、`checksum=-707871511`，`version=103`、`success=1`、`checksum=-172308135`，以及 `version=104`、`success=1`、`checksum=-37724955`，第二次 migrate 为 0 后，再启动其他 API/Worker 节点。V1～V104 执行成功后禁止修改，下一次数据库变化使用 V105，禁止用 `flyway repair` 掩盖校验和漂移。迁移完成后必须重新执行 Unity 清单验收，再由管理员将 `AVATAR_001` 从 `STAGED` 显式发布为 `ACTIVE`。
+
+目录发布或清单验收提交后，本节点使用事务提交事件刷新，其他节点通过配置刷新 Outbox 和 Redis 通知；每个节点另有 30 秒数据库版本轮询。启动首次加载失败会阻止应用启动，后续刷新失败保留最近有效快照。
+
+## 挂机冒险 V105 战斗背景资源
+
+管理端在“配置中心 -> 挂机冒险 -> 战斗背景”登记背景编码和中文名称，系统默认生成 `IdleAdventure/Backgrounds/<编码小写>` 资源 Key，也支持历史或特殊路径手动调整并点击“恢复默认”；最终 Key 必须与已打入 Unity 包的资源完全一致，再在关卡中选择背景。关卡敌人预览和所有会话响应新增 `stage_presentation`：`background_code`、`background_name`、`background_resource_key`。Unity 在开始、继续、重试和恢复时按该 Key 加载背景；字段为空、缺失或加载失败时回退包内默认背景。当前会话背景已写入服务端快照，配置发布不会改变进行中的战斗；继续下一关使用下一关配置。新增未打包图片仍需随 Unity 新版本发布。
+
+
+# 经济流水来源分析接口
+
+## 说明
+
+运营端可通过来源明细接口区分资源来自系统奖励、任务、签到、广告、建筑生产、
+挂机冒险、支付发货、商城交易、管理端补偿等业务。该接口只供管理端使用，Unity
+游戏接口无需修改，也不会调用此接口。
+
+## 接口
+
+`GET /api/ops/analytics/economy/source-breakdown`
+
+请求头使用现有运营账号认证方式。查询参数均可省略：
+
+| 参数 | 类型 | 说明 |
+| --- | --- | --- |
+| `fromDate` | `yyyy-MM-dd` | 起始日期，默认最近 30 天 |
+| `toDate` | `yyyy-MM-dd` | 结束日期，默认数据库业务当天 |
+| `itemKey` | 字符串 | 物品标识，可选 |
+| `sourceType` | 字符串 | 来源编码，可选 |
+
+日期范围最多 366 天，单次最多返回 5000 条汇总记录。来源编码包括：
+
+| 编码 | 中文名称 |
+| --- | --- |
+| `SYSTEM_REWARD` | 系统奖励 |
+| `TASK_REWARD` | 任务奖励 |
+| `SIGN_IN_REWARD` | 签到奖励 |
+| `AD_REWARD` | 激励广告 |
+| `CARD_DRAW_REWARD` | 抽卡奖励 |
+| `BUILDING_PRODUCTION` | 建筑生产 |
+| `IDLE_ADVENTURE` | 挂机冒险 |
+| `PAYMENT_DELIVERY` | 支付发货 |
+| `FRIEND_GIFT` | 好友赠礼 |
+| `WECHAT_GIFT` | 微信赠礼 |
+| `OPERATOR_COMPENSATION` | 管理端补偿 |
+| `SHOP_PURCHASE` | 商城交易 |
+| `RESOURCE_SALE` | 资源出售 |
+| `PRODUCTION_FUEL` | 生产加速消耗 |
+| `REFUND_RECOVERY` | 退款追回 |
+| `GAMEPLAY_CONSUMPTION` | 玩法消耗 |
+| `LEGACY_UNCLASSIFIED` | 历史未分类 |
+| `UNKNOWN` | 未识别来源 |
+
+## 返回示例
+
+```json
+{
+  "code": 0,
+  "data": {
+    "generatedTime": "2026-09-03T10:00:00",
+    "fromDate": "2026-08-05",
+    "toDate": "2026-09-03",
+    "itemKey": null,
+    "sourceType": null,
+    "breakdown": [
+      {
+        "sourceType": "BUILDING_PRODUCTION",
+        "itemId": 1001,
+        "itemKey": "wood",
+        "itemName": "木材",
+        "producedAmount": 12000,
+        "consumedAmount": 300,
+        "netAmount": 11700,
+        "changeCount": 420,
+        "lastChangeTime": "2026-09-03T09:58:00"
+      }
+    ]
+  }
+}
+```
+
+## 数据与兼容性
+
+`V106__add_economy_change_sources.sql` 为流水表增加 `source_type`、
+`source_reference` 和来源索引。迁移不会删除历史流水；迁移前已存在且无法追溯
+来源的记录标记为 `LEGACY_UNCLASSIFIED`。原 `/api/ops/analytics/economy` 接口、
+所有 Unity 接口和现有产出/消耗总量字段保持兼容。
+
+## 统计口径
+
+- `producedAmount` 只汇总该来源下大于零的余额变化。
+- `consumedAmount` 只汇总该来源下小于零变化的绝对值。
+- 建筑正常收获标记为 `BUILDING_PRODUCTION`；邮件、运营奖励活动等后台发放标记为 `SYSTEM_REWARD`，两者不会混算。
+- 金币商城和钻石商城的扣款及物品到账均标记为 `SHOP_PURCHASE`；资源出售的卖出扣除和目标资源到账均标记为 `RESOURCE_SALE`。
+- `sourceReference` 仅用于服务端审计追踪，首版汇总接口不向管理端返回单笔业务引用，防止运营列表暴露过多订单标识。
+
+## 上线与回滚
+
+1. 先备份数据库，再使用 Flyway 正常执行 `V106__add_economy_change_sources.sql`。
+2. 部署后端和管理端后，在“运营分析 → 经济分析 → 来源明细”验证新流水来源。
+3. 不要手工修改 `flyway_schema_history`。如部署失败，优先回滚应用版本；数据库新增列对旧版本读取无影响，保留数据后再排查。
+4. 历史记录保留为“历史未分类”，不进行猜测性回填。
+
+# 单玩家资源来源明细（运营端）
+
+## 接口
+
+GET /api/ops/analytics/economy/player-source-details
+
+用于玩家中心查看指定玩家的资源来源汇总及逐笔资源余额变化。该接口仅供管理端调用，Unity 游戏接口不需要修改。
+
+请求参数：
+
+- playerId：必填，玩家 ID，正整数。
+- fromDate、toDate：可选，格式 yyyy-MM-dd，默认最近 30 天至数据库业务当天，最多查询 366 天。
+- itemKey：可选，物品标识，例如 wood、gold。
+- sourceType：可选，来源编码，例如 BUILDING_PRODUCTION、TASK_REWARD、OPERATOR_COMPENSATION。
+- beforeId：可选，上一页最后一条流水 ID，使用 ID 游标分页。
+- limit：可选，默认 50，最大 200。
+
+返回 data 字段：
+
+- playerId、playerName：玩家标识和展示名称。
+- breakdown：按来源和物品汇总的 producedAmount（产出）、consumedAmount（消耗）、netAmount（净变化）、changeCount（变更次数）。
+- changes：逐笔流水，包含流水 ID、物品、来源、来源引用、数量变化、变化后余额和变更时间。
+- hasMore、nextBeforeId：分页标记；hasMore=true 时，将 nextBeforeId 作为下一次请求的 beforeId。
+
+来源编码包括：系统奖励、任务奖励、签到奖励、激励广告、抽卡奖励、建筑生产、挂机冒险、支付发货、好友赠礼、微信赠礼、管理端补偿、商城交易、资源出售、生产加速消耗、退款追回、玩法消耗、历史未分类和未识别来源。
+
+数据说明：V106 迁移前无法可靠还原来源的历史流水显示为“历史未分类”。V107 仅新增玩家、物品、时间联合索引，不删除或修改历史数据。管理端查询使用 MySQL 权威流水和 ID 游标分页，Unity 端无需改动。
+
+# 建筑供给按数量计费与持续生产（V108/V109，2026-09-08）
+
+本节更新建筑供给的计算规则；前文若仍按所有建筑共用固定兑换秒数描述，以本节为准。当前迁移最高版本为 V109，下一份新迁移使用 V110；前文 V104/V105 边界属于历史说明。既有玩家剩余工作时间不回写，历史扣费记录不重算。所有玩家接口使用 `/api` 前缀及 `Authorization: Bearer <player-token>`，身份从令牌取得，不接收其他玩家 ID。V109 仅修复迁移兼容性并加固数据库约束，接口路径、请求和响应均不变；已按本节接入的 Unity 无需因本次修复再次修改。
+
+## 一、计费与运行规则
+
+- 有效建筑为已完成 `COMPLETED` 且至少有一条生效生产规则 `rule_active=true` 的建筑；一栋多个产出只计一次，建造中、升级中、无有效配方的建筑不计。满仓、配方原料不足仍计入有效建筑，供给时间不保证每栋都能实际产出。
+- 手动补充：`floor(quantity × workSecondsPerItem ÷ activeBuildingCount)` 得到增加的全局工作秒数。`quantity` 是实际消耗物品总数；`workSecondsPerItem` 是单栋、每个物品的基准秒数。默认面包 3600 秒时，1 栋用 1 个、5 栋用 5 个均增加 1 小时；5 栋用 1 个增加 720 秒。
+- 没有有效建筑或本次供给不足以增加 1 秒时不扣费。容量、每日手动额度、背包数量和单次上限由服务端统一检查。
+- 自动续费：`nextRenewalCost = activeBuildingCount × fuelPerBuilding`，一次续购 `renewalCycleSeconds` 秒；默认每栋 1 个、周期 3600 秒。它是独立的固定周期费用，不使用手动供给的 `workSecondsPerItem` 再次换算。
+- 玩家开启后先用完已付时间，到期扣下一个周期费用。库存不足进入等待，默认 60 秒后重试；恢复时从当前服务器时间续一个周期，不补扣停机或缺料期间的历史费用。自动续费不占每日手动补充额度。
+- 后续新建建筑可使用本周期剩余全局工作时间；建筑数量增减不重新计算已付时间，下一次补充或续费按新数量收费。关闭持续生产也保留已付时间。
+
+## 二、手动补充接入调整
+
+原接口继续使用：`GET /api/production/work-state`、`POST /api/production/work-time/preview`、`POST /api/production/work-time/consume`。
+
+预览/消耗请求示例（物品 ID 必须来自 `work-state.fuels`，不要写死示例值）：
+
+```json
+{
+  "itemId": 200101,
+  "quantity": 5,
+  "expectedConfigVersion": 8,
+  "expectedActiveBuildingCount": 5
+}
+```
+
+`expectedActiveBuildingCount` 为新增可选字段。新 Unity 在确认消耗时传预览的建筑数；数量变化返回业务码 `7809`（HTTP 409），重新预览确认。旧三字段请求仍可调用。配置版本变化返回 `7803`，同样重新预览。
+
+预览新增 `activeBuildingCount`（计费建筑数）和 `minConsumableQuantity`（最少能增加 1 秒的物品总数）；供给列表也增加 `minConsumableQuantity`，`maxConsumableQuantity` 按新公式返回。Unity 显示服务端 `requestedWorkSeconds`、确认后使用 `grantedWorkSeconds/workState`，不可自行按原固定公式计算。`consume` 继续要求 UUID `Idempotency-Key`，超时重试保持原键、原请求体；历史成功响应原样重放。
+
+## 三、持续生产设置查询
+
+```http
+GET /api/production/continuous-policy
+Authorization: Bearer <player-token>
+```
+
+成功响应：
+
+```json
+{
+  "code": 200,
+  "message": "操作成功",
+  "data": {
+    "featureAvailable": true,
+    "enabled": true,
+    "fuelItemId": 200101,
+    "fuelItemKey": "bread",
+    "fuelItemName": "面包",
+    "status": "RUNNING",
+    "activeBuildingCount": 5,
+    "renewalCycleSeconds": 3600,
+    "fuelPerBuilding": 1,
+    "nextRenewalCost": 5,
+    "ownedFuelQuantity": 20,
+    "nextAttemptAt": "2026-09-08T14:00:00",
+    "lastRenewAt": "2026-09-08T13:00:00",
+    "lastFailureReason": null,
+    "version": 4,
+    "configVersion": 8,
+    "serverTime": "2026-09-08T13:00:00",
+    "remainingWorkSeconds": 3600,
+    "workUntil": "2026-09-08T14:00:00"
+  }
+}
+```
+
+`featureAvailable` 综合全局配置和当前账号可扣费状态；`enabled` 是玩家开关。配置停用或账号冻结时玩家选择会保留，但不能扣费。`version` 是玩家策略版本，`configVersion` 是正式配置版本，二者不可混用。`nextAttemptAt` 是计划检查时间，不代表保证续费成功。GET 在到期且达到重试时间时会兜底执行一次续费，因此需要刷新背包并使用返回的工作状态。
+
+| status | 中文显示 | 含义 |
+| --- | --- | --- |
+| DISABLED | 持续生产已关闭 | 不自动扣费，已有时间保留 |
+| RUNNING | 持续生产已开启 | 已付时间可运行，后续到期再校验资源 |
+| WAITING_RESOURCE | 供给物品不足 | 本次未扣费，等待重试 |
+| NO_ACTIVE_BUILDING | 暂无有效生产建筑 | 本次未扣费，等待建筑可用 |
+| CONFIG_UNAVAILABLE | 持续生产暂不可用 | 配置、所选物品或账号扣费条件不可用 |
+
+## 四、开启、关闭、更换供给
+
+```http
+PUT /api/production/continuous-policy
 Authorization: Bearer <player-token>
 Content-Type: application/json
 ```
 
 ```json
-{"avatarCode":"AVATAR_001"}
+{
+  "enabled": true,
+  "fuelItemId": 200101,
+  "expectedVersion": 4
+}
 ```
 
-成功后返回 `avatarSource=PRESET`、`avatarCode` 和递增的 `avatarVersion`，`avatarUrl=null`。同一玩家重复选择当前编号幂等，不增加版本或每日次数；无效编号返回 400，头像业务关闭返回 `7308`，次数耗尽返回 `7306`。固定头像选择只受头像业务总开关控制，不依赖“允许微信头像同步”开关。若管理端关闭头像业务，Unity 应隐藏选择入口并保留默认头像展示。
+供给选项使用 `work-state.fuels`。关闭时传 `enabled=false`、`fuelItemId=null`、最新 `expectedVersion`。返回与查询相同的完整状态。开启时若工作时间已耗尽，立即尝试一个周期；资源不足则成功保存开关，返回 `WAITING_RESOURCE`，不负扣资源。
 
-管理端路径：配置中心 → 社交与玩家 → 头像业务策略。固定目录为只读基线；图片资源、编号或启用状态变更必须同步修改后端登记表和 Unity 包并重新发布。固定头像模式建议开启头像业务、关闭微信头像同步、默认头像地址留空。
+错误处理：`7814` 表示功能未开放（HTTP 403）；`7815` 表示策略版本已变（HTTP 409）；`7818` 表示并发更新冲突（HTTP 409）；`7802` 表示所选供给不存在或不可用。冲突或超时后先 GET 确认结果，刷新版本，再由玩家确认提交，不自动重复点击或盲目覆盖其他设备设置。
+
+## 五、Unity 页面操作顺序
+
+1. 进入生产页面、重新登录、切回前台时查询 `work-state` 和 `continuous-policy`。
+2. 展示服务端剩余时间、有效建筑数、每周期总费用、库存、玩家开关与状态。选定物品来自后端列表。
+3. 手动加时先调用 preview，显示服务端费用和秒数，确认时复用预览建筑数、配置版本并提交 consume。
+4. 开关或更换供给时使用最新策略 `version` 调用 PUT；返回后更新面板及背包。原持续生产开关若只保存在 Unity 本地，需要改接这个接口。
+5. 页面保持打开可每 30～60 秒刷新；资源变化后重新查询。后台默认每 5 秒扫描一次、每批最多 200 人，繁忙时可能延后，不应承诺精确零延迟扣费。当前没有新增持续生产 WebSocket 事件。
+
+## 六、管理端与运维
+
+位置：配置中心 → 建筑生产（`BUILDING_PRODUCTION / GLOBAL`）。工作策略中配置“自动续费生产”开关、周期（60～86400 秒，且不超过工作时间容量）、每栋每周期供给数量（1～1000）。补充物品中的“单栋每单位工作秒数”用于手动供给；要让面包满足每栋每小时 1 个，配置为 3600 秒，自动续费配置为 3600 秒/1 个。
+
+Worker 默认 `app.production.continuous-renewal.enabled=true`、初始/扫描间隔 5000 毫秒、每批 200 人、独立 Redis 扫描锁开启、租期 60000 毫秒。`all` 或 `worker` 角色执行调度，纯 `api` 角色只提供接口兜底。Redis 扫描锁只负责避免重复扫描，扣费正确性由数据库玩家行锁、策略版本条件更新、成功流水唯一键和事务保证。失败玩家的重试时间会单独后移，避免持续占据扫描队首。
+
+新成功流水表：`player_production_auto_renew_record`；新玩家设置表：`player_production_continuous_policy`。经济流水来源 `PRODUCTION_AUTO_RENEWAL` 显示“持续生产续费”，业务引用为 `AUTO_RENEW:玩家ID:续费前策略版本`。正式发布仍走草稿、校验、发布流程。
+
+V108 仅新增结构和默认配置字段，不重写现有工作时钟、余额或建筑；其已执行原文按 CRC32 `-143402381` 冻结，不再修改。应用在首次查询或设置持续生产时可按需创建关闭状态的策略行，不会替玩家自动开启。
+
+V109 使用 `V109__harden_continuous_production_contract.sql` 前向补齐两项约束：
+
+1. 成功流水必须满足“实际消耗量 = 有效建筑数 × 每栋每周期费用”。先检查历史流水，异常时直接阻断迁移并保留记录，不伪造或重写扣费审计。
+2. 关闭策略必须没有调度时间，开启策略必须有调度时间。只归一不符合此规则的策略：关闭时清空 `next_attempt_at`，开启但时间为空时设为数据库当前时间；对应 `version` 递增、`update_time` 更新。余额、已付时钟、玩家开关、物品选择和其余策略均不变，应用恢复后仍先校验工作时间和资源，不补扣历史费用。
+
+上线前备份数据库并停止旧 API/Worker 写入，保持 Flyway 与验证开启，由部署人员手动启动一个新版节点完成尚未执行的迁移；确认 V108 的 `success=1`、`checksum=-143402381` 和 V109 的 `success=1` 后，再启动其余同版本节点。禁止修改 `flyway_schema_history`、关闭校验或使用 `repair`。若出现失败记录，先保留日志并检查 DDL 实际状态，不直接重跑或假定 MySQL 已完整回滚。
+
+本次迁移验收流程：独立临时 MySQL 库执行 V107→原始 V108→V109，检查重复迁移零变更、异常历史审计阻断且保留、策略时间归一和版本变化、余额/已付时钟/玩家选择不变，并继续验证并发只扣一次、审计失败时业务事务回滚和资源不足等待。实际测试结果以交付说明为准，不以自动启动游戏后端替代测试。部署预检和只读核对 SQL 见项目 `docs/database-script-guide.md` 顶部“当前迁移边界”。
+
+2026-09-08 验证结果：上述独立 MySQL 集成测试共 7 项全部通过，临时测试库已清理；后端全量测试共 1571 项，实际执行 1482 项、条件跳过 89 项，失败和错误均为 0。V108 固定校验和为 `-143402381`，V109 为 `-804663872`，均已补齐回归保护。实际游戏库的只读检查显示 V109 已于 16:41:14 成功执行，110 条 SQL 迁移校验和与源码和编译资源完全一致，应用日志已记录启动成功。本次修复不改变 Unity 接口；已完成持续生产接入的客户端无需再次修改。

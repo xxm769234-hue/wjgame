@@ -16,6 +16,7 @@ public partial class HomePageUI
     private const string DiamondShopCategory = "diamond";
 
     private GameObject shopPanelObject;
+    private readonly Dictionary<int, Sprite> shopCategoryNormalSprites = new Dictionary<int, Sprite>();
     private CoinShopCatalogData coinShopCatalog;
     private CoinShopProductResponse[] coinShopProducts = new CoinShopProductResponse[0];
     private string activeShopCategory = GoldShopCategory;
@@ -108,6 +109,7 @@ public partial class HomePageUI
         SetSceneText(root, "ShopStatusText", shopStatusMessage);
 
         BindSceneButton(FindSceneComponent<Button>(root, "ShopCloseButton"), HideShopPanel);
+        BindSceneButton(FindSceneComponent<Button>(root, "ShopWarehouseButton"), OpenServerInventoryFromShop);
         Button refreshButton = FindSceneComponent<Button>(root, "ShopRefreshButton");
         if (refreshButton != null)
         {
@@ -197,11 +199,27 @@ public partial class HomePageUI
             text.text = label;
         }
 
-        button.interactable = !coinShopCatalogLoading && !coinShopPurchaseRunning;
-        if (selected && button.interactable)
+        Image categoryImage = button.targetGraphic as Image;
+        SpriteState spriteState = button.spriteState;
+        Sprite selectedSprite = spriteState.selectedSprite;
+        if (categoryImage != null)
         {
-            button.Select();
+            int buttonId = button.GetInstanceID();
+            if (!shopCategoryNormalSprites.ContainsKey(buttonId))
+            {
+                shopCategoryNormalSprites.Add(buttonId, categoryImage.sprite);
+            }
+
+            Sprite normalSprite = shopCategoryNormalSprites[buttonId];
+            categoryImage.sprite = selected && selectedSprite != null ? selectedSprite : normalSprite;
+            spriteState.highlightedSprite = selectedSprite;
+            spriteState.pressedSprite = selectedSprite;
+            spriteState.disabledSprite = selected && selectedSprite != null ? selectedSprite : normalSprite;
+            button.spriteState = spriteState;
+            button.transition = Selectable.Transition.None;
         }
+
+        button.interactable = !coinShopCatalogLoading && !coinShopPurchaseRunning;
         BindSceneButton(button, button.interactable ? () => SelectShopCategory(category) : null);
     }
 
@@ -914,10 +932,8 @@ public partial class HomePageUI
         {
             image.sprite = sprite;
             image.enabled = sprite != null;
-            image.preserveAspect = sprite != null;
             if (sprite != null)
             {
-                image.color = Color.white;
                 if (sprite.texture != null)
                 {
                     sprite.texture.filterMode = FilterMode.Point;

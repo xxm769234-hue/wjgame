@@ -1,4 +1,3 @@
-using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
@@ -28,8 +27,6 @@ public sealed class AnnouncementPanelView : MonoBehaviour
     [SerializeField] private Button closeButton;
     [SerializeField] private Button confirmButton;
 
-    private Coroutine resetScrollCoroutine;
-
     public void SetAnnouncement(string title, string version, string publishDate, string body)
     {
         SetText(titleText, title);
@@ -37,42 +34,12 @@ public sealed class AnnouncementPanelView : MonoBehaviour
         SetText(publishDateText, publishDate);
         SetText(bodyText, body);
 
-        if (resetScrollCoroutine != null)
-        {
-            StopCoroutine(resetScrollCoroutine);
-        }
-
-        resetScrollCoroutine = StartCoroutine(ResetScrollNextFrame());
     }
 
     public void BindClose(UnityAction closeAction)
     {
         Bind(closeButton, closeAction);
         Bind(confirmButton, closeAction);
-    }
-
-    private IEnumerator ResetScrollNextFrame()
-    {
-        yield return null;
-
-        if (bodyText != null)
-        {
-            LayoutRebuilder.ForceRebuildLayoutImmediate(bodyText.rectTransform);
-        }
-
-        if (contentRoot != null)
-        {
-            LayoutRebuilder.ForceRebuildLayoutImmediate(contentRoot);
-        }
-
-        Canvas.ForceUpdateCanvases();
-        if (scrollRect != null)
-        {
-            scrollRect.StopMovement();
-            scrollRect.verticalNormalizedPosition = 1f;
-        }
-
-        resetScrollCoroutine = null;
     }
 
     private static void Bind(Button button, UnityAction action)

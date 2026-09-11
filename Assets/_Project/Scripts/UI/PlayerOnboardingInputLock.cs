@@ -59,6 +59,27 @@ public static class PlayerOnboardingInputLock
         return !IsTargetOnly || Matches(CurrentTargetKey, targetKey);
     }
 
+    /// <summary>Restricts guided world actions to the selected slot and server-bound instances.</summary>
+    public static bool IsSlotAllowed(LandSlotController slot)
+    {
+        if (IsLocked) return false;
+        if (!IsTargetOnly) return true;
+        if (slot == null || slot.SlotId != PlayerPrefs.GetInt("weijun.onboarding.slotId", -1)) return false;
+        long.TryParse(PlayerPrefs.GetString("weijun.onboarding.playerLandId", "0"), out long landId);
+        long.TryParse(PlayerPrefs.GetString("weijun.onboarding.playerBuildingId", "0"), out long buildingId);
+        return (landId <= 0 || slot.RemotePlayerLandId == landId)
+            && (buildingId <= 0 || slot.PlayerBuildingId == buildingId);
+    }
+
+    /// <summary>Checks the server's exact configuration id, without a local default.</summary>
+    public static bool IsConfigAllowed(string kind, int configId)
+    {
+        if (IsLocked) return false;
+        if (!IsTargetOnly) return true;
+        return long.TryParse(PlayerPrefs.GetString("weijun.onboarding." + kind + "ConfigId", "0"), out long expected)
+            && expected > 0 && expected == configId;
+    }
+
     private static bool Matches(string current, string requested)
     {
         if (string.IsNullOrEmpty(current) || string.IsNullOrEmpty(requested))
@@ -66,8 +87,6 @@ public static class PlayerOnboardingInputLock
             return false;
         }
 
-        return string.Equals(current, requested, System.StringComparison.OrdinalIgnoreCase)
-            || current.IndexOf(requested, System.StringComparison.OrdinalIgnoreCase) >= 0
-            || requested.IndexOf(current, System.StringComparison.OrdinalIgnoreCase) >= 0;
+        return string.Equals(current, requested, System.StringComparison.OrdinalIgnoreCase);
     }
 }

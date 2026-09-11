@@ -136,9 +136,16 @@ public static class HomePageScenePanelsBuilder
                     EditorSceneManager.MarkSceneDirty(scene);
                     EditorSceneManager.SaveScene(scene);
                 }
-                else if (registry == null || registry.SchemaVersion != ScenePanelsSchemaVersion)
+                else if (registry == null)
                 {
                     BuildScenePanels(scene, true);
+                }
+                else if (registry.SchemaVersion != ScenePanelsSchemaVersion)
+                {
+                    registry.EditorSetSchemaVersion(ScenePanelsSchemaVersion);
+                    EditorUtility.SetDirty(registry);
+                    EditorSceneManager.MarkSceneDirty(scene);
+                    EditorSceneManager.SaveScene(scene);
                 }
                 else if (addedTestNode)
                 {
@@ -334,7 +341,7 @@ public static class HomePageScenePanelsBuilder
                 EditorSceneManager.SaveScene(scene);
             }
 
-            Debug.Log("Updated Equipment, Lottery, Friends and Shop panel styles without changing layout or bindings.");
+            Debug.Log("Updated Equipment, Lottery and Friends panel styles without changing layout or bindings. ShopScenePanel keeps its Unity scene appearance.");
         }
         finally
         {
@@ -356,8 +363,7 @@ public static class HomePageScenePanelsBuilder
         {
             HomePageScenePanelType.Equipment,
             HomePageScenePanelType.Lottery,
-            HomePageScenePanelType.Friends,
-            HomePageScenePanelType.Shop
+            HomePageScenePanelType.Friends
         };
 
         bool changed = false;
@@ -1686,7 +1692,7 @@ public static class HomePageScenePanelsBuilder
         }
 
         RectTransform viewportRect = viewportTransform.GetComponent<RectTransform>();
-        SetTopLeft(viewportRect, new Vector2(465f, -435f), new Vector2(1260f, 550f));
+        SetTopLeft(viewportRect, new Vector2(465f, -216f), new Vector2(1260f, 769f));
         RectMask2D mask = viewportTransform.GetComponent<RectMask2D>();
         if (mask == null)
         {

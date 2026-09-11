@@ -1,3 +1,4 @@
+using System.IO;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
@@ -17,28 +18,19 @@ public sealed class ResourceSaleDialogView : MonoBehaviour
 
     private bool initialized;
     private GameObject quoteContent;
-    private GameObject historyContent;
     private TMP_Text itemNameText;
     private TMP_Text ratioText;
     private TMP_Text limitsText;
     private TMP_Text lotCountText;
     private TMP_Text summaryText;
     private TMP_Text quoteStatusText;
-    private TMP_Text historyText;
-    private TMP_Text historyStatusText;
+    private Image sourceItemIconImage;
     private TMP_Text submitButtonText;
-    private Button quoteTabButton;
-    private Button historyTabButton;
     private Button decreaseButton;
     private Button increaseButton;
     private Button maxButton;
-    private Button refreshQuoteButton;
     private Button submitButton;
-    private Button refreshHistoryButton;
-    private Button loadMoreButton;
     private Button closeButton;
-    private ScrollRect historyScroll;
-    private RectTransform historyContentRect;
 
     public void EnsureBuilt(TMP_FontAsset fontAsset)
     {
@@ -51,6 +43,14 @@ public sealed class ResourceSaleDialogView : MonoBehaviour
         fontAsset = fontAsset != null
             ? fontAsset
             : RuntimeFontAssetProvider.Resolve();
+
+        if (TryBindSceneLayout())
+        {
+            initialized = true;
+            GetComponent<Image>().raycastTarget = true;
+            gameObject.SetActive(false);
+            return;
+        }
 
         RectTransform root = GetComponent<RectTransform>();
         root.anchorMin = Vector2.zero;
@@ -74,18 +74,9 @@ public sealed class ResourceSaleDialogView : MonoBehaviour
         closeButton = CreateButton("CloseButton", header, "X", fontAsset, 20, new Color(0.70f, 0.22f, 0.11f, 1f), Color.white);
         SetTopLeft(closeButton.GetComponent<RectTransform>(), new Vector2(698f, -10f), new Vector2(42f, 42f));
 
-        quoteTabButton = CreateButton("QuoteTab", panel, "出售确认", fontAsset, 18, secondaryColor, Color.white);
-        SetTopLeft(quoteTabButton.GetComponent<RectTransform>(), new Vector2(24f, -74f), new Vector2(160f, 42f));
-        historyTabButton = CreateButton("HistoryTab", panel, "出售记录", fontAsset, 18, secondaryColor, Color.white);
-        SetTopLeft(historyTabButton.GetComponent<RectTransform>(), new Vector2(194f, -74f), new Vector2(160f, 42f));
-
         quoteContent = CreateContainer("QuoteContent", panel);
-        SetStretch(quoteContent.GetComponent<RectTransform>(), 0f, 0f, 126f, 0f);
+        SetStretch(quoteContent.GetComponent<RectTransform>(), 0f, 0f, 74f, 0f);
         BuildQuoteContent(quoteContent.transform, fontAsset);
-
-        historyContent = CreateContainer("HistoryContent", panel);
-        SetStretch(historyContent.GetComponent<RectTransform>(), 0f, 0f, 126f, 0f);
-        BuildHistoryContent(historyContent.transform, fontAsset);
 
         gameObject.SetActive(false);
     }
@@ -109,13 +100,15 @@ public sealed class ResourceSaleDialogView : MonoBehaviour
         UnityAction maxAction,
         UnityAction refreshAction,
         UnityAction submitAction,
-        UnityAction closeAction)
+        UnityAction closeAction,
+        string sourceIconKey)
     {
         gameObject.SetActive(true);
         transform.SetAsLastSibling();
-        quoteContent.SetActive(true);
-        historyContent.SetActive(false);
-        SetTabState(true);
+        if (quoteContent != null)
+        {
+            quoteContent.SetActive(true);
+        }
 
         SetText(itemNameText, itemName);
         SetText(ratioText, ratio);
@@ -124,19 +117,16 @@ public sealed class ResourceSaleDialogView : MonoBehaviour
         SetText(summaryText, summary);
         SetText(quoteStatusText, status);
         SetText(submitButtonText, busy ? "正在提交..." : submitLabel);
+        SetResourceIcon(sourceIconKey, itemName);
 
         decreaseButton.interactable = !busy && canDecrease;
         increaseButton.interactable = !busy && canIncrease;
         maxButton.interactable = !busy && canIncrease;
-        refreshQuoteButton.interactable = !busy;
         submitButton.interactable = !busy && canSubmit;
 
-        Bind(quoteTabButton, showQuoteAction);
-        Bind(historyTabButton, showHistoryAction);
         Bind(decreaseButton, decreaseAction);
         Bind(increaseButton, increaseAction);
         Bind(maxButton, maxAction);
-        Bind(refreshQuoteButton, refreshAction);
         Bind(submitButton, submitAction);
         Bind(closeButton, closeAction);
     }
@@ -152,36 +142,7 @@ public sealed class ResourceSaleDialogView : MonoBehaviour
         UnityAction loadMoreAction,
         UnityAction closeAction)
     {
-        gameObject.SetActive(true);
-        transform.SetAsLastSibling();
-        quoteContent.SetActive(false);
-        historyContent.SetActive(true);
-        SetTabState(false);
-
-        SetText(historyText, body);
-        SetText(historyStatusText, status);
-        refreshHistoryButton.interactable = !busy;
-        loadMoreButton.gameObject.SetActive(hasMore || busy);
-        loadMoreButton.interactable = !busy && hasMore;
-        SetButtonText(loadMoreButton, busy ? "正在读取..." : "加载更多");
-
-        Bind(quoteTabButton, showQuoteAction);
-        Bind(historyTabButton, showHistoryAction);
-        Bind(refreshHistoryButton, refreshAction);
-        Bind(loadMoreButton, loadMoreAction);
-        Bind(closeButton, closeAction);
-
-        Canvas.ForceUpdateCanvases();
-        if (historyContentRect != null && historyText != null)
-        {
-            float contentHeight = Mathf.Max(334f, historyText.preferredHeight + 20f);
-            historyContentRect.sizeDelta = new Vector2(0f, contentHeight);
-        }
-
-        if (historyScroll != null && !busy)
-        {
-            historyScroll.verticalNormalizedPosition = 1f;
-        }
+        Debug.LogWarning("资源出售记录界面已移除。", this);
     }
 
     public void Hide()
@@ -197,7 +158,8 @@ public sealed class ResourceSaleDialogView : MonoBehaviour
         RectTransform ratioCard = CreateImage("RatioCard", parent, cardColor);
         SetTopLeft(ratioCard, new Vector2(30f, -52f), new Vector2(700f, 68f));
         ratioText = CreateText("Ratio", ratioCard, string.Empty, fontAsset, 20, FontStyle.Bold, inkColor, TextAnchor.MiddleCenter);
-        SetStretch(ratioText.rectTransform, 16f, 16f, 8f, 8f);
+        SetStretch(ratioText.rectTransform, 54f, 54f, 8f, 8f);
+        sourceItemIconImage = CreateIcon("SourceItemIcon", ratioCard, new Vector2(12f, -18f));
 
         RectTransform limitsCard = CreateImage("LimitsCard", parent, new Color(0.91f, 0.67f, 0.31f, 1f));
         SetTopLeft(limitsCard, new Vector2(30f, -130f), new Vector2(700f, 64f));
@@ -235,64 +197,200 @@ public sealed class ResourceSaleDialogView : MonoBehaviour
         quoteStatusText.enableWordWrapping = true;
         SetTopLeft(quoteStatusText.rectTransform, new Vector2(30f, -346f), new Vector2(700f, 54f));
 
-        refreshQuoteButton = CreateButton("RefreshQuoteButton", parent, "刷新报价", fontAsset, 17, secondaryColor, Color.white);
-        SetTopLeft(refreshQuoteButton.GetComponent<RectTransform>(), new Vector2(30f, -420f), new Vector2(150f, 46f));
-
         submitButton = CreateButton("SubmitButton", parent, "确认出售", fontAsset, 19, primaryColor, Color.white);
         SetTopLeft(submitButton.GetComponent<RectTransform>(), new Vector2(530f, -420f), new Vector2(200f, 46f));
         submitButtonText = submitButton.GetComponentInChildren<TMP_Text>(true);
     }
 
-    private void BuildHistoryContent(Transform parent, TMP_FontAsset fontAsset)
+    private bool TryBindSceneLayout()
     {
-        RectTransform viewport = CreateImage("HistoryViewport", parent, new Color(1f, 0.94f, 0.78f, 1f));
-        SetTopLeft(viewport, new Vector2(30f, -8f), new Vector2(700f, 334f));
-        Mask mask = viewport.gameObject.AddComponent<Mask>();
-        mask.showMaskGraphic = true;
+        Transform panel = transform.Find("SaleDialogPanel");
+        if (panel == null)
+        {
+            return false;
+        }
 
-        GameObject content = CreateContainer("HistoryList", viewport);
-        historyContentRect = content.GetComponent<RectTransform>();
-        historyContentRect.anchorMin = new Vector2(0f, 1f);
-        historyContentRect.anchorMax = new Vector2(1f, 1f);
-        historyContentRect.pivot = new Vector2(0.5f, 1f);
-        historyContentRect.anchoredPosition = Vector2.zero;
-        historyContentRect.sizeDelta = new Vector2(0f, 334f);
+        quoteContent = FindGameObject(panel, "QuoteContent");
+        closeButton = FindButton(panel, "Header/CloseButton");
 
-        historyText = CreateText("HistoryText", content.transform, string.Empty, fontAsset, 16, FontStyle.Normal, inkColor, TextAnchor.UpperLeft);
-        historyText.enableWordWrapping = true;
-        historyText.overflowMode = TextOverflowModes.Overflow;
-        RectTransform historyRect = historyText.rectTransform;
-        historyRect.anchorMin = new Vector2(0f, 1f);
-        historyRect.anchorMax = new Vector2(1f, 1f);
-        historyRect.pivot = new Vector2(0.5f, 1f);
-        historyRect.anchoredPosition = new Vector2(0f, -10f);
-        historyRect.sizeDelta = new Vector2(-28f, 0f);
-        ContentSizeFitter fitter = historyText.gameObject.AddComponent<ContentSizeFitter>();
-        fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+        itemNameText = FindText(panel, "QuoteContent/ItemName");
+        ratioText = FindText(panel, "QuoteContent/RatioCard/Ratio");
+        Transform ratioCard = panel.Find("QuoteContent/RatioCard");
+        if (ratioCard != null)
+        {
+            sourceItemIconImage = EnsureIcon(ratioCard, "SourceItemIcon", new Vector2(12f, -18f));
+        }
+        limitsText = FindText(panel, "QuoteContent/LimitsCard/Limits");
+        lotCountText = FindText(panel, "QuoteContent/LotValue/LotCount");
+        summaryText = FindText(panel, "QuoteContent/SummaryCard/Summary");
+        quoteStatusText = FindText(panel, "QuoteContent/Status");
+        submitButton = FindButton(panel, "QuoteContent/SubmitButton");
+        submitButtonText = FindButtonText(submitButton);
+        decreaseButton = FindButton(panel, "QuoteContent/DecreaseButton");
+        increaseButton = FindButton(panel, "QuoteContent/IncreaseButton");
+        maxButton = FindButton(panel, "QuoteContent/MaxButton");
 
-        historyScroll = viewport.gameObject.AddComponent<ScrollRect>();
-        historyScroll.viewport = viewport;
-        historyScroll.content = historyContentRect;
-        historyScroll.horizontal = false;
-        historyScroll.vertical = true;
-        historyScroll.movementType = ScrollRect.MovementType.Clamped;
-        historyScroll.scrollSensitivity = 24f;
-
-        historyStatusText = CreateText("HistoryStatus", parent, string.Empty, fontAsset, 14, FontStyle.Normal, inkColor, TextAnchor.MiddleLeft);
-        historyStatusText.enableWordWrapping = true;
-        SetTopLeft(historyStatusText.rectTransform, new Vector2(30f, -354f), new Vector2(700f, 50f));
-
-        refreshHistoryButton = CreateButton("RefreshHistoryButton", parent, "刷新记录", fontAsset, 17, secondaryColor, Color.white);
-        SetTopLeft(refreshHistoryButton.GetComponent<RectTransform>(), new Vector2(30f, -420f), new Vector2(150f, 46f));
-
-        loadMoreButton = CreateButton("LoadMoreButton", parent, "加载更多", fontAsset, 17, primaryColor, Color.white);
-        SetTopLeft(loadMoreButton.GetComponent<RectTransform>(), new Vector2(580f, -420f), new Vector2(150f, 46f));
+        return quoteContent != null
+            && closeButton != null
+            && itemNameText != null
+            && ratioText != null
+            && limitsText != null
+            && lotCountText != null
+            && summaryText != null
+            && quoteStatusText != null
+            && submitButton != null
+            && submitButtonText != null
+            && decreaseButton != null
+            && increaseButton != null
+            && maxButton != null;
     }
 
-    private void SetTabState(bool quoteSelected)
+    private void SetResourceIcon(string sourceIconKey, string sourceName)
     {
-        SetButtonColor(quoteTabButton, quoteSelected ? primaryColor : secondaryColor);
-        SetButtonColor(historyTabButton, quoteSelected ? secondaryColor : primaryColor);
+        SetIcon(sourceItemIconImage, ResolveResourceIcon(sourceIconKey, sourceName));
+    }
+
+    private static void SetIcon(Image image, Sprite sprite)
+    {
+        if (image == null)
+        {
+            return;
+        }
+
+        image.sprite = sprite;
+        image.enabled = sprite != null;
+        image.type = Image.Type.Simple;
+        image.preserveAspect = true;
+        image.raycastTarget = false;
+    }
+
+    private static Sprite ResolveResourceIcon(string iconKey, string fallbackName)
+    {
+        string value = string.IsNullOrWhiteSpace(iconKey) ? fallbackName : iconKey.Trim();
+        string normalized = value.Replace("\\", "/");
+        if (normalized.StartsWith("UI/", System.StringComparison.OrdinalIgnoreCase))
+        {
+            normalized = normalized.Substring(3);
+        }
+
+        if (normalized.EndsWith(".png", System.StringComparison.OrdinalIgnoreCase))
+        {
+            normalized = normalized.Substring(0, normalized.Length - 4);
+        }
+
+        Sprite sprite = LoadResourceIconAsset(normalized);
+        if (sprite != null)
+        {
+            return sprite;
+        }
+
+        string lower = normalized.ToLowerInvariant();
+        string fileName = lower.Contains("gold") || lower.Contains("coin") || value.Contains("金币")
+            ? "金币"
+            : lower.Contains("diamond") || lower.Contains("crystal") || value.Contains("钻石")
+            ? "万能彩墨"
+            : lower.Contains("wood") || value.Contains("木材")
+            ? "木材"
+            : lower.Contains("stone") || value.Contains("石材")
+            ? "石材"
+            : lower.Contains("iron") || lower.Contains("ore") || value.Contains("矿")
+            ? "矿石"
+            : lower.Contains("purification") || value.Contains("净化剂")
+            ? "净化剂"
+            : lower.Contains("stamina") || value.Contains("体力")
+            ? "体力"
+            : string.Empty;
+        if (string.IsNullOrEmpty(fileName))
+        {
+            return null;
+        }
+
+        return LoadResourceIconAsset("UI/资源图标/" + fileName);
+    }
+
+    private static Sprite LoadResourceIconAsset(string resourcePath)
+    {
+        string normalizedPath = resourcePath.Replace("\\", "/");
+        if (normalizedPath.EndsWith(".png", System.StringComparison.OrdinalIgnoreCase))
+        {
+            normalizedPath = normalizedPath.Substring(0, normalizedPath.Length - 4);
+        }
+
+        string relativeAssetPath = normalizedPath.StartsWith("Assets/", System.StringComparison.OrdinalIgnoreCase)
+            ? normalizedPath
+            : "Assets/_Imported/weijun-game-project/Assets/" + normalizedPath;
+#if UNITY_EDITOR
+        Sprite editorSprite = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>(relativeAssetPath + ".png");
+        if (editorSprite != null)
+        {
+            return editorSprite;
+        }
+#endif
+
+        string absolutePath = Path.Combine(Application.dataPath, relativeAssetPath.Substring("Assets/".Length).Replace('/', Path.DirectorySeparatorChar) + ".png");
+        if (!File.Exists(absolutePath))
+        {
+            return null;
+        }
+
+        byte[] bytes = File.ReadAllBytes(absolutePath);
+        Texture2D texture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+        if (!texture.LoadImage(bytes))
+        {
+            Object.Destroy(texture);
+            return null;
+        }
+
+        texture.name = Path.GetFileNameWithoutExtension(absolutePath);
+        texture.filterMode = FilterMode.Point;
+        return Sprite.Create(texture, new Rect(0f, 0f, texture.width, texture.height), new Vector2(0.5f, 0.5f));
+    }
+
+    private static Image EnsureIcon(Transform parent, string name, Vector2 position)
+    {
+        Transform existing = parent.Find(name);
+        if (existing != null)
+        {
+            return existing.GetComponent<Image>();
+        }
+
+        RectTransform rect = CreateImage(name, parent, Color.white);
+        SetTopLeft(rect, position, new Vector2(40f, 40f));
+        return rect.GetComponent<Image>();
+    }
+
+    private static Image CreateIcon(string name, Transform parent, Vector2 position)
+    {
+        return EnsureIcon(parent, name, position);
+    }
+
+    private static GameObject FindGameObject(Transform root, string path)
+    {
+        Transform target = root.Find(path);
+        return target == null ? null : target.gameObject;
+    }
+
+    private static Button FindButton(Transform root, string path)
+    {
+        Transform target = root.Find(path);
+        return target == null ? null : target.GetComponent<Button>();
+    }
+
+    private static TMP_Text FindButtonText(Button button)
+    {
+        return button == null ? null : button.GetComponentInChildren<TMP_Text>(true);
+    }
+
+    private static TMP_Text FindText(Transform root, string path)
+    {
+        Transform target = root.Find(path);
+        return target == null ? null : target.GetComponent<TMP_Text>();
+    }
+
+    private static T FindComponent<T>(Transform root, string path) where T : Component
+    {
+        Transform target = root.Find(path);
+        return target == null ? null : target.GetComponent<T>();
     }
 
     private static GameObject CreateContainer(string name, Transform parent)
@@ -400,14 +498,6 @@ public sealed class ResourceSaleDialogView : MonoBehaviour
             case TextAnchor.LowerCenter: return TextAlignmentOptions.Bottom;
             case TextAnchor.LowerRight: return TextAlignmentOptions.BottomRight;
             default: return TextAlignmentOptions.TopLeft;
-        }
-    }
-
-    private static void SetButtonColor(Button button, Color color)
-    {
-        if (button != null && button.targetGraphic is Image image)
-        {
-            image.color = color;
         }
     }
 

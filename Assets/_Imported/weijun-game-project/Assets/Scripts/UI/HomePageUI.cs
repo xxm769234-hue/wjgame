@@ -53,6 +53,7 @@ public partial class HomePageUI : MonoBehaviour
     private GameObject rechargePanelObject;
     private GameObject taskPanelObject;
     private GameObject inventoryPanelObject;
+    private GameObject inventoryInputBlockerObject;
     private GameObject settingsPanelObject;
     private InventoryPanelView inventoryPanelView;
     private AnnouncementPanelView announcementPanelView;
@@ -142,6 +143,7 @@ public partial class HomePageUI : MonoBehaviour
         if (HasAuthSession())
         {
             StartCoroutine(RefreshAccountSnapshot(string.Empty));
+            RefreshServerSignInStatus();
             LoadServerOnboarding();
         }
         BeginRealtimeConnection();
@@ -192,7 +194,7 @@ public partial class HomePageUI : MonoBehaviour
         RefreshBookAvatarSummary();
 
         SetBookMetricValue(view.MetricTexts, 0, GetHomePurificationAgent().ToString());
-        SetBookMetricValue(view.MetricTexts, 1, GetHomeStamina().ToString());
+        SetBookMetricValue(view.MetricTexts, 1, GetHomeStaminaDisplay());
         SetBookMetricValue(view.MetricTexts, 2, PlayerPrefs.GetInt("Gold", 1000).ToString());
         SetBookMetricValue(view.MetricTexts, 3, PlayerPrefs.GetInt("Crystal", 427).ToString());
 
@@ -563,7 +565,7 @@ public partial class HomePageUI : MonoBehaviour
         AddBookAvatarDisplay(page.transform);
 
         AddBookMetric(page.transform, "\u51c0\u5316\u5242", GetHomePurificationAgent().ToString(), new Vector2(174f, -24f), new Vector2(166f, 48f), new Color(0.62f, 0.39f, 0.20f, 1f), false, null);
-        AddBookMetric(page.transform, "\u4f53\u529b", GetHomeStamina().ToString(), new Vector2(360f, -24f), new Vector2(188f, 48f), new Color(0.88f, 0.61f, 0.18f, 1f), false, null);
+        AddBookMetric(page.transform, "\u4f53\u529b", GetHomeStaminaDisplay(), new Vector2(360f, -24f), new Vector2(188f, 48f), new Color(0.88f, 0.61f, 0.18f, 1f), false, null);
         AddBookMetric(page.transform, "\u91d1\u5e01", PlayerPrefs.GetInt("Gold", 1000).ToString(), new Vector2(568f, -24f), new Vector2(188f, 48f), new Color(0.28f, 0.64f, 0.86f, 1f), false, null);
         AddBookMetric(page.transform, "\u94bb\u77f3", PlayerPrefs.GetInt("Crystal", 427).ToString(), new Vector2(776f, -24f), new Vector2(188f, 48f), new Color(0.32f, 0.55f, 0.31f, 1f), true, ShowRechargeContent);
 
@@ -2070,6 +2072,7 @@ public partial class HomePageUI : MonoBehaviour
         InventoryPanelView inventoryPrefab = Resources.Load<InventoryPanelView>("UI/InventoryPanel");
         if (inventoryPrefab != null)
         {
+            EnsureInventoryInputBlocker(mainPageTransform);
             inventoryPanelView = Instantiate(inventoryPrefab, mainPageTransform, false);
             inventoryPanelObject = inventoryPanelView.gameObject;
             ConfigureInventoryPrefab(inventoryPanelView, visibleItems, selectedIndex, ownedCount, unlockedSlots);
@@ -2077,9 +2080,7 @@ public partial class HomePageUI : MonoBehaviour
             return;
         }
 
-        Image shadow = CreateImage("InventoryPanelShadow", mainPageTransform, new Color(0.08f, 0.04f, 0.01f, 0.50f));
-        SetRect(shadow.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(114f, -94f), new Vector2(1730f, 914f));
-        shadow.raycastTarget = false;
+        EnsureInventoryInputBlocker(mainPageTransform);
 
         Image panel = CreateImage("InventoryPanel", mainPageTransform, new Color(0.39f, 0.19f, 0.07f, 1f));
         inventoryPanelObject = panel.gameObject;
@@ -2098,9 +2099,6 @@ public partial class HomePageUI : MonoBehaviour
 
         Text subtitle = CreateMailText("InventorySubtitle", panel.transform, "领地物资与道具管理", 17, FontStyle.Bold, new Color(1f, 0.89f, 0.67f, 0.88f), TextAnchor.MiddleLeft);
         SetRect(subtitle.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(298f, -30f), new Vector2(280f, 42f));
-
-        AddInventoryResourceBadge(panel.transform, new Vector2(620f, -24f), "金币", "Gold", new Color(1f, 0.74f, 0.14f, 1f));
-        AddInventoryResourceBadge(panel.transform, new Vector2(900f, -24f), "钻石", "Crystal", new Color(0.26f, 0.70f, 1f, 1f));
 
         Button close = CreateButton(panel.transform, "InventoryCloseButton", string.Empty, Color.white, Color.white);
         close.onClick.AddListener(HideInventoryPanel);
@@ -2155,8 +2153,8 @@ public partial class HomePageUI : MonoBehaviour
         }
 
         AddInventoryFooter(panel.transform, ownedCount, visibleItems.Count, unlockedSlots);
-        AddInventorySideAction(panel.transform, new Vector2(24f, -234f), "仓库", "仓", true, null);
-        AddInventorySideAction(panel.transform, new Vector2(24f, -414f), "商店", "店", false, ShowShopContent);
+        AddInventorySideAction(panel.transform, new Vector2(50f, -234f), "仓库", "仓", true, null);
+        AddInventorySideAction(panel.transform, new Vector2(50f, -414f), "商店", "店", false, ShowShopContent);
 
         selectedIndex = FindFilteredInventoryIndex(visibleItems, selectedInventoryItemKey);
         if (selectedIndex >= 0)
@@ -2164,7 +2162,7 @@ public partial class HomePageUI : MonoBehaviour
             int row = selectedIndex / InventoryColumns;
             int column = selectedIndex % InventoryColumns;
             Vector2 selectedPosition = slotStart + new Vector2(column * 118f, -row * 118f);
-            AddInventoryContextMenu(panel.transform, visibleItems[selectedIndex], selectedPosition, selectedIndex);
+            AddInventoryDetail(panel.transform, visibleItems[selectedIndex]);
         }
 
         SetStatus(inventoryStatusMessage);
@@ -2209,10 +2207,6 @@ public partial class HomePageUI : MonoBehaviour
 
             string itemKey = GetInventoryItemKey(item);
             Sprite sprite = view.ResolveIcon(item.itemKey, item.name, item.icon);
-            if (sprite != null && sprite.texture != null)
-            {
-                sprite.texture.filterMode = FilterMode.Point;
-            }
 
             string fallbackLabel = string.IsNullOrEmpty(item.name) ? "物" : item.name.Substring(0, 1);
             slot.ShowItem(
@@ -2240,34 +2234,14 @@ public partial class HomePageUI : MonoBehaviour
             return;
         }
 
-        int selectedRow = selectedIndex / InventoryColumns;
-        int selectedColumn = selectedIndex % InventoryColumns;
-        Vector2 slotPosition = new Vector2(286f, -158f) + new Vector2(selectedColumn * 118f, -selectedRow * 118f);
-        Vector2 menuPosition = slotPosition.x > 950f
-            ? slotPosition + new Vector2(-190f, -4f)
-            : slotPosition + new Vector2(112f, -4f);
         InventoryItemResponse selectedItem = visibleItems[selectedIndex];
         view.ShowResourceDetail(
             selectedItem.name,
             GetInventoryTypeLabel(selectedItem),
             selectedItem.quantity,
             selectedItem.description);
-        string contextHint = GetInventorySaleContextHint(selectedItem);
-        string primaryLabel = GetInventoryActionLabel(selectedItem);
 
-        view.ShowContextMenu(
-            menuPosition,
-            selectedItem.name,
-            $"{GetInventoryTypeLabel(selectedItem)}  x{selectedItem.quantity}",
-            primaryLabel,
-            contextHint,
-            HandlePrimaryInventoryAction,
-            SellSelectedInventoryItem,
-            () =>
-            {
-                selectedInventoryItemKey = string.Empty;
-                RenderInventoryPanel();
-            });
+        view.BindSellAction(SellSelectedInventoryItem);
     }
 
     private Color GetInventoryFallbackColor(InventoryItemResponse item)
@@ -2677,40 +2651,6 @@ public partial class HomePageUI : MonoBehaviour
         return string.Compare(left.stackKey, right.stackKey, StringComparison.Ordinal);
     }
 
-    private void AddInventoryResourceBadge(Transform parent, Vector2 position, string label, string key, Color iconColor)
-    {
-        Image shadow = CreateImage("InventoryResourceShadow_" + key, parent, new Color(0.10f, 0.04f, 0.01f, 0.30f));
-        SetRect(shadow.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), position + new Vector2(4f, -4f), new Vector2(244f, 50f));
-        shadow.raycastTarget = false;
-
-        Image badge = CreateImage("InventoryResourceBadge_" + key, parent, new Color(0.28f, 0.13f, 0.05f, 0.94f));
-        SetRect(badge.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), position, new Vector2(244f, 50f));
-        Sprite resourceSprite = LoadInventorySprite(GetResourceIconAssetPath(key));
-        if (resourceSprite != null)
-        {
-            Image resourceIcon = CreateImage("InventoryResourceIcon_" + key, badge.transform, Color.white);
-            SetRect(resourceIcon.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(12f, -11f), new Vector2(28f, 28f));
-            resourceIcon.sprite = resourceSprite;
-            resourceIcon.preserveAspect = true;
-            resourceIcon.raycastTarget = false;
-        }
-        else
-        {
-            AddMiniGem(badge.transform, new Vector2(12f, -11f), new Vector2(28f, 28f), iconColor);
-        }
-
-        Text resourceText = CreateMailText("InventoryResourceText_" + key, badge.transform, $"{label}  {GetInventoryResourceValue(key)}", 18, FontStyle.Bold, new Color(1f, 0.89f, 0.64f, 1f), TextAnchor.MiddleLeft);
-        SetRect(resourceText.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(50f, -8f), new Vector2(144f, 34f));
-
-        if (!string.Equals(key, "Gold", StringComparison.OrdinalIgnoreCase))
-        {
-            Button plus = CreateButton(parent, "InventoryResourcePlus_" + key, "+", new Color(0.78f, 0.52f, 0.16f, 1f), Color.white);
-            plus.onClick.AddListener(ShowRechargeContent);
-            SetRect(plus.GetComponent<RectTransform>(), TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), position + new Vector2(207f, -8f), new Vector2(34f, 34f));
-            ConfigureClearButtonLabel(plus, 22);
-        }
-    }
-
     private int GetInventoryResourceValue(string key)
     {
         if (key == "Gold") return PlayerPrefs.GetInt("Gold", 1000);
@@ -2897,7 +2837,7 @@ public partial class HomePageUI : MonoBehaviour
             knob.raycastTarget = false;
         }
 
-        Button organize = CreateButton(footer.transform, "InventoryOrganizeButton", "一键整理", new Color(0.89f, 0.58f, 0.18f, 1f), new Color(0.36f, 0.16f, 0.04f, 1f));
+        Button organize = CreateButton(parent, "InventoryOrganizeButton", "一键整理", new Color(0.89f, 0.58f, 0.18f, 1f), new Color(0.36f, 0.16f, 0.04f, 1f));
         organize.onClick.AddListener(SortInventoryItems);
         SetRect(organize.GetComponent<RectTransform>(), TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(874f, -11f), new Vector2(164f, 44f));
         ConfigureClearButtonLabel(organize, 18);
@@ -2905,10 +2845,6 @@ public partial class HomePageUI : MonoBehaviour
 
     private void AddInventorySideAction(Transform parent, Vector2 position, string label, string iconText, bool selected, UnityEngine.Events.UnityAction action)
     {
-        Image shadow = CreateImage("InventorySideActionShadow_" + label, parent, new Color(0.12f, 0.05f, 0.01f, 0.36f));
-        SetRect(shadow.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), position + new Vector2(6f, -7f), new Vector2(154f, 126f));
-        shadow.raycastTarget = false;
-
         Button button = CreateButton(parent, "InventorySideAction_" + label, string.Empty, selected ? new Color(0.91f, 0.49f, 0.16f, 1f) : new Color(0.69f, 0.38f, 0.14f, 1f), Color.white);
         if (action != null)
         {
@@ -2923,39 +2859,27 @@ public partial class HomePageUI : MonoBehaviour
         SetRect(sideLabel.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(12f, -82f), new Vector2(130f, 30f));
     }
 
-    private void AddInventoryContextMenu(Transform parent, InventoryItemResponse item, Vector2 slotPosition, int slotIndex)
+    private void AddInventoryDetail(Transform parent, InventoryItemResponse item)
     {
-        Vector2 menuPosition = slotPosition.x > 950f ? slotPosition + new Vector2(-190f, -4f) : slotPosition + new Vector2(112f, -4f);
-        Image shadow = CreateImage("InventoryContextShadow", parent, new Color(0.12f, 0.05f, 0.01f, 0.45f));
-        SetRect(shadow.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), menuPosition + new Vector2(5f, -6f), new Vector2(184f, 150f));
-        shadow.raycastTarget = false;
+        Image detail = CreateImage("InventoryResourceDetail", parent, new Color(0.30f, 0.15f, 0.05f, 0.96f));
+        SetRect(detail.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(1225f, -108f), new Vector2(300f, 672f));
 
-        Image menu = CreateImage("InventoryContextMenu", parent, new Color(0.30f, 0.15f, 0.05f, 0.98f));
-        SetRect(menu.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), menuPosition, new Vector2(184f, 150f));
+        Text name = CreateMailText("InventoryDetailName", detail.transform, item.name ?? "物品", 25, FontStyle.Bold, new Color(1f, 0.90f, 0.66f, 1f), TextAnchor.MiddleLeft);
+        SetRect(name.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(32f, -34f), new Vector2(244f, 40f));
 
-        Text name = CreateMailText("InventoryContextName", menu.transform, item.name ?? "物品", 17, FontStyle.Bold, new Color(1f, 0.90f, 0.62f, 1f), TextAnchor.MiddleLeft);
-        SetRect(name.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(12f, -8f), new Vector2(136f, 28f));
+        Text type = CreateMailText("InventoryDetailType", detail.transform, GetInventoryTypeLabel(item), 16, FontStyle.Normal, new Color(1f, 0.78f, 0.45f, 1f), TextAnchor.MiddleLeft);
+        SetRect(type.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(32f, -148f), new Vector2(244f, 28f));
 
-        Text type = CreateMailText("InventoryContextType", menu.transform, $"{GetInventoryTypeLabel(item)}  x{item.quantity}", 14, FontStyle.Normal, new Color(1f, 0.77f, 0.45f, 0.90f), TextAnchor.MiddleLeft);
-        SetRect(type.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(12f, -34f), new Vector2(160f, 24f));
+        Text quantity = CreateMailText("InventoryDetailQuantity", detail.transform, $"数量  {item.quantity}", 19, FontStyle.Bold, new Color(1f, 0.90f, 0.66f, 1f), TextAnchor.MiddleLeft);
+        SetRect(quantity.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(36f, -222f), new Vector2(244f, 32f));
 
-        Button primary = CreateButton(menu.transform, "InventoryPrimaryAction", GetInventoryActionLabel(item), new Color(0.30f, 0.68f, 0.14f, 1f), Color.white);
-        primary.onClick.AddListener(HandlePrimaryInventoryAction);
-        SetRect(primary.GetComponent<RectTransform>(), TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(10f, -64f), new Vector2(78f, 40f));
-        ConfigureClearButtonLabel(primary, 16);
+        Text description = CreateMailText("InventoryDetailDescription", detail.transform, item.description ?? "服务器物品配置未提供额外说明", 15, FontStyle.Normal, new Color(1f, 0.84f, 0.60f, 0.94f), TextAnchor.UpperLeft);
+        SetRect(description.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(32f, -304f), new Vector2(244f, 210f));
 
-        Button sell = CreateButton(menu.transform, "InventorySellAction", "出售", new Color(0.91f, 0.37f, 0.13f, 1f), Color.white);
+        Button sell = CreateButton(detail.transform, "InventorySellAction", "出售", new Color(0.91f, 0.37f, 0.13f, 1f), Color.white);
         sell.onClick.AddListener(SellSelectedInventoryItem);
-        SetRect(sell.GetComponent<RectTransform>(), TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(96f, -64f), new Vector2(78f, 40f));
+        SetRect(sell.GetComponent<RectTransform>(), TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(32f, -540f), new Vector2(236f, 52f));
         ConfigureClearButtonLabel(sell, 16);
-
-        Text hint = CreateMailText("InventoryContextHint", menu.transform, GetInventorySaleContextHint(item), 12, FontStyle.Normal, new Color(1f, 0.82f, 0.57f, 0.86f), TextAnchor.MiddleCenter);
-        SetRect(hint.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(10f, -112f), new Vector2(164f, 22f));
-
-        Button dismiss = CreateButton(menu.transform, "InventoryContextDismiss", "x", new Color(0.52f, 0.24f, 0.09f, 1f), Color.white);
-        dismiss.onClick.AddListener(() => { selectedInventoryItemKey = string.Empty; RenderInventoryPanel(); });
-        SetRect(dismiss.GetComponent<RectTransform>(), TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(158f, -8f), new Vector2(20f, 20f));
-        ConfigureClearButtonLabel(dismiss, 13);
     }
 
     private string GetInventoryActionLabel(InventoryItemResponse item)
@@ -4489,6 +4413,7 @@ public partial class HomePageUI : MonoBehaviour
 
     private void HideSignPanel()
     {
+        HideSignMakeupConfirmation();
         bool hidDailyPanel = HideRegisteredScenePanel(HomePageScenePanelType.DailySign, ref signPanelObject);
         bool hidNewbiePanel = HideRegisteredScenePanel(HomePageScenePanelType.NewbieSign, ref signPanelObject);
         if (hidDailyPanel || hidNewbiePanel)
@@ -4582,6 +4507,7 @@ public partial class HomePageUI : MonoBehaviour
     private void HideInventoryPanel()
     {
         HideResourceSaleDialog();
+        HideInventoryInputBlocker();
         if (HideRegisteredScenePanel(HomePageScenePanelType.Inventory, ref inventoryPanelObject))
         {
             inventoryPanelView = null;
@@ -4593,15 +4519,63 @@ public partial class HomePageUI : MonoBehaviour
             return;
         }
 
-        Transform shadow = mainPageTransform != null ? mainPageTransform.Find("InventoryPanelShadow") : null;
-        if (shadow != null)
-        {
-            Destroy(shadow.gameObject);
-        }
-
         Destroy(inventoryPanelObject);
         inventoryPanelObject = null;
         inventoryPanelView = null;
+    }
+
+    private void EnsureInventoryInputBlocker(Transform parent)
+    {
+        if (parent == null)
+        {
+            Debug.LogWarning("无法创建仓库输入遮挡层：父节点为空。", this);
+            return;
+        }
+
+        if (inventoryInputBlockerObject == null)
+        {
+            Transform existing = parent.Find("InventoryInputBlocker");
+            if (existing != null)
+            {
+                inventoryInputBlockerObject = existing.gameObject;
+            }
+            else
+            {
+                Image blocker = CreateImage("InventoryInputBlocker", parent, Color.clear);
+                inventoryInputBlockerObject = blocker.gameObject;
+            }
+        }
+        else if (inventoryInputBlockerObject.transform.parent != parent)
+        {
+            inventoryInputBlockerObject.transform.SetParent(parent, false);
+        }
+
+        Image blockerImage = inventoryInputBlockerObject.GetComponent<Image>();
+        if (blockerImage == null)
+        {
+            blockerImage = inventoryInputBlockerObject.AddComponent<Image>();
+        }
+
+        blockerImage.color = Color.clear;
+        blockerImage.raycastTarget = true;
+        RectTransform blockerRect = inventoryInputBlockerObject.GetComponent<RectTransform>();
+        if (blockerRect == null)
+        {
+            Debug.LogWarning("无法设置仓库输入遮挡层尺寸：RectTransform 缺失。", this);
+            return;
+        }
+
+        Stretch(blockerRect);
+        inventoryInputBlockerObject.transform.SetAsLastSibling();
+        inventoryInputBlockerObject.SetActive(true);
+    }
+
+    private void HideInventoryInputBlocker()
+    {
+        if (inventoryInputBlockerObject != null)
+        {
+            inventoryInputBlockerObject.SetActive(false);
+        }
     }
 
     private void HideAnnouncementPanel()
