@@ -9,12 +9,44 @@ using Text = TMPro.TMP_Text;
 
 public partial class HomePageUI
 {
-    private const int EquipmentRows = 6;
+    private const int EquipmentColumns = 3;
+
+    [Header("Equipment quality backgrounds")]
+    [SerializeField] private Sprite equipmentCommonBackground;
+    [SerializeField] private Sprite equipmentFineBackground;
+    [SerializeField] private Sprite equipmentExcellentBackground;
+    [SerializeField] private Sprite equipmentEpicBackground;
+    [SerializeField] private Sprite equipmentLegendaryBackground;
+    [SerializeField] private EquipmentIconBinding[] equipmentIconBindings = new EquipmentIconBinding[0];
+
+    [Header("Equipment list layout")]
+    [Tooltip("Spacing between generated equipment cells. Cell size and child styles come from EquipmentItemRow0.")]
+    [SerializeField] private Vector2 equipmentGridSpacing = new Vector2(20.232f, 37.209f);
+
+    private RectTransform _equipmentItemParent;
+    private RectTransform _equipmentRowTemplate;
+    private readonly List<RectTransform> _equipmentRows = new List<RectTransform>();
+    private float _equipmentGridMinimumHeight;
+    private int _equipmentReadVersion;
+    private readonly Dictionary<string, Sprite> _equipmentIconCache = new Dictionary<string, Sprite>();
+    private readonly Dictionary<long, EquipmentLoadoutData> _equipmentLoadouts = new Dictionary<long, EquipmentLoadoutData>();
+    private readonly Dictionary<long, PlayerNpcResponse> _equipmentWearers = new Dictionary<long, PlayerNpcResponse>();
+    private readonly HashSet<string> _equipmentUnknownQualities = new HashSet<string>();
+    private readonly HashSet<string> _equipmentMissingIconKeys = new HashSet<string>();
+
+    [Serializable]
+    private sealed class EquipmentIconBinding
+    {
+        public string iconKey;
+        public Sprite sprite;
+    }
 
     private static readonly string[] EquipmentSlotIds = { "weapon", "helmet", "armor", "boots", "gloves" };
     private static readonly string[] EquipmentSlotLabels = { "武器", "头盔", "护甲", "靴子", "手套" };
-    private static readonly string[] EquipmentCategoryIds = { "all", "weapon", "helmet", "armor", "boots", "gloves" };
-    private static readonly string[] EquipmentCategoryLabels = { "全部", "武器", "头盔", "护甲", "靴子", "手套" };
+    private Transform _equipmentCategoryRoot;
+    private readonly List<Button> _equipmentCategoryButtons = new List<Button>();
+    private int _equipmentSinglePreviewVersion;
+    private int _equipmentAutoPreviewVersion;
 
     private GameObject equipmentPanelObject;
     private InventoryItemResponse[] currentEquipmentItems = new InventoryItemResponse[0];
@@ -25,7 +57,6 @@ public partial class HomePageUI
     private bool equipmentRefreshRunning;
     private bool equipmentMutationRunning;
     private int selectedEquipmentNpcIndex;
-    private int equipmentPageIndex;
     private string activeEquipmentCategory = "all";
     private string selectedEquipmentItemKey = string.Empty;
     private string equipmentStatusMessage = string.Empty;
@@ -45,6 +76,7 @@ public partial class HomePageUI
     private string equipmentAutoUpgradeIdempotencyKey = string.Empty;
     private string npcAutoUpgradeRequestSignature = string.Empty;
     private string equipmentAutoUpgradeRequestSignature = string.Empty;
+    private string equipmentUpgradeConfirmation = string.Empty;
     private readonly Dictionary<string, string> autoUpgradePendingKeys = new Dictionary<string, string>();
 
     private void ShowEquipmentPanel()
@@ -64,8 +96,12 @@ public partial class HomePageUI
 
         activeEquipmentCategory = "all";
         selectedEquipmentItemKey = string.Empty;
-        equipmentPageIndex = 0;
         equipmentStatusMessage = string.Empty;
+        serverPlayerNpcs = new PlayerNpcResponse[0];
+        serverEquipmentWarehouse = new InventoryItemResponse[0];
+        serverEquipmentLoadout = null;
+        _equipmentLoadouts.Clear();
+        _equipmentWearers.Clear();
         ResetEquipmentUpgradePreview();
         ResetEquipmentAutoUpgradePreviews();
 
@@ -94,12 +130,16 @@ public partial class HomePageUI
         equipmentStatusMessage = status ?? string.Empty;
         equipmentPanelObject = panel.gameObject;
         RenderEquipmentScenePanel(panel.PanelRoot);
+        ResetEquipmentScroll(panel.PanelRoot);
         SetStatus(equipmentStatusMessage);
     }
 
     private IEnumerator GetEquipmentInventoryList()
     {
+        int readVersion = ++_equipmentReadVersion;
+        serverEquipmentLoadout = null;
         ResetEquipmentUpgradePreview();
+        ResetEquipmentAutoUpgradePreviews();
         long selectedNpcId = GetCurrentEquipmentNpc() != null ? GetCurrentEquipmentNpc().playerNpcId : 0;
         int playerId = GameSession.PlayerId;
         UnityWebRequest npcRequest = CreateAuthorizedGet($"/npc/list/{playerId}");
@@ -114,6 +154,7 @@ public partial class HomePageUI
         using (npcRequest)
         {
             yield return npcRequest.SendWebRequest();
+            if (readVersion != _equipmentReadVersion) yield break;
 
             if (equipmentPanelObject == null)
             {
@@ -154,22 +195,29 @@ public partial class HomePageUI
         }
 
         yield return RefreshServerEquipmentWarehouse();
+        if (readVersion != _equipmentReadVersion) yield break;
         if (!equipmentRefreshRunning || equipmentPanelObject == null)
         {
             yield break;
         }
 
-        serverEquipmentLoadout = null;
-        if (GetCurrentEquipmentNpc() != null)
+        _equipmentLoadouts.Clear();
+        for (int npcIndex = 0; npcIndex < serverPlayerNpcs.Length; npcIndex++)
         {
-            yield return RefreshSelectedNpcLoadout();
-            if (!equipmentRefreshRunning)
+            PlayerNpcResponse npc = serverPlayerNpcs[npcIndex];
+            if (npc == null) continue;
+            yield return RefreshEquipmentNpcLoadout(npc);
+            if (readVersion != _equipmentReadVersion) yield break;
+            if (!equipmentRefreshRunning || equipmentPanelObject == null)
             {
                 RebuildServerEquipmentItems();
                 RenderEquipmentScenePanel(GetEquipmentPanelRoot());
                 yield break;
             }
         }
+        PlayerNpcResponse selectedNpc = GetCurrentEquipmentNpc();
+        serverEquipmentLoadout = selectedNpc != null && _equipmentLoadouts.ContainsKey(selectedNpc.playerNpcId)
+            ? _equipmentLoadouts[selectedNpc.playerNpcId] : null;
 
         RebuildServerEquipmentItems();
         equipmentRefreshRunning = false;
@@ -181,6 +229,7 @@ public partial class HomePageUI
 
     private IEnumerator RefreshServerEquipmentWarehouse()
     {
+        int readVersion = _equipmentReadVersion;
         UnityWebRequest request = CreateAuthorizedGet("/equipment/warehouse");
         if (request == null)
         {
@@ -193,6 +242,7 @@ public partial class HomePageUI
         using (request)
         {
             yield return request.SendWebRequest();
+            if (readVersion != _equipmentReadVersion || equipmentPanelObject == null) yield break;
             if (HandleUnauthorizedResponse(request))
             {
                 equipmentRefreshRunning = false;
@@ -221,6 +271,17 @@ public partial class HomePageUI
     private IEnumerator RefreshSelectedNpcLoadout()
     {
         PlayerNpcResponse npc = GetCurrentEquipmentNpc();
+        if (npc == null) yield break;
+        int readVersion = _equipmentReadVersion;
+        yield return RefreshEquipmentNpcLoadout(npc);
+        if (readVersion != _equipmentReadVersion) yield break;
+        EquipmentLoadoutData loadout;
+        serverEquipmentLoadout = _equipmentLoadouts.TryGetValue(npc.playerNpcId, out loadout) ? loadout : null;
+    }
+
+    private IEnumerator RefreshEquipmentNpcLoadout(PlayerNpcResponse npc)
+    {
+        int readVersion = _equipmentReadVersion;
         if (npc == null)
         {
             serverEquipmentLoadout = null;
@@ -238,6 +299,7 @@ public partial class HomePageUI
         using (request)
         {
             yield return request.SendWebRequest();
+            if (readVersion != _equipmentReadVersion || equipmentPanelObject == null) yield break;
             if (HandleUnauthorizedResponse(request))
             {
                 equipmentRefreshRunning = false;
@@ -254,7 +316,7 @@ public partial class HomePageUI
                 yield break;
             }
 
-            serverEquipmentLoadout = response.data;
+            _equipmentLoadouts[npc.playerNpcId] = response.data;
         }
     }
 
@@ -271,35 +333,39 @@ public partial class HomePageUI
             }
         }
 
-        if (serverEquipmentLoadout != null && serverEquipmentLoadout.equipment != null)
+        _equipmentWearers.Clear();
+        for (int npcIndex = 0; npcIndex < serverPlayerNpcs.Length; npcIndex++)
         {
-            for (int i = 0; i < serverEquipmentLoadout.equipment.Length; i++)
+            PlayerNpcResponse npc = serverPlayerNpcs[npcIndex];
+            EquipmentLoadoutData loadout;
+            if (npc == null || !_equipmentLoadouts.TryGetValue(npc.playerNpcId, out loadout)
+                || loadout == null || loadout.equipment == null) continue;
+            for (int itemIndex = 0; itemIndex < loadout.equipment.Length; itemIndex++)
             {
-                EquipmentLoadoutItem loadoutItem = serverEquipmentLoadout.equipment[i];
-                if (loadoutItem == null || !instanceIds.Add(loadoutItem.playerEquipmentId))
+                EquipmentLoadoutItem equipped = loadout.equipment[itemIndex];
+                if (equipped == null || equipped.playerEquipmentId <= 0) continue;
+                _equipmentWearers[equipped.playerEquipmentId] = npc;
+                InventoryItemResponse item = items.Find(candidate => candidate.playerEquipmentId == equipped.playerEquipmentId);
+                if (item == null)
                 {
-                    continue;
+                    item = new InventoryItemResponse { playerEquipmentId = equipped.playerEquipmentId };
+                    items.Add(item);
                 }
-
-                InventoryItemResponse item = new InventoryItemResponse
-                {
-                    playerEquipmentId = loadoutItem.playerEquipmentId,
-                    equipmentId = loadoutItem.equipmentId,
-                    equipmentKey = loadoutItem.equipmentKey,
-                    name = loadoutItem.name,
-                    equipmentType = loadoutItem.equipmentType,
-                    quality = loadoutItem.quality,
-                    icon = loadoutItem.icon,
-                    modelKey = loadoutItem.modelKey,
-                    level = loadoutItem.level,
-                    locked = loadoutItem.locked,
-                    healthBonus = loadoutItem.healthBonus,
-                    attackBonus = loadoutItem.attackBonus,
-                    defenseBonus = loadoutItem.defenseBonus,
-                    speedBonus = loadoutItem.speedBonus
-                };
+                item.equipmentId = equipped.equipmentId;
+                item.equipmentKey = equipped.equipmentKey;
+                item.name = equipped.name;
+                item.equipmentType = equipped.equipmentType;
+                item.quality = equipped.quality;
+                item.icon = equipped.icon;
+                item.modelKey = equipped.modelKey;
+                item.level = equipped.level;
+                item.locked = equipped.locked;
+                item.healthBonus = equipped.healthBonus;
+                item.attackBonus = equipped.attackBonus;
+                item.defenseBonus = equipped.defenseBonus;
+                item.speedBonus = equipped.speedBonus;
+                item.status = "EQUIPPED";
                 NormalizeServerEquipmentItem(item, "EQUIPPED");
-                items.Add(item);
             }
         }
 
@@ -328,249 +394,243 @@ public partial class HomePageUI
         return panel != null ? panel.PanelRoot : null;
     }
 
-    private void EnsureBackendEquipmentUi(Transform root)
+    private void RenderEquipmentNpcSummary(Transform root, PlayerNpcResponse npc)
     {
-        RenameLegacyEquipmentNode(root, "EquipmentSlot", "Accessory", "Helmet");
-        RenameLegacyEquipmentNode(root, "EquipmentSlot", "Pet", "Boots");
-        CloneEquipmentNode(root, "EquipmentSlotBoots", "EquipmentSlotGloves", "Boots", "Gloves");
-
-        Vector2[] slotPositions =
+        Image avatar = FindSceneComponent<Image>(root, "EquipmentNpcAvatar");
+        Text avatarFallback = FindSceneComponent<Text>(root, "EquipmentNpcAvatarText");
+        Text name = FindSceneComponent<Text>(root, "EquipmentNpcName");
+        Text level = FindSceneComponent<Text>(root, "EquipmentNpcLevel");
+        Text attribute = FindSceneComponent<Text>(root, "EquipmentNpcAttribute");
+        Text description = FindSceneComponent<Text>(root, "EquipmentNpcDescription");
+        if (npc == null)
         {
-            new Vector2(62f, -222f),
-            new Vector2(207f, -222f),
-            new Vector2(352f, -222f),
-            new Vector2(134f, -372f),
-            new Vector2(279f, -372f)
-        };
-        for (int i = 0; i < EquipmentSlotIds.Length; i++)
-        {
-            Button slot = FindSceneComponent<Button>(root, "EquipmentSlot" + ToPascalCase(EquipmentSlotIds[i]));
-            if (slot == null)
+            if (avatar != null) avatar.enabled = false;
+            if (avatarFallback != null)
             {
-                continue;
+                avatarFallback.gameObject.SetActive(true);
+                avatarFallback.text = "NPC";
             }
-
-            RectTransform rect = slot.GetComponent<RectTransform>();
-            SetRect(rect, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), slotPositions[i], new Vector2(139f, 129f));
-            rect.localScale = Vector3.one;
-
-            string suffix = ToPascalCase(EquipmentSlotIds[i]);
-            RectTransform iconBackground = FindSceneTransform(root, "EquipmentSlotIconBackground" + suffix) as RectTransform;
-            if (iconBackground != null)
-            {
-                SetRect(iconBackground, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(42.5f, -8f), new Vector2(54f, 54f));
-            }
-
-            Text iconLabel = FindSceneComponent<Text>(root, "EquipmentSlotIcon" + suffix);
-            if (iconLabel != null)
-            {
-                Stretch(iconLabel.rectTransform);
-                iconLabel.fontSize = 24;
-                iconLabel.enableAutoSizing = true;
-                iconLabel.fontSizeMin = 16;
-                iconLabel.fontSizeMax = 24;
-            }
-            ConfigureCompactEquipmentSlotText(root, "EquipmentSlotName" + suffix, new Vector2(8f, -66f), new Vector2(123f, 24f), 16, 12);
-            ConfigureCompactEquipmentSlotText(root, "EquipmentSlotState" + suffix, new Vector2(8f, -92f), new Vector2(123f, 20f), 13, 11);
-
-            RectTransform empty = FindSceneTransform(root, "EquipmentSlotEmpty" + suffix) as RectTransform;
-            if (empty != null)
-            {
-                SetRect(empty, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(8f, -113f), new Vector2(123f, 14f));
-                Text emptyLabel = empty.GetComponentInChildren<Text>(true);
-                if (emptyLabel != null)
-                {
-                    emptyLabel.fontSize = 11;
-                    emptyLabel.enableAutoSizing = true;
-                    emptyLabel.fontSizeMin = 9;
-                    emptyLabel.fontSizeMax = 11;
-                }
-            }
-        }
-
-        RenameLegacyEquipmentNode(root, "EquipmentCategory", "Accessory", "Helmet");
-        RenameLegacyEquipmentNode(root, "EquipmentCategory", "Pet", "Boots");
-        CloneEquipmentNode(root, "EquipmentCategoryBoots", "EquipmentCategoryGloves", "Boots", "Gloves");
-
-        for (int i = 0; i < EquipmentCategoryIds.Length; i++)
-        {
-            Button category = FindSceneComponent<Button>(root, "EquipmentCategory" + ToPascalCase(EquipmentCategoryIds[i]));
-            if (category == null)
-            {
-                continue;
-            }
-
-            RectTransform rect = category.GetComponent<RectTransform>();
-            SetRect(
-                rect,
-                TopLeftAnchor(),
-                TopLeftAnchor(),
-                TopLeftAnchor(),
-                new Vector2(548f + i * 70f, -216f),
-                new Vector2(64f, 38f));
-            rect.localScale = Vector3.one;
-            SetSceneButtonText(category, EquipmentCategoryLabels[i]);
-            ConfigureClearButtonLabel(category, 15);
-        }
-
-        EnsureEquipmentSpeedUi(root);
-    }
-
-    private void ConfigureCompactEquipmentSlotText(
-        Transform root,
-        string objectName,
-        Vector2 position,
-        Vector2 size,
-        int fontSize,
-        int minimumFontSize)
-    {
-        Text label = FindSceneComponent<Text>(root, objectName);
-        if (label == null)
-        {
+            SetSceneText(root, "EquipmentNpcName", "未选择角色");
+            SetSceneText(root, "EquipmentNpcLevel", "等级 -");
+            SetSceneText(root, "EquipmentNpcAttribute", "战斗属性 -");
+            SetSceneText(root, "EquipmentNpcDescription", "请选择角色查看穿戴装备");
+            SetSceneText(root, "EquipmentNpcStats", "基础属性  -\n装备加成  -\n最终属性  -");
             return;
         }
 
-        SetRect(label.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), position, size);
-        label.fontSize = fontSize;
-        label.enableAutoSizing = true;
-        label.fontSizeMin = minimumFontSize;
-        label.fontSizeMax = fontSize;
+        ApplyNpcIcon(avatar, avatarFallback, npc);
+        SetSceneText(root, "EquipmentNpcName", npc.name);
+        SetSceneText(root, "EquipmentNpcLevel", $"等级 Lv.{npc.level}/{Mathf.Max(npc.maxLevel, npc.level)}");
+        SetSceneText(root, "EquipmentNpcAttribute", string.IsNullOrEmpty(npc.combatAttribute) ? "战斗属性 -" : $"战斗属性 {npc.combatAttribute}");
+        SetSceneText(root, "EquipmentNpcDescription", string.IsNullOrEmpty(npc.description) ? "" : npc.description);
+        SetSceneText(root, "EquipmentNpcStats", BuildEquipmentLoadoutStatsText());
     }
 
-    private static void RenameLegacyEquipmentNode(
-        Transform root,
-        string prefix,
-        string legacySuffix,
-        string backendSuffix)
+    private string BuildEquipmentLoadoutStatsText()
     {
-        if (FindSceneTransform(root, prefix + backendSuffix) != null)
+        if (!equipmentServerBacked || serverEquipmentLoadout == null)
         {
-            return;
+            return "基础属性  等待服务器\n装备加成  等待服务器\n最终属性  等待服务器";
         }
 
-        Transform legacy = FindSceneTransform(root, prefix + legacySuffix);
-        if (legacy != null)
+        string baseText = $"生命 {serverEquipmentLoadout.baseHealth}  攻击 {serverEquipmentLoadout.baseAttack}  防御 {serverEquipmentLoadout.baseDefense}";
+        string bonusText = $"生命 +{serverEquipmentLoadout.equipmentHealthBonus}  攻击 +{serverEquipmentLoadout.equipmentAttackBonus}  防御 +{serverEquipmentLoadout.equipmentDefenseBonus}";
+        string totalText = $"生命 {serverEquipmentLoadout.totalHealth}  攻击 {serverEquipmentLoadout.totalAttack}  防御 {serverEquipmentLoadout.totalDefense}";
+        if (serverEquipmentLoadout.baseSpeed != 0
+            || serverEquipmentLoadout.equipmentSpeedBonus != 0
+            || serverEquipmentLoadout.totalSpeed != 0)
         {
-            RenameEquipmentNodeTree(legacy, legacySuffix, backendSuffix);
-            legacy.name = prefix + backendSuffix;
+            baseText += $"  速度 {serverEquipmentLoadout.baseSpeed}";
+            bonusText += $"  速度 +{serverEquipmentLoadout.equipmentSpeedBonus}";
+            totalText += $"  速度 {serverEquipmentLoadout.totalSpeed}";
         }
+
+        return $"基础属性  {baseText}\n装备加成  {bonusText}\n最终属性  {totalText}";
     }
 
-    private static void CloneEquipmentNode(
-        Transform root,
-        string sourceName,
-        string targetName,
-        string sourceSuffix,
-        string targetSuffix)
+    private void ApplyEquipmentIcon(Image image, Text fallback, InventoryItemResponse item, string fallbackName = null)
     {
-        if (FindSceneTransform(root, targetName) != null)
+        if (image == null) return;
+        string displayName = item == null ? fallbackName : item.name;
+        Sprite sprite = ResolveEquipmentSprite(item);
+        image.sprite = sprite;
+        image.enabled = sprite != null;
+        if (fallback != null)
         {
-            return;
+            fallback.gameObject.SetActive(sprite == null);
+            fallback.text = string.IsNullOrEmpty(displayName) ? string.Empty
+                : System.Globalization.StringInfo.GetNextTextElement(displayName);
         }
 
-        Transform source = FindSceneTransform(root, sourceName);
-        if (source == null)
+        if (item != null && sprite == null)
         {
-            return;
-        }
-
-        GameObject clone = UnityEngine.Object.Instantiate(source.gameObject, source.parent, false);
-        RenameEquipmentNodeTree(clone.transform, sourceSuffix, targetSuffix);
-        clone.name = targetName;
-    }
-
-    private static void RenameEquipmentNodeTree(Transform node, string sourceSuffix, string targetSuffix)
-    {
-        Transform[] descendants = node.GetComponentsInChildren<Transform>(true);
-        for (int i = 0; i < descendants.Length; i++)
-        {
-            descendants[i].name = descendants[i].name.Replace(sourceSuffix, targetSuffix);
+            string missingKey = string.Join("|", item.equipmentKey, item.icon, item.quality, item.equipmentType);
+            if (_equipmentMissingIconKeys.Add(missingKey))
+            {
+                Debug.LogWarning("Equipment sprite was not found: " + missingKey, image);
+            }
         }
     }
 
-    private void EnsureEquipmentSpeedUi(Transform root)
+    private void ApplyNpcIcon(Image image, Text fallback, PlayerNpcResponse npc)
     {
-        Text speedSummary = FindSceneComponent<Text>(root, "EquipmentSpeedText");
-        if (speedSummary == null)
+        if (image == null) return;
+
+        Sprite sprite = ResolveNpcSprite(npc);
+        image.sprite = sprite;
+        image.enabled = sprite != null;
+        if (fallback != null)
         {
-            Text healthSummary = FindSceneComponent<Text>(root, "EquipmentHealthText");
-            if (healthSummary != null)
+            fallback.gameObject.SetActive(sprite == null);
+            fallback.text = npc == null || string.IsNullOrEmpty(npc.name)
+                ? "NPC"
+                : System.Globalization.StringInfo.GetNextTextElement(npc.name);
+        }
+        if (sprite == null && npc != null && !string.IsNullOrEmpty(npc.icon))
+        {
+            Debug.LogWarning("NPC portrait sprite was not found for icon: " + npc.icon, image);
+        }
+    }
+
+    private Sprite ResolveNpcSprite(PlayerNpcResponse npc)
+    {
+        if (npc == null) return null;
+
+        string npcId = npc.npcId > 0 ? npc.npcId.ToString() : null;
+        string[] keys = { npc.icon, npc.npcCode, npc.modelKey, npcId, npc.npcId > 0 ? "Npc_" + npcId : null };
+        Sprite boundSprite = FindBoundRoleSprite(keys, true);
+        if (boundSprite != null) return boundSprite;
+
+        for (int index = 0; index < keys.Length; index++)
+        {
+            string key = keys[index];
+            if (string.IsNullOrWhiteSpace(key)) continue;
+
+            key = key.Trim().Replace('\\', '/');
+            int separator = key.LastIndexOf('/');
+            if (separator >= 0) key = key.Substring(separator + 1);
+            int extension = key.LastIndexOf('.');
+            if (extension > 0) key = key.Substring(0, extension);
+
+            string[] candidates =
             {
-                speedSummary = UnityEngine.Object.Instantiate(healthSummary, healthSummary.transform.parent, false);
-                speedSummary.name = "EquipmentSpeedText";
+                "_Project/Art/UI/角色/Q版/" + key + ".png",
+                "_Project/Art/UI/角色/角色立绘/" + key + ".png",
+                "_Project/Art/UI/角色/" + key + ".png"
+            };
+            for (int candidateIndex = 0; candidateIndex < candidates.Length; candidateIndex++)
+            {
+                Sprite sprite = LoadSpriteFromAsset(candidates[candidateIndex]);
+                if (sprite != null) return sprite;
             }
         }
-        if (speedSummary != null)
+
+        return null;
+    }
+
+    private Sprite ResolveEquipmentSprite(InventoryItemResponse item)
+    {
+        if (item == null) return null;
+
+        string[] candidates = { item.icon, item.equipmentKey, item.name };
+        for (int index = 0; index < candidates.Length; index++)
         {
-            SetRect(
-                speedSummary.rectTransform,
-                TopLeftAnchor(),
-                TopLeftAnchor(),
-                TopLeftAnchor(),
-                new Vector2(1120f, -758f),
-                new Vector2(130f, 28f));
+            Sprite sprite = ResolveEquipmentSprite(candidates[index]);
+            if (sprite != null) return sprite;
         }
 
-        Transform speedChip = FindSceneTransform(root, "EquipmentDetailSpeedChip");
-        if (speedChip == null)
-        {
-            Transform healthChip = FindSceneTransform(root, "EquipmentDetailHealthChip");
-            if (healthChip != null)
-            {
-                GameObject clone = UnityEngine.Object.Instantiate(healthChip.gameObject, healthChip.parent, false);
-                RenameEquipmentNodeTree(clone.transform, "Health", "Speed");
-                clone.name = "EquipmentDetailSpeedChip";
-                speedChip = clone.transform;
+        string slotId = GetEquipmentSlot(item);
+        Sprite boundSprite = ResolveEquipmentSprite(GetEquipmentIconBindingKey(item.quality, slotId));
+        return boundSprite != null ? boundSprite : LoadEquipmentSpriteFromProject(item.quality, slotId);
+    }
 
-                Image speedMark = FindSceneComponent<Image>(speedChip, "EquipmentDetailSpeedMark");
-                if (speedMark != null)
-                {
-                    speedMark.color = new Color(0.32f, 0.62f, 0.75f, 1f);
-                }
-            }
+    private Sprite LoadEquipmentSpriteFromProject(string quality, string slotId)
+    {
+        string qualityDirectory;
+        switch ((quality ?? string.Empty).Trim().ToUpperInvariant())
+        {
+            case "FINE": qualityDirectory = "稀有级"; break;
+            case "EXCELLENT": qualityDirectory = "优秀级"; break;
+            case "EPIC": qualityDirectory = "史诗级"; break;
+            case "LEGENDARY": qualityDirectory = "传说级/橙金"; break;
+            default: qualityDirectory = "普通级"; break;
         }
 
-        string[] statIds = { "Attack", "Defense", "Health", "Speed", "Power" };
-        Vector2[] statPositions =
+        string fileName;
+        switch (NormalizeEquipmentType(slotId))
         {
-            new Vector2(28f, -312f),
-            new Vector2(172f, -312f),
-            new Vector2(316f, -312f),
-            new Vector2(100f, -376f),
-            new Vector2(244f, -376f)
-        };
-        for (int i = 0; i < statIds.Length; i++)
+            case "weapon": fileName = qualityDirectory == "传说级/橙金" ? "武器1" : "武器"; break;
+            case "helmet": fileName = "头盔"; break;
+            case "armor": fileName = qualityDirectory == "普通级" || qualityDirectory == "传说级/橙金" ? "胸甲" : "护甲"; break;
+            case "boots": fileName = "鞋子"; break;
+            case "gloves": fileName = "手套"; break;
+            default: return null;
+        }
+
+        return LoadSpriteFromAsset("_Project/Art/UI/装备图标/" + qualityDirectory + "/" + fileName + ".png");
+    }
+
+    private static string GetEquipmentIconBindingKey(string quality, string slotId)
+    {
+        string normalizedQuality = (quality ?? string.Empty).Trim().ToUpperInvariant();
+        switch (normalizedQuality)
         {
-            string statId = statIds[i];
-            Transform chip = FindSceneTransform(root, "EquipmentDetail" + statId + "Chip");
-            if (chip == null)
-            {
-                continue;
-            }
+            case "FINE":
+            case "EXCELLENT":
+            case "EPIC":
+            case "LEGENDARY":
+                break;
+            default:
+                normalizedQuality = "COMMON";
+                break;
+        }
 
-            SetRect(
-                chip.GetComponent<RectTransform>(),
-                TopLeftAnchor(),
-                TopLeftAnchor(),
-                TopLeftAnchor(),
-                statPositions[i],
-                new Vector2(130f, 52f));
+        string normalizedSlot = NormalizeEquipmentType(slotId);
+        return string.IsNullOrEmpty(normalizedSlot)
+            ? string.Empty
+            : normalizedQuality + ":" + normalizedSlot;
+    }
 
-            RectTransform mark = FindSceneTransform(chip, "EquipmentDetail" + statId + "Mark") as RectTransform;
-            if (mark != null)
+    private Sprite ResolveEquipmentSprite(string iconKey)
+    {
+        if (string.IsNullOrWhiteSpace(iconKey)) return null;
+        Sprite cached;
+        if (_equipmentIconCache.TryGetValue(iconKey, out cached)) return cached;
+        string resourceName = iconKey.Trim().Replace('\\', '/');
+        int separator = resourceName.LastIndexOf('/');
+        if (separator >= 0) resourceName = resourceName.Substring(separator + 1);
+        int extension = resourceName.LastIndexOf('.');
+        if (extension > 0) resourceName = resourceName.Substring(0, extension);
+        Sprite sprite = null;
+        for (int index = 0; equipmentIconBindings != null && index < equipmentIconBindings.Length; index++)
+        {
+            EquipmentIconBinding binding = equipmentIconBindings[index];
+            if (binding != null && (string.Equals(binding.iconKey, iconKey, StringComparison.OrdinalIgnoreCase)
+                || string.Equals(binding.iconKey, resourceName, StringComparison.OrdinalIgnoreCase)))
             {
-                SetRect(mark, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(10f, -12f), new Vector2(24f, 28f));
-            }
-
-            Text value = FindSceneComponent<Text>(chip, "EquipmentDetail" + statId);
-            if (value != null)
-            {
-                SetRect(value.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(40f, -8f), new Vector2(82f, 32f));
-                value.enableAutoSizing = true;
-                value.fontSizeMin = 11;
-                value.fontSizeMax = Mathf.Max(16, value.fontSize);
+                sprite = binding.sprite;
+                break;
             }
         }
+        if (sprite == null) sprite = LoadMailAttachmentResourceSprite(iconKey);
+#if UNITY_EDITOR
+        if (sprite == null)
+        {
+            string path = iconKey.Replace('\\', '/');
+            if (path.StartsWith("Assets/", StringComparison.Ordinal)) path = path.Substring(7);
+            if (!System.IO.Path.HasExtension(path)) path += ".png";
+            string[] candidates = { path, "Sprites/" + path, "Sprites/Arts/" + path, "Sprites/Arts/png/" + path };
+            for (int index = 0; index < candidates.Length && sprite == null; index++)
+            {
+                sprite = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/" + candidates[index]);
+                if (sprite == null)
+                    sprite = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>(
+                        "Assets/_Imported/weijun-game-project/Assets/" + candidates[index]);
+            }
+        }
+#endif
+        _equipmentIconCache[iconKey] = sprite;
+        return sprite;
     }
 
     private void RenderEquipmentScenePanel(Transform root)
@@ -580,24 +640,19 @@ public partial class HomePageUI
             return;
         }
 
-        EnsureBackendEquipmentUi(root);
-
+        List<string> categoryIds = GetBackendEquipmentCategoryIds(currentEquipmentItems);
+        if (!categoryIds.Contains(activeEquipmentCategory)) activeEquipmentCategory = "all";
         List<InventoryItemResponse> allVisibleItems = GetFilteredEquipmentItems();
-        int pageCount = Mathf.Max(1, Mathf.CeilToInt(allVisibleItems.Count / (float)EquipmentRows));
-        equipmentPageIndex = Mathf.Clamp(equipmentPageIndex, 0, pageCount - 1);
-        int firstItemIndex = equipmentPageIndex * EquipmentRows;
-        List<InventoryItemResponse> visibleItems = allVisibleItems.GetRange(
-            firstItemIndex,
-            Mathf.Min(EquipmentRows, Mathf.Max(0, allVisibleItems.Count - firstItemIndex)));
         InventoryItemResponse selected = FindEquipmentItem(selectedEquipmentItemKey);
-        if (selected == null || !visibleItems.Contains(selected))
+        if (selected == null || !allVisibleItems.Contains(selected))
         {
-            selected = visibleItems.Count > 0 ? visibleItems[0] : null;
+            selected = allVisibleItems.Count > 0 ? allVisibleItems[0] : null;
             selectedEquipmentItemKey = selected == null ? string.Empty : GetInventoryItemKey(selected);
         }
 
         EquipmentStats totalStats = CalculateEquippedStats();
         PlayerNpcResponse selectedNpc = GetCurrentEquipmentNpc();
+        RenderEquipmentNpcSummary(root, selectedNpc);
         SetSceneText(root, "EquipmentTitle", "装备大厅");
         SetSceneText(
             root,
@@ -605,19 +660,16 @@ public partial class HomePageUI
             equipmentServerBacked
                 ? (selectedNpc == null ? "服务器装备 · 暂无 NPC" : $"{selectedNpc.name}  Lv.{selectedNpc.level}  {selectedEquipmentNpcIndex + 1}/{serverPlayerNpcs.Length}")
                 : "本地奖励库存 · 可穿戴");
-        SetSceneText(root, "EquipmentPowerText", $"总战力  {totalStats.Power}");
         SetSceneText(root, "EquipmentCount", $"装备 {allVisibleItems.Count} 件");
         SetSceneText(root, "EquipmentStatus", equipmentStatusMessage);
-        SetSceneText(root, "EquipmentHint", equipmentServerBacked
+        SetSceneText(root, "EquipmentHint", !string.IsNullOrEmpty(equipmentStatusMessage) ? equipmentStatusMessage : equipmentServerBacked
             ? "装备操作以服务器实例状态为准；锁定装备不会被自动选作突破材料"
             : "点击装备栏可卸下，选择物品后可穿戴");
         SetSceneText(root, "EquipmentAttackText", $"攻击  {totalStats.Attack}");
         SetSceneText(root, "EquipmentDefenseText", $"防御  {totalStats.Defense}");
         SetSceneText(root, "EquipmentHealthText", $"生命  {totalStats.Health}");
         SetSceneText(root, "EquipmentSpeedText", $"速度  {totalStats.Speed}");
-        SetSceneText(root, "EquipmentPowerDetailText", $"战力  {totalStats.Power}");
         ConfigureServerNpcControls(root);
-        ConfigureEquipmentPaging(root, pageCount);
 
         BindSceneButton(FindSceneComponent<Button>(root, "EquipmentCloseButton"), HideEquipmentPanel);
         Button refresh = FindSceneComponent<Button>(root, "EquipmentRefreshButton");
@@ -637,137 +689,310 @@ public partial class HomePageUI
             }
         });
 
-        for (int i = 0; i < EquipmentCategoryIds.Length; i++)
+        RenderEquipmentCategories(root, categoryIds);
+
+        RenderEquipmentSlots(root);
+        RenderEquipmentRows(root, allVisibleItems);
+        RenderEquipmentDetail(root, selected);
+    }
+
+    private static string NormalizeEquipmentType(string equipmentType)
+    {
+        string value = (equipmentType ?? string.Empty).Trim().ToLowerInvariant();
+        switch (value)
         {
-            string categoryId = EquipmentCategoryIds[i];
-            Button categoryButton = FindSceneComponent<Button>(root, "EquipmentCategory" + ToPascalCase(categoryId));
-            ConfigureEquipmentCategoryButton(categoryButton, activeEquipmentCategory == categoryId);
-            if (categoryButton != null)
+            case "weapon":
+            case "weapons":
+            case "sword":
+            case "bow":
+            case "武器":
+                return "weapon";
+            case "helmet":
+            case "head":
+            case "headgear":
+            case "hat":
+            case "头盔":
+            case "头部":
+                return "helmet";
+            case "armor":
+            case "armour":
+            case "chest":
+            case "body":
+            case "护甲":
+            case "胸甲":
+                return "armor";
+            case "boots":
+            case "boot":
+            case "shoes":
+            case "footwear":
+            case "鞋子":
+            case "靴子":
+                return "boots";
+            case "gloves":
+            case "glove":
+            case "hands":
+            case "hand":
+            case "手套":
+                return "gloves";
+            default:
+                return value;
+        }
+    }
+
+    private static List<string> GetBackendEquipmentCategoryIds(InventoryItemResponse[] items)
+    {
+        List<string> categories = new List<string>();
+        HashSet<string> seen = new HashSet<string>(StringComparer.Ordinal) { "all" };
+        if (items != null)
+        {
+            for (int index = 0; index < items.Length; index++)
             {
-                categoryButton.interactable = !equipmentRefreshRunning && !equipmentMutationRunning;
+                InventoryItemResponse item = items[index];
+                if (item == null || item.playerEquipmentId <= 0) continue;
+                string equipmentType = NormalizeEquipmentType(item.equipmentType);
+                if (!string.IsNullOrEmpty(equipmentType) && seen.Add(equipmentType)) categories.Add(equipmentType);
             }
-            BindSceneButton(categoryButton, () =>
+        }
+        categories.Sort(StringComparer.Ordinal);
+        categories.Insert(0, "all");
+        return categories;
+    }
+
+    private void RenderEquipmentCategories(Transform root, List<string> categoryIds)
+    {
+        Transform categoryRoot = FindSceneTransform(root, "EquipmentCategory");
+        if (categoryRoot == null) return;
+        if (_equipmentCategoryRoot != categoryRoot)
+        {
+            _equipmentCategoryRoot = categoryRoot;
+            _equipmentCategoryButtons.Clear();
+            for (int index = 0; index < categoryRoot.childCount; index++)
+            {
+                Button button = categoryRoot.GetChild(index).GetComponent<Button>();
+                if (button != null && button.name.StartsWith("EquipmentCategory", StringComparison.Ordinal))
+                    _equipmentCategoryButtons.Add(button);
+            }
+            _equipmentCategoryButtons.Sort((left, right) =>
+                ((RectTransform)right.transform).anchoredPosition.y.CompareTo(((RectTransform)left.transform).anchoredPosition.y));
+        }
+        if (_equipmentCategoryButtons.Count == 0) return;
+        while (_equipmentCategoryButtons.Count < categoryIds.Count)
+        {
+            Button template = _equipmentCategoryButtons.Count > 1 ? _equipmentCategoryButtons[1] : _equipmentCategoryButtons[0];
+            RectTransform last = _equipmentCategoryButtons[_equipmentCategoryButtons.Count - 1].transform as RectTransform;
+            float spacing = _equipmentCategoryButtons.Count > 1
+                ? ((RectTransform)_equipmentCategoryButtons[0].transform).anchoredPosition.y
+                    - ((RectTransform)_equipmentCategoryButtons[1].transform).anchoredPosition.y
+                : last.rect.height + 12f;
+            Button clone = Instantiate(template, categoryRoot, false);
+            clone.name = "EquipmentCategory_" + categoryIds[_equipmentCategoryButtons.Count];
+            ((RectTransform)clone.transform).anchoredPosition = last.anchoredPosition
+                - new Vector2(0f, Mathf.Max(last.rect.height, spacing));
+            _equipmentCategoryButtons.Add(clone);
+        }
+        for (int index = 0; index < _equipmentCategoryButtons.Count; index++)
+        {
+            Button button = _equipmentCategoryButtons[index];
+            if (button == null) continue;
+            bool visible = index < categoryIds.Count;
+            button.gameObject.SetActive(visible);
+            if (!visible) continue;
+            string categoryId = categoryIds[index];
+            SetSceneButtonText(button, categoryId == "all" ? "全部" : GetEquipmentSlotLabel(categoryId));
+            ConfigureEquipmentCategoryButton(button, activeEquipmentCategory == categoryId);
+            button.interactable = !equipmentRefreshRunning && !equipmentMutationRunning;
+            BindSceneButton(button, () =>
             {
                 activeEquipmentCategory = categoryId;
                 selectedEquipmentItemKey = string.Empty;
-                equipmentPageIndex = 0;
+                equipmentUpgradeConfirmation = string.Empty;
                 equipmentStatusMessage = "已切换装备分类";
                 RenderEquipmentScenePanel(root);
+                ResetEquipmentScroll(root);
             });
         }
+    }
 
-        RenderEquipmentSlots(root);
-        RenderEquipmentRows(root, visibleItems);
-        RenderEquipmentDetail(root, selected);
+    private static Button FindEquipmentSlotButton(Transform root, string prefix, string slotId)
+    {
+        Button button = FindSceneComponent<Button>(root, prefix + ToPascalCase(slotId));
+        if (button == null && slotId == "helmet") button = FindSceneComponent<Button>(root, prefix + "Accessory");
+        if (button == null && slotId == "boots") button = FindSceneComponent<Button>(root, prefix + "Pet");
+        return button;
+    }
+
+    private static T FindEquipmentCellComponent<T>(Transform root, string prefix) where T : Component
+    {
+        if (root == null) return null;
+        T[] components = root.GetComponentsInChildren<T>(true);
+        for (int index = 0; index < components.Length; index++)
+        {
+            if (components[index].name.StartsWith(prefix, StringComparison.Ordinal)) return components[index];
+        }
+        return null;
+    }
+
+    private static void SetEquipmentCellText(Transform root, string prefix, string value)
+    {
+        Text label = FindEquipmentCellComponent<Text>(root, prefix);
+        if (label != null) label.text = value;
     }
 
     private static void ConfigureEquipmentCategoryButton(Button button, bool selected)
     {
-        if (button == null)
+        if (button == null) return;
+        Transform marker = button.transform.Find("Image");
+        if (marker != null) marker.gameObject.SetActive(selected);
+        Image background = button.targetGraphic as Image;
+        if (background != null && button.transition == Selectable.Transition.SpriteSwap)
         {
-            return;
-        }
-
-        Image background = button.GetComponent<Image>();
-        if (background != null)
-        {
-            background.color = selected
-                ? new Color(0.42f, 0.24f, 0.50f, 1f)
-                : new Color(0.90f, 0.79f, 0.59f, 1f);
-        }
-
-        Text label = button.GetComponentInChildren<Text>(true);
-        if (label != null)
-        {
-            label.color = selected ? Color.white : new Color(0.36f, 0.20f, 0.10f, 1f);
+            background.overrideSprite = selected && button.spriteState.selectedSprite != null
+                ? button.spriteState.selectedSprite : null;
         }
     }
 
     private void RenderEquipmentSlots(Transform root)
     {
-        for (int i = 0; i < EquipmentSlotIds.Length; i++)
+        for (int index = 0; index < EquipmentSlotIds.Length; index++)
         {
-            string slotId = EquipmentSlotIds[i];
+            string slotId = EquipmentSlotIds[index];
             InventoryItemResponse item = FindEquipmentItem(GetEquippedItemKey(slotId));
-            string slotName = EquipmentSlotLabels[i];
-            Button slotButton = FindSceneComponent<Button>(root, "EquipmentSlot" + ToPascalCase(slotId));
-            Image slotBackground = slotButton != null ? slotButton.GetComponent<Image>() : null;
-            if (slotBackground != null)
-            {
-                slotBackground.color = item == null
-                    ? new Color(0.86f, 0.72f, 0.48f, 1f)
-                    : GetEquipmentColor(item);
-            }
-
-            Image slotIconBackground = FindSceneComponent<Image>(root, "EquipmentSlotIconBackground" + ToPascalCase(slotId));
-            if (slotIconBackground != null)
-            {
-                Color slotColor = GetEquipmentSlotColor(slotId);
-                slotIconBackground.color = item == null ? Color.Lerp(slotColor, Color.white, 0.12f) : GetEquipmentColor(item);
-            }
-
-            SetSceneText(root, "EquipmentSlotIcon" + ToPascalCase(slotId), item == null ? GetSlotIcon(slotId) : GetNicknameInitial(item.name));
-            SetSceneText(root, "EquipmentSlotName" + ToPascalCase(slotId), item == null ? "空装备位" : item.name);
-            SetSceneText(root, "EquipmentSlotState" + ToPascalCase(slotId), item == null ? slotName : $"{slotName} · 已装备");
-            SetSceneObjectActive(root, "EquipmentSlotEmpty" + ToPascalCase(slotId), item == null);
-
-            string capturedSlotId = slotId;
-            BindSceneButton(slotButton, () => UnequipEquipment(root, capturedSlotId));
+            Button slot = FindEquipmentSlotButton(root, "EquipmentSlot", slotId);
+            if (slot == null) continue;
+            Image icon = FindEquipmentCellComponent<Image>(slot.transform, "EquipmentSlotIconBackground");
+            Text fallback = FindEquipmentCellComponent<Text>(slot.transform, "EquipmentSlotIcon");
+            ApplyEquipmentIcon(icon, fallback, item, EquipmentSlotLabels[index]);
+            SetEquipmentCellText(slot.transform, "EquipmentSlotName", item == null ? "空装备位" : item.name);
+            SetEquipmentCellText(slot.transform, "EquipmentSlotState", EquipmentSlotLabels[index]);
+            slot.interactable = item != null && !equipmentRefreshRunning && !equipmentMutationRunning;
+            BindSceneButton(slot, () => SelectEquipmentItem(root, GetEquippedItemKey(slotId)));
         }
     }
 
-    private void RenderEquipmentRows(Transform root, List<InventoryItemResponse> visibleItems)
+    private void RenderEquipmentRows(Transform root, List<InventoryItemResponse> items)
     {
-        for (int i = 0; i < EquipmentRows; i++)
+        RectTransform content = FindSceneTransform(root, "EquipmentItemP") as RectTransform;
+        if (content == null) return;
+        if (_equipmentItemParent != content || _equipmentRowTemplate == null)
         {
-            Transform row = FindSceneTransform(root, "EquipmentItemRow" + i);
-            if (row == null)
+            RectTransform template = content.Find("EquipmentItemRow0") as RectTransform;
+            if (template == null)
             {
-                continue;
+                Debug.LogWarning("EquipmentItemRow0 is missing; equipment cells cannot be generated.", this);
+                return;
             }
-
-            bool visible = i < visibleItems.Count;
-            row.gameObject.SetActive(visible);
-            if (!visible)
-            {
-                continue;
-            }
-
-            InventoryItemResponse item = visibleItems[i];
-            string itemKey = GetInventoryItemKey(item);
-            bool equipped = IsItemEquipped(item);
-            Image background = row.GetComponent<Image>();
-            if (background != null)
-            {
-                background.color = itemKey == selectedEquipmentItemKey
-                    ? new Color(1f, 0.78f, 0.38f, 1f)
-                    : new Color(1f, 0.94f, 0.74f, 1f);
-            }
-
-            Image iconBackground = FindSceneComponent<Image>(row, "EquipmentRowIconBackground" + i);
-            if (iconBackground != null)
-            {
-                iconBackground.color = GetEquipmentColor(item);
-            }
-
-            SetSceneText(row, "EquipmentRowIcon" + i, GetNicknameInitial(item.name));
-            SetSceneText(row, "EquipmentRowName" + i, item.name);
-            SetSceneText(
-                row,
-                "EquipmentRowMeta" + i,
-                equipmentServerBacked
-                    ? $"{GetEquipmentTypeLabel(item)}  Lv.{item.level}  {GetEquipmentQualityLabel(item.quality)}"
-                    : $"{GetEquipmentTypeLabel(item)}  x{item.quantity}");
-            SetSceneText(
-                row,
-                "EquipmentRowEquipped" + i,
-                equipmentServerBacked
-                    ? (equipped ? "已装备" : (item.locked ? "已锁定" : "仓库"))
-                    : (equipped ? "已装备" : "可穿戴"));
-            Button rowButton = row.GetComponent<Button>();
-            string capturedKey = itemKey;
-            BindSceneButton(rowButton, () => SelectEquipmentItem(root, capturedKey));
+            HideEquipmentRowsFrom(0);
+            _equipmentRows.Clear();
+            _equipmentItemParent = content;
+            _equipmentRowTemplate = template;
+            ScrollRect scroll = FindSceneComponent<ScrollRect>(root, "EquipmentItemsViewport");
+            _equipmentGridMinimumHeight = scroll != null && scroll.viewport != null
+                ? scroll.viewport.rect.height : content.rect.height;
         }
+        _equipmentRowTemplate.gameObject.SetActive(false);
+        // Keep generated rows in a small runtime pool. Scene-authored children are
+        // never removed, and inactive rows are reused when the list grows again.
+        HideEquipmentRowsFrom(items.Count);
+        while (_equipmentRows.Count < items.Count)
+        {
+            RectTransform row = Instantiate(_equipmentRowTemplate, content, false);
+            row.name = "EquipmentItemRow" + (_equipmentRows.Count + 1);
+            _equipmentRows.Add(row);
+        }
+
+        float columnStride = Mathf.Max(1f, _equipmentRowTemplate.rect.width + equipmentGridSpacing.x);
+        float rowStride = Mathf.Max(1f, _equipmentRowTemplate.rect.height + equipmentGridSpacing.y);
+        int rowCount = Mathf.CeilToInt(items.Count / (float)EquipmentColumns);
+        float requiredHeight = rowCount == 0 ? 0f
+            : GetEquipmentTemplateBottom(content) + (rowCount - 1) * rowStride;
+        content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,
+            Mathf.Max(_equipmentGridMinimumHeight, requiredHeight));
+        for (int index = 0; index < _equipmentRows.Count; index++)
+        {
+            RectTransform row = _equipmentRows[index];
+            if (row == null) continue;
+            bool visible = index < items.Count;
+            row.gameObject.SetActive(visible);
+            if (!visible) continue;
+            row.anchoredPosition = _equipmentRowTemplate.anchoredPosition
+                + new Vector2(index % EquipmentColumns * columnStride, -index / EquipmentColumns * rowStride);
+            InventoryItemResponse item = items[index];
+            string itemKey = GetInventoryItemKey(item);
+            Transform selection = row.Find("Select");
+            if (selection != null) selection.gameObject.SetActive(itemKey == selectedEquipmentItemKey);
+            Image background = row.GetComponent<Image>();
+            Sprite qualitySprite = GetEquipmentQualityBackground(item.quality);
+            if (background != null && qualitySprite != null)
+            {
+                background.sprite = qualitySprite;
+                background.overrideSprite = null;
+            }
+            Image icon = FindEquipmentCellComponent<Image>(row, "EquipmentRowIconBackground");
+            Text fallback = FindEquipmentCellComponent<Text>(row, "EquipmentRowIcon");
+            ApplyEquipmentIcon(icon, fallback, item);
+            SetEquipmentCellText(row, "EquipmentRowName", item.name);
+            SetEquipmentCellText(row, "EquipmentRowMeta", "Lv." + item.level);
+            Transform badge = FindSceneTransform(row, "EquipmentRowNPC");
+            PlayerNpcResponse wearer;
+            bool worn = _equipmentWearers.TryGetValue(item.playerEquipmentId, out wearer);
+            if (badge != null)
+            {
+                badge.gameObject.SetActive(worn);
+                Text label = badge.GetComponentInChildren<Text>(true);
+                if (label != null) label.text = worn && !string.IsNullOrEmpty(wearer.name)
+                    ? System.Globalization.StringInfo.GetNextTextElement(wearer.name) : string.Empty;
+            }
+            Button button = row.GetComponent<Button>();
+            if (button != null) button.interactable = !equipmentRefreshRunning && !equipmentMutationRunning;
+            BindSceneButton(button, () => SelectEquipmentItem(root, itemKey));
+        }
+    }
+
+    private void HideEquipmentRowsFrom(int firstHiddenIndex)
+    {
+        for (int index = firstHiddenIndex; index < _equipmentRows.Count; index++)
+        {
+            RectTransform row = _equipmentRows[index];
+            if (row != null) row.gameObject.SetActive(false);
+        }
+    }
+
+    private float GetEquipmentTemplateBottom(RectTransform content)
+    {
+        float bottom = 0f;
+        Vector3[] corners = new Vector3[4];
+        RectTransform[] children = _equipmentRowTemplate.GetComponentsInChildren<RectTransform>(true);
+        for (int index = 0; index < children.Length; index++)
+        {
+            children[index].GetWorldCorners(corners);
+            for (int cornerIndex = 0; cornerIndex < corners.Length; cornerIndex++)
+                bottom = Mathf.Max(bottom, content.rect.yMax - content.InverseTransformPoint(corners[cornerIndex]).y);
+        }
+        return bottom;
+    }
+
+    private Sprite GetEquipmentQualityBackground(string quality)
+    {
+        switch ((quality ?? string.Empty).Trim().ToUpperInvariant())
+        {
+            case "COMMON": return equipmentCommonBackground;
+            case "FINE": return equipmentFineBackground != null ? equipmentFineBackground : equipmentCommonBackground;
+            case "EXCELLENT": return equipmentExcellentBackground;
+            case "EPIC": return equipmentEpicBackground;
+            case "LEGENDARY": return equipmentLegendaryBackground;
+            default:
+                if (_equipmentUnknownQualities.Add(quality ?? string.Empty))
+                    Debug.LogWarning("Unknown equipment quality: " + quality + "; using COMMON.", this);
+                return equipmentCommonBackground;
+        }
+    }
+
+    private void ResetEquipmentScroll(Transform root)
+    {
+        ScrollRect scroll = FindSceneComponent<ScrollRect>(root, "EquipmentItemsViewport");
+        if (scroll == null) return;
+        scroll.StopMovement();
+        scroll.verticalNormalizedPosition = 1f;
     }
 
     private void RenderEquipmentDetail(Transform root, InventoryItemResponse item)
@@ -783,7 +1008,9 @@ public partial class HomePageUI
 
         EnsureEquipmentUpgradePreview(item);
         EquipmentStats stats = GetEquipmentStats(item);
-        SetSceneText(root, "EquipmentDetailIcon", GetNicknameInitial(item.name));
+        Image detailIconBackground = FindSceneComponent<Image>(root, "EquipmentDetailIconBackground");
+        Text detailIconFallback = FindSceneComponent<Text>(root, "EquipmentDetailIcon");
+        ApplyEquipmentIcon(detailIconBackground, detailIconFallback, item);
         SetSceneText(root, "EquipmentDetailName", item.name);
         SetSceneText(
             root,
@@ -791,48 +1018,33 @@ public partial class HomePageUI
             equipmentServerBacked
                 ? $"{GetEquipmentTypeLabel(item)} · Lv.{item.level} · {GetEquipmentQualityLabel(item.quality)}"
                 : $"{GetEquipmentTypeLabel(item)}  ·  数量 x{item.quantity}");
-        Text descriptionText = FindSceneComponent<Text>(root, "EquipmentDetailDescription");
-        if (descriptionText != null)
-        {
-            descriptionText.enableAutoSizing = true;
-            descriptionText.fontSizeMin = 10;
-            descriptionText.fontSizeMax = 16;
-            descriptionText.enableWordWrapping = true;
-            descriptionText.overflowMode = TextOverflowModes.Truncate;
-            descriptionText.lineSpacing = 0.9f;
-            RectTransform descriptionCard = descriptionText.transform.parent as RectTransform;
-            if (descriptionCard != null)
-            {
-                descriptionCard.sizeDelta = new Vector2(descriptionCard.sizeDelta.x, 72f);
-            }
-        }
         SetSceneText(root, "EquipmentDetailDescription", GetEquipmentDescriptionWithUpgradePreview(item));
+        SetSceneText(root, "EquipmentDetailUpgradePreview", BuildEquipmentAutoUpgradePreviewText(item));
         SetSceneText(root, "EquipmentDetailAttack", $"攻击  +{stats.Attack}");
         SetSceneText(root, "EquipmentDetailDefense", $"防御  +{stats.Defense}");
         SetSceneText(root, "EquipmentDetailHealth", $"生命  +{stats.Health}");
         SetSceneText(root, "EquipmentDetailSpeed", $"速度  +{stats.Speed}");
-        SetSceneText(root, "EquipmentDetailPower", $"战力  +{stats.Power}");
-
-        Image iconBackground = FindSceneComponent<Image>(root, "EquipmentDetailIconBackground");
-        if (iconBackground != null)
-        {
-            iconBackground.color = GetEquipmentColor(item);
-        }
 
         bool equipped = IsItemEquipped(item);
+        PlayerNpcResponse wearer;
+        bool wornByOther = _equipmentWearers.TryGetValue(item.playerEquipmentId, out wearer) && !equipped;
         Button action = FindSceneComponent<Button>(root, "EquipmentActionButton");
         if (action != null)
         {
-            action.interactable = !equipmentMutationRunning && (!equipmentServerBacked || GetCurrentEquipmentNpc() != null);
+            action.interactable = !equipmentMutationRunning && !equipmentRefreshRunning
+                && (!equipmentServerBacked || (GetCurrentEquipmentNpc() != null && serverEquipmentLoadout != null))
+                && !wornByOther
+                && (equipped || string.IsNullOrEmpty(GetEquippedItemKey(GetEquipmentSlot(item))));
         }
-        SetSceneButtonText(action, equipped ? "卸下装备" : "穿戴装备");
+        bool slotOccupied = !equipped && !string.IsNullOrEmpty(GetEquippedItemKey(GetEquipmentSlot(item)));
+        SetSceneButtonText(action, equipped ? "卸下装备" : wornByOther ? "其他角色穿戴中" : slotOccupied ? "请先卸下" : "穿戴装备");
         BindSceneButton(action, () => ToggleEquipment(root, item));
         ConfigureServerEquipmentDetailActions(root, item);
         SetSceneText(
             root,
             "EquipmentDetailStatus",
             equipmentServerBacked
-                ? $"实例 ID {item.playerEquipmentId} · {(equipped ? "当前 NPC 已穿戴" : "当前位于仓库")} · {(item.locked ? "已锁定" : "未锁定")}"
+                ? $"实例 ID {item.playerEquipmentId} · {(wearer != null ? wearer.name + " 已穿戴" : "当前位于仓库")} · {(item.locked ? "已锁定" : "未锁定")}"
                 : (equipped ? "当前已穿戴" : "选择穿戴后会替换同一栏位的装备"));
     }
 
@@ -844,6 +1056,14 @@ public partial class HomePageUI
             return;
         }
 
+        if (selectedEquipmentItemKey != itemKey)
+        {
+            equipmentUpgradeConfirmation = string.Empty;
+        }
+        if (activeEquipmentCategory != "all" && activeEquipmentCategory != GetEquipmentSlot(item))
+        {
+            activeEquipmentCategory = "all";
+        }
         selectedEquipmentItemKey = itemKey;
         equipmentStatusMessage = $"已选择：{item.name}";
         RenderEquipmentScenePanel(root);
@@ -851,7 +1071,7 @@ public partial class HomePageUI
 
     private void ToggleEquipment(Transform root, InventoryItemResponse item)
     {
-        if (item == null)
+        if (item == null || equipmentMutationRunning || equipmentRefreshRunning)
         {
             return;
         }
@@ -867,19 +1087,32 @@ public partial class HomePageUI
         if (equipmentServerBacked)
         {
             PlayerNpcResponse npc = GetCurrentEquipmentNpc();
-            if (npc == null)
+            if (npc == null || serverEquipmentLoadout == null)
             {
                 equipmentStatusMessage = "当前没有可穿戴装备的 NPC";
                 RenderEquipmentScenePanel(root);
                 return;
             }
 
+            if (_equipmentWearers.TryGetValue(item.playerEquipmentId, out PlayerNpcResponse wearer)
+                && wearer.playerNpcId != npc.playerNpcId)
+            {
+                equipmentStatusMessage = "请切换到 " + wearer.name + " 后卸下该装备";
+                RenderEquipmentScenePanel(root);
+                return;
+            }
             if (IsItemEquipped(item))
             {
                 StartCoroutine(UnequipServerEquipment(npc.playerNpcId, item.playerEquipmentId));
             }
             else
             {
+                if (!string.IsNullOrEmpty(GetEquippedItemKey(slotId)))
+                {
+                    equipmentStatusMessage = "请先卸下该角色同部位的装备";
+                    RenderEquipmentScenePanel(root);
+                    return;
+                }
                 StartCoroutine(EquipServerEquipment(npc.playerNpcId, item.playerEquipmentId));
             }
             return;
@@ -944,17 +1177,13 @@ public partial class HomePageUI
         {
             InventoryItemResponse item = currentEquipmentItems[i];
             if (item == null
-                || (!equipmentServerBacked && item.quantity <= 0)
-                || (!IsEquipmentItem(item) && !IsPetItem(item)))
+                || (equipmentServerBacked && item.playerEquipmentId <= 0)
+                || (!equipmentServerBacked && (item.quantity <= 0 || (!IsEquipmentItem(item) && !IsPetItem(item)))))
             {
                 continue;
             }
 
             string slotId = GetEquipmentSlot(item);
-            if (string.IsNullOrEmpty(slotId))
-            {
-                continue;
-            }
             if (activeEquipmentCategory != "all" && slotId != activeEquipmentCategory)
             {
                 continue;
@@ -963,16 +1192,28 @@ public partial class HomePageUI
             result.Add(item);
         }
 
-        result.Sort((left, right) =>
-        {
-            int equippedOrder = IsItemEquipped(right).CompareTo(IsItemEquipped(left));
-            if (equippedOrder != 0)
-            {
-                return equippedOrder;
-            }
-            return string.Compare(left.name, right.name, StringComparison.OrdinalIgnoreCase);
-        });
+        result.Sort(CompareEquipmentItems);
         return result;
+    }
+
+    private static int GetEquipmentQualityRank(string quality)
+    {
+        switch ((quality ?? string.Empty).Trim().ToUpperInvariant())
+        {
+            case "LEGENDARY": return 4;
+            case "EPIC": return 3;
+            case "EXCELLENT": return 2;
+            case "FINE": return 1;
+            default: return 0;
+        }
+    }
+
+    private static int CompareEquipmentItems(InventoryItemResponse left, InventoryItemResponse right)
+    {
+        int qualityOrder = GetEquipmentQualityRank(right.quality).CompareTo(GetEquipmentQualityRank(left.quality));
+        if (qualityOrder != 0) return qualityOrder;
+        int nameOrder = string.Compare(left.name, right.name, StringComparison.OrdinalIgnoreCase);
+        return nameOrder != 0 ? nameOrder : left.playerEquipmentId.CompareTo(right.playerEquipmentId);
     }
 
     private InventoryItemResponse FindEquipmentItem(string itemKey)
@@ -1000,6 +1241,8 @@ public partial class HomePageUI
             return string.Empty;
         }
 
+        if (equipmentServerBacked) return NormalizeEquipmentType(item.equipmentType);
+
         string equipmentType = (!string.IsNullOrEmpty(item.equipmentType) ? item.equipmentType : item.itemType ?? string.Empty)
             .Trim()
             .ToUpperInvariant();
@@ -1008,11 +1251,6 @@ public partial class HomePageUI
         if (equipmentType == "ARMOR") return "armor";
         if (equipmentType == "BOOTS") return "boots";
         if (equipmentType == "GLOVES") return "gloves";
-
-        if (equipmentServerBacked)
-        {
-            return string.Empty;
-        }
 
         if (!IsEquipmentItem(item))
         {
@@ -1093,7 +1331,7 @@ public partial class HomePageUI
             for (int i = 0; i < currentEquipmentItems.Length; i++)
             {
                 InventoryItemResponse item = currentEquipmentItems[i];
-                if (item != null && IsItemEquippedByStatus(item) && GetEquipmentSlot(item) == slotId)
+                if (item != null && IsItemEquipped(item) && GetEquipmentSlot(item) == slotId)
                 {
                     return GetInventoryItemKey(item);
                 }
@@ -1150,7 +1388,11 @@ public partial class HomePageUI
     {
         if (equipmentServerBacked)
         {
-            return IsItemEquippedByStatus(item);
+            PlayerNpcResponse wearer;
+            PlayerNpcResponse selectedNpc = GetCurrentEquipmentNpc();
+            return item != null && selectedNpc != null
+                && _equipmentWearers.TryGetValue(item.playerEquipmentId, out wearer)
+                && wearer.playerNpcId == selectedNpc.playerNpcId;
         }
 
         string slotId = GetEquipmentSlot(item);
@@ -1173,9 +1415,10 @@ public partial class HomePageUI
                 Health = serverEquipmentLoadout.totalHealth,
                 Speed = serverEquipmentLoadout.totalSpeed
             };
-            serverStats.Power = CalculateEquipmentPower(serverStats);
             return serverStats;
         }
+
+        if (equipmentServerBacked) return new EquipmentStats();
 
         EquipmentStats result = new EquipmentStats
         {
@@ -1200,7 +1443,6 @@ public partial class HomePageUI
             result.Speed += itemStats.Speed;
         }
 
-        result.Power = CalculateEquipmentPower(result);
         return result;
     }
 
@@ -1215,7 +1457,6 @@ public partial class HomePageUI
                 Health = item.healthBonus,
                 Speed = item.speedBonus
             };
-            serverStats.Power = CalculateEquipmentPower(serverStats);
             return serverStats;
         }
 
@@ -1250,13 +1491,7 @@ public partial class HomePageUI
             result.Speed = 1 + variant / 3;
         }
 
-        result.Power = CalculateEquipmentPower(result);
         return result;
-    }
-
-    private static int CalculateEquipmentPower(EquipmentStats stats)
-    {
-        return stats.Attack + stats.Defense + stats.Health / 10 + stats.Speed;
     }
 
     private string GetEquipmentDescription(InventoryItemResponse item)
@@ -1326,8 +1561,100 @@ public partial class HomePageUI
             + $"\n升至 Lv.{equipmentUpgradePreview.targetLevel}：{string.Join("，", costs)}";
     }
 
+    private string BuildEquipmentAutoUpgradePreviewText(InventoryItemResponse item)
+    {
+        if (!equipmentServerBacked || item == null)
+        {
+            return string.Empty;
+        }
+        if (equipmentUpgradePreviewRequestId == item.playerEquipmentId && equipmentUpgradePreview != null
+            && equipmentUpgradePreview.maxLevelReached)
+        {
+            return $"已达到最高等级 Lv.{equipmentUpgradePreview.maxLevel}";
+        }
+        if (equipmentAutoUpgradePreviewId != item.playerEquipmentId || equipmentAutoUpgradePreviewRunning)
+        {
+            return "一键升级预览：正在读取服务器配置...";
+        }
+        if (!string.IsNullOrEmpty(equipmentAutoUpgradePreviewError))
+        {
+            return "一键升级预览：" + equipmentAutoUpgradePreviewError;
+        }
+        if (equipmentAutoUpgradePreview == null)
+        {
+            return "一键升级预览：暂无数据";
+        }
+
+        EquipmentAutoUpgradePreviewData preview = equipmentAutoUpgradePreview;
+        string result = $"一键升级 Lv.{preview.currentLevel} → Lv.{preview.payableTargetLevel}/{preview.requestedTargetLevel}"
+            + $"  共 {preview.upgradeLevelCount} 级  {FormatAutoUpgradeOutcome(preview.outcome)}";
+        if (!string.IsNullOrEmpty(preview.stopReason))
+        {
+            result += "\n停止原因：" + preview.stopReason;
+        }
+        if (preview.blockedLevel > 0 && preview.blockedRequirements != null && preview.blockedRequirements.Length > 0)
+        {
+            for (int requirementIndex = 0; requirementIndex < preview.blockedRequirements.Length; requirementIndex++)
+            {
+                EquipmentAutoUpgradeBlockedRequirementData blocked = preview.blockedRequirements[requirementIndex];
+                if (blocked != null)
+                {
+                    result += $"\nLv.{preview.blockedLevel} 需要 {GetAutoUpgradeRequirementText(blocked)}";
+                }
+            }
+        }
+        if (preview.upgradeSteps != null && preview.upgradeSteps.Length > 0)
+        {
+            result += "\n逐级：";
+            for (int i = 0; i < preview.upgradeSteps.Length; i++)
+            {
+                EquipmentAutoUpgradeStepData step = preview.upgradeSteps[i];
+                if (step == null)
+                {
+                    continue;
+                }
+                long deltaAttack = step.deltaAttack != 0 ? step.deltaAttack : step.afterAttack - step.beforeAttack;
+                long deltaDefense = step.deltaDefense != 0 ? step.deltaDefense : step.afterDefense - step.beforeDefense;
+                long deltaHealth = step.deltaHealth != 0 ? step.deltaHealth : step.afterHealth - step.beforeHealth;
+                long deltaSpeed = step.deltaSpeed != 0 ? step.deltaSpeed : step.afterSpeed - step.beforeSpeed;
+                result += $"\nLv.{step.targetLevel} 攻{deltaAttack:+#;-#;0} 防{deltaDefense:+#;-#;0} 生{deltaHealth:+#;-#;0} 速{deltaSpeed:+#;-#;0}，金币 {step.goldCost}";
+                if (step.requirements != null)
+                {
+                    for (int requirementIndex = 0; requirementIndex < step.requirements.Length; requirementIndex++)
+                    {
+                        if (step.requirements[requirementIndex] != null)
+                        {
+                            result += "，" + GetAutoUpgradeRequirementText(step.requirements[requirementIndex]);
+                        }
+                    }
+                }
+            }
+        }
+        return result;
+    }
+
+    private static string FormatAutoUpgradeOutcome(string outcome)
+    {
+        if (string.Equals(outcome, "TARGET_REACHED", StringComparison.OrdinalIgnoreCase))
+        {
+            return "可达到目标";
+        }
+        if (string.Equals(outcome, "PARTIAL", StringComparison.OrdinalIgnoreCase))
+        {
+            return "资源不足，部分升级";
+        }
+        return string.IsNullOrEmpty(outcome) ? "待确认" : outcome;
+    }
+
+    private static string GetAutoUpgradeRequirementText(EquipmentAutoUpgradeBlockedRequirementData requirement)
+    {
+        string name = string.IsNullOrEmpty(requirement.itemKey) ? requirement.requirementType : requirement.itemKey;
+        return $"{name} {requirement.availableAmount}/{requirement.requiredAmount}";
+    }
+
     private void ResetEquipmentUpgradePreview()
     {
+        _equipmentSinglePreviewVersion++;
         equipmentUpgradePreview = null;
         equipmentUpgradePreviewRequestId = 0L;
         equipmentUpgradePreviewRunning = false;
@@ -1356,11 +1683,13 @@ public partial class HomePageUI
         equipmentUpgradePreviewRequestId = item.playerEquipmentId;
         equipmentUpgradePreviewRunning = true;
         equipmentUpgradePreviewError = string.Empty;
-        StartCoroutine(RefreshEquipmentUpgradePreview(item.playerEquipmentId));
+        StartCoroutine(RefreshEquipmentUpgradePreview(item.playerEquipmentId, item.level));
     }
 
-    private IEnumerator RefreshEquipmentUpgradePreview(long playerEquipmentId)
+    private IEnumerator RefreshEquipmentUpgradePreview(long playerEquipmentId, int expectedLevel)
     {
+        int previewVersion = ++_equipmentSinglePreviewVersion;
+        int readVersion = _equipmentReadVersion;
         UnityWebRequest request = CreateAuthorizedGet($"/equipment/{playerEquipmentId}/upgrade-preview");
         if (request == null)
         {
@@ -1377,6 +1706,7 @@ public partial class HomePageUI
         {
             yield return request.SendWebRequest();
             if (equipmentUpgradePreviewRequestId != playerEquipmentId
+                || previewVersion != _equipmentSinglePreviewVersion || readVersion != _equipmentReadVersion
                 || equipmentPanelObject == null)
             {
                 yield break;
@@ -1392,12 +1722,18 @@ public partial class HomePageUI
             if (request.result != UnityWebRequest.Result.Success
                 || response == null
                 || response.code != 200
-                || response.data == null
-                || response.data.playerEquipmentId != playerEquipmentId)
+                || response.data == null)
             {
                 equipmentUpgradePreviewError = response == null
                     ? ApiRequestUtility.GetErrorMessage(request, "请求失败")
                     : GetApiError(response);
+            }
+            else if (response.data.playerEquipmentId != playerEquipmentId
+                || response.data.currentLevel != expectedLevel
+                || response.data.currentLevel < 1 || response.data.maxLevel < response.data.currentLevel)
+            {
+                equipmentUpgradePreview = null;
+                equipmentUpgradePreviewError = "装备等级或配置已变化，请重新同步后预览";
             }
             else
             {
@@ -1418,11 +1754,14 @@ public partial class HomePageUI
 
     private static string GetEquipmentQualityLabel(string quality)
     {
-        if (string.Equals(quality, "COMMON", StringComparison.OrdinalIgnoreCase)) return "普通";
-        if (string.Equals(quality, "RARE", StringComparison.OrdinalIgnoreCase)) return "稀有";
-        if (string.Equals(quality, "EPIC", StringComparison.OrdinalIgnoreCase)) return "史诗";
-        if (string.Equals(quality, "LEGENDARY", StringComparison.OrdinalIgnoreCase)) return "传说";
-        return string.IsNullOrEmpty(quality) ? "装备" : quality;
+        switch (GetEquipmentQualityRank(quality))
+        {
+            case 4: return "传说";
+            case 3: return "史诗";
+            case 2: return "优秀";
+            case 1: return "精良";
+            default: return "普通";
+        }
     }
 
     private static string GetEquipmentSlotLabel(string slotId)
@@ -1432,7 +1771,7 @@ public partial class HomePageUI
         if (slotId == "armor") return "护甲";
         if (slotId == "boots") return "靴子";
         if (slotId == "gloves") return "手套";
-        return "装备";
+        return string.IsNullOrEmpty(slotId) ? "未分类" : slotId.ToUpperInvariant();
     }
 
     private static string GetSlotIcon(string slotId)
@@ -1478,7 +1817,11 @@ public partial class HomePageUI
 
     private void ConfigureServerNpcControls(Transform root)
     {
-        Transform panel = FindSceneTransform(root, "EquipmentPanel");
+        Transform panel = FindSceneTransform(root, "EquipmentSlotsCard");
+        if (panel == null)
+        {
+            panel = FindSceneTransform(root, "EquipmentPanel");
+        }
         if (panel == null)
         {
             return;
@@ -1495,36 +1838,14 @@ public partial class HomePageUI
             return;
         }
 
-        if (previous == null)
-        {
-            previous = CreateButton(panel, "EquipmentNpcPreviousButton", "<", new Color(0.58f, 0.38f, 0.66f, 1f), Color.white);
-            SetRect(previous.GetComponent<RectTransform>(), TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(282f, -40f), new Vector2(40f, 42f));
-            ConfigureClearButtonLabel(previous, 22);
-        }
-        if (next == null)
-        {
-            next = CreateButton(panel, "EquipmentNpcNextButton", ">", new Color(0.58f, 0.38f, 0.66f, 1f), Color.white);
-            SetRect(next.GetComponent<RectTransform>(), TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(616f, -40f), new Vector2(40f, 42f));
-            ConfigureClearButtonLabel(next, 22);
-        }
-        if (upgrade == null)
-        {
-            upgrade = CreateButton(panel, "EquipmentNpcUpgradeButton", "NPC升级", new Color(0.86f, 0.48f, 0.20f, 1f), Color.white);
-            SetRect(upgrade.GetComponent<RectTransform>(), TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(664f, -40f), new Vector2(104f, 42f));
-            ConfigureClearButtonLabel(upgrade, 16);
-        }
-
-        previous.gameObject.SetActive(true);
-        next.gameObject.SetActive(true);
-        upgrade.gameObject.SetActive(true);
         PlayerNpcResponse selectedNpc = GetCurrentEquipmentNpc();
-        EnsureNpcAutoUpgradePreview(selectedNpc);
+        if (upgrade != null) EnsureNpcAutoUpgradePreview(selectedNpc);
         bool npcMaxLevelReached = selectedNpc != null
             && selectedNpc.maxLevel > 0
             && selectedNpc.level >= selectedNpc.maxLevel;
         bool canSwitch = serverPlayerNpcs.Length > 1 && !equipmentRefreshRunning && !equipmentMutationRunning;
-        previous.interactable = canSwitch;
-        next.interactable = canSwitch;
+        if (previous != null) previous.interactable = canSwitch;
+        if (next != null) next.interactable = canSwitch;
         bool autoReady = selectedNpc != null
             && npcAutoUpgradePreviewId == selectedNpc.playerNpcId
             && npcAutoUpgradePreview != null
@@ -1538,7 +1859,7 @@ public partial class HomePageUI
         bool autoLoading = selectedNpc != null
             && npcAutoUpgradePreviewId == selectedNpc.playerNpcId
             && npcAutoUpgradePreviewRunning;
-        upgrade.interactable = selectedNpc != null
+        if (upgrade != null) upgrade.interactable = selectedNpc != null
             && !equipmentRefreshRunning
             && !equipmentMutationRunning
             && !autoLoading
@@ -1562,8 +1883,11 @@ public partial class HomePageUI
 
         selectedEquipmentNpcIndex = (selectedEquipmentNpcIndex + offset + serverPlayerNpcs.Length) % serverPlayerNpcs.Length;
         selectedEquipmentItemKey = string.Empty;
-        equipmentPageIndex = 0;
+        ResetEquipmentUpgradePreview();
+        ResetEquipmentAutoUpgradePreviews();
         equipmentRefreshRunning = true;
+        serverEquipmentLoadout = null;
+        RebuildServerEquipmentItems();
         equipmentStatusMessage = "正在读取所选 NPC 的装备...";
         RenderEquipmentScenePanel(GetEquipmentPanelRoot());
         StartCoroutine(ChangeSelectedNpcLoadout());
@@ -1571,8 +1895,10 @@ public partial class HomePageUI
 
     private IEnumerator ChangeSelectedNpcLoadout()
     {
+        int readVersion = ++_equipmentReadVersion;
         serverEquipmentLoadout = null;
         yield return RefreshSelectedNpcLoadout();
+        if (readVersion != _equipmentReadVersion) yield break;
         if (!equipmentRefreshRunning)
         {
             RenderEquipmentScenePanel(GetEquipmentPanelRoot());
@@ -1586,111 +1912,133 @@ public partial class HomePageUI
         RenderEquipmentScenePanel(GetEquipmentPanelRoot());
     }
 
-    private void ConfigureEquipmentPaging(Transform root, int pageCount)
-    {
-        Transform panel = FindSceneTransform(root, "EquipmentPanel");
-        if (panel == null)
-        {
-            return;
-        }
-
-        SetSceneText(root, "EquipmentListTitle", pageCount > 1 ? $"装备物品 {equipmentPageIndex + 1}/{pageCount}" : "装备物品");
-        Button previous = FindSceneComponent<Button>(panel, "EquipmentPagePreviousButton");
-        Button next = FindSceneComponent<Button>(panel, "EquipmentPageNextButton");
-        if (previous == null)
-        {
-            previous = CreateButton(panel, "EquipmentPagePreviousButton", "<", new Color(0.67f, 0.46f, 0.24f, 1f), Color.white);
-            SetRect(previous.GetComponent<RectTransform>(), TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(850f, -178f), new Vector2(42f, 36f));
-            ConfigureClearButtonLabel(previous, 20);
-        }
-        if (next == null)
-        {
-            next = CreateButton(panel, "EquipmentPageNextButton", ">", new Color(0.67f, 0.46f, 0.24f, 1f), Color.white);
-            SetRect(next.GetComponent<RectTransform>(), TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(902f, -178f), new Vector2(42f, 36f));
-            ConfigureClearButtonLabel(next, 20);
-        }
-
-        previous.gameObject.SetActive(pageCount > 1);
-        next.gameObject.SetActive(pageCount > 1);
-        previous.interactable = equipmentPageIndex > 0 && !equipmentRefreshRunning && !equipmentMutationRunning;
-        next.interactable = equipmentPageIndex + 1 < pageCount && !equipmentRefreshRunning && !equipmentMutationRunning;
-        BindSceneButton(previous, () => ChangeEquipmentPage(-1));
-        BindSceneButton(next, () => ChangeEquipmentPage(1));
-    }
-
-    private void ChangeEquipmentPage(int offset)
-    {
-        equipmentPageIndex += offset;
-        selectedEquipmentItemKey = string.Empty;
-        RenderEquipmentScenePanel(GetEquipmentPanelRoot());
-    }
-
     private void ConfigureServerEquipmentDetailActions(Transform root, InventoryItemResponse item)
     {
-        Transform detailContent = FindSceneTransform(root, "EquipmentDetailContent");
-        Button action = FindSceneComponent<Button>(root, "EquipmentActionButton");
         Button upgrade = FindSceneComponent<Button>(root, "EquipmentUpgradeButton");
+        Button autoUpgrade = FindSceneComponent<Button>(root, "EquipmentAutoUpgradeButton");
         Button lockButton = FindSceneComponent<Button>(root, "EquipmentLockButton");
-        if (detailContent == null || action == null)
-        {
-            return;
-        }
-
         if (!equipmentServerBacked)
         {
-            SetRect(action.GetComponent<RectTransform>(), TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(136f, -454f), new Vector2(202f, 50f));
-            if (upgrade != null) upgrade.gameObject.SetActive(false);
-            if (lockButton != null) lockButton.gameObject.SetActive(false);
+            if (upgrade != null) upgrade.interactable = false;
+            if (autoUpgrade != null) autoUpgrade.interactable = false;
+            if (lockButton != null) lockButton.interactable = false;
             return;
         }
 
-        SetRect(action.GetComponent<RectTransform>(), TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(28f, -454f), new Vector2(128f, 50f));
-        ConfigureClearButtonLabel(action, 18);
-        if (upgrade == null)
-        {
-            upgrade = CreateButton(detailContent, "EquipmentUpgradeButton", "升级", new Color(0.86f, 0.49f, 0.18f, 1f), Color.white);
-            SetRect(upgrade.GetComponent<RectTransform>(), TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(173f, -454f), new Vector2(128f, 50f));
-            ConfigureClearButtonLabel(upgrade, 18);
-        }
-        if (lockButton == null)
-        {
-            lockButton = CreateButton(detailContent, "EquipmentLockButton", "锁定", new Color(0.44f, 0.43f, 0.60f, 1f), Color.white);
-            SetRect(lockButton.GetComponent<RectTransform>(), TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(318f, -454f), new Vector2(128f, 50f));
-            ConfigureClearButtonLabel(lockButton, 18);
-        }
-
-        upgrade.gameObject.SetActive(true);
-        lockButton.gameObject.SetActive(true);
         EnsureEquipmentAutoUpgradePreview(item);
-        bool previewMatches = item != null
-            && equipmentUpgradePreviewRequestId == item.playerEquipmentId;
-        bool previewLoading = previewMatches && equipmentUpgradePreviewRunning;
-        bool maxLevelReached = previewMatches
-            && equipmentUpgradePreview != null
-            && equipmentUpgradePreview.maxLevelReached;
-        bool autoPreviewMatches = item != null && equipmentAutoUpgradePreviewId == item.playerEquipmentId;
-        bool autoPreviewLoading = autoPreviewMatches && equipmentAutoUpgradePreviewRunning;
-        bool autoReady = autoPreviewMatches && equipmentAutoUpgradePreview != null
-            && !string.IsNullOrEmpty(equipmentAutoUpgradePreview.planFingerprint)
-            && equipmentAutoUpgradePreview.payableTargetLevel > equipmentAutoUpgradePreview.currentLevel;
-        bool autoUnavailable = autoPreviewMatches && equipmentAutoUpgradePreview != null
-            && !string.IsNullOrEmpty(equipmentAutoUpgradePreview.planFingerprint)
-            && equipmentAutoUpgradePreview.payableTargetLevel <= equipmentAutoUpgradePreview.currentLevel;
-        upgrade.interactable = item != null
-            && !equipmentMutationRunning
-            && !equipmentRefreshRunning
-            && !previewLoading
-            && !maxLevelReached
-            && !autoPreviewLoading
-            && !autoUnavailable;
-        lockButton.interactable = item != null && !equipmentMutationRunning && !equipmentRefreshRunning;
-        SetSceneButtonText(upgrade, maxLevelReached ? "已满级" : autoPreviewLoading ? "读取中..." : autoUnavailable ? "无法升级" : autoReady ? "一键升级" : (previewLoading ? "读取中..." : "升级"));
+        bool busy = equipmentMutationRunning || equipmentRefreshRunning;
+        bool previewMatches = item != null && equipmentUpgradePreviewRequestId == item.playerEquipmentId;
+        bool singleReady = previewMatches && equipmentUpgradePreview != null
+            && equipmentUpgradePreview.currentLevel == item.level && !equipmentUpgradePreviewRunning;
+        bool maxLevelReached = singleReady && (equipmentUpgradePreview.maxLevelReached
+            || item.level >= equipmentUpgradePreview.maxLevel);
+        bool singleError = previewMatches && !equipmentUpgradePreviewRunning
+            && !string.IsNullOrEmpty(equipmentUpgradePreviewError);
+        bool autoMatches = item != null && equipmentAutoUpgradePreviewId == item.playerEquipmentId;
+        bool autoError = autoMatches && !equipmentAutoUpgradePreviewRunning
+            && !string.IsNullOrEmpty(equipmentAutoUpgradePreviewError);
+        bool autoReady = HasCurrentEquipmentAutoUpgradePreview(item)
+            && !equipmentAutoUpgradePreviewRunning;
+        bool canAutoUpgrade = autoReady && equipmentAutoUpgradePreview.payableTargetLevel > item.level;
+        bool insufficient = autoReady && !canAutoUpgrade && !maxLevelReached;
+        string singleKey = item == null ? string.Empty : "single:" + item.playerEquipmentId + ":" + item.level;
+        string autoKey = autoReady ? "auto:" + item.playerEquipmentId + ":" + item.level + ":"
+            + equipmentAutoUpgradePreview.requestedTargetLevel + ":" + equipmentAutoUpgradePreview.planFingerprint : string.Empty;
+
+        if (upgrade != null) upgrade.interactable = !busy && item != null && !maxLevelReached
+            && !insufficient && (singleReady || singleError);
+        if (autoUpgrade != null) autoUpgrade.interactable = !busy && item != null && !maxLevelReached
+            && (canAutoUpgrade || singleError || autoError);
+        if (lockButton != null) lockButton.interactable = item != null && !busy;
+
+        SetSceneButtonText(upgrade, maxLevelReached ? "已满级" : insufficient ? "资源不足"
+            : singleError ? "重试预览" : !singleReady ? "读取中..."
+            : equipmentUpgradeConfirmation == singleKey ? "确认升级" : "升级");
+        SetSceneButtonText(autoUpgrade, maxLevelReached ? "已满级" : insufficient ? "资源不足"
+            : singleError || autoError ? "重试预览" : !autoReady ? "读取中..."
+            : equipmentUpgradeConfirmation == autoKey ? "确认升级" : "一键升级");
         SetSceneButtonText(lockButton, item != null && item.locked ? "解锁" : "锁定");
-        Action upgradeAction = autoReady
-            ? (Action)(() => StartCoroutine(AutoUpgradeServerEquipment(item)))
-            : () => UpgradeServerEquipment(item);
-        BindSceneButton(upgrade, upgradeAction);
+
+        BindSceneButton(upgrade, () =>
+        {
+            if (busy || item == null || equipmentMutationRunning || equipmentRefreshRunning) return;
+            if (singleError)
+            {
+                RetryEquipmentUpgradePreview(root);
+                return;
+            }
+            if (!singleReady || maxLevelReached || insufficient) return;
+            if (equipmentUpgradeConfirmation != singleKey)
+            {
+                equipmentUpgradeConfirmation = singleKey;
+                equipmentStatusMessage = "请核对单级升级费用，再点击确认升级";
+                RenderEquipmentScenePanel(root);
+                return;
+            }
+            equipmentUpgradeConfirmation = string.Empty;
+            UpgradeServerEquipment(item);
+        });
+        BindSceneButton(autoUpgrade, () =>
+        {
+            if (busy || item == null || equipmentMutationRunning || equipmentRefreshRunning) return;
+            if (singleError || autoError)
+            {
+                RetryEquipmentUpgradePreview(root);
+                return;
+            }
+            if (!canAutoUpgrade) return;
+            if (equipmentUpgradeConfirmation != autoKey)
+            {
+                equipmentUpgradeConfirmation = autoKey;
+                equipmentStatusMessage = "请核对一键升级目标、逐级属性及消耗，再点击确认升级";
+                RenderEquipmentScenePanel(root);
+                return;
+            }
+            equipmentUpgradeConfirmation = string.Empty;
+            StartCoroutine(AutoUpgradeServerEquipment(item));
+        });
         BindSceneButton(lockButton, () => ToggleServerEquipmentLock(item));
+    }
+
+    private void RetryEquipmentUpgradePreview(Transform root)
+    {
+        if (equipmentMutationRunning || equipmentRefreshRunning || equipmentPanelObject == null) return;
+        ResetEquipmentUpgradePreview();
+        _equipmentAutoPreviewVersion++;
+        equipmentAutoUpgradePreview = null;
+        equipmentAutoUpgradePreviewId = 0L;
+        equipmentAutoUpgradePreviewRunning = false;
+        equipmentAutoUpgradePreviewError = string.Empty;
+        equipmentUpgradeConfirmation = string.Empty;
+        equipmentRefreshRunning = true;
+        equipmentStatusMessage = "正在同步装备并重新读取升级预览...";
+        RenderEquipmentScenePanel(root);
+        StartCoroutine(GetEquipmentInventoryList());
+    }
+
+    private bool HasCurrentEquipmentAutoUpgradePreview(InventoryItemResponse item)
+    {
+        return item != null && equipmentAutoUpgradePreviewId == item.playerEquipmentId
+            && IsValidEquipmentAutoUpgradePreview(equipmentAutoUpgradePreview, item.playerEquipmentId,
+                item.level, equipmentUpgradePreview != null ? equipmentUpgradePreview.maxLevel : 0);
+    }
+
+    private static bool IsValidEquipmentAutoUpgradePreview(EquipmentAutoUpgradePreviewData preview,
+        long playerEquipmentId, int currentLevel, int maxLevel)
+    {
+        if (preview == null || preview.playerEquipmentId != playerEquipmentId
+            || preview.currentLevel != currentLevel || currentLevel < 1
+            || preview.requestedTargetLevel <= currentLevel
+            || preview.requestedTargetLevel > Math.Min(maxLevel, 100)
+            || preview.payableTargetLevel < currentLevel || preview.payableTargetLevel > preview.requestedTargetLevel
+            || preview.upgradeLevelCount != preview.payableTargetLevel - currentLevel
+            || string.IsNullOrEmpty(preview.planFingerprint) || preview.planFingerprint.Length != 64) return false;
+        for (int index = 0; index < preview.planFingerprint.Length; index++)
+        {
+            char character = preview.planFingerprint[index];
+            if (!((character >= '0' && character <= '9') || (character >= 'a' && character <= 'f'))) return false;
+        }
+        return true;
     }
 
     private void UpgradeServerEquipment(InventoryItemResponse item)
@@ -1723,6 +2071,8 @@ public partial class HomePageUI
 
     private void ResetEquipmentAutoUpgradePreviews()
     {
+        _equipmentAutoPreviewVersion++;
+        equipmentUpgradeConfirmation = string.Empty;
         equipmentAutoUpgradePreview = null;
         equipmentAutoUpgradePreviewId = 0L;
         equipmentAutoUpgradePreviewRunning = false;
@@ -1850,6 +2200,17 @@ public partial class HomePageUI
             return;
         }
 
+        if (equipmentUpgradePreviewRequestId != item.playerEquipmentId || equipmentUpgradePreview == null
+            || equipmentUpgradePreviewRunning || equipmentUpgradePreview.maxLevelReached)
+        {
+            return;
+        }
+        int targetLevel = Mathf.Min(equipmentUpgradePreview.maxLevel, 100);
+        if (targetLevel <= item.level)
+        {
+            return;
+        }
+
         if (equipmentAutoUpgradePreviewId == item.playerEquipmentId
             && (equipmentAutoUpgradePreviewRunning || equipmentAutoUpgradePreview != null || !string.IsNullOrEmpty(equipmentAutoUpgradePreviewError)))
         {
@@ -1866,12 +2227,15 @@ public partial class HomePageUI
         equipmentAutoUpgradePreviewId = item.playerEquipmentId;
         equipmentAutoUpgradePreviewRunning = true;
         equipmentAutoUpgradePreviewError = string.Empty;
-        StartCoroutine(LoadEquipmentAutoUpgradePreview(item.playerEquipmentId));
+        StartCoroutine(LoadEquipmentAutoUpgradePreview(item.playerEquipmentId, targetLevel));
     }
 
-    private IEnumerator LoadEquipmentAutoUpgradePreview(long playerEquipmentId)
+    private IEnumerator LoadEquipmentAutoUpgradePreview(long playerEquipmentId, int targetLevel)
     {
-        UnityWebRequest request = CreateAuthorizedGet($"/equipment/{playerEquipmentId}/auto-upgrade-preview?targetLevel=100");
+        int previewVersion = ++_equipmentAutoPreviewVersion;
+        int readVersion = _equipmentReadVersion;
+        int currentLevel = equipmentUpgradePreview != null ? equipmentUpgradePreview.currentLevel : 0;
+        UnityWebRequest request = CreateAuthorizedGet($"/equipment/{playerEquipmentId}/auto-upgrade-preview?targetLevel={targetLevel}");
         if (request == null)
         {
             equipmentAutoUpgradePreviewRunning = false;
@@ -1883,7 +2247,8 @@ public partial class HomePageUI
         using (request)
         {
             yield return request.SendWebRequest();
-            if (equipmentAutoUpgradePreviewId != playerEquipmentId)
+            if (equipmentAutoUpgradePreviewId != playerEquipmentId || equipmentPanelObject == null
+                || previewVersion != _equipmentAutoPreviewVersion || readVersion != _equipmentReadVersion)
             {
                 yield break;
             }
@@ -1900,6 +2265,12 @@ public partial class HomePageUI
                     ? ApiRequestUtility.GetErrorMessage(request, "请求失败")
                     : GetApiError(response);
             }
+            else if (!IsValidEquipmentAutoUpgradePreview(response.data, playerEquipmentId, currentLevel, targetLevel)
+                || response.data.requestedTargetLevel != targetLevel)
+            {
+                equipmentAutoUpgradePreview = null;
+                equipmentAutoUpgradePreviewError = "升级预览与当前装备不一致，请重新预览";
+            }
             else
             {
                 equipmentAutoUpgradePreview = response.data;
@@ -1913,9 +2284,14 @@ public partial class HomePageUI
 
     private IEnumerator AutoUpgradeServerEquipment(InventoryItemResponse item)
     {
-        if (item == null || equipmentAutoUpgradePreview == null || string.IsNullOrEmpty(equipmentAutoUpgradePreview.planFingerprint))
+        if (equipmentMutationRunning || equipmentRefreshRunning)
         {
-            UpgradeServerEquipment(item);
+            yield break;
+        }
+        if (!HasCurrentEquipmentAutoUpgradePreview(item))
+        {
+            equipmentStatusMessage = "一键升级预览已失效，请重新预览";
+            RetryEquipmentUpgradePreview(GetEquipmentPanelRoot());
             yield break;
         }
         if (equipmentAutoUpgradePreview.payableTargetLevel <= equipmentAutoUpgradePreview.currentLevel)
@@ -1928,13 +2304,11 @@ public partial class HomePageUI
         equipmentMutationRunning = true;
         equipmentStatusMessage = "正在执行装备一键升级...";
         RenderEquipmentScenePanel(GetEquipmentPanelRoot());
-        AutoUpgradeRequestPayload payload = new AutoUpgradeRequestPayload
+        EquipmentAutoUpgradeRequestPayload payload = new EquipmentAutoUpgradeRequestPayload
         {
             playerEquipmentId = item.playerEquipmentId,
-            expectedCurrentLevel = Mathf.Max(1, equipmentAutoUpgradePreview.currentLevel),
-            targetLevel = equipmentAutoUpgradePreview.requestedTargetLevel > equipmentAutoUpgradePreview.currentLevel
-                ? equipmentAutoUpgradePreview.requestedTargetLevel
-                : equipmentAutoUpgradePreview.payableTargetLevel,
+            expectedCurrentLevel = equipmentAutoUpgradePreview.currentLevel,
+            targetLevel = equipmentAutoUpgradePreview.requestedTargetLevel,
             planFingerprint = equipmentAutoUpgradePreview.planFingerprint
         };
         yield return SendAutoUpgradeRequest("/equipment/auto-upgrade", JsonUtility.ToJson(payload), false, item.playerEquipmentId);
@@ -1968,6 +2342,7 @@ public partial class HomePageUI
             equipmentAutoUpgradeRequestSignature = requestSignature;
         }
         ApiRequestUtility.SetIdempotencyKey(request, idempotencyKey);
+        string completionMessage = string.Empty;
         using (request)
         {
             yield return request.SendWebRequest();
@@ -2002,6 +2377,9 @@ public partial class HomePageUI
                     }
                     else
                     {
+                        ResetEquipmentUpgradePreview();
+                        _equipmentAutoPreviewVersion++;
+                        equipmentUpgradeConfirmation = string.Empty;
                         equipmentAutoUpgradePreview = null;
                         equipmentAutoUpgradePreviewId = 0L;
                         equipmentAutoUpgradePreviewRunning = false;
@@ -2015,7 +2393,9 @@ public partial class HomePageUI
             }
 
             autoUpgradePendingKeys.Remove(requestSignature);
-            equipmentStatusMessage = (npc ? "NPC" : "装备") + $"已升级到 Lv.{response.data.reachedLevel}，资源已由服务器结算";
+            completionMessage = (npc ? "NPC" : "装备") + $"已升级到 Lv.{response.data.reachedLevel}"
+                + (response.data.targetReached ? "，已达到目标等级" : "，本次仅完成部分升级")
+                + "，资源已由服务器结算";
         }
 
         equipmentMutationRunning = false;
@@ -2023,6 +2403,7 @@ public partial class HomePageUI
         equipmentRefreshRunning = true;
         yield return RefreshGeneralInventoryAfterEquipmentMutation();
         yield return GetEquipmentInventoryList();
+        equipmentStatusMessage = completionMessage;
         RenderEquipmentScenePanel(GetEquipmentPanelRoot());
     }
 
@@ -2057,6 +2438,7 @@ public partial class HomePageUI
             yield break;
         }
 
+        int readVersion = _equipmentReadVersion;
         equipmentMutationRunning = true;
         equipmentStatusMessage = pendingMessage;
         RenderEquipmentScenePanel(GetEquipmentPanelRoot());
@@ -2071,6 +2453,11 @@ public partial class HomePageUI
         using (request)
         {
             yield return request.SendWebRequest();
+            if (readVersion != _equipmentReadVersion)
+            {
+                equipmentMutationRunning = false;
+                yield break;
+            }
             if (HandleUnauthorizedResponse(request))
             {
                 equipmentMutationRunning = false;
@@ -2089,10 +2476,16 @@ public partial class HomePageUI
             }
 
             serverEquipmentLoadout = response.data;
+            _equipmentLoadouts[payload.playerNpcId] = response.data;
         }
 
         equipmentRefreshRunning = true;
         yield return RefreshServerEquipmentWarehouse();
+        if (readVersion != _equipmentReadVersion)
+        {
+            equipmentMutationRunning = false;
+            yield break;
+        }
         equipmentMutationRunning = false;
         if (equipmentRefreshRunning)
         {
@@ -2346,6 +2739,7 @@ public partial class HomePageUI
 
     private void HideEquipmentPanel()
     {
+        _equipmentReadVersion++;
         HomePageScenePanel panel = GetRegisteredScenePanel(HomePageScenePanelType.Equipment);
         if (panel != null)
         {
@@ -2372,6 +2766,9 @@ public partial class HomePageUI
         public string name;
         public string icon;
         public string modelKey;
+        public string description;
+        public string combatAttribute;
+        public string quality;
         public int level;
         public int maxLevel;
         public string state;
@@ -2558,6 +2955,15 @@ public partial class HomePageUI
     }
 
     [Serializable]
+    private class EquipmentAutoUpgradeRequestPayload
+    {
+        public long playerEquipmentId;
+        public int expectedCurrentLevel;
+        public int targetLevel;
+        public string planFingerprint;
+    }
+
+    [Serializable]
     private class AutoUpgradeRequestPayload
     {
         public long playerNpcId;
@@ -2596,7 +3002,49 @@ public partial class HomePageUI
         public int currentLevel;
         public int requestedTargetLevel;
         public int payableTargetLevel;
+        public int upgradeLevelCount;
+        public bool targetReached;
+        public string outcome;
+        public string stopReason;
+        public int blockedLevel;
+        public EquipmentAutoUpgradeBlockedRequirementData[] blockedRequirements;
         public string planFingerprint;
+        public EquipmentAutoUpgradeStepData[] upgradeSteps;
+    }
+
+    [Serializable]
+    private class EquipmentAutoUpgradeBlockedRequirementData
+    {
+        public string requirementType;
+        public string itemKey;
+        public long itemId;
+        public long requiredAmount;
+        public long availableAmount;
+        public string message;
+    }
+
+    [Serializable]
+    private class EquipmentAutoUpgradeStepData
+    {
+        public int targetLevel;
+        public long beforeHealth;
+        public long afterHealth;
+        public long beforeAttack;
+        public long afterAttack;
+        public long beforeDefense;
+        public long afterDefense;
+        public long beforeSpeed;
+        public long afterSpeed;
+        public long health;
+        public long attack;
+        public long defense;
+        public long speed;
+        public long deltaHealth;
+        public long deltaAttack;
+        public long deltaDefense;
+        public long deltaSpeed;
+        public long goldCost;
+        public EquipmentAutoUpgradeBlockedRequirementData[] requirements;
     }
 
     [Serializable]
@@ -2610,9 +3058,12 @@ public partial class HomePageUI
     {
         public long playerNpcId;
         public long playerEquipmentId;
+        public int fromLevel;
         public int reachedLevel;
         public int level;
+        public bool targetReached;
         public string outcome;
+        public EquipmentAutoUpgradeStepData[] upgradeSteps;
     }
 #pragma warning restore 0649
 
@@ -2622,6 +3073,5 @@ public partial class HomePageUI
         public int Defense;
         public int Health;
         public int Speed;
-        public int Power;
     }
 }

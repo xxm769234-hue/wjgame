@@ -26,9 +26,27 @@ public sealed class RuntimeFontAssetProvider : MonoBehaviour
         {
             if (texts[i] != null)
             {
+                if (texts[i].font != null && IsAccountProfileText(texts[i].transform))
+                {
+                    continue;
+                }
+
                 texts[i].font = resolvedFont;
             }
         }
+    }
+
+    private static bool IsAccountProfileText(Transform target)
+    {
+        for (Transform current = target; current != null; current = current.parent)
+        {
+            if (current.name == "AccountProfileScenePanel")
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /// <summary>Loads the project-wide Source Han Sans TMP font.</summary>

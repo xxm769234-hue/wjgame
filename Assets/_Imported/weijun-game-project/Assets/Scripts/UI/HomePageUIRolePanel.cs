@@ -1,5 +1,4 @@
 using System;
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
@@ -25,6 +24,17 @@ public partial class HomePageUI
     private const int MaxRoleAcquisitionRouteTokenLength = 128;
 
     private GameObject rolePanelObject;
+    [SerializeField] private Sprite roleQualityWhiteBackground;
+    [SerializeField] private Sprite roleQualityPurpleBackground;
+    [SerializeField] private Sprite roleQualityRedBackground;
+    [SerializeField] private Sprite roleQualityGreenBackground;
+    [SerializeField] private Sprite roleQualityBlueBackground;
+    [SerializeField] private Sprite roleQualityGoldBackground;
+    [Header("Role sprites")]
+    [Tooltip("Role list avatars are assigned in the scene from Assets/_Project/Art/UI/角色/头像.")]
+    [SerializeField] private RoleSpriteBinding[] roleIconBindings = new RoleSpriteBinding[0];
+    [Tooltip("Role detail models are assigned in the scene from Assets/_Project/Art/UI/角色/Q版.")]
+    [SerializeField] private RoleSpriteBinding[] roleModelBindings = new RoleSpriteBinding[0];
     private RoleCatalogEntry[] roleCatalogEntries = new RoleCatalogEntry[0];
     private RolePlayerEntry[] rolePlayerEntries = new RolePlayerEntry[0];
     private readonly HashSet<string> roleAcquisitionEventIds = new HashSet<string>();
@@ -48,6 +58,8 @@ public partial class HomePageUI
     private bool roleLoadoutLoading;
     private string roleLoadoutError = string.Empty;
     private int roleLoadoutRequestVersion;
+    private RectTransform roleListContentRect;
+    private float roleListSceneContentHeight;
 
     private void ShowRolePanel()
     {
@@ -67,7 +79,7 @@ public partial class HomePageUI
         HomePageScenePanel panel = OpenRegisteredScenePanel(HomePageScenePanelType.Role);
         if (panel == null)
         {
-            SetLeftContent("角色中心", "角色面板场景节点不存在，请在 Unity 中执行 Tools/WeiJun UI/Rebuild Home Scene Panels。", "角色面板未找到");
+            SetLeftContent("\u89d2\u8272\u4e2d\u5fc3", "\u89d2\u8272\u9762\u677f\u573a\u666f\u8282\u70b9\u4e0d\u5b58\u5728\uff0c\u8bf7\u5728 Unity \u4e2d\u6267\u884c\u91cd\u5efa\u4e3b\u573a\u666f\u9762\u677f", "\u89d2\u8272\u9762\u677f\u672a\u627e\u5230");
             return;
         }
 
@@ -88,7 +100,9 @@ public partial class HomePageUI
         roleUpgradeRunning = false;
         ResetRoleAutoUpgradePreview();
         ResetRoleLoadoutState();
-        roleStatusMessage = HasAuthSession() ? "正在同步服务器角色数据..." : "请先登录账号后查看角色数据";
+        roleStatusMessage = HasAuthSession()
+            ? "\u6b63\u5728\u540c\u6b65\u670d\u52a1\u5668\u89d2\u8272\u6570\u636e..."
+            : "\u8bf7\u5148\u767b\u5f55\u8d26\u53f7\u540e\u67e5\u770b\u89d2\u8272\u6570\u636e";
         RenderRolePanel();
 
         if (HasAuthSession())
@@ -257,9 +271,10 @@ public partial class HomePageUI
             : $"我的角色  {visibleEntries.Count}");
 
         EnsureRoleListRows(root, visibleEntries.Count);
-        for (int i = 0; i < GetRoleListRowCount(root); i++)
+        List<Transform> rows = GetRoleListRows(root);
+        for (int i = 0; i < rows.Count; i++)
         {
-            Transform row = FindSceneTransform(root, "RoleListRow" + i);
+            Transform row = rows[i];
             if (row == null)
             {
                 continue;
@@ -365,6 +380,7 @@ public partial class HomePageUI
         return null;
     }
 
+    /*
     private void ConfigureRoleListRow(Transform row, RoleDisplayEntry entry)
     {
         SetSceneText(row, "RoleListRowName" + GetRoleRowIndex(row), entry.catalog.name ?? "未命名角色");
@@ -374,9 +390,42 @@ public partial class HomePageUI
             : $"Lv.{Mathf.Max(1, entry.player.level)}");
         SetSceneText(row, "RoleListRowStatus" + GetRoleRowIndex(row), GetRoleStatusLabel(entry));
 
-        Image icon = FindSceneComponent<Image>(row, "RoleListRowIcon" + GetRoleRowIndex(row));
-        TMP_Text fallback = FindSceneComponent<TMP_Text>(row, "RoleListRowIconText" + GetRoleRowIndex(row));
-        ApplyRoleIcon(icon, fallback, entry.catalog.icon, entry.catalog.name);
+        int rowIndex = GetRoleRowIndex(row);
+        SetRoleRowText(row, rowIndex, "RoleListRowName", entry.catalog.name ?? "\u672a\u547d\u540d\u89d2\u8272");
+        SetRoleRowText(row, rowIndex, "RoleListRowQuality", "\u54c1\u8d28  " + FormatRoleQualityForDisplay(entry.catalog.quality));
+        SetRoleRowText(row, rowIndex, "RoleListRowLevel", !entry.owned || entry.player == null
+            ? "\u5f85\u83b7\u5f97"
+            : $"Lv.{Mathf.Max(1, entry.player.level)}");
+
+        Transform iconRoot = FindRoleRowChild(row, rowIndex, "RoleListRowIcon");
+        Image icon = FindRoleRowAvatarImage(iconRoot);
+        TMP_Text fallback = FindRoleRowComponent<TMP_Text>(row, rowIndex, "RoleListRowIconText");
+        ApplyRoleIcon(icon, fallback, entry.catalog.name, GetRoleIconKeys(entry));
+
+        Image qualityImage = FindRoleRowComponent<Image>(row, rowIndex, "RoleListRowQuality");
+        Sprite qualitySprite = GetRoleQualityBackground(entry.catalog.quality);
+        if (qualityImage != null && qualitySprite != null)
+        {
+            qualityImage.sprite = qualitySprite;
+            qualityImage.color = Color.white;
+        }
+
+        Transform select = FindSceneTransform(row, "Select");
+        if (select != null)
+        {
+            select.gameObject.SetActive(entry.catalog.npcId == roleSelectedNpcId);
+        }
+
+        Transform rowStatus = FindSceneTransform(row, "RowStatus");
+        if (rowStatus == null)
+        {
+            rowStatus = FindRoleRowChild(row, rowIndex, "RoleListRowStatus");
+        }
+        if (rowStatus != null)
+        {
+            rowStatus.gameObject.SetActive(!entry.owned);
+            SetSceneText(row, rowStatus.name, "\u672a\u83b7\u53d6");
+        }
 
         Button button = row.GetComponent<Button>();
         BindSceneButton(button, () =>
@@ -386,6 +435,118 @@ public partial class HomePageUI
         });
 
     }
+    */
+
+    private void ConfigureRoleListRow(Transform row, RoleDisplayEntry entry)
+    {
+        if (row == null || entry == null || entry.catalog == null)
+        {
+            return;
+        }
+
+        int rowIndex = GetRoleRowIndex(row);
+        SetRoleRowText(row, rowIndex, "RoleListRowName", entry.catalog.name ?? "\u672a\u547d\u540d\u89d2\u8272");
+        SetRoleRowText(row, rowIndex, "RoleListRowLevel", !entry.owned || entry.player == null
+            ? "\u5f85\u83b7\u5f97"
+            : $"Lv.{Mathf.Max(1, entry.player.level)}");
+        SetRoleRowText(row, rowIndex, "RoleListRowStatus", GetRoleStatusLabelForDisplay(entry));
+
+        Transform iconRoot = FindRoleRowChild(row, rowIndex, "RoleListRowIcon");
+        Image icon = FindRoleRowAvatarImage(iconRoot);
+        TMP_Text fallback = FindRoleRowComponent<TMP_Text>(row, rowIndex, "RoleListRowIconText");
+        ApplyRoleIcon(icon, fallback, entry.catalog.name, GetRoleIconKeys(entry));
+
+        Image qualityImage = FindRoleRowComponent<Image>(row, rowIndex, "RoleListRowQuality");
+        Sprite qualitySprite = GetRoleQualityBackground(entry.catalog.quality);
+        if (qualityImage != null && qualitySprite != null)
+        {
+            qualityImage.sprite = qualitySprite;
+            qualityImage.color = Color.white;
+        }
+
+        Transform select = FindSceneTransform(row, "Select");
+        if (select != null)
+        {
+            select.gameObject.SetActive(entry.catalog.npcId == roleSelectedNpcId);
+        }
+
+        Transform rowStatus = FindSceneTransform(row, "RowStatus");
+        if (rowStatus == null)
+        {
+            rowStatus = FindRoleRowChild(row, rowIndex, "RoleListRowStatus");
+        }
+        if (rowStatus != null)
+        {
+            rowStatus.gameObject.SetActive(!entry.owned);
+        }
+
+        BindSceneButton(row.GetComponent<Button>(), () =>
+        {
+            roleSelectedNpcId = entry.catalog.npcId;
+            RenderRolePanel();
+        });
+    }
+
+    private static Transform FindRoleRowChild(Transform row, int rowIndex, string childPrefix)
+    {
+        if (row == null || string.IsNullOrEmpty(childPrefix))
+        {
+            return null;
+        }
+
+        Transform child = FindSceneTransform(row, childPrefix + rowIndex);
+        if (child != null)
+        {
+            return child;
+        }
+
+        child = FindSceneTransform(row, childPrefix + "0");
+        if (child != null)
+        {
+            return child;
+        }
+
+        return FindSceneTransform(row, childPrefix);
+    }
+
+    private static T FindRoleRowComponent<T>(Transform row, int rowIndex, string childPrefix) where T : Component
+    {
+        Transform child = FindRoleRowChild(row, rowIndex, childPrefix);
+        return child == null ? null : child.GetComponent<T>();
+    }
+
+    private static Image FindRoleRowAvatarImage(Transform iconRoot)
+    {
+        if (iconRoot == null)
+        {
+            return null;
+        }
+
+        Transform modelMask = FindSceneTransform(iconRoot, "ModelMask");
+        Transform model = modelMask == null ? null : FindSceneTransform(modelMask, "model");
+        Image avatar = model == null ? null : model.GetComponent<Image>();
+        if (avatar != null)
+        {
+            return avatar;
+        }
+
+        avatar = FindSceneComponent<Image>(iconRoot, "HeadImage");
+        if (avatar != null)
+        {
+            return avatar;
+        }
+
+        return FindSceneComponent<Image>(iconRoot, "Image");
+    }
+
+    private static void SetRoleRowText(Transform row, int rowIndex, string childPrefix, string value)
+    {
+        Transform child = FindRoleRowChild(row, rowIndex, childPrefix);
+        if (child != null)
+        {
+            SetSceneText(row, child.name, value);
+        }
+    }
 
     private static int GetRoleRowIndex(Transform row)
     {
@@ -393,9 +554,11 @@ public partial class HomePageUI
         return int.TryParse(value, out int index) ? index : 0;
     }
 
+    /*
     private void ConfigureRoleDetail(Transform root, RoleDisplayEntry entry)
     {
         Button upgrade = FindSceneComponent<Button>(root, "RoleDetailUpgradeButton");
+        Button autoUpgrade = EnsureRoleAutoUpgradeButton(root, upgrade);
         Button acquire = FindSceneComponent<Button>(root, "RoleDetailAcquireButton");
         if (entry == null)
         {
@@ -411,6 +574,7 @@ public partial class HomePageUI
             SetSceneText(root, "RoleDetailAcquisition", string.Empty);
             SetSceneText(root, "RoleDetailUpgradePreview", string.Empty);
             if (upgrade != null) upgrade.gameObject.SetActive(false);
+            if (autoUpgrade != null) autoUpgrade.gameObject.SetActive(false);
             if (acquire != null) acquire.gameObject.SetActive(false);
             return;
         }
@@ -423,6 +587,8 @@ public partial class HomePageUI
             : $"等级  Lv.{Mathf.Max(1, entry.player.level)} / {Mathf.Max(1, entry.catalog.maxLevel)}");
         SetSceneText(root, "RoleDetailAttribute", "战斗属性  " + (string.IsNullOrEmpty(entry.catalog.combatAttribute) ? "暂无" : entry.catalog.combatAttribute));
         EnsureRoleLoadout(entry);
+        SetSceneText(root, "RoleDetailQuality", "\u54c1\u8d28  " + FormatRoleQualityForDisplay(entry.catalog.quality));
+        SetSceneText(root, "RoleDetailStatus", "\u72b6\u6001  " + GetRoleStatusLabelForDisplay(entry));
         SetSceneText(root, "RoleDetailBattleStats", BuildRoleBattleStatsText(entry));
         SetSceneText(root, "RoleDetailEquipment", BuildRoleEquipmentText(entry));
         SetSceneText(root, "RoleDetailProduction", $"产出加成  {entry.catalog.produceBonusRate * 100f:0.##}%");
@@ -432,9 +598,9 @@ public partial class HomePageUI
         EnsureRoleAutoUpgradePreview(entry);
         SetSceneText(root, "RoleDetailUpgradePreview", BuildRoleUpgradePreviewText(entry));
 
-        Image icon = FindSceneComponent<Image>(root, "RoleDetailIcon");
         TMP_Text fallback = FindSceneComponent<TMP_Text>(root, "RoleDetailIconText");
-        ApplyRoleIcon(icon, fallback, entry.catalog.icon, entry.catalog.name);
+        Image npcModel = FindSceneComponent<Image>(root, "NPCModel");
+        ApplyRoleIcon(npcModel, fallback, entry.catalog.name, GetRoleModelKeys(entry), true);
 
         if (upgrade != null)
         {
@@ -468,6 +634,9 @@ public partial class HomePageUI
             BindSceneButton(upgrade, upgradeAction);
         }
 
+        ConfigureNormalRoleUpgradeButton(upgrade, entry);
+        ConfigureAutoRoleUpgradeButton(autoUpgrade, entry);
+
         if (acquire != null)
         {
             bool canAcquire = !entry.owned && entry.catalog.acquisition != null
@@ -482,6 +651,154 @@ public partial class HomePageUI
                 : null;
             BindSceneButton(acquire, acquireAction);
         }
+    }
+    */
+
+    private void ConfigureRoleDetail(Transform root, RoleDisplayEntry entry)
+    {
+        Button upgrade = FindSceneComponent<Button>(root, "RoleDetailUpgradeButton");
+        Button acquire = FindSceneComponent<Button>(root, "RoleDetailAcquireButton");
+        Button autoUpgrade = FindSceneComponent<Button>(root, "RoleDetailAutoUpgradeButton");
+        if (autoUpgrade == null)
+        {
+            autoUpgrade = acquire;
+        }
+
+        if (entry == null)
+        {
+            SetSceneText(root, "RoleDetailName", "\u6682\u65e0\u89d2\u8272\u6570\u636e");
+            SetSceneText(root, "RoleDetailQuality", string.Empty);
+            SetSceneText(root, "RoleDetailStatus", rolePanelLoading ? "\u6b63\u5728\u52a0\u8f7d..." : "\u6682\u65e0\u53ef\u663e\u793a\u89d2\u8272");
+            SetSceneText(root, "RoleDetailLevel", string.Empty);
+            SetSceneText(root, "RoleDetailAttribute", string.Empty);
+            SetSceneText(root, "RoleDetailBattleStats", string.Empty);
+            SetSceneText(root, "RoleDetailEquipment", string.Empty);
+            SetSceneText(root, "RoleDetailProduction", string.Empty);
+            SetSceneText(root, "RoleDetailDescription", string.Empty);
+            SetSceneText(root, "RoleDetailAcquisition", string.Empty);
+            SetSceneText(root, "RoleDetailUpgradePreview", string.Empty);
+            if (upgrade != null) upgrade.gameObject.SetActive(false);
+            if (autoUpgrade != null) autoUpgrade.gameObject.SetActive(false);
+            if (acquire != null && acquire != autoUpgrade) acquire.gameObject.SetActive(false);
+            Image emptyModel = FindSceneComponent<Image>(root, "NPCModel");
+            if (emptyModel != null) emptyModel.enabled = false;
+            return;
+        }
+
+        SetSceneText(root, "RoleDetailName", entry.catalog.name ?? "\u672a\u547d\u540d\u89d2\u8272");
+        SetSceneText(root, "RoleDetailQuality", "\u54c1\u8d28  " + FormatRoleQualityForDisplay(entry.catalog.quality));
+        SetSceneText(root, "RoleDetailStatus", "\u72b6\u6001  " + GetRoleStatusLabelForDisplay(entry));
+        SetSceneText(root, "RoleDetailLevel", !entry.owned || entry.player == null
+            ? "\u7b49\u7ea7  \u5f85\u83b7\u5f97"
+            : $"\u7b49\u7ea7  Lv.{Mathf.Max(1, entry.player.level)} / {Mathf.Max(1, entry.catalog.maxLevel)}");
+        SetSceneText(root, "RoleDetailAttribute", "\u5c5e\u6027\u7c7b\u578b  " + FormatRoleCombatAttributeForDisplay(entry));
+        EnsureRoleLoadout(entry);
+        SetSceneText(root, "RoleDetailBattleStats", BuildRoleBattleStatsText(entry));
+        SetSceneText(root, "RoleDetailEquipment", BuildRoleEquipmentText(entry));
+        SetSceneText(root, "RoleDetailProduction", $"\u4ea7\u51fa\u52a0\u6210  {entry.catalog.produceBonusRate * 100f:0.##}%");
+        SetSceneText(root, "RoleDetailDescription", string.IsNullOrEmpty(entry.catalog.description) ? "\u6682\u65e0\u89d2\u8272\u63cf\u8ff0" : entry.catalog.description);
+        SetSceneText(root, "RoleDetailAcquisition", BuildRoleAcquisitionText(entry));
+
+        EnsureRoleAutoUpgradePreview(entry);
+        SetSceneText(root, "RoleDetailUpgradePreview", BuildRoleUpgradePreviewText(entry));
+
+        TMP_Text fallback = FindSceneComponent<TMP_Text>(root, "RoleDetailIconText");
+        Image npcModel = FindSceneComponent<Image>(root, "NPCModel");
+        ApplyRoleIcon(npcModel, fallback, entry.catalog.name, GetRoleModelKeys(entry), true);
+
+        ConfigureNormalRoleUpgradeButton(upgrade, entry);
+        if (acquire != null && acquire != autoUpgrade)
+        {
+            ConfigureRoleAcquisitionButton(acquire, entry);
+        }
+
+        if (autoUpgrade != null)
+        {
+            if (entry.owned && entry.player != null)
+            {
+                ConfigureAutoRoleUpgradeButton(autoUpgrade, entry);
+            }
+            else if (autoUpgrade == acquire)
+            {
+                ConfigureRoleAcquisitionButton(autoUpgrade, entry);
+            }
+            else
+            {
+                autoUpgrade.gameObject.SetActive(false);
+            }
+        }
+    }
+
+    private Button EnsureRoleAutoUpgradeButton(Transform root, Button upgrade)
+    {
+        return root == null ? null : FindSceneComponent<Button>(root, "RoleDetailAutoUpgradeButton");
+    }
+
+    private void ConfigureNormalRoleUpgradeButton(Button button, RoleDisplayEntry entry)
+    {
+        if (button == null)
+        {
+            return;
+        }
+
+        bool available = entry != null && entry.owned && entry.player != null;
+        bool maxLevel = available && entry.catalog.maxLevel > 0
+            && entry.player.level >= entry.catalog.maxLevel;
+        button.gameObject.SetActive(available);
+        button.interactable = available && !maxLevel && !roleUpgradeRunning;
+        SetSceneButtonText(button, maxLevel ? "\u5df2\u8fbe\u4e0a\u9650" : "\u5347\u7ea7");
+        BindSceneButton(button, available && !maxLevel && !roleUpgradeRunning
+            ? () => StartCoroutine(UpgradeRole(entry.player.playerNpcId))
+            : null);
+    }
+
+    private void ConfigureRoleAcquisitionButton(Button button, RoleDisplayEntry entry)
+    {
+        if (button == null)
+        {
+            return;
+        }
+
+        bool canAcquire = entry != null && !entry.owned && entry.catalog.acquisition != null
+            && string.Equals(entry.catalog.acquisition.status, "AVAILABLE", StringComparison.OrdinalIgnoreCase);
+        button.gameObject.SetActive(entry != null && !entry.owned);
+        button.interactable = canAcquire && !rolePanelLoading;
+        SetSceneButtonText(button, canAcquire && !string.IsNullOrEmpty(entry.catalog.acquisition.buttonText)
+            ? entry.catalog.acquisition.buttonText
+            : "\u524d\u5f80\u83b7\u53d6");
+        BindSceneButton(button, canAcquire
+            ? () => StartCoroutine(GetRoleAcquisitionGuide(entry.catalog.npcId))
+            : null);
+    }
+
+    private void ConfigureAutoRoleUpgradeButton(Button button, RoleDisplayEntry entry)
+    {
+        if (button == null)
+        {
+            return;
+        }
+
+        bool available = entry != null && entry.owned && entry.player != null;
+        bool previewMatches = available && roleAutoUpgradePreviewNpcId == entry.player.playerNpcId;
+        bool previewReady = previewMatches && roleAutoUpgradePreview != null;
+        bool previewLoading = previewMatches && roleAutoUpgradePreviewRunning;
+        bool maxLevel = available && entry.catalog.maxLevel > 0
+            && entry.player.level >= entry.catalog.maxLevel;
+        if (previewReady)
+        {
+            maxLevel = maxLevel || roleAutoUpgradePreview.payableTargetLevel
+                <= roleAutoUpgradePreview.currentLevel;
+        }
+
+        button.gameObject.SetActive(available);
+        button.interactable = available && previewReady && !previewLoading
+            && !maxLevel && !roleUpgradeRunning;
+        SetSceneButtonText(button, maxLevel
+            ? "\u5df2\u8fbe\u4e0a\u9650"
+            : previewLoading ? "\u8bfb\u53d6\u4e2d..." : "\u4e00\u952e\u5347\u7ea7");
+        BindSceneButton(button, available && previewReady && !previewLoading && !maxLevel && !roleUpgradeRunning
+            ? () => StartCoroutine(AutoUpgradeRole(entry.player, entry.catalog.maxLevel))
+            : null);
     }
 
     private IEnumerator UpgradeRole(long playerNpcId)
@@ -554,142 +871,105 @@ public partial class HomePageUI
         roleAutoUpgradeRequestSignature = string.Empty;
     }
 
-    private int GetRoleListRowCount(Transform root)
+    private List<Transform> GetRoleListRows(Transform root)
     {
+        List<Transform> rows = new List<Transform>();
         Transform content = FindSceneTransform(root, "RoleListContent");
         if (content == null)
         {
-            return 0;
+            return rows;
         }
 
-        int count = 0;
-        while (content.Find("RoleListRow" + count) != null)
+        for (int i = 0; i < content.childCount; i++)
         {
-            count++;
+            Transform child = content.GetChild(i);
+            if (child != null
+                && child.name.StartsWith("RoleListRow", StringComparison.Ordinal)
+                && !child.name.StartsWith("RoleListRowTemplateOld", StringComparison.Ordinal))
+            {
+                rows.Add(child);
+            }
         }
 
-        return count;
+        return rows;
     }
 
     private void EnsureRoleListRows(Transform root, int requiredCount)
     {
         Transform content = FindSceneTransform(root, "RoleListContent");
-        if (content == null || requiredCount <= 0)
+        if (content == null)
         {
             return;
         }
 
-        Transform template = content.Find("RoleListRow0");
+        if (requiredCount <= 0)
+        {
+            UpdateRoleListScrollGeometry(root, content, 0);
+            return;
+        }
+
+        Transform template = content.Find("RoleListRow1");
         if (template == null)
         {
-            Debug.LogWarning("RoleListRow0 is missing; cannot create additional role rows.", root);
+            Debug.LogWarning("RoleListRow1 is missing; cannot create additional role rows.", root);
             return;
         }
 
-        ApplyRoleRowTemplate(content, template);
-        RectTransform templateRect = template.GetComponent<RectTransform>();
-        float rowStep = GetRoleRowStep(content, templateRect);
-        int existingCount = GetRoleListRowCountFromContent(content);
+        int existingCount = GetRoleListRows(root).Count;
+        int nextIndex = 1;
+        while (content.Find("RoleListRow" + nextIndex) != null)
+        {
+            nextIndex++;
+        }
+
         for (int i = existingCount; i < requiredCount; i++)
         {
             GameObject clone = Instantiate(template.gameObject, content, false);
-            clone.name = "RoleListRow" + i;
-            RectTransform cloneRect = clone.GetComponent<RectTransform>();
-            if (cloneRect != null)
-            {
-                Transform previous = content.Find("RoleListRow" + (i - 1));
-                RectTransform previousRect = previous == null ? null : previous.GetComponent<RectTransform>();
-                if (previousRect != null)
-                {
-                    cloneRect.anchoredPosition = new Vector2(
-                        previousRect.anchoredPosition.x,
-                        previousRect.anchoredPosition.y - rowStep);
-                }
-            }
-            Transform[] children = clone.GetComponentsInChildren<Transform>(true);
-            for (int j = 0; j < children.Length; j++)
-            {
-                if (children[j] == clone.transform)
-                {
-                    continue;
-                }
-
-                string childName = children[j].name;
-                if (childName.EndsWith("0", StringComparison.Ordinal))
-                {
-                    children[j].name = childName.Substring(0, childName.Length - 1) + i;
-                }
-            }
+            clone.name = "RoleListRow" + nextIndex;
+            RenameRoleRowTemplateChildren(clone.transform, nextIndex);
+            nextIndex++;
         }
 
-        RectTransform contentRect = content.GetComponent<RectTransform>();
-        if (contentRect != null && requiredCount > existingCount)
-        {
-            contentRect.sizeDelta = new Vector2(
-                contentRect.sizeDelta.x,
-                Mathf.Max(contentRect.sizeDelta.y, rowStep * Mathf.Max(1, requiredCount)));
-        }
+        UpdateRoleListScrollGeometry(root, content, requiredCount);
     }
 
-    private static int GetRoleListRowCountFromContent(Transform content)
+    private void UpdateRoleListScrollGeometry(Transform root, Transform content, int visibleCount)
     {
-        if (content == null)
-        {
-            return 0;
-        }
-
-        int count = 0;
-        while (content.Find("RoleListRow" + count) != null)
-        {
-            count++;
-        }
-
-        return count;
-    }
-
-    private static void ApplyRoleRowTemplate(Transform content, Transform template)
-    {
-        if (content == null || template == null)
+        RectTransform contentRect = content == null ? null : content.GetComponent<RectTransform>();
+        GridLayoutGroup grid = content == null ? null : content.GetComponent<GridLayoutGroup>();
+        Transform viewport = FindSceneTransform(root, "RoleListViewport");
+        RectTransform viewportRect = viewport == null ? null : viewport.GetComponent<RectTransform>();
+        if (contentRect == null || grid == null || viewportRect == null)
         {
             return;
         }
 
-        int rowIndex = 1;
-        while (true)
+        if (roleListContentRect != contentRect)
         {
-            Transform row = content.Find("RoleListRow" + rowIndex);
-            if (row == null)
-            {
-                break;
-            }
+            roleListContentRect = contentRect;
+            roleListSceneContentHeight = contentRect.sizeDelta.y;
+        }
 
-            if (FindSceneTransform(row, "HeadImage") != null)
-            {
-                rowIndex++;
-                continue;
-            }
+        float availableWidth = Mathf.Max(1f, viewportRect.rect.width - grid.padding.horizontal);
+        int columns = Mathf.Max(1, Mathf.FloorToInt(
+            (availableWidth + grid.spacing.x) / Mathf.Max(1f, grid.cellSize.x + grid.spacing.x)));
+        if (grid.constraint == GridLayoutGroup.Constraint.FixedColumnCount)
+        {
+            columns = Mathf.Max(1, grid.constraintCount);
+        }
 
-            RectTransform rowRect = row.GetComponent<RectTransform>();
-            Vector2 rowPosition = rowRect == null ? Vector2.zero : rowRect.anchoredPosition;
-            int siblingIndex = row.GetSiblingIndex();
-            bool wasActive = row.gameObject.activeSelf;
-            string oldName = row.name;
-            row.name = "RoleListRowTemplateOld" + rowIndex;
-            row.gameObject.SetActive(false);
+        int rowCount = Mathf.Max(1, Mathf.CeilToInt(Mathf.Max(0, visibleCount) / (float)columns));
+        float contentHeight = grid.padding.vertical
+            + rowCount * grid.cellSize.y
+            + Mathf.Max(0, rowCount - 1) * grid.spacing.y;
+        contentRect.sizeDelta = new Vector2(
+            contentRect.sizeDelta.x,
+            Mathf.Max(roleListSceneContentHeight, viewportRect.rect.height, contentHeight));
 
-            GameObject clone = Instantiate(template.gameObject, content, false);
-            clone.name = oldName;
-            clone.SetActive(wasActive);
-            clone.transform.SetSiblingIndex(siblingIndex);
-            RectTransform cloneRect = clone.GetComponent<RectTransform>();
-            if (cloneRect != null)
-            {
-                cloneRect.anchoredPosition = rowPosition;
-            }
-
-            RenameRoleRowTemplateChildren(clone.transform, rowIndex);
-            UnityEngine.Object.Destroy(row.gameObject);
-            rowIndex++;
+        Scrollbar scrollbar = FindSceneComponent<Scrollbar>(root, "RoleListScrollbarBackground");
+        if (scrollbar != null)
+        {
+            scrollbar.gameObject.SetActive(contentHeight > viewportRect.rect.height + 0.5f);
         }
     }
 
@@ -709,25 +989,6 @@ public partial class HomePageUI
                 children[i].name = childName.Substring(0, childName.Length - 1) + rowIndex;
             }
         }
-    }
-
-    private static float GetRoleRowStep(Transform content, RectTransform templateRect)
-    {
-        float fallback = templateRect == null ? 1f : Mathf.Max(1f, templateRect.rect.height);
-        if (content == null || templateRect == null)
-        {
-            return fallback;
-        }
-
-        Transform next = content.Find("RoleListRow1");
-        RectTransform nextRect = next == null ? null : next.GetComponent<RectTransform>();
-        if (nextRect == null)
-        {
-            return fallback;
-        }
-
-        float sceneStep = Mathf.Abs(templateRect.anchoredPosition.y - nextRect.anchoredPosition.y);
-        return sceneStep > 0.01f ? sceneStep : fallback;
     }
 
     private void ResetRoleLoadoutState()
@@ -1348,48 +1609,281 @@ public partial class HomePageUI
         }
     }
 
-    private void ApplyRoleIcon(Image image, TMP_Text fallback, string iconKey, string roleName)
+    private static string[] GetRoleIconKeys(RoleDisplayEntry entry)
+    {
+        if (entry == null)
+        {
+            return new string[0];
+        }
+
+        int catalogNpcId = entry.catalog == null ? 0 : entry.catalog.npcId;
+        int playerNpcId = entry.player == null ? 0 : entry.player.npcId;
+        return new[]
+        {
+            entry.catalog == null ? null : entry.catalog.icon,
+            entry.player == null ? null : entry.player.icon,
+            entry.catalog == null ? null : entry.catalog.npcCode,
+            entry.player == null ? null : entry.player.npcCode,
+            entry.catalog == null ? null : entry.catalog.modelKey,
+            entry.player == null ? null : entry.player.modelKey,
+            catalogNpcId > 0 ? catalogNpcId.ToString(CultureInfo.InvariantCulture) : null,
+            playerNpcId > 0 ? playerNpcId.ToString(CultureInfo.InvariantCulture) : null,
+            catalogNpcId > 0 ? "Npc_" + catalogNpcId.ToString(CultureInfo.InvariantCulture) : null,
+            playerNpcId > 0 ? "Npc_" + playerNpcId.ToString(CultureInfo.InvariantCulture) : null
+        };
+    }
+
+    private static string[] GetRoleModelKeys(RoleDisplayEntry entry)
+    {
+        if (entry == null)
+        {
+            return new string[0];
+        }
+
+        int catalogNpcId = entry.catalog == null ? 0 : entry.catalog.npcId;
+        int playerNpcId = entry.player == null ? 0 : entry.player.npcId;
+        return new[]
+        {
+            entry.catalog == null ? null : entry.catalog.modelKey,
+            entry.player == null ? null : entry.player.modelKey,
+            entry.catalog == null ? null : entry.catalog.icon,
+            entry.player == null ? null : entry.player.icon,
+            entry.catalog == null ? null : entry.catalog.npcCode,
+            entry.player == null ? null : entry.player.npcCode,
+            catalogNpcId > 0 ? catalogNpcId.ToString(CultureInfo.InvariantCulture) : null,
+            playerNpcId > 0 ? playerNpcId.ToString(CultureInfo.InvariantCulture) : null,
+            catalogNpcId > 0 ? "Npc_" + catalogNpcId.ToString(CultureInfo.InvariantCulture) : null,
+            playerNpcId > 0 ? "Npc_" + playerNpcId.ToString(CultureInfo.InvariantCulture) : null
+        };
+    }
+
+    private void ApplyRoleIcon(Image image, TMP_Text fallback, string roleName, string[] iconKeys, bool preferFullPortrait = false)
     {
         if (image == null)
         {
             return;
         }
 
-        Sprite sprite = null;
-        string[] candidates =
-        {
-            iconKey,
-            "Sprites/" + iconKey,
-            "Sprites/Arts/" + iconKey,
-            "Sprites/Arts/png/" + iconKey
-        };
-        for (int i = 0; i < candidates.Length && sprite == null; i++)
-        {
-            string candidate = candidates[i];
-            if (string.IsNullOrEmpty(candidate))
-            {
-                continue;
-            }
-
-            sprite = LoadSpriteFromAsset(candidate.EndsWith(".png", StringComparison.OrdinalIgnoreCase)
-                ? candidate
-                : candidate + ".png");
-        }
+        Sprite sprite = ResolveRoleSprite(iconKeys, preferFullPortrait);
 
         if (sprite != null)
         {
             image.sprite = sprite;
         }
+        image.enabled = sprite != null;
         if (fallback != null)
         {
             fallback.gameObject.SetActive(sprite == null);
             fallback.text = string.IsNullOrEmpty(roleName) ? "NPC" : roleName.Substring(0, 1);
+        }
+
+        if (sprite == null)
+        {
+            Debug.LogWarning("Role sprite was not found for: " + (string.IsNullOrEmpty(roleName) ? "NPC" : roleName), image);
+        }
+    }
+
+    private Sprite ResolveRoleSprite(string[] iconKeys, bool preferFullPortrait)
+    {
+        if (iconKeys == null)
+        {
+            return null;
+        }
+
+        Sprite boundSprite = FindBoundRoleSprite(iconKeys, preferFullPortrait);
+        if (boundSprite != null)
+        {
+            return boundSprite;
+        }
+
+        for (int keyIndex = 0; keyIndex < iconKeys.Length; keyIndex++)
+        {
+            string normalizedKey = NormalizeRoleAssetKey(iconKeys[keyIndex]);
+            if (string.IsNullOrEmpty(normalizedKey))
+            {
+                continue;
+            }
+
+            string[] candidates = preferFullPortrait
+                ? new[]
+                {
+                    "_Project/Art/UI/角色/Q版/" + normalizedKey + ".png"
+                }
+                : new[]
+                {
+                    "_Project/Art/UI/角色/头像/" + normalizedKey + ".png"
+                };
+
+            for (int candidateIndex = 0; candidateIndex < candidates.Length; candidateIndex++)
+            {
+                Sprite sprite = LoadSpriteFromAsset(candidates[candidateIndex]);
+                if (sprite != null)
+                {
+                    return sprite;
+                }
+            }
+        }
+
+        return null;
+    }
+
+    private Sprite FindBoundRoleSprite(string[] iconKeys, bool preferFullPortrait)
+    {
+        RoleSpriteBinding[] bindings = preferFullPortrait ? roleModelBindings : roleIconBindings;
+        if (bindings == null || iconKeys == null)
+        {
+            return null;
+        }
+
+        for (int keyIndex = 0; keyIndex < iconKeys.Length; keyIndex++)
+        {
+            string normalizedKey = NormalizeRoleAssetKey(iconKeys[keyIndex]);
+            if (string.IsNullOrEmpty(normalizedKey))
+            {
+                continue;
+            }
+
+            for (int bindingIndex = 0; bindingIndex < bindings.Length; bindingIndex++)
+            {
+                RoleSpriteBinding binding = bindings[bindingIndex];
+                if (binding != null && binding.sprite != null
+                    && AreRoleAssetKeysEqual(binding.key, normalizedKey))
+                {
+                    return binding.sprite;
+                }
+            }
+        }
+
+        return null;
+    }
+
+    private static bool AreRoleAssetKeysEqual(string left, string right)
+    {
+        string normalizedLeft = NormalizeRoleAssetKey(left);
+        string normalizedRight = NormalizeRoleAssetKey(right);
+        if (string.Equals(normalizedLeft, normalizedRight, StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+
+        const string npcPrefix = "npc_";
+        if (normalizedLeft.StartsWith(npcPrefix, StringComparison.OrdinalIgnoreCase))
+        {
+            normalizedLeft = normalizedLeft.Substring(npcPrefix.Length);
+        }
+        if (normalizedRight.StartsWith(npcPrefix, StringComparison.OrdinalIgnoreCase))
+        {
+            normalizedRight = normalizedRight.Substring(npcPrefix.Length);
+        }
+
+        return string.Equals(normalizedLeft, normalizedRight, StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static string NormalizeRoleAssetKey(string key)
+    {
+        if (string.IsNullOrWhiteSpace(key))
+        {
+            return string.Empty;
+        }
+
+        string normalizedKey = key.Trim().Replace('\\', '/');
+        int separatorIndex = normalizedKey.LastIndexOf('/');
+        if (separatorIndex >= 0)
+        {
+            normalizedKey = normalizedKey.Substring(separatorIndex + 1);
+        }
+
+        int extensionIndex = normalizedKey.LastIndexOf('.');
+        if (extensionIndex > 0)
+        {
+            normalizedKey = normalizedKey.Substring(0, extensionIndex);
+        }
+
+        return normalizedKey;
+    }
+
+    private static string FormatRoleQualityForDisplay(string quality)
+    {
+        string value = (quality ?? string.Empty).Trim().ToUpperInvariant();
+        if (value == "COMMON" || value == "NORMAL" || value == "WHITE" || value == "\u666e\u901a" || value == "\u767d\u8272")
+        {
+            return "\u666e\u901a";
+        }
+        if (value == "FINE" || value == "UNCOMMON" || value == "GREEN" || value == "\u7cbe\u826f" || value == "\u7eff\u8272")
+        {
+            return "\u7cbe\u826f";
+        }
+        if (value == "EXCELLENT" || value == "RARE" || value == "BLUE" || value == "\u4f18\u79c0" || value == "\u84dd\u8272")
+        {
+            return "\u4f18\u79c0";
+        }
+        if (value == "EPIC" || value == "PURPLE" || value == "\u53f2\u8bd7" || value == "\u7d2b\u8272")
+        {
+            return "\u53f2\u8bd7";
+        }
+        if (value == "LEGENDARY" || value == "MYTHIC" || value == "SSR" || value == "GOLD"
+            || value == "RED" || value == "LUXURY" || value == "\u4f20\u8bf4" || value == "\u91d1\u8272" || value == "\u7ea2\u8272")
+        {
+            return "\u4f20\u8bf4";
+        }
+
+        return "\u666e\u901a";
+    }
+
+    private static string GetRoleStatusLabelForDisplay(RoleDisplayEntry entry)
+    {
+        if (entry == null)
+        {
+            return "\u672a\u77e5";
+        }
+        if (entry.owned)
+        {
+            return "\u5df2\u83b7\u53d6";
+        }
+
+        string status = entry.catalog.acquisition == null ? string.Empty : entry.catalog.acquisition.status;
+        switch ((status ?? string.Empty).Trim().ToUpperInvariant())
+        {
+            case "AVAILABLE": return "\u53ef\u83b7\u53d6";
+            case "LOCKED": return "\u5f85\u89e3\u9501";
+            case "UPCOMING": return "\u5373\u5c06\u5f00\u653e";
+            case "ENDED": return "\u6d3b\u52a8\u7ed3\u675f";
+            case "UNAVAILABLE": return "\u6682\u65e0\u9014\u5f84";
+            default: return "\u672a\u83b7\u53d6";
         }
     }
 
     private static string FormatRoleQuality(string quality)
     {
         return string.IsNullOrEmpty(quality) ? "未知" : quality;
+    }
+
+    private Sprite GetRoleQualityBackground(string quality)
+    {
+        string value = (quality ?? string.Empty).Trim().ToUpperInvariant();
+        if (value == "COMMON" || value == "NORMAL" || value == "WHITE" || value == "\u666e\u901a" || value == "\u767d\u8272")
+        {
+            return roleQualityWhiteBackground;
+        }
+        if (value == "FINE" || value == "UNCOMMON" || value == "GREEN" || value == "\u7cbe\u826f" || value == "\u7eff\u8272")
+        {
+            return roleQualityGreenBackground;
+        }
+        if (value == "EXCELLENT" || value == "RARE" || value == "BLUE" || value == "\u4f18\u79c0" || value == "\u84dd\u8272")
+        {
+            return roleQualityBlueBackground;
+        }
+        if (value == "EPIC" || value == "PURPLE" || value == "\u53f2\u8bd7" || value == "\u7d2b\u8272")
+        {
+            return roleQualityPurpleBackground;
+        }
+        if (value == "LEGENDARY" || value == "MYTHIC" || value == "SSR" || value == "GOLD"
+            || value == "RED" || value == "LUXURY" || value == "\u4f20\u8bf4" || value == "\u91d1\u8272" || value == "\u7ea2\u8272")
+        {
+            return roleQualityGoldBackground;
+        }
+
+        return roleQualityWhiteBackground;
     }
 
     private static string GetRoleStatusLabel(RoleDisplayEntry entry)
@@ -1416,29 +1910,52 @@ public partial class HomePageUI
         }
     }
 
+    private static string FormatRoleCombatAttributeForDisplay(RoleDisplayEntry entry)
+    {
+        string attribute = entry == null || entry.catalog == null
+            ? string.Empty
+            : entry.catalog.combatAttribute;
+        if (string.IsNullOrWhiteSpace(attribute) && entry != null && entry.player != null)
+        {
+            attribute = entry.player.combatAttribute;
+        }
+
+        switch ((attribute ?? string.Empty).Trim().ToUpperInvariant())
+        {
+            case "PHYSICAL": return "\u7269\u7406";
+            case "FIRE": return "\u706b";
+            case "WATER": return "\u6c34";
+            case "WOOD": return "\u6728";
+            case "EARTH": return "\u571f";
+            case "ICE": return "\u51b0";
+            case "THUNDER": return "\u96f7";
+            default: return "\u672a\u77e5";
+        }
+    }
+
     private string BuildRoleBattleStatsText(RoleDisplayEntry entry)
     {
         if (entry == null || entry.player == null)
         {
-            return "战斗属性  未获得角色";
+            return "\u6218\u6597\u5c5e\u6027  \u672a\u83b7\u53d6\u89d2\u8272";
         }
 
         if (roleLoadoutLoading && roleLoadoutNpcId == entry.player.playerNpcId)
         {
-            return "战斗属性  正在读取服务器数据...";
+            return "\u6218\u6597\u5c5e\u6027  \u6b63\u5728\u8bfb\u53d6\u670d\u52a1\u5668\u6570\u636e...";
         }
 
         if (!string.IsNullOrEmpty(roleLoadoutError) && roleLoadoutNpcId == entry.player.playerNpcId)
         {
-            return "战斗属性  读取失败：" + roleLoadoutError;
+            return "\u6218\u6597\u5c5e\u6027  \u8bfb\u53d6\u5931\u8d25\uff1a" + roleLoadoutError;
         }
 
         if (roleLoadoutData == null || roleLoadoutNpcId != entry.player.playerNpcId)
         {
-            return "战斗属性  暂无服务器数据";
+            return "\u6218\u6597\u5c5e\u6027  \u6682\u65e0\u670d\u52a1\u5668\u6570\u636e";
         }
 
-        return $"战斗属性  生命 {roleLoadoutData.totalHealth}    攻击 {roleLoadoutData.totalAttack}    防御 {roleLoadoutData.totalDefense}    速度 {roleLoadoutData.totalSpeed}";
+        return $"\u6218\u6597\u5c5e\u6027  \u751f\u547d {roleLoadoutData.totalHealth}    \u653b\u51fb {roleLoadoutData.totalAttack}    \u9632\u5fa1 {roleLoadoutData.totalDefense}";
     }
 
     private string BuildRoleEquipmentText(RoleDisplayEntry entry)
@@ -1569,6 +2086,13 @@ public partial class HomePageUI
         string displayName = string.IsNullOrEmpty(acquisition.displayName) ? acquisition.channelType : acquisition.displayName;
         string message = string.IsNullOrEmpty(acquisition.message) ? string.Empty : "\n" + acquisition.message;
         return "获取方式  " + (string.IsNullOrEmpty(displayName) ? "暂无" : displayName) + message;
+    }
+
+    [Serializable]
+    private sealed class RoleSpriteBinding
+    {
+        public string key;
+        public Sprite sprite;
     }
 
     [Serializable]

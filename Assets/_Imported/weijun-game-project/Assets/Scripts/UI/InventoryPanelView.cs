@@ -88,7 +88,7 @@ public sealed class InventoryPanelView : MonoBehaviour
     [SerializeField] private TMP_FontAsset fontAsset;
 
     [Header("Editable Copy")]
-    [SerializeField] private string inventoryTitle = "背包";
+    [SerializeField] private string inventoryTitle = "仓库";
     [SerializeField] private string inventorySubtitle = "领地物资与道具管理";
     [SerializeField] private string inventoryGridTitle = "物品栏";
     [SerializeField] private string localInventoryHint = "本地奖励库存\n仅用于本地任务奖励";

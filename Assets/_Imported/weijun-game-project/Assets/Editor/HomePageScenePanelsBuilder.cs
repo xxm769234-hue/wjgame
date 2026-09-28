@@ -19,10 +19,9 @@ public static class HomePageScenePanelsBuilder
     private const string TestNodeName = "测试节点";
     private const int MinimumComponentizedBookSchemaVersion = 8;
     private const int ScenePanelsSchemaVersion = 12;
-    private const int EquipmentRows = 6;
     private const string RoleFontPath = "Assets/_Imported/weijun-game-project/Assets/Sprites/font/SourceHanSansSC-Normal SDF.asset";
     private const string ProfileFontPath = "Assets/_Imported/weijun-game-project/Assets/Sprites/font/SourceHanSansSC-Normal SDF.asset";
-    private const int RoleListRows = 20;
+    private const int RoleListRows = 1;
     private const string FontPath = "Assets/_Imported/weijun-game-project/Assets/Sprites/font/SourceHanSansSC-Normal SDF.asset";
     private const string TaskPanelBackgroundPath = "Assets/_Project/Art/UI/二级界面/二级界面背景.png";
     private const string TaskArtDirectory = "Assets/_Project/Art/UI/二级界面/任务二级界面/";
@@ -32,32 +31,294 @@ public static class HomePageScenePanelsBuilder
     private const string SecondaryPanelBackgroundPath = "Assets/_Project/Art/UI/二级界面/二级界面背景.png";
     private const string SecondaryHeaderPath = "Assets/_Project/Art/UI/二级界面/任务二级界面/顶部信息栏.png";
     private const string SecondaryCloseSpritePath = "Assets/_Project/Art/UI/三级界面/关闭按钮.png";
-    private const string SecondaryActionSpritePath = "Assets/_Project/Art/UI/二级界面/仓库二级界面/按钮.png";
-    private const string SecondaryActionDisabledSpritePath = "Assets/_Project/Art/UI/二级界面/仓库二级界面/灰阶按钮.png";
+    private const string SecondaryActionSpritePath = "Assets/_Project/Art/UI/二级界面/任务二级界面/左侧信息栏.png";
+    private const string SecondaryActionDisabledSpritePath = "Assets/_Project/Art/UI/二级界面/任务二级界面/左侧信息栏（无点击）.png";
+    private static readonly string[] EquipmentIconBindingKeys =
+    {
+        "COMMON:weapon", "COMMON:helmet", "COMMON:armor", "COMMON:boots", "COMMON:gloves",
+        "FINE:weapon", "FINE:helmet", "FINE:armor", "FINE:boots", "FINE:gloves",
+        "EXCELLENT:weapon", "EXCELLENT:helmet", "EXCELLENT:armor", "EXCELLENT:boots", "EXCELLENT:gloves",
+        "EPIC:weapon", "EPIC:helmet", "EPIC:armor", "EPIC:boots", "EPIC:gloves",
+        "LEGENDARY:weapon", "LEGENDARY:helmet", "LEGENDARY:armor", "LEGENDARY:boots", "LEGENDARY:gloves"
+    };
+    private static readonly string[] EquipmentIconBindingPaths =
+    {
+        "Assets/_Project/Art/UI/装备图标/普通级/武器.png",
+        "Assets/_Project/Art/UI/装备图标/普通级/头盔.png",
+        "Assets/_Project/Art/UI/装备图标/普通级/胸甲.png",
+        "Assets/_Project/Art/UI/装备图标/普通级/鞋子.png",
+        "Assets/_Project/Art/UI/装备图标/普通级/手套.png",
+        "Assets/_Project/Art/UI/装备图标/稀有级/武器.png",
+        "Assets/_Project/Art/UI/装备图标/稀有级/头盔.png",
+        "Assets/_Project/Art/UI/装备图标/稀有级/护甲.png",
+        "Assets/_Project/Art/UI/装备图标/稀有级/鞋子.png",
+        "Assets/_Project/Art/UI/装备图标/稀有级/手套.png",
+        "Assets/_Project/Art/UI/装备图标/优秀级/武器1.png",
+        "Assets/_Project/Art/UI/装备图标/优秀级/头盔.png",
+        "Assets/_Project/Art/UI/装备图标/优秀级/护甲.png",
+        "Assets/_Project/Art/UI/装备图标/优秀级/鞋子.png",
+        "Assets/_Project/Art/UI/装备图标/优秀级/手套.png",
+        "Assets/_Project/Art/UI/装备图标/史诗级/武器.png",
+        "Assets/_Project/Art/UI/装备图标/史诗级/头盔.png",
+        "Assets/_Project/Art/UI/装备图标/史诗级/护甲.png",
+        "Assets/_Project/Art/UI/装备图标/史诗级/鞋子.png",
+        "Assets/_Project/Art/UI/装备图标/史诗级/手套.png",
+        "Assets/_Project/Art/UI/装备图标/传说级/橙金/武器1.png",
+        "Assets/_Project/Art/UI/装备图标/传说级/橙金/头盔.png",
+        "Assets/_Project/Art/UI/装备图标/传说级/橙金/胸甲.png",
+        "Assets/_Project/Art/UI/装备图标/传说级/橙金/鞋子.png",
+        "Assets/_Project/Art/UI/装备图标/传说级/橙金/手套.png"
+    };
 
     private static Font defaultFont;
     private static Font fallbackFont;
     private static TMP_FontAsset roleFontAsset;
+    private const string ResourceIconDirectory = "Assets/_Imported/weijun-game-project/Assets/UI/\u8D44\u6E90\u56FE\u6807/";
 
     [InitializeOnLoadMethod]
-    private static void UpdateTaskPanelStyleAfterReload()
+    private static void RegisterEquipmentIconBindingSync()
     {
-        EditorApplication.delayCall += () =>
+        EditorApplication.delayCall += SyncLoadedEquipmentIconBindings;
+        EditorSceneManager.sceneOpened -= SyncEquipmentIconBindingsOnSceneOpened;
+        EditorSceneManager.sceneOpened += SyncEquipmentIconBindingsOnSceneOpened;
+        EditorApplication.playModeStateChanged -= SyncEquipmentIconBindingsOnPlayModeChanged;
+        EditorApplication.playModeStateChanged += SyncEquipmentIconBindingsOnPlayModeChanged;
+    }
+
+    private static void SyncEquipmentIconBindingsOnSceneOpened(Scene scene, OpenSceneMode mode)
+    {
+        SyncEquipmentIconBindings(scene);
+    }
+
+    private static void SyncEquipmentIconBindingsOnPlayModeChanged(PlayModeStateChange state)
+    {
+        if (state == PlayModeStateChange.EnteredEditMode)
         {
-            if (EditorApplication.isCompiling || EditorApplication.isPlayingOrWillChangePlaymode)
+            EditorApplication.delayCall += SyncLoadedEquipmentIconBindings;
+        }
+    }
+
+    [MenuItem("Tools/WeiJun UI/Sync Equipment Icon Bindings")]
+    private static void SyncLoadedEquipmentIconBindings()
+    {
+        if (EditorApplication.isCompiling || EditorApplication.isPlayingOrWillChangePlaymode) return;
+        Scene scene = SceneManager.GetSceneByPath(HomeScenePath);
+        if (!scene.IsValid() || !scene.isLoaded) return;
+        SyncEquipmentIconBindings(scene);
+    }
+
+    private static void SyncEquipmentIconBindings(Scene scene)
+    {
+        bool changed = false;
+        GameObject[] roots = scene.GetRootGameObjects();
+        for (int rootIndex = 0; rootIndex < roots.Length; rootIndex++)
+        {
+            HomePageUI[] controllers = roots[rootIndex].GetComponentsInChildren<HomePageUI>(true);
+            for (int controllerIndex = 0; controllerIndex < controllers.Length; controllerIndex++)
             {
-                return;
+                changed |= SyncEquipmentIconBindings(controllers[controllerIndex]);
+            }
+        }
+
+        if (changed) EditorSceneManager.MarkSceneDirty(scene);
+    }
+
+    private static bool SyncEquipmentIconBindings(HomePageUI controller)
+    {
+        if (controller == null) return false;
+        SerializedObject serializedController = new SerializedObject(controller);
+        SerializedProperty bindings = serializedController.FindProperty("equipmentIconBindings");
+        if (bindings == null || !bindings.isArray) return false;
+
+        bool changed = false;
+        for (int mappingIndex = 0; mappingIndex < EquipmentIconBindingKeys.Length; mappingIndex++)
+        {
+            Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>(EquipmentIconBindingPaths[mappingIndex]);
+            if (sprite == null) continue;
+
+            SerializedProperty binding = null;
+            for (int bindingIndex = 0; bindingIndex < bindings.arraySize; bindingIndex++)
+            {
+                SerializedProperty candidate = bindings.GetArrayElementAtIndex(bindingIndex);
+                SerializedProperty candidateKey = candidate.FindPropertyRelative("iconKey");
+                if (candidateKey != null && candidateKey.stringValue == EquipmentIconBindingKeys[mappingIndex])
+                {
+                    binding = candidate;
+                    break;
+                }
             }
 
-            const string taskStyleKey = "WeiJun.HomeScenePanels.TaskStyleCheck.2";
-            if (SessionState.GetBool(taskStyleKey, false))
+            if (binding == null)
             {
-                return;
+                bindings.arraySize++;
+                binding = bindings.GetArrayElementAtIndex(bindings.arraySize - 1);
+                binding.FindPropertyRelative("iconKey").stringValue = EquipmentIconBindingKeys[mappingIndex];
+                changed = true;
             }
 
-            UpdateTaskPanelStyle();
-            SessionState.SetBool(taskStyleKey, true);
-        };
+            SerializedProperty spriteProperty = binding.FindPropertyRelative("sprite");
+            if (spriteProperty != null && spriteProperty.objectReferenceValue != sprite)
+            {
+                spriteProperty.objectReferenceValue = sprite;
+                changed = true;
+            }
+        }
+
+        if (!changed) return false;
+        serializedController.ApplyModifiedPropertiesWithoutUndo();
+        EditorUtility.SetDirty(controller);
+        return true;
+    }
+
+    [InitializeOnLoadMethod]
+    private static void RegisterSignMakeupDialogSync()
+    {
+        EditorApplication.delayCall += SyncLoadedSignMakeupDialogs;
+        EditorSceneManager.sceneOpened -= SyncSignMakeupDialogsOnSceneOpened;
+        EditorSceneManager.sceneOpened += SyncSignMakeupDialogsOnSceneOpened;
+    }
+
+    private static void SyncSignMakeupDialogsOnSceneOpened(Scene scene, OpenSceneMode mode)
+    {
+        SyncLoadedSignMakeupDialogs();
+    }
+
+    [MenuItem("Tools/WeiJun UI/Sync Sign Makeup Dialogs")]
+    private static void SyncLoadedSignMakeupDialogs()
+    {
+        if (EditorApplication.isCompiling || EditorApplication.isPlayingOrWillChangePlaymode) return;
+        Scene scene = SceneManager.GetSceneByPath(HomeScenePath);
+        if (!scene.IsValid() || !scene.isLoaded) return;
+        GameObject canvasObject = FindRoot(scene, CanvasName);
+        if (canvasObject != null && EnsureSignMakeupDialogs(canvasObject.transform))
+        {
+            EditorSceneManager.MarkSceneDirty(scene);
+        }
+    }
+
+    private static bool EnsureSignMakeupDialogs(Transform parent)
+    {
+        bool changed = false;
+        HomePageScenePanel daily = FindExistingScenePanel(parent, HomePageScenePanelType.DailySign);
+        HomePageScenePanel newbie = FindExistingScenePanel(parent, HomePageScenePanelType.NewbieSign);
+        if (daily != null) changed |= BuildSignMakeupDialog(daily.transform);
+        if (newbie != null) changed |= BuildSignMakeupDialog(newbie.transform);
+        return changed;
+    }
+
+    [InitializeOnLoadMethod]
+    private static void RegisterNewbieSignIconMigration()
+    {
+        EditorApplication.delayCall += SyncLoadedNewbieSignRewardIcons;
+        EditorSceneManager.sceneOpened -= SyncNewbieSignRewardIconsOnSceneOpened;
+        EditorSceneManager.sceneOpened += SyncNewbieSignRewardIconsOnSceneOpened;
+    }
+
+    private static void SyncNewbieSignRewardIconsOnSceneOpened(Scene scene, OpenSceneMode mode)
+    {
+        SyncLoadedNewbieSignRewardIcons();
+    }
+
+    private static void SyncLoadedNewbieSignRewardIcons()
+    {
+        if (EditorApplication.isCompiling || EditorApplication.isPlayingOrWillChangePlaymode)
+        {
+            return;
+        }
+
+        Scene scene = SceneManager.GetSceneByPath(HomeScenePath);
+        if (!scene.IsValid() || !scene.isLoaded)
+        {
+            return;
+        }
+
+        GameObject canvasObject = FindRoot(scene, CanvasName);
+        if (canvasObject != null && SyncNewbieSignRewardIcons(canvasObject.transform))
+        {
+            // Do not save other unsaved scene edits during automatic migration.
+            EditorSceneManager.MarkSceneDirty(scene);
+        }
+    }
+
+    [InitializeOnLoadMethod]
+    private static void RegisterFriendCopyButtonSync()
+    {
+        EditorApplication.delayCall += SyncLoadedFriendCopyButtons;
+        EditorSceneManager.sceneOpened -= SyncFriendCopyButtonOnSceneOpened;
+        EditorSceneManager.sceneOpened += SyncFriendCopyButtonOnSceneOpened;
+        EditorApplication.playModeStateChanged -= SyncFriendCopyButtonOnPlayModeChanged;
+        EditorApplication.playModeStateChanged += SyncFriendCopyButtonOnPlayModeChanged;
+    }
+
+    private static void SyncFriendCopyButtonOnPlayModeChanged(PlayModeStateChange state)
+    {
+        if (state == PlayModeStateChange.EnteredEditMode)
+        {
+            EditorApplication.delayCall += SyncLoadedFriendCopyButtons;
+        }
+    }
+
+    private static void SyncFriendCopyButtonOnSceneOpened(Scene scene, OpenSceneMode mode)
+    {
+        SyncLoadedFriendCopyButtons();
+    }
+
+    [MenuItem("Tools/WeiJun UI/Sync Friend Copy ID Button")]
+    [MenuItem("Tools/WeiJun UI/Sync Friend Dialogs")]
+    private static void SyncLoadedFriendCopyButtons()
+    {
+        if (EditorApplication.isCompiling || EditorApplication.isPlayingOrWillChangePlaymode) return;
+        Scene scene = SceneManager.GetSceneByPath(HomeScenePath);
+        if (!scene.IsValid() || !scene.isLoaded) return;
+
+        foreach (GameObject sceneRoot in scene.GetRootGameObjects())
+        {
+            foreach (HomePageScenePanel panel in sceneRoot.GetComponentsInChildren<HomePageScenePanel>(true))
+            {
+                if (panel.PanelType != HomePageScenePanelType.Friends) continue;
+                if (HomePageUI.EnsureFriendRequestsEntry(panel.PanelRoot)) EditorSceneManager.MarkSceneDirty(scene);
+                if (HomePageUI.EnsureFriendSearchDialog(panel.PanelRoot)) EditorSceneManager.MarkSceneDirty(scene);
+                if (HomePageUI.EnsureFriendRequestsDialog(panel.PanelRoot)) EditorSceneManager.MarkSceneDirty(scene);
+                foreach (string oldButtonName in new[] { "FriendsRequestPrimaryButton", "FriendsRequestSecondaryButton", "FriendsFilterOutgoing" })
+                {
+                    Transform oldButton = FindTransformByName(panel.transform, oldButtonName);
+                    if (oldButton == null) continue;
+                    Undo.DestroyObjectImmediate(oldButton.gameObject);
+                    EditorSceneManager.MarkSceneDirty(scene);
+                }
+                Transform content = FindTransformByName(panel.transform, "FriendDetailContent");
+                if (content == null || FindTransformByName(content, "FriendCopyIdButton") != null) continue;
+                Transform idNode = FindTransformByName(content, "FriendDetailId");
+                RectTransform idRect = idNode as RectTransform;
+                if (idRect == null) continue;
+
+                Button copyButton = CreateTMPButton("FriendCopyIdButton", content, "复制", Color.white, Color.white, 16);
+                Undo.RegisterCreatedObjectUndo(copyButton.gameObject, "Add friend ID copy button");
+                Image image = copyButton.GetComponent<Image>();
+                Transform giftNode = FindTransformByName(content, "FriendsGiftButton");
+                Image giftImage = giftNode != null ? giftNode.GetComponent<Image>() : null;
+                if (image != null && giftImage != null)
+                {
+                    image.sprite = giftImage.sprite;
+                    image.type = giftImage.type;
+                    image.color = giftImage.color;
+                    image.preserveAspect = false;
+                }
+
+                RectTransform copyRect = copyButton.GetComponent<RectTransform>();
+                Text idLabel = idNode.GetComponent<Text>();
+                float labelWidth = idLabel != null ? Mathf.Min(idRect.rect.width, idLabel.preferredWidth) : idRect.rect.width;
+                copyRect.anchorMin = idRect.anchorMin;
+                copyRect.anchorMax = idRect.anchorMin;
+                copyRect.pivot = new Vector2(0f, 0.5f);
+                copyRect.sizeDelta = new Vector2(76f, 36f);
+                copyRect.anchoredPosition = idRect.anchoredPosition + new Vector2(
+                    -idRect.pivot.x * idRect.rect.width + labelWidth + 12f,
+                    (0.5f - idRect.pivot.y) * idRect.rect.height);
+                EditorSceneManager.MarkSceneDirty(scene);
+                Debug.Log("Added FriendDetailContent/FriendCopyIdButton to the open HomeScene. Save the scene to keep it.");
+            }
+        }
     }
 
     [InitializeOnLoadMethod]
@@ -107,7 +368,6 @@ public static class HomePageScenePanelsBuilder
             try
             {
                 bool addedTestNode = EnsureTestNode(scene);
-                bool addedAccountProfileDetails = false;
                 GameObject canvasObject = FindRoot(scene, CanvasName);
                 HomePageScenePanels registry = canvasObject != null
                     ? canvasObject.GetComponent<HomePageScenePanels>()
@@ -151,36 +411,6 @@ public static class HomePageScenePanelsBuilder
                 {
                     EditorSceneManager.MarkSceneDirty(scene);
                     EditorSceneManager.SaveScene(scene);
-                }
-
-                if (registry != null && registry.SchemaVersion == ScenePanelsSchemaVersion)
-                {
-                    Transform profileRoot = canvasObject == null
-                        ? null
-                        : FindTransformByName(canvasObject.transform, "AccountProfileScenePanel");
-                    addedAccountProfileDetails = EnsureAccountProfileDetails(profileRoot);
-                }
-
-                if (addedAccountProfileDetails)
-                {
-                    EditorSceneManager.MarkSceneDirty(scene);
-                    EditorSceneManager.SaveScene(scene);
-                }
-
-                string taskStyleKey = "WeiJun.HomeScenePanels.TaskStyleCheck.1";
-                if (registry != null
-                    && registry.SchemaVersion == ScenePanelsSchemaVersion
-                    && !SessionState.GetBool(taskStyleKey, false))
-                {
-                    HomePageScenePanel taskPanel = registry.Get(HomePageScenePanelType.Task);
-                    if (taskPanel != null)
-                    {
-                        ApplyTaskPanelStyle(taskPanel.transform);
-                        EditorUtility.SetDirty(taskPanel);
-                        EditorSceneManager.MarkSceneDirty(scene);
-                        EditorSceneManager.SaveScene(scene);
-                    }
-                    SessionState.SetBool(taskStyleKey, true);
                 }
 
                 string secondaryPanelStyleKey = "WeiJun.HomeScenePanels.SecondaryPanelStyleCheck.1";
@@ -230,6 +460,49 @@ public static class HomePageScenePanelsBuilder
         }
 
         BuildScenePanels(scene, true);
+    }
+
+    [MenuItem("Tools/WeiJun UI/Sync Newbie Sign Reward Icons")]
+    public static void SyncNewbieSignRewardIconsInHomeScene()
+    {
+        if (EditorApplication.isCompiling || EditorApplication.isPlayingOrWillChangePlaymode)
+        {
+            return;
+        }
+
+        Scene scene = SceneManager.GetSceneByPath(HomeScenePath);
+        bool openedForUpdate = !scene.IsValid() || !scene.isLoaded;
+        if (openedForUpdate)
+        {
+            scene = EditorSceneManager.OpenScene(HomeScenePath, OpenSceneMode.Additive);
+        }
+
+        try
+        {
+            GameObject canvasObject = FindRoot(scene, CanvasName);
+            if (canvasObject == null)
+            {
+                Debug.LogWarning("HomePanelsCanvas was not found in HomeScene.");
+                return;
+            }
+
+            if (!SyncNewbieSignRewardIcons(canvasObject.transform))
+            {
+                Debug.Log("Newbie sign reward icons are already synchronized.");
+                return;
+            }
+
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+            Debug.Log("Newbie sign reward icons synchronized without changing layout.");
+        }
+        finally
+        {
+            if (openedForUpdate && scene.IsValid() && scene.isLoaded)
+            {
+                EditorSceneManager.CloseScene(scene, true);
+            }
+        }
     }
 
     [MenuItem("Tools/WeiJun UI/Update Task Panel Style")]
@@ -361,7 +634,6 @@ public static class HomePageScenePanelsBuilder
 
         HomePageScenePanelType[] panelTypes =
         {
-            HomePageScenePanelType.Equipment,
             HomePageScenePanelType.Lottery,
             HomePageScenePanelType.Friends
         };
@@ -493,8 +765,8 @@ public static class HomePageScenePanelsBuilder
         Debug.Log("Added editable RoleScenePanel to HomeScene.");
     }
 
-    [MenuItem("Tools/WeiJun UI/Apply RoleListRow0 Template")]
-    public static void ApplyRoleListRow0Template()
+    [MenuItem("Tools/WeiJun UI/Apply RoleListRow1 Template")]
+    public static void ApplyRoleListRow1Template()
     {
         Scene scene = SceneManager.GetSceneByPath(HomeScenePath);
         bool openedForUpdate = !scene.IsValid() || !scene.isLoaded;
@@ -515,10 +787,10 @@ public static class HomePageScenePanelsBuilder
             Transform content = rolePanel == null
                 ? null
                 : FindTransformByName(rolePanel.transform, "RoleListContent");
-            Transform template = content == null ? null : FindTransformByName(content, "RoleListRow0");
+            Transform template = content == null ? null : FindTransformByName(content, "RoleListRow1");
             if (content == null || template == null)
             {
-                Debug.LogWarning("RoleListContent or RoleListRow0 was not found in HomeScene.");
+                Debug.LogWarning("RoleListContent or RoleListRow1 was not found in HomeScene.");
                 return;
             }
 
@@ -532,31 +804,6 @@ public static class HomePageScenePanelsBuilder
                     break;
                 }
 
-                if (FindTransformByName(row, "HeadImage") != null)
-                {
-                    rowIndex++;
-                    continue;
-                }
-
-                RectTransform rowRect = row.GetComponent<RectTransform>();
-                Vector2 rowPosition = rowRect == null ? Vector2.zero : rowRect.anchoredPosition;
-                int siblingIndex = row.GetSiblingIndex();
-                bool wasActive = row.gameObject.activeSelf;
-                string rowName = row.name;
-                Object.DestroyImmediate(row.gameObject);
-
-                GameObject clone = Object.Instantiate(template.gameObject, content, false);
-                clone.name = rowName;
-                clone.SetActive(wasActive);
-                clone.transform.SetSiblingIndex(siblingIndex);
-                RectTransform cloneRect = clone.GetComponent<RectTransform>();
-                if (cloneRect != null)
-                {
-                    cloneRect.anchoredPosition = rowPosition;
-                }
-
-                RenameRoleRowTemplateChildren(clone.transform, rowIndex);
-                changed = true;
                 rowIndex++;
             }
 
@@ -569,8 +816,8 @@ public static class HomePageScenePanelsBuilder
 
             Selection.activeGameObject = rolePanel.gameObject;
             Debug.Log(changed
-                ? "Applied RoleListRow0 components and HeadImage to the role list rows."
-                : "Role list rows already use the RoleListRow0 template.");
+                ? "Applied RoleListRow1 components and HeadImage to the role list rows."
+                : "RoleListRow1 remains the runtime template; existing scene rows were left unchanged.");
         }
         finally
         {
@@ -629,13 +876,10 @@ public static class HomePageScenePanelsBuilder
 
             string[] removedObjects =
             {
-                "ProfileDisplayName",
-                "ProfileResourceTitle",
                 "ProfileGoldCard",
                 "ProfileWoodCard",
                 "ProfileStoneCard",
-                "ProfileIronCard",
-                "ProfileExploreStatCard"
+                "ProfileIronCard"
             };
             for (int i = 0; i < removedObjects.Length; i++)
             {
@@ -663,30 +907,18 @@ public static class HomePageScenePanelsBuilder
                     }
                 }
 
-                RectTransform identifierRect = identifier.GetComponent<RectTransform>();
-                if (identifierRect != null)
-                {
-                    identifierRect.sizeDelta = new Vector2(170f, identifierRect.sizeDelta.y);
-                }
             }
 
             Transform copyButton = FindTransformByName(profileRoot, "ProfileCopyIdButton");
             if (copyButton != null)
             {
                 SetProfileButtonText(copyButton, "复制玩家ID");
-                RectTransform copyRect = copyButton.GetComponent<RectTransform>();
-                if (copyRect != null)
-                {
-                    copyRect.anchoredPosition = new Vector2(204f, -386f);
-                    copyRect.sizeDelta = new Vector2(156f, 38f);
-                }
             }
 
             Transform nicknameInput = FindTransformByName(profileRoot, "ProfileNicknameInput");
             TMP_FontAsset profileFont = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(
                 "Assets/_Imported/weijun-game-project/Assets/Sprites/font/SourceHanSansSC-Normal SDF.asset");
             ConvertProfileTextComponents(profileRoot, nicknameInput, profileFont);
-            EnsureAccountProfileDetails(profileRoot);
 
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
@@ -872,7 +1104,71 @@ public static class HomePageScenePanelsBuilder
         GameObject existing = FindRoot(scene, CanvasName);
         if (existing != null)
         {
-            Object.DestroyImmediate(existing);
+            HomePageScenePanels existingRegistry = existing.GetComponent<HomePageScenePanels>();
+            if (existingRegistry == null)
+            {
+                existingRegistry = existing.AddComponent<HomePageScenePanels>();
+            }
+
+            SyncNewbieSignRewardIcons(existing.transform);
+            EnsureSignMakeupDialogs(existing.transform);
+            EnsureDailySignScrollView(existing.transform);
+            EnsureActivityRewardPagingButtons(existing.transform);
+
+            HomePageScenePanelType[] panelTypes =
+            {
+                HomePageScenePanelType.Task,
+                HomePageScenePanelType.Inventory,
+                HomePageScenePanelType.Recharge,
+                HomePageScenePanelType.Lottery,
+                HomePageScenePanelType.DailySign,
+                HomePageScenePanelType.NewbieSign,
+                HomePageScenePanelType.Mail,
+                HomePageScenePanelType.Settings,
+                HomePageScenePanelType.AccountProfile,
+                HomePageScenePanelType.Friends,
+                HomePageScenePanelType.Equipment,
+                HomePageScenePanelType.Shop,
+                HomePageScenePanelType.Role
+            };
+
+            for (int i = 0; i < panelTypes.Length; i++)
+            {
+                if (existingRegistry.Get(panelTypes[i]) != null)
+                {
+                    continue;
+                }
+
+                HomePageScenePanel existingPanel = FindExistingScenePanel(existing.transform, panelTypes[i]);
+                if (existingPanel != null)
+                {
+                    existingRegistry.EditorAppendPanel(existingPanel, ScenePanelsSchemaVersion);
+                    EditorUtility.SetDirty(existingRegistry);
+                    continue;
+                }
+
+                HomePageScenePanel missingPanel = BuildMissingScenePanel(existing.transform, panelTypes[i]);
+                if (missingPanel == null)
+                {
+                    continue;
+                }
+
+                missingPanel.SetVisible(false);
+                existingRegistry.EditorAppendPanel(missingPanel, ScenePanelsSchemaVersion);
+                EditorUtility.SetDirty(missingPanel);
+            }
+
+            existingRegistry.EditorSetSchemaVersion(ScenePanelsSchemaVersion);
+            EditorUtility.SetDirty(existingRegistry);
+            EditorSceneManager.MarkSceneDirty(scene);
+            if (saveScene)
+            {
+                EditorSceneManager.SaveScene(scene);
+            }
+
+            Selection.activeGameObject = existing;
+            Debug.Log("Home scene panels updated without replacing existing Unity scene nodes.");
+            return;
         }
 
         GameObject canvasObject = new GameObject(
@@ -934,6 +1230,111 @@ public static class HomePageScenePanelsBuilder
 
         Selection.activeGameObject = canvasObject;
         Debug.Log("Home scene panels rebuilt as editable Unity UI components.");
+    }
+
+    private static HomePageScenePanel FindExistingScenePanel(Transform parent, HomePageScenePanelType panelType)
+    {
+        if (parent == null)
+        {
+            return null;
+        }
+
+        HomePageScenePanel[] scenePanels = parent.GetComponentsInChildren<HomePageScenePanel>(true);
+        for (int i = 0; i < scenePanels.Length; i++)
+        {
+            HomePageScenePanel scenePanel = scenePanels[i];
+            if (scenePanel != null && scenePanel.PanelType == panelType)
+            {
+                return scenePanel;
+            }
+        }
+
+        return null;
+    }
+
+    private static bool SyncNewbieSignRewardIcons(Transform parent)
+    {
+        HomePageScenePanel panel = FindExistingScenePanel(parent, HomePageScenePanelType.NewbieSign);
+        if (panel == null)
+        {
+            return false;
+        }
+
+        bool changed = false;
+        string[] iconNames = { "金币", "木材", "宝箱（未打开）" };
+        for (int i = 0; i < iconNames.Length; i++)
+        {
+            Transform card = FindTransformByName(panel.transform, "NewbieSignCard" + (i + 1));
+            Transform placeholder = card == null ? null : FindTransformByName(card, "RewardIconText");
+            if (placeholder == null || placeholder.GetComponent<Image>() != null)
+            {
+                continue;
+            }
+
+            TMP_Text tmp = placeholder.GetComponent<TMP_Text>();
+            LegacyText legacy = placeholder.GetComponent<LegacyText>();
+            if (tmp == null && legacy == null)
+            {
+                continue;
+            }
+
+            Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ResourceIconDirectory + iconNames[i] + ".png");
+            if (sprite == null)
+            {
+                Debug.LogWarning("Newbie sign reward sprite not found: " + iconNames[i]);
+                continue;
+            }
+
+            // Convert only legacy placeholders. Never recreate deleted nodes or overwrite an edited Image.
+            if (tmp != null) Undo.DestroyObjectImmediate(tmp);
+            if (legacy != null) Undo.DestroyObjectImmediate(legacy);
+            Undo.RecordObject(placeholder.gameObject, "Convert newbie sign reward icon");
+            placeholder.name = "RewardResourceImage";
+            Image image = Undo.AddComponent<Image>(placeholder.gameObject);
+            image.sprite = sprite;
+            image.color = Color.white;
+            image.preserveAspect = true;
+            image.raycastTarget = false;
+            EditorUtility.SetDirty(image);
+            changed = true;
+        }
+
+        return changed;
+    }
+
+    private static HomePageScenePanel BuildMissingScenePanel(Transform parent, HomePageScenePanelType panelType)
+    {
+        switch (panelType)
+        {
+            case HomePageScenePanelType.Task:
+                return BuildTaskPanel(parent);
+            case HomePageScenePanelType.Inventory:
+                return BuildInventoryPanel(parent);
+            case HomePageScenePanelType.Recharge:
+                return BuildRechargePanel(parent);
+            case HomePageScenePanelType.Lottery:
+                return BuildLotteryPanel(parent);
+            case HomePageScenePanelType.DailySign:
+                return BuildDailySignPanel(parent);
+            case HomePageScenePanelType.NewbieSign:
+                return BuildNewbieSignPanel(parent);
+            case HomePageScenePanelType.Mail:
+                return BuildMailPanel(parent);
+            case HomePageScenePanelType.Settings:
+                return BuildSettingsPanel(parent);
+            case HomePageScenePanelType.AccountProfile:
+                return BuildAccountProfilePanel(parent);
+            case HomePageScenePanelType.Friends:
+                return BuildFriendsPanel(parent);
+            case HomePageScenePanelType.Equipment:
+                return BuildEquipmentPanel(parent);
+            case HomePageScenePanelType.Shop:
+                return BuildShopPanel(parent);
+            case HomePageScenePanelType.Role:
+                return BuildRolePanel(parent);
+            default:
+                return null;
+        }
     }
 
     private static RectTransform BuildBookHomeCanvas(Transform parent)
@@ -1084,10 +1485,7 @@ public static class HomePageScenePanelsBuilder
         scrollHandle.preserveAspect = true;
         scrollHandle.raycastTarget = false;
 
-        for (int i = 0; i < 4; i++)
-        {
-            BuildTaskRow(panel.transform, i, new Vector2(465f, -435f - i * 155f));
-        }
+        BuildTaskRow(panel.transform, 0, new Vector2(465f, -435f));
 
         Image footer = CreateImage("TaskFooter", panel.transform, Color.clear);
         SetTopLeft(footer.rectTransform, new Vector2(465f, -1014f), new Vector2(1260f, 38f));
@@ -1199,27 +1597,6 @@ public static class HomePageScenePanelsBuilder
                 selectedImage.raycastTarget = false;
                 selectedImage.gameObject.SetActive(i == 0);
 
-                Transform oldMarker = FindTransformByName(categoryTransform, "SelectedMarker");
-                if (oldMarker != null)
-                {
-                    Object.DestroyImmediate(oldMarker.gameObject);
-                }
-            }
-        }
-
-        Transform oldListHeader = FindTransformByName(panelTransform, "TaskListHeader");
-        if (oldListHeader != null)
-        {
-            Object.DestroyImmediate(oldListHeader.gameObject);
-        }
-
-        string[] obsoleteTaskElements = { "TaskCategoryTitle", "TaskCategoryNote" };
-        for (int i = 0; i < obsoleteTaskElements.Length; i++)
-        {
-            Transform obsoleteElement = FindTransformByName(panelTransform, obsoleteTaskElements[i]);
-            if (obsoleteElement != null)
-            {
-                Object.DestroyImmediate(obsoleteElement.gameObject);
             }
         }
 
@@ -1249,7 +1626,7 @@ public static class HomePageScenePanelsBuilder
 
         EnsureTaskScrollLayout(panelTransform, scrollBar, scrollHandle);
 
-        for (int i = 0; i < 4; i++)
+        for (int i = 0; i < 1; i++)
         {
             Transform rowTransform = FindTransformByName(panelTransform, "TaskRow" + i);
             if (rowTransform != null)
@@ -1373,7 +1750,7 @@ public static class HomePageScenePanelsBuilder
             }
         }
 
-        for (int i = 0; i < RoleListRows; i++)
+        for (int i = 1; i <= RoleListRows; i++)
         {
             Transform rowTransform = FindTransformByName(panelTransform, "RoleListRow" + i);
             if (rowTransform == null)
@@ -1531,6 +1908,12 @@ public static class HomePageScenePanelsBuilder
             header.color = Color.white;
             header.type = Image.Type.Simple;
             header.raycastTarget = false;
+        }
+
+        // Friend buttons (including rows and close) keep their authored Image and Button states.
+        if (panelPrefix == nameof(HomePageScenePanelType.Friends))
+        {
+            return;
         }
 
         Button[] buttons = panelTransform.GetComponentsInChildren<Button>(true);
@@ -1708,7 +2091,7 @@ public static class HomePageScenePanelsBuilder
         RectTransform contentRect = contentTransform.GetComponent<RectTransform>();
         SetTopLeft(contentRect, Vector2.zero, new Vector2(1260f, 620f));
 
-        for (int i = 0; i < 4; i++)
+        for (int i = 0; i < 1; i++)
         {
             Transform rowTransform = FindTransformByName(panelTransform, "TaskRow" + i);
             if (rowTransform == null)
@@ -2006,6 +2389,12 @@ public static class HomePageScenePanelsBuilder
 
     private static HomePageScenePanel BuildShopPanel(Transform parent)
     {
+        HomePageScenePanel existing = FindExistingScenePanel(parent, HomePageScenePanelType.Shop);
+        if (existing != null)
+        {
+            return existing;
+        }
+
         HomePageScenePanel scenePanel = CreateScenePanel(parent, "ShopScenePanel", HomePageScenePanelType.Shop);
         Transform root = scenePanel.transform;
         CreateDimmer(root);
@@ -2396,41 +2785,137 @@ public static class HomePageScenePanelsBuilder
 
     private static HomePageScenePanel BuildDailySignPanel(Transform parent)
     {
+        HomePageScenePanel existing = FindExistingScenePanel(parent, HomePageScenePanelType.DailySign);
+        if (existing != null)
+        {
+            EnsureDailySignScrollView(existing.transform);
+            EnsureActivityRewardPagingButtons(existing.transform);
+            BuildSignMakeupDialog(existing.transform);
+            return existing;
+        }
+
         HomePageScenePanel scenePanel = CreateScenePanel(parent, "DailySignScenePanel", HomePageScenePanelType.DailySign);
         Transform root = scenePanel.transform;
         CreateDimmer(root);
         Image panel = CreateImage("DailySignPanel", root, new Color(0.86f, 0.70f, 0.42f, 1f));
         SetTopLeft(panel.rectTransform, new Vector2(340f, -100f), new Vector2(1210f, 815f));
-        AddSimpleFrame(panel.transform, new Vector2(1210f, 815f), new Color(0.24f, 0.43f, 0.74f, 1f));
         Text title = CreateText("DailySignTitle", panel.transform, "每日签到", 52, FontStyle.Bold, Color.white, TextAnchor.MiddleCenter);
         SetTopLeft(title.rectTransform, new Vector2(410f, -22f), new Vector2(390f, 74f));
-        Text subtitle = CreateText("DailySignSubtitle", panel.transform, "两周签到奖励", 22, FontStyle.Bold, new Color(0.38f, 0.24f, 0.11f, 1f), TextAnchor.MiddleCenter);
-        SetTopLeft(subtitle.rectTransform, new Vector2(486f, -92f), new Vector2(240f, 34f));
         Button close = CreateButton("DailySignCloseButton", panel.transform, "X", new Color(0.91f, 0.39f, 0.16f, 1f), Color.white, 27);
         SetTopLeft(close.GetComponent<RectTransform>(), new Vector2(1128f, -28f), new Vector2(58f, 58f));
 
-        string[] names =
-        {
-            "金币", "木材", "石材", "英雄箱", "铁矿", "金币", "抽奖券",
-            "木材", "石材", "铁矿", "金币", "加速道具", "抽奖券", "高级英雄箱"
-        };
-        string[] amounts = { "x100", "x120", "x120", "x1", "x80", "x200", "x1", "x180", "x180", "x120", "x260", "x1", "x2", "x1" };
-        for (int i = 0; i < 14; i++)
-        {
-            int row = i / 7;
-            int column = i % 7;
-            BuildSignCard(panel.transform, "DailySignCard" + (i + 1), i + 1, names[i], amounts[i], new Vector2(50f + column * 162f, -142f - row * 244f), new Vector2(142f, 216f), false);
-        }
+        GameObject cardParent = CreateRectObject("DailySignCardP", panel.transform);
+        SetTopLeft(cardParent.GetComponent<RectTransform>(), new Vector2(96f, -142f), new Vector2(1018f, 490f));
+        BuildSignCard(cardParent.transform, "DailySignCard1", 1, "金币", "x100", Vector2.zero, new Vector2(176.054f, 194.659f), false);
+        EnsureDailySignScrollView(root);
 
         Image footer = CreateImage("DailySignFooter", panel.transform, new Color(1f, 0.94f, 0.74f, 0.94f));
         SetTopLeft(footer.rectTransform, new Vector2(62f, -662f), new Vector2(1086f, 92f));
-        Text status = CreateText("DailySignStatus", footer.transform, "进度 0/14", 24, FontStyle.Bold, new Color(0.36f, 0.18f, 0.08f, 1f), TextAnchor.MiddleCenter);
+        Text status = CreateText("DailySignStatus", footer.transform, string.Empty, 24, FontStyle.Bold, new Color(0.36f, 0.18f, 0.08f, 1f), TextAnchor.MiddleCenter);
         Stretch(status.rectTransform);
+        footer.gameObject.SetActive(false);
+        BuildSignMakeupDialog(root);
         return scenePanel;
+    }
+
+    private static void EnsureDailySignScrollView(Transform root)
+    {
+        RectTransform viewport = FindTransformByName(root, "DailySignCardP") as RectTransform;
+        if (viewport == null || viewport.GetComponent<ScrollRect>() != null) return;
+
+        RectTransform content = viewport.Find("DailySignCardsContent") as RectTransform;
+        if (content == null)
+        {
+            content = CreateRectObject("DailySignCardsContent", viewport).GetComponent<RectTransform>();
+            content.anchorMin = new Vector2(0f, 1f);
+            content.anchorMax = Vector2.one;
+            content.pivot = new Vector2(0.5f, 1f);
+            content.anchoredPosition = Vector2.zero;
+            content.sizeDelta = new Vector2(0f, viewport.rect.height);
+            List<Transform> cards = new List<Transform>();
+            for (int index = 0; index < viewport.childCount; index++)
+            {
+                Transform child = viewport.GetChild(index);
+                const string prefix = "DailySignCard";
+                if (child.name.StartsWith(prefix, System.StringComparison.Ordinal)
+                    && int.TryParse(child.name.Substring(prefix.Length), out int cardNumber)
+                    && cardNumber > 0)
+                {
+                    cards.Add(child);
+                }
+            }
+            for (int index = 0; index < cards.Count; index++) cards[index].SetParent(content, false);
+        }
+
+        if (viewport.GetComponent<Image>() == null)
+        {
+            Image surface = viewport.gameObject.AddComponent<Image>();
+            surface.color = Color.clear;
+            surface.raycastTarget = true;
+        }
+        if (viewport.GetComponent<RectMask2D>() == null) viewport.gameObject.AddComponent<RectMask2D>();
+        ScrollRect scroll = viewport.gameObject.AddComponent<ScrollRect>();
+        scroll.viewport = viewport;
+        scroll.content = content;
+        scroll.horizontal = false;
+        scroll.vertical = true;
+        scroll.movementType = ScrollRect.MovementType.Clamped;
+        scroll.scrollSensitivity = 35f;
+
+        Image track = CreateImage("DailySignScrollbar", viewport.parent, Color.white);
+        RectTransform trackRect = track.rectTransform;
+        trackRect.anchorMin = viewport.anchorMin;
+        trackRect.anchorMax = viewport.anchorMax;
+        trackRect.pivot = new Vector2(0f, 0.5f);
+        trackRect.anchoredPosition = viewport.anchoredPosition + new Vector2(
+            (1f - viewport.pivot.x) * viewport.rect.width + 8f,
+            (0.5f - viewport.pivot.y) * viewport.rect.height);
+        trackRect.sizeDelta = new Vector2(18f, viewport.rect.height);
+        track.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(TaskArtDirectory + "滑动条 1.png");
+        Image handle = CreateImage("Handle", track.transform, Color.white);
+        Stretch(handle.rectTransform);
+        handle.sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Art/UI/三级界面/滑动节点.png");
+        Scrollbar scrollbar = track.gameObject.AddComponent<Scrollbar>();
+        scrollbar.direction = Scrollbar.Direction.BottomToTop;
+        scrollbar.handleRect = handle.rectTransform;
+        scrollbar.targetGraphic = handle;
+        scrollbar.value = 1f;
+        scroll.verticalScrollbar = scrollbar;
+        scroll.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.AutoHide;
+    }
+
+    private static void EnsureActivityRewardPagingButtons(Transform root)
+    {
+        Transform parent = FindTransformByName(root, "SignCardP");
+        if (parent == null)
+        {
+            return;
+        }
+
+        EnsureActivityRewardPagingButton(parent, "ActivityRewardPreviousButton", "<", new Vector2(-45f, -145f));
+        EnsureActivityRewardPagingButton(parent, "ActivityRewardNextButton", ">", new Vector2(1053f, -145f));
+    }
+
+    private static void EnsureActivityRewardPagingButton(Transform parent, string name, string label, Vector2 position)
+    {
+        if (FindTransformByName(parent, name) != null)
+        {
+            return;
+        }
+
+        Button button = CreateTMPButton(name, parent, label, Color.white, Color.white, 34);
+        SetTopLeft(button.GetComponent<RectTransform>(), position, new Vector2(64f, 64f));
     }
 
     private static HomePageScenePanel BuildNewbieSignPanel(Transform parent)
     {
+        HomePageScenePanel existing = FindExistingScenePanel(parent, HomePageScenePanelType.NewbieSign);
+        if (existing != null)
+        {
+            BuildSignMakeupDialog(existing.transform);
+            return existing;
+        }
+
         HomePageScenePanel scenePanel = CreateScenePanel(parent, "NewbieSignScenePanel", HomePageScenePanelType.NewbieSign);
         Transform root = scenePanel.transform;
         CreateDimmer(root);
@@ -2455,10 +2940,79 @@ public static class HomePageScenePanelsBuilder
         SetTopLeft(bannerTitle.rectTransform, new Vector2(34f, -18f), new Vector2(280f, 38f));
         Text status = CreateText("NewbieSignStatus", banner.transform, "进度 0/3", 22, FontStyle.Bold, new Color(0.36f, 0.18f, 0.08f, 1f), TextAnchor.MiddleLeft);
         SetTopLeft(status.rectTransform, new Vector2(34f, -62f), new Vector2(720f, 34f));
+        BuildSignMakeupDialog(root);
         return scenePanel;
     }
 
-    private static void BuildSignCard(Transform parent, string rootName, int day, string rewardName, string rewardAmount, Vector2 position, Vector2 size, bool large)
+    private static bool BuildSignMakeupDialog(Transform parent)
+    {
+        if (parent == null || FindTransformByName(parent, "SignMakeupConfirmation") != null) return false;
+
+        Image blocker = CreateImage("SignMakeupConfirmation", parent, new Color(0f, 0f, 0f, 0.65f));
+        Stretch(blocker.rectTransform);
+        blocker.raycastTarget = true;
+        Image content = CreateImage("SignMakeupContent", blocker.transform, Color.white);
+        content.sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Imported/weijun-game-project/Assets/UI/三级界面/背景.png");
+        RectTransform contentRect = content.rectTransform;
+        contentRect.anchorMin = contentRect.anchorMax = contentRect.pivot = new Vector2(0.5f, 0.5f);
+        contentRect.anchoredPosition = new Vector2(0f, 22f);
+        contentRect.sizeDelta = new Vector2(596.6365f, 376.9764f);
+
+        Color inkColor = new Color(0.11f, 0.12f, 0.14f, 1f);
+        Text title = CreateText("SignMakeupTitle", content.transform, "补签确认", 30, FontStyle.Normal, inkColor, TextAnchor.MiddleCenter);
+        SetTopLeft(title.rectTransform, new Vector2(4.636505f, -44f), new Vector2(592f, 46f));
+
+        Image viewport = CreateImage("SignMakeupDetailsViewport", content.transform, Color.clear);
+        SetTopLeft(viewport.rectTransform, new Vector2(33.969727f, -90.000015f), new Vector2(530.7576f, 174.9848f));
+        viewport.raycastTarget = true;
+        viewport.gameObject.AddComponent<RectMask2D>();
+        Image iconFrame = CreateImage("Icon", viewport.transform, Color.white);
+        iconFrame.sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Art/UI/二级界面/仓库二级界面/格子（无点击）.png");
+        RectTransform iconFrameRect = iconFrame.rectTransform;
+        iconFrameRect.anchorMin = iconFrameRect.anchorMax = iconFrameRect.pivot = new Vector2(0.5f, 0.5f);
+        iconFrameRect.anchoredPosition = Vector2.zero;
+        iconFrameRect.sizeDelta = new Vector2(100f, 100f);
+        Image icon = CreateImage("Image", iconFrame.transform, Color.white);
+        icon.sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Art/UI/资源图标/金币.png");
+        RectTransform iconRect = icon.rectTransform;
+        iconRect.anchorMin = iconRect.anchorMax = iconRect.pivot = new Vector2(0.5f, 0.5f);
+        iconRect.anchoredPosition = Vector2.zero;
+        iconRect.sizeDelta = new Vector2(74.6209f, 74.6209f);
+
+        Text details = CreateText("SignMakeupDetails", viewport.transform, "金币*100", 19, FontStyle.Normal, inkColor, TextAnchor.UpperCenter);
+        RectTransform detailsRect = details.rectTransform;
+        detailsRect.anchorMin = new Vector2(0f, 1f);
+        detailsRect.anchorMax = Vector2.one;
+        detailsRect.pivot = new Vector2(0.5f, 1f);
+        detailsRect.anchoredPosition = new Vector2(0f, -143.12f);
+        detailsRect.sizeDelta = Vector2.zero;
+        details.enableAutoSizing = false;
+        details.fontSize = 18.52f;
+        details.enableWordWrapping = true;
+        details.overflowMode = TextOverflowModes.Overflow;
+        details.richText = false;
+        ContentSizeFitter fitter = details.gameObject.AddComponent<ContentSizeFitter>();
+        fitter.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
+        fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+        Button cancel = CreateButton("SignMakeupCancelButton", content.transform, "取消", Color.white, Color.white, 18);
+        cancel.GetComponent<Image>().sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Art/UI/二级界面/仓库二级界面/按钮(蓝).png");
+        SetTopLeft(cancel.GetComponent<RectTransform>(), new Vector2(154f, -284f), new Vector2(119.7493f, 62.9571f));
+        RectTransform cancelLabel = cancel.GetComponentInChildren<TMP_Text>().rectTransform;
+        cancelLabel.anchoredPosition = new Vector2(0f, 4.6143f);
+        cancelLabel.sizeDelta = new Vector2(0f, -9.2286f);
+        Button confirm = CreateButton("SignMakeupConfirmButton", content.transform, "确认补签", Color.white, Color.white, 18);
+        confirm.GetComponent<Image>().sprite = AssetDatabase.LoadAssetAtPath<Sprite>(TaskActionSpritePath);
+        SetTopLeft(confirm.GetComponent<RectTransform>(), new Vector2(338f, -284f), new Vector2(119.7493f, 62.2098f));
+        RectTransform confirmLabel = confirm.GetComponentInChildren<TMP_Text>().rectTransform;
+        confirmLabel.anchoredPosition = new Vector2(0f, 4.5596f);
+        confirmLabel.sizeDelta = new Vector2(0f, -9.1191f);
+        blocker.gameObject.SetActive(false);
+        Undo.RegisterCreatedObjectUndo(blocker.gameObject, "Add sign makeup dialog");
+        return true;
+    }
+
+    private static Image BuildSignCard(Transform parent, string rootName, int day, string rewardName, string rewardAmount, Vector2 position, Vector2 size, bool large)
     {
         Image card = CreateImage(rootName, parent, new Color(1f, 0.92f, 0.74f, 1f));
         SetTopLeft(card.rectTransform, position, size);
@@ -2470,8 +3024,20 @@ public static class HomePageScenePanelsBuilder
         Vector2 iconSize = large ? new Vector2(88f, 74f) : new Vector2(62f, 54f);
         Image rewardIcon = CreateImage("RewardIcon", card.transform, rewardName.Contains("箱") ? new Color(0.78f, 0.42f, 0.16f, 1f) : new Color(0.20f, 0.58f, 0.95f, 1f));
         SetTopLeft(rewardIcon.rectTransform, new Vector2((size.x - iconSize.x) * 0.5f, large ? -92f : -66f), iconSize);
-        Text iconText = CreateText("RewardIconText", rewardIcon.transform, rewardName.Substring(0, 1), large ? 34 : 24, FontStyle.Bold, Color.white, TextAnchor.MiddleCenter);
-        Stretch(iconText.rectTransform);
+        if (rootName.StartsWith("NewbieSignCard", System.StringComparison.Ordinal))
+        {
+            Image resource = CreateImage("RewardResourceImage", rewardIcon.transform, Color.white);
+            string iconName = day == 1 ? "金币" : day == 2 ? "木材" : "宝箱（未打开）";
+            resource.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ResourceIconDirectory + iconName + ".png");
+            resource.preserveAspect = true;
+            resource.raycastTarget = false;
+            Stretch(resource.rectTransform);
+        }
+        else
+        {
+            Text iconText = CreateText("RewardIconText", rewardIcon.transform, rewardName.Substring(0, 1), large ? 34 : 24, FontStyle.Bold, Color.white, TextAnchor.MiddleCenter);
+            Stretch(iconText.rectTransform);
+        }
 
         Text reward = CreateText("RewardText", card.transform, $"{rewardName}\n{rewardAmount}", large ? 24 : 17, FontStyle.Bold, new Color(0.40f, 0.22f, 0.10f, 1f), TextAnchor.MiddleCenter);
         SetTopLeft(reward.rectTransform, new Vector2(12f, large ? -200f : -144f), new Vector2(size.x - 24f, large ? 62f : 50f));
@@ -2485,24 +3051,23 @@ public static class HomePageScenePanelsBuilder
         check.gameObject.SetActive(false);
         chip.gameObject.SetActive(false);
         claimed.gameObject.SetActive(false);
+        return card;
     }
 
     private static HomePageScenePanel BuildSettingsPanel(Transform parent)
     {
+        HomePageScenePanel existing = FindExistingScenePanel(parent, HomePageScenePanelType.Settings);
+        if (existing != null)
+        {
+            return existing;
+        }
+
         HomePageScenePanel scenePanel = CreateScenePanel(parent, "SettingsScenePanel", HomePageScenePanelType.Settings);
         Transform root = scenePanel.transform;
         CreateDimmer(root);
 
-        Image shadow = CreateImage("SettingsPanelShadow", root, new Color(0.09f, 0.05f, 0.03f, 0.48f));
-        SetTopLeft(shadow.rectTransform, new Vector2(414f, -142f), new Vector2(1120f, 820f));
-        shadow.raycastTarget = false;
-
         Image panel = CreateImage("SettingsPanel", root, new Color(0.43f, 0.24f, 0.12f, 1f));
         SetTopLeft(panel.rectTransform, new Vector2(400f, -128f), new Vector2(1120f, 820f));
-
-        Image paper = CreateImage("SettingsPaper", panel.transform, new Color(1f, 0.94f, 0.77f, 1f));
-        SetTopLeft(paper.rectTransform, new Vector2(14f, -14f), new Vector2(1092f, 792f));
-        paper.raycastTarget = false;
 
         Image header = CreateImage("SettingsHeader", panel.transform, new Color(0.18f, 0.50f, 0.50f, 1f));
         SetTopLeft(header.rectTransform, new Vector2(24f, -24f), new Vector2(1072f, 76f));
@@ -2512,25 +3077,6 @@ public static class HomePageScenePanelsBuilder
         SetTopLeft(subtitle.rectTransform, new Vector2(276f, -44f), new Vector2(220f, 34f));
         Button close = CreateButton("SettingsCloseButton", panel.transform, "X", new Color(0.88f, 0.28f, 0.24f, 1f), Color.white, 24);
         SetTopLeft(close.GetComponent<RectTransform>(), new Vector2(1026f, -36f), new Vector2(52f, 52f));
-
-        BuildSettingsSectionHeader(
-            panel.transform,
-            "SettingsAudioHeader",
-            "声音设置",
-            new Vector2(52f, -130f),
-            new Vector2(470f, 52f),
-            new Color(0.38f, 0.64f, 0.30f, 1f));
-        BuildSettingsSectionHeader(
-            panel.transform,
-            "SettingsDisplayHeader",
-            "显示设置",
-            new Vector2(600f, -130f),
-            new Vector2(470f, 52f),
-            new Color(0.30f, 0.54f, 0.76f, 1f));
-
-        Image centerDivider = CreateImage("SettingsCenterDivider", panel.transform, new Color(0.53f, 0.34f, 0.18f, 0.42f));
-        SetTopLeft(centerDivider.rectTransform, new Vector2(560f, -132f), new Vector2(4f, 464f));
-        centerDivider.raycastTarget = false;
 
         Text musicLabel = CreateText("SettingsMusicLabel", panel.transform, "背景音乐", 24, FontStyle.Bold, new Color(0.31f, 0.18f, 0.09f, 1f), TextAnchor.MiddleLeft);
         SetTopLeft(musicLabel.rectTransform, new Vector2(70f, -210f), new Vector2(170f, 42f));
@@ -2550,73 +3096,7 @@ public static class HomePageScenePanelsBuilder
         Text soundValue = CreateText("SettingsSoundValue", panel.transform, "100%", 20, FontStyle.Bold, new Color(0.18f, 0.42f, 0.50f, 1f), TextAnchor.MiddleRight);
         SetTopLeft(soundValue.rectTransform, new Vector2(438f, -427f), new Vector2(64f, 34f));
 
-        Text qualityLabel = CreateText("SettingsQualityLabel", panel.transform, "画质", 24, FontStyle.Bold, new Color(0.31f, 0.18f, 0.09f, 1f), TextAnchor.MiddleLeft);
-        SetTopLeft(qualityLabel.rectTransform, new Vector2(620f, -210f), new Vector2(120f, 42f));
-        Text qualityValue = CreateText("SettingsQualityValue", panel.transform, "标准", 20, FontStyle.Bold, new Color(0.17f, 0.43f, 0.58f, 1f), TextAnchor.MiddleRight);
-        SetTopLeft(qualityValue.rectTransform, new Vector2(946f, -214f), new Vector2(104f, 36f));
-        string[] qualityNames = { "流畅", "标准", "精细" };
-        for (int i = 0; i < qualityNames.Length; i++)
-        {
-            Button quality = CreateButton(
-                "SettingsQuality" + i,
-                panel.transform,
-                qualityNames[i],
-                i == 1 ? new Color(0.20f, 0.56f, 0.66f, 1f) : new Color(0.90f, 0.80f, 0.62f, 1f),
-                i == 1 ? Color.white : new Color(0.34f, 0.20f, 0.10f, 1f),
-                19);
-            SetTopLeft(quality.GetComponent<RectTransform>(), new Vector2(620f + i * 146f, -266f), new Vector2(128f, 48f));
-        }
-
-        Image displayDividerA = CreateImage("SettingsDisplayDividerA", panel.transform, new Color(0.53f, 0.34f, 0.18f, 0.28f));
-        SetTopLeft(displayDividerA.rectTransform, new Vector2(620f, -336f), new Vector2(430f, 3f));
-        displayDividerA.raycastTarget = false;
-
-        Text fullScreenLabel = CreateText("SettingsFullScreenLabel", panel.transform, "全屏显示", 24, FontStyle.Bold, new Color(0.31f, 0.18f, 0.09f, 1f), TextAnchor.MiddleLeft);
-        SetTopLeft(fullScreenLabel.rectTransform, new Vector2(620f, -370f), new Vector2(180f, 42f));
-        CreateSettingToggle("SettingsFullScreenToggle", panel.transform, new Vector2(934f, -368f), true);
-
-        Image displayDividerB = CreateImage("SettingsDisplayDividerB", panel.transform, new Color(0.53f, 0.34f, 0.18f, 0.28f));
-        SetTopLeft(displayDividerB.rectTransform, new Vector2(620f, -432f), new Vector2(430f, 3f));
-        displayDividerB.raycastTarget = false;
-
-        Text frameRateLabel = CreateText("SettingsFrameRateLabel", panel.transform, "帧率上限", 24, FontStyle.Bold, new Color(0.31f, 0.18f, 0.09f, 1f), TextAnchor.MiddleLeft);
-        SetTopLeft(frameRateLabel.rectTransform, new Vector2(620f, -468f), new Vector2(180f, 42f));
-        Button frame30 = CreateButton("SettingsFrameRate30", panel.transform, "30 FPS", new Color(0.90f, 0.80f, 0.62f, 1f), new Color(0.34f, 0.20f, 0.10f, 1f), 19);
-        SetTopLeft(frame30.GetComponent<RectTransform>(), new Vector2(800f, -464f), new Vector2(116f, 48f));
-        Button frame60 = CreateButton("SettingsFrameRate60", panel.transform, "60 FPS", new Color(0.20f, 0.56f, 0.66f, 1f), Color.white, 19);
-        SetTopLeft(frame60.GetComponent<RectTransform>(), new Vector2(934f, -464f), new Vector2(116f, 48f));
-
-        Image footerDivider = CreateImage("SettingsFooterDivider", panel.transform, new Color(0.43f, 0.24f, 0.12f, 0.48f));
-        SetTopLeft(footerDivider.rectTransform, new Vector2(52f, -620f), new Vector2(1018f, 4f));
-        footerDivider.raycastTarget = false;
-
-        Text status = CreateText("SettingsStatus", panel.transform, "设置修改后会即时生效", 18, FontStyle.Bold, new Color(0.32f, 0.42f, 0.28f, 1f), TextAnchor.MiddleLeft);
-        SetTopLeft(status.rectTransform, new Vector2(58f, -642f), new Vector2(650f, 34f));
-        Text account = CreateText("SettingsAccount", panel.transform, "当前账号：", 17, FontStyle.Normal, new Color(0.42f, 0.36f, 0.29f, 1f), TextAnchor.MiddleLeft);
-        SetTopLeft(account.rectTransform, new Vector2(58f, -682f), new Vector2(480f, 32f));
-
-        Button reset = CreateButton("SettingsResetButton", panel.transform, "恢复默认", new Color(0.88f, 0.75f, 0.50f, 1f), new Color(0.34f, 0.20f, 0.10f, 1f), 20);
-        SetTopLeft(reset.GetComponent<RectTransform>(), new Vector2(548f, -724f), new Vector2(150f, 52f));
-        Button logout = CreateButton("SettingsLogoutButton", panel.transform, "返回登录", new Color(0.84f, 0.43f, 0.34f, 1f), Color.white, 20);
-        SetTopLeft(logout.GetComponent<RectTransform>(), new Vector2(718f, -724f), new Vector2(164f, 52f));
-        Button save = CreateButton("SettingsSaveButton", panel.transform, "保存并关闭", new Color(0.26f, 0.60f, 0.40f, 1f), Color.white, 20);
-        SetTopLeft(save.GetComponent<RectTransform>(), new Vector2(902f, -724f), new Vector2(168f, 52f));
-
         return scenePanel;
-    }
-
-    private static void BuildSettingsSectionHeader(
-        Transform parent,
-        string name,
-        string label,
-        Vector2 position,
-        Vector2 size,
-        Color color)
-    {
-        Image header = CreateImage(name, parent, color);
-        SetTopLeft(header.rectTransform, position, size);
-        Text text = CreateText("Text", header.transform, label, 25, FontStyle.Bold, Color.white, TextAnchor.MiddleCenter);
-        Stretch(text.rectTransform);
     }
 
     private static Toggle CreateSettingToggle(string name, Transform parent, Vector2 position, bool isOn)
@@ -2673,6 +3153,12 @@ public static class HomePageScenePanelsBuilder
 
     private static HomePageScenePanel BuildAccountProfilePanel(Transform parent)
     {
+        HomePageScenePanel existing = FindExistingScenePanel(parent, HomePageScenePanelType.AccountProfile);
+        if (existing != null)
+        {
+            return existing;
+        }
+
         HomePageScenePanel scenePanel = CreateScenePanel(parent, "AccountProfileScenePanel", HomePageScenePanelType.AccountProfile);
         Transform root = scenePanel.transform;
         CreateDimmer(root);
@@ -2750,8 +3236,6 @@ public static class HomePageScenePanelsBuilder
         footerDivider.raycastTarget = false;
         TMP_Text profileStatus = CreateTMPText("ProfileStatus", panel.transform, "账号资料等待同步", 17, new Color(0.36f, 0.42f, 0.24f, 1f), TextAlignmentOptions.MidlineLeft);
         SetTopLeft(profileStatus.rectTransform, new Vector2(50f, -716f), new Vector2(650f, 48f));
-        Button refresh = CreateTMPButton("ProfileRefreshButton", panel.transform, "本地存档", new Color(0.28f, 0.57f, 0.73f, 1f), Color.white, 19);
-        SetTopLeft(refresh.GetComponent<RectTransform>(), new Vector2(730f, -724f), new Vector2(150f, 52f));
         Button cancelAccount = CreateTMPButton("ProfileCancelAccountButton", panel.transform, "注销账号", new Color(0.70f, 0.25f, 0.20f, 1f), Color.white, 18);
         SetTopLeft(cancelAccount.GetComponent<RectTransform>(), new Vector2(900f, -724f), new Vector2(150f, 52f));
         Button switchLogin = CreateTMPButton("ProfileSwitchLoginButton", panel.transform, "切换账号", new Color(0.85f, 0.43f, 0.31f, 1f), Color.white, 19);
@@ -2834,10 +3318,8 @@ public static class HomePageScenePanelsBuilder
         SetTopLeft(clearSearch.GetComponent<RectTransform>(), new Vector2(322f, -122f), new Vector2(46f, 50f));
         Button filterAll = CreateButton("FriendsFilterAll", panel.transform, "好友", new Color(0.20f, 0.56f, 0.66f, 1f), Color.white, 18);
         SetTopLeft(filterAll.GetComponent<RectTransform>(), new Vector2(382f, -122f), new Vector2(90f, 50f));
-        Button filterOnline = CreateButton("FriendsFilterOnline", panel.transform, "收到", new Color(0.90f, 0.79f, 0.59f, 1f), new Color(0.36f, 0.20f, 0.10f, 1f), 18);
-        SetTopLeft(filterOnline.GetComponent<RectTransform>(), new Vector2(482f, -122f), new Vector2(100f, 50f));
-        Button filterOutgoing = CreateButton("FriendsFilterOutgoing", panel.transform, "发出", new Color(0.90f, 0.79f, 0.59f, 1f), new Color(0.36f, 0.20f, 0.10f, 1f), 18);
-        SetTopLeft(filterOutgoing.GetComponent<RectTransform>(), new Vector2(592f, -122f), new Vector2(90f, 50f));
+        Button requestsButton = CreateButton("FriendsRequestsButton", panel.transform, "申请", new Color(0.90f, 0.79f, 0.59f, 1f), new Color(0.36f, 0.20f, 0.10f, 1f), 18);
+        SetTopLeft(requestsButton.GetComponent<RectTransform>(), new Vector2(482f, -122f), new Vector2(100f, 50f));
         InputField addInput = CreateSceneInputField("FriendsAddInput", panel.transform, "输入玩家 ID", 18);
         SetTopLeft(addInput.GetComponent<RectTransform>(), new Vector2(880f, -122f), new Vector2(246f, 50f));
         Button addButton = CreateButton("FriendsAddButton", panel.transform, "搜索玩家", new Color(0.33f, 0.66f, 0.36f, 1f), Color.white, 19);
@@ -2880,7 +3362,7 @@ public static class HomePageScenePanelsBuilder
         SetTopLeft(onlineMark.rectTransform, new Vector2(62f, -55f), new Vector2(14f, 14f));
         Text name = CreateText("FriendRowName" + index, row.transform, "好友昵称", 21, FontStyle.Bold, new Color(0.34f, 0.17f, 0.08f, 1f), TextAnchor.MiddleLeft);
         SetTopLeft(name.rectTransform, new Vector2(94f, -10f), new Vector2(320f, 32f));
-        Text meta = CreateText("FriendRowMeta" + index, row.transform, "Lv.1    亲密度 0", 16, FontStyle.Normal, new Color(0.48f, 0.38f, 0.27f, 1f), TextAnchor.MiddleLeft);
+        Text meta = CreateText("FriendRowMeta" + index, row.transform, "Lv.1    ID --", 16, FontStyle.Normal, new Color(0.48f, 0.38f, 0.27f, 1f), TextAnchor.MiddleLeft);
         SetTopLeft(meta.rectTransform, new Vector2(94f, -44f), new Vector2(360f, 26f));
         Text state = CreateText("FriendRowState" + index, row.transform, "在线", 17, FontStyle.Bold, new Color(0.25f, 0.52f, 0.30f, 1f), TextAnchor.MiddleRight);
         SetTopLeft(state.rectTransform, new Vector2(618f, -24f), new Vector2(190f, 34f));
@@ -2956,7 +3438,7 @@ public static class HomePageScenePanelsBuilder
         scrollRect.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.Permanent;
         scrollRect.verticalScrollbarSpacing = 4f;
 
-        for (int i = 0; i < RoleListRows; i++)
+        for (int i = 1; i <= RoleListRows; i++)
         {
             BuildRoleListRow(contentObject.transform, i);
         }
@@ -3022,8 +3504,9 @@ public static class HomePageScenePanelsBuilder
         headImage.raycastTarget = false;
         TMP_Text name = CreateTMPText("RoleListRowName" + index, row.transform, "\u89d2\u8272\u540d\u79f0", 18, new Color(0.34f, 0.17f, 0.08f, 1f), TextAlignmentOptions.MidlineLeft);
         SetTopLeft(name.rectTransform, new Vector2(104f, -12f), new Vector2(180f, 28f));
-        TMP_Text quality = CreateTMPText("RoleListRowQuality" + index, row.transform, "\u54c1\u8d28  -", 14, new Color(0.72f, 0.31f, 0.18f, 1f), TextAlignmentOptions.MidlineLeft);
-        SetTopLeft(quality.rectTransform, new Vector2(104f, -43f), new Vector2(180f, 24f));
+        Image quality = CreateImage("RoleListRowQuality" + index, icon.transform, Color.white);
+        SetTopLeft(quality.rectTransform, new Vector2(42f, -8f), new Vector2(20f, 20f));
+        quality.raycastTarget = false;
         TMP_Text level = CreateTMPText("RoleListRowLevel" + index, row.transform, "Lv.1", 15, new Color(0.46f, 0.23f, 0.10f, 1f), TextAlignmentOptions.MidlineLeft);
         SetTopLeft(level.rectTransform, new Vector2(104f, -70f), new Vector2(100f, 22f));
         TMP_Text state = CreateTMPText("RoleListRowStatus" + index, row.transform, "\u5f85\u83b7\u5f97", 14, new Color(0.28f, 0.52f, 0.30f, 1f), TextAlignmentOptions.MidlineRight);
@@ -3074,6 +3557,8 @@ public static class HomePageScenePanelsBuilder
 
     private static HomePageScenePanel BuildEquipmentPanel(Transform parent)
     {
+        HomePageScenePanel existing = FindExistingScenePanel(parent, HomePageScenePanelType.Equipment);
+        if (existing != null) return existing;
         HomePageScenePanel scenePanel = CreateScenePanel(parent, "EquipmentScenePanel", HomePageScenePanelType.Equipment);
         Transform root = scenePanel.transform;
         CreateDimmer(root);
@@ -3093,42 +3578,39 @@ public static class HomePageScenePanelsBuilder
         SetTopLeft(title.rectTransform, new Vector2(58f, -34f), new Vector2(250f, 54f));
         Text mode = CreateText("EquipmentModeText", panel.transform, "账号库存 · 可穿戴", 18, FontStyle.Bold, new Color(0.94f, 0.90f, 1f, 0.90f), TextAnchor.MiddleLeft);
         SetTopLeft(mode.rectTransform, new Vector2(330f, -45f), new Vector2(280f, 32f));
-        Text power = CreateText("EquipmentPowerText", panel.transform, "总战力  10", 22, FontStyle.Bold, new Color(1f, 0.87f, 0.45f, 1f), TextAnchor.MiddleRight);
-        SetTopLeft(power.rectTransform, new Vector2(970f, -39f), new Vector2(240f, 40f));
-        Text count = CreateText("EquipmentCount", panel.transform, "装备 0 件", 17, FontStyle.Bold, Color.white, TextAnchor.MiddleRight);
-        SetTopLeft(count.rectTransform, new Vector2(770f, -45f), new Vector2(180f, 32f));
-        Button refresh = CreateButton("EquipmentRefreshButton", panel.transform, "刷新背包", new Color(0.27f, 0.64f, 0.43f, 1f), Color.white, 17);
-        SetTopLeft(refresh.GetComponent<RectTransform>(), new Vector2(1222f, -38f), new Vector2(160f, 48f));
         Button close = CreateButton("EquipmentCloseButton", panel.transform, "X", new Color(0.90f, 0.30f, 0.25f, 1f), Color.white, 24);
         SetTopLeft(close.GetComponent<RectTransform>(), new Vector2(1408f, -36f), new Vector2(50f, 50f));
 
         Image slotsCard = CreateImage("EquipmentSlotsCard", panel.transform, new Color(1f, 0.84f, 0.58f, 1f));
-        SetTopLeft(slotsCard.rectTransform, new Vector2(42f, -160f), new Vector2(470f, 540f));
-        Text slotsTitle = CreateText("EquipmentSlotsTitle", panel.transform, "装备栏", 27, FontStyle.Bold, new Color(0.38f, 0.18f, 0.08f, 1f), TextAnchor.MiddleLeft);
-        SetTopLeft(slotsTitle.rectTransform, new Vector2(64f, -178f), new Vector2(180f, 36f));
-        BuildEquipmentSlot(panel.transform, "weapon", "武器", new Vector2(62f, -222f), new Color(0.83f, 0.38f, 0.24f, 1f));
-        BuildEquipmentSlot(panel.transform, "armor", "防具", new Vector2(287f, -222f), new Color(0.28f, 0.55f, 0.76f, 1f));
-        BuildEquipmentSlot(panel.transform, "accessory", "饰品", new Vector2(62f, -430f), new Color(0.38f, 0.65f, 0.40f, 1f));
-        BuildEquipmentSlot(panel.transform, "pet", "灵宠", new Vector2(287f, -430f), new Color(0.68f, 0.38f, 0.72f, 1f));
+        SetTopLeft(slotsCard.rectTransform, new Vector2(532f, -160f), new Vector2(430f, 540f));
+        Image npcAvatar = CreateImage("EquipmentNpcAvatar", slotsCard.transform, new Color(0.38f, 0.65f, 0.40f, 1f));
+        SetTopLeft(npcAvatar.rectTransform, new Vector2(174f, -48f), new Vector2(82f, 82f));
+        Text npcName = CreateText("EquipmentNpcName", slotsCard.transform, "未选择角色", 22, FontStyle.Bold, new Color(0.38f, 0.18f, 0.08f, 1f), TextAnchor.MiddleLeft);
+        SetTopLeft(npcName.rectTransform, new Vector2(16f, -48f), new Vector2(146f, 32f));
+        Text npcDescription = CreateText("EquipmentNpcDescription", slotsCard.transform, "请选择角色查看穿戴装备", 13, FontStyle.Normal, new Color(0.38f, 0.18f, 0.08f, 1f), TextAnchor.MiddleLeft);
+        SetTopLeft(npcDescription.rectTransform, new Vector2(16f, -140f), new Vector2(398f, 24f));
+        Button previousNpc = CreateButton("EquipmentNpcPreviousButton", slotsCard.transform, "<", Color.white, Color.black, 18);
+        SetTopLeft(previousNpc.GetComponent<RectTransform>(), new Vector2(16f, -100f), new Vector2(40f, 42f));
+        Button nextNpc = CreateButton("EquipmentNpcNextButton", slotsCard.transform, ">", Color.white, Color.black, 18);
+        SetTopLeft(nextNpc.GetComponent<RectTransform>(), new Vector2(374f, -100f), new Vector2(40f, 42f));
+        BuildEquipmentSlot(slotsCard.transform, "weapon", "武器", new Vector2(13f, -174f), new Color(0.83f, 0.38f, 0.24f, 1f));
+        BuildEquipmentSlot(slotsCard.transform, "helmet", "头盔", new Vector2(153f, -174f), new Color(0.68f, 0.38f, 0.72f, 1f));
+        BuildEquipmentSlot(slotsCard.transform, "armor", "护甲", new Vector2(293f, -174f), new Color(0.28f, 0.55f, 0.76f, 1f));
+        BuildEquipmentSlot(slotsCard.transform, "boots", "靴子", new Vector2(83f, -296f), new Color(0.38f, 0.65f, 0.40f, 1f));
+        BuildEquipmentSlot(slotsCard.transform, "gloves", "手套", new Vector2(223f, -296f), new Color(0.60f, 0.45f, 0.30f, 1f));
 
         Image listCard = CreateImage("EquipmentListCard", panel.transform, new Color(1f, 0.89f, 0.67f, 1f));
-        SetTopLeft(listCard.rectTransform, new Vector2(532f, -160f), new Vector2(430f, 540f));
-        Text listTitle = CreateText("EquipmentListTitle", panel.transform, "装备物品", 27, FontStyle.Bold, new Color(0.38f, 0.18f, 0.08f, 1f), TextAnchor.MiddleLeft);
-        SetTopLeft(listTitle.rectTransform, new Vector2(554f, -178f), new Vector2(180f, 36f));
-        string[] categoryIds = { "all", "weapon", "armor", "accessory", "pet" };
-        string[] categoryLabels = { "全部", "武器", "防具", "饰品", "灵宠" };
-        for (int i = 0; i < categoryIds.Length; i++)
+        SetTopLeft(listCard.rectTransform, new Vector2(42f, -160f), new Vector2(470f, 540f));
+        GameObject categoryRoot = CreateRectObject("EquipmentCategory", listCard.transform);
+        Stretch(categoryRoot.GetComponent<RectTransform>());
+        BuildEquipmentCategoryButton(categoryRoot.transform, "all", "全部", new Vector2(6f, -16f));
+        for (int index = 0; index < 5; index++)
         {
-            BuildEquipmentCategoryButton(
-                panel.transform,
-                categoryIds[i],
-                categoryLabels[i],
-                new Vector2(548f + i * 82f, -216f));
+            BuildEquipmentCategoryButton(categoryRoot.transform, "placeholder" + index,
+                "分类", new Vector2(6f, -74f - index * 58f));
         }
-        for (int i = 0; i < EquipmentRows; i++)
-        {
-            BuildEquipmentRow(panel.transform, i, new Vector2(546f, -266f - i * 70f));
-        }
+        RectTransform itemParent = BuildEquipmentItemScroll(listCard.transform);
+        BuildEquipmentRow(itemParent, 0, new Vector2(4f, -8f));
 
         Image detailCard = CreateImage("EquipmentDetailCard", panel.transform, new Color(1f, 0.84f, 0.58f, 1f));
         SetTopLeft(detailCard.rectTransform, new Vector2(984f, -160f), new Vector2(474f, 540f));
@@ -3143,32 +3625,46 @@ public static class HomePageScenePanelsBuilder
         GameObject detailContent = CreateRectObject("EquipmentDetailContent", detailCard.transform);
         Stretch(detailContent.GetComponent<RectTransform>());
         Image detailIconBackground = CreateImage("EquipmentDetailIconBackground", detailContent.transform, new Color(0.38f, 0.65f, 0.40f, 1f));
-        SetTopLeft(detailIconBackground.rectTransform, new Vector2(182f, -26f), new Vector2(110f, 110f));
+        SetTopLeft(detailIconBackground.rectTransform, new Vector2(197f, -16f), new Vector2(80f, 80f));
         Text detailIcon = CreateText("EquipmentDetailIcon", detailIconBackground.transform, "装", 48, FontStyle.Bold, Color.white, TextAnchor.MiddleCenter);
         Stretch(detailIcon.rectTransform);
         Text detailName = CreateText("EquipmentDetailName", detailContent.transform, "装备名称", 28, FontStyle.Bold, new Color(0.34f, 0.16f, 0.08f, 1f), TextAnchor.MiddleCenter);
-        SetTopLeft(detailName.rectTransform, new Vector2(40f, -150f), new Vector2(394f, 40f));
+        SetTopLeft(detailName.rectTransform, new Vector2(40f, -104f), new Vector2(394f, 34f));
         Text detailType = CreateText("EquipmentDetailType", detailContent.transform, "武器 · 数量 x1", 17, FontStyle.Normal, new Color(0.48f, 0.39f, 0.29f, 1f), TextAnchor.MiddleCenter);
-        SetTopLeft(detailType.rectTransform, new Vector2(40f, -194f), new Vector2(394f, 28f));
+        SetTopLeft(detailType.rectTransform, new Vector2(40f, -140f), new Vector2(394f, 28f));
         Image descriptionCard = CreateImage("EquipmentDescriptionCard", detailContent.transform, new Color(1f, 0.93f, 0.76f, 1f));
-        SetTopLeft(descriptionCard.rectTransform, new Vector2(28f, -232f), new Vector2(418f, 64f));
+        SetTopLeft(descriptionCard.rectTransform, new Vector2(28f, -174f), new Vector2(418f, 72f));
         Text description = CreateText("EquipmentDetailDescription", descriptionCard.transform, "装备描述", 16, FontStyle.Normal, new Color(0.42f, 0.33f, 0.24f, 1f), TextAnchor.MiddleCenter);
         Stretch(description.rectTransform);
 
-        BuildEquipmentStatChip(detailContent.transform, "EquipmentDetailAttack", "攻击  +0", new Vector2(28f, -312f), new Color(0.85f, 0.39f, 0.27f, 1f));
-        BuildEquipmentStatChip(detailContent.transform, "EquipmentDetailDefense", "防御  +0", new Vector2(244f, -312f), new Color(0.28f, 0.55f, 0.76f, 1f));
-        BuildEquipmentStatChip(detailContent.transform, "EquipmentDetailHealth", "生命  +0", new Vector2(28f, -376f), new Color(0.35f, 0.66f, 0.38f, 1f));
-        BuildEquipmentStatChip(detailContent.transform, "EquipmentDetailPower", "战力  +0", new Vector2(244f, -376f), new Color(0.65f, 0.42f, 0.72f, 1f));
+        BuildEquipmentStatChip(detailContent.transform, "EquipmentDetailAttack", "攻击  +0", new Vector2(28f, -258f), new Color(0.85f, 0.39f, 0.27f, 1f));
+        BuildEquipmentStatChip(detailContent.transform, "EquipmentDetailDefense", "防御  +0", new Vector2(244f, -258f), new Color(0.28f, 0.55f, 0.76f, 1f));
+        BuildEquipmentStatChip(detailContent.transform, "EquipmentDetailHealth", "生命  +0", new Vector2(28f, -308f), new Color(0.35f, 0.66f, 0.38f, 1f));
+        Image previewViewport = CreateImage("EquipmentUpgradePreviewViewport", detailContent.transform, Color.clear);
+        SetTopLeft(previewViewport.rectTransform, new Vector2(28f, -408f), new Vector2(418f, 58f));
+        previewViewport.gameObject.AddComponent<RectMask2D>();
+        ScrollRect previewScroll = previewViewport.gameObject.AddComponent<ScrollRect>();
+        previewScroll.horizontal = false;
+        previewScroll.movementType = ScrollRect.MovementType.Clamped;
+        previewScroll.scrollSensitivity = 20f;
+        previewScroll.viewport = previewViewport.rectTransform;
+        Text upgradePreview = CreateText("EquipmentDetailUpgradePreview", previewViewport.transform, "一键升级预览：等待服务器返回...", 12, FontStyle.Normal, new Color(0.38f, 0.25f, 0.14f, 1f), TextAnchor.UpperLeft);
+        SetTopLeft(upgradePreview.rectTransform, Vector2.zero, new Vector2(418f, 58f));
+        upgradePreview.enableWordWrapping = true;
+        upgradePreview.overflowMode = TextOverflowModes.Overflow;
+        upgradePreview.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+        previewScroll.content = upgradePreview.rectTransform;
         Button action = CreateButton("EquipmentActionButton", detailContent.transform, "穿戴装备", new Color(0.28f, 0.64f, 0.38f, 1f), Color.white, 20);
-        SetTopLeft(action.GetComponent<RectTransform>(), new Vector2(136f, -454f), new Vector2(202f, 50f));
-        Text detailStatus = CreateText("EquipmentDetailStatus", detailContent.transform, "选择穿戴后会替换同一栏位的装备", 15, FontStyle.Normal, new Color(0.45f, 0.36f, 0.27f, 1f), TextAnchor.MiddleCenter);
-        SetTopLeft(detailStatus.rectTransform, new Vector2(28f, -510f), new Vector2(418f, 28f));
+        SetTopLeft(action.GetComponent<RectTransform>(), new Vector2(28f, -478f), new Vector2(128f, 40f));
+        Button upgrade = CreateButton("EquipmentUpgradeButton", detailContent.transform, "升级", Color.white, Color.black, 18);
+        SetTopLeft(upgrade.GetComponent<RectTransform>(), new Vector2(173f, -478f), new Vector2(128f, 40f));
+        Button autoUpgrade = CreateButton("EquipmentAutoUpgradeButton", detailContent.transform, "一键升级", Color.white, Color.black, 18);
+        SetTopLeft(autoUpgrade.GetComponent<RectTransform>(), new Vector2(173f, -532f), new Vector2(128f, 40f));
+        Button lockButton = CreateButton("EquipmentLockButton", detailContent.transform, "锁定", Color.white, Color.black, 18);
+        SetTopLeft(lockButton.GetComponent<RectTransform>(), new Vector2(318f, -478f), new Vector2(128f, 40f));
+        Text detailStatus = CreateText("EquipmentDetailStatus", detailContent.transform, "同部位已穿戴时请先卸下", 15, FontStyle.Normal, new Color(0.45f, 0.36f, 0.27f, 1f), TextAnchor.MiddleCenter);
+        SetTopLeft(detailStatus.rectTransform, new Vector2(28f, -520f), new Vector2(418f, 20f));
 
-        Image footerDivider = CreateImage("EquipmentFooterDivider", panel.transform, new Color(0.47f, 0.27f, 0.13f, 0.48f));
-        SetTopLeft(footerDivider.rectTransform, new Vector2(42f, -714f), new Vector2(1416f, 4f));
-        footerDivider.raycastTarget = false;
-        Text status = CreateText("EquipmentStatus", panel.transform, "账号装备等待同步", 17, FontStyle.Bold, new Color(0.36f, 0.42f, 0.24f, 1f), TextAnchor.MiddleLeft);
-        SetTopLeft(status.rectTransform, new Vector2(50f, -728f), new Vector2(850f, 30f));
         Text hint = CreateText("EquipmentHint", panel.transform, "点击装备栏可卸下，选择物品后可穿戴", 15, FontStyle.Normal, new Color(0.48f, 0.39f, 0.29f, 1f), TextAnchor.MiddleLeft);
         SetTopLeft(hint.rectTransform, new Vector2(50f, -758f), new Vector2(1060f, 28f));
         Text attack = CreateText("EquipmentAttackText", panel.transform, "攻击  10", 16, FontStyle.Bold, new Color(0.85f, 0.39f, 0.27f, 1f), TextAnchor.MiddleRight);
@@ -3177,8 +3673,6 @@ public static class HomePageScenePanelsBuilder
         SetTopLeft(defense.rectTransform, new Vector2(1235f, -728f), new Vector2(100f, 28f));
         Text health = CreateText("EquipmentHealthText", panel.transform, "生命  100", 16, FontStyle.Bold, new Color(0.35f, 0.66f, 0.38f, 1f), TextAnchor.MiddleRight);
         SetTopLeft(health.rectTransform, new Vector2(1340f, -728f), new Vector2(120f, 28f));
-        Text powerDetail = CreateText("EquipmentPowerDetailText", panel.transform, "战力  28", 16, FontStyle.Bold, new Color(0.65f, 0.42f, 0.72f, 1f), TextAnchor.MiddleRight);
-        SetTopLeft(powerDetail.rectTransform, new Vector2(1260f, -758f), new Vector2(200f, 28f));
         return scenePanel;
     }
 
@@ -3186,18 +3680,18 @@ public static class HomePageScenePanelsBuilder
     {
         string suffix = EquipmentPascalCase(slotId);
         Button slot = CreateButton("EquipmentSlot" + suffix, parent, string.Empty, new Color(0.86f, 0.72f, 0.48f, 1f), Color.white, 16);
-        SetTopLeft(slot.GetComponent<RectTransform>(), position, new Vector2(205f, 190f));
+        SetTopLeft(slot.GetComponent<RectTransform>(), position, new Vector2(124f, 114f));
         Image iconBackground = CreateImage("EquipmentSlotIconBackground" + suffix, slot.transform, color);
-        SetTopLeft(iconBackground.rectTransform, new Vector2(64f, -16f), new Vector2(76f, 76f));
+        SetTopLeft(iconBackground.rectTransform, new Vector2(38f, -8f), new Vector2(48f, 48f));
         Text icon = CreateText("EquipmentSlotIcon" + suffix, iconBackground.transform, slotId == "weapon" ? "剑" : slotId == "armor" ? "甲" : slotId == "pet" ? "宠" : "饰", 34, FontStyle.Bold, Color.white, TextAnchor.MiddleCenter);
         Stretch(icon.rectTransform);
         Text name = CreateText("EquipmentSlotName" + suffix, slot.transform, "空装备位", 18, FontStyle.Bold, new Color(0.34f, 0.17f, 0.08f, 1f), TextAnchor.MiddleCenter);
-        SetTopLeft(name.rectTransform, new Vector2(12f, -104f), new Vector2(181f, 30f));
+        SetTopLeft(name.rectTransform, new Vector2(6f, -58f), new Vector2(112f, 26f));
         Text state = CreateText("EquipmentSlotState" + suffix, slot.transform, label, 15, FontStyle.Normal, new Color(0.48f, 0.38f, 0.27f, 1f), TextAnchor.MiddleCenter);
-        SetTopLeft(state.rectTransform, new Vector2(12f, -140f), new Vector2(181f, 26f));
+        SetTopLeft(state.rectTransform, new Vector2(6f, -86f), new Vector2(112f, 22f));
         GameObject empty = CreateRectObject("EquipmentSlotEmpty" + suffix, slot.transform);
         SetTopLeft(empty.GetComponent<RectTransform>(), new Vector2(12f, -164f), new Vector2(181f, 22f));
-        Text emptyText = CreateText("Text", empty.transform, "点击栏位可卸下", 12, FontStyle.Normal, new Color(0.56f, 0.44f, 0.30f, 0.82f), TextAnchor.MiddleCenter);
+        Text emptyText = CreateText("Text", empty.transform, "未穿戴", 12, FontStyle.Normal, new Color(0.56f, 0.44f, 0.30f, 0.82f), TextAnchor.MiddleCenter);
         Stretch(emptyText.rectTransform);
         empty.SetActive(false);
     }
@@ -3211,29 +3705,74 @@ public static class HomePageScenePanelsBuilder
             new Color(0.90f, 0.79f, 0.59f, 1f),
             new Color(0.36f, 0.20f, 0.10f, 1f),
             15);
-        SetTopLeft(button.GetComponent<RectTransform>(), position, new Vector2(76f, 38f));
+        SetTopLeft(button.GetComponent<RectTransform>(), position, new Vector2(64f, 38f));
+    }
+
+    private static RectTransform BuildEquipmentItemScroll(Transform parent)
+    {
+        Image viewport = CreateImage("EquipmentItemsViewport", parent, Color.clear);
+        SetTopLeft(viewport.rectTransform, new Vector2(90f, -8f), new Vector2(332f, 520f));
+        viewport.gameObject.AddComponent<RectMask2D>();
+        RectTransform content = CreateRectObject("EquipmentItemP", viewport.transform).GetComponent<RectTransform>();
+        SetTopLeft(content, Vector2.zero, new Vector2(332f, 520f));
+        ScrollRect scroll = viewport.gameObject.AddComponent<ScrollRect>();
+        scroll.content = content;
+        scroll.viewport = viewport.rectTransform;
+        scroll.horizontal = false;
+        scroll.vertical = true;
+        scroll.movementType = ScrollRect.MovementType.Clamped;
+        scroll.scrollSensitivity = 35f;
+        Image track = CreateImage("EquipmentScrollbar", parent, Color.white);
+        SetTopLeft(track.rectTransform, new Vector2(434f, -8f), new Vector2(14f, 520f));
+        track.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(TaskArtDirectory + "滑动条 1.png");
+        Image handle = CreateImage("Handle", track.transform, Color.white);
+        Stretch(handle.rectTransform);
+        handle.sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Art/UI/三级界面/滑动节点.png");
+        Scrollbar scrollbar = track.gameObject.AddComponent<Scrollbar>();
+        scrollbar.handleRect = handle.rectTransform;
+        scrollbar.targetGraphic = handle;
+        scrollbar.direction = Scrollbar.Direction.BottomToTop;
+        scroll.verticalScrollbar = scrollbar;
+        scroll.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.AutoHide;
+        return content;
     }
 
     private static void BuildEquipmentRow(Transform parent, int index, Vector2 position)
     {
-        Button row = CreateButton("EquipmentItemRow" + index, parent, string.Empty, new Color(1f, 0.94f, 0.74f, 1f), Color.white, 16);
-        SetTopLeft(row.GetComponent<RectTransform>(), position, new Vector2(402f, 66f));
-        Image iconBackground = CreateImage("EquipmentRowIconBackground" + index, row.transform, new Color(0.38f, 0.65f, 0.40f, 1f));
-        SetTopLeft(iconBackground.rectTransform, new Vector2(10f, -8f), new Vector2(50f, 50f));
-        Text icon = CreateText("EquipmentRowIcon" + index, iconBackground.transform, "装", 23, FontStyle.Bold, Color.white, TextAnchor.MiddleCenter);
-        Stretch(icon.rectTransform);
-        Text name = CreateText("EquipmentRowName" + index, row.transform, "装备名称", 17, FontStyle.Bold, new Color(0.34f, 0.17f, 0.08f, 1f), TextAnchor.MiddleLeft);
-        SetTopLeft(name.rectTransform, new Vector2(72f, -8f), new Vector2(180f, 26f));
-        Text meta = CreateText("EquipmentRowMeta" + index, row.transform, "武器  x1", 13, FontStyle.Normal, new Color(0.48f, 0.38f, 0.27f, 1f), TextAnchor.MiddleLeft);
-        SetTopLeft(meta.rectTransform, new Vector2(72f, -36f), new Vector2(180f, 22f));
-        Text equipped = CreateText("EquipmentRowEquipped" + index, row.transform, "可穿戴", 13, FontStyle.Bold, new Color(0.25f, 0.55f, 0.30f, 1f), TextAnchor.MiddleRight);
-        SetTopLeft(equipped.rectTransform, new Vector2(274f, -22f), new Vector2(112f, 26f));
+        Button row = CreateButton("EquipmentItemRow" + index, parent, string.Empty, Color.white, Color.white, 16);
+        SetTopLeft(row.GetComponent<RectTransform>(), position, new Vector2(89.268f, 91.791f));
+        row.GetComponent<Image>().sprite = AssetDatabase.LoadAssetAtPath<Sprite>(
+            "Assets/_Project/Art/UI/二级界面/仓库二级界面/格子（白）.png");
+        Image icon = CreateImage("EquipmentRowIconBackground" + index, row.transform, Color.white);
+        SetTopLeft(icon.rectTransform, new Vector2(13.978f, -15.545f), new Vector2(60.701f, 60.701f));
+        icon.preserveAspect = true;
+        Image selection = CreateImage("Select", row.transform, Color.white);
+        selection.rectTransform.anchorMin = new Vector2(0.5f, 0.5f);
+        selection.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+        selection.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+        selection.rectTransform.anchoredPosition = Vector2.zero;
+        selection.rectTransform.sizeDelta = new Vector2(100f, 100f);
+        selection.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(
+            "Assets/_Project/Art/UI/二级界面/仓库二级界面/格子选择（点击）.png");
+        selection.raycastTarget = false;
+        selection.gameObject.SetActive(false);
+        Text name = CreateText("EquipmentRowName" + index, row.transform, "装备名称", 13,
+            FontStyle.Normal, new Color(0.34f, 0.17f, 0.08f, 1f), TextAnchor.MiddleCenter);
+        SetTopLeft(name.rectTransform, new Vector2(0.657f, -93f), new Vector2(88.611f, 20.054f));
+        Text level = CreateText("EquipmentRowMeta" + index, row.transform, "Lv.1", 11,
+            FontStyle.Normal, Color.white, TextAnchor.MiddleCenter);
+        SetTopLeft(level.rectTransform, new Vector2(1.314f, -69.791f), new Vector2(85.105f, 14.514f));
+        Image badge = CreateImage("EquipmentRowNPC", row.transform, Color.white);
+        SetTopLeft(badge.rectTransform, new Vector2(74.68f, 5f), new Vector2(24.182f, 24.182f));
+        Text wearer = CreateText("Text", badge.transform, "", 14, FontStyle.Normal, Color.black, TextAnchor.MiddleCenter);
+        Stretch(wearer.rectTransform);
+        badge.gameObject.SetActive(false);
     }
 
     private static void BuildEquipmentStatChip(Transform parent, string name, string value, Vector2 position, Color color)
     {
         Image chip = CreateImage(name + "Chip", parent, new Color(1f, 0.93f, 0.74f, 1f));
-        SetTopLeft(chip.rectTransform, position, new Vector2(202f, 52f));
+        SetTopLeft(chip.rectTransform, position, new Vector2(202f, 40f));
         Image mark = CreateImage(name + "Mark", chip.transform, color);
         SetTopLeft(mark.rectTransform, new Vector2(12f, -12f), new Vector2(28f, 28f));
         Text text = CreateText(name, chip.transform, value, 16, FontStyle.Bold, new Color(0.38f, 0.19f, 0.09f, 1f), TextAnchor.MiddleLeft);
@@ -3265,12 +3804,12 @@ public static class HomePageScenePanelsBuilder
         SetTopLeft(name.rectTransform, new Vector2(52f, -156f), new Vector2(418f, 40f));
         Text id = CreateText("FriendDetailId", content.transform, "好友编号  WJ-1001", 16, FontStyle.Normal, new Color(0.48f, 0.39f, 0.29f, 1f), TextAnchor.MiddleCenter);
         SetTopLeft(id.rectTransform, new Vector2(52f, -200f), new Vector2(418f, 28f));
+        Button copyId = CreateTMPButton("FriendCopyIdButton", content.transform, "复制", new Color(0.28f, 0.55f, 0.76f, 1f), Color.white, 16);
+        SetTopLeft(copyId.GetComponent<RectTransform>(), new Vector2(374f, -200f), new Vector2(76f, 32f));
         Text level = CreateText("FriendDetailLevel", content.transform, "领主等级  Lv.1", 18, FontStyle.Bold, new Color(0.46f, 0.23f, 0.10f, 1f), TextAnchor.MiddleCenter);
         SetTopLeft(level.rectTransform, new Vector2(52f, -234f), new Vector2(418f, 30f));
         Text online = CreateText("FriendDetailOnline", content.transform, "当前在线", 17, FontStyle.Bold, new Color(0.23f, 0.55f, 0.30f, 1f), TextAnchor.MiddleCenter);
         SetTopLeft(online.rectTransform, new Vector2(52f, -270f), new Vector2(418f, 30f));
-        Text intimacy = CreateText("FriendDetailIntimacy", content.transform, "亲密度  0", 18, FontStyle.Bold, new Color(0.70f, 0.31f, 0.24f, 1f), TextAnchor.MiddleCenter);
-        SetTopLeft(intimacy.rectTransform, new Vector2(52f, -306f), new Vector2(418f, 30f));
         Image divider = CreateImage("FriendDetailDivider", content.transform, new Color(0.55f, 0.34f, 0.17f, 0.42f));
         SetTopLeft(divider.rectTransform, new Vector2(34f, -350f), new Vector2(454f, 3f));
         divider.raycastTarget = false;
@@ -3278,14 +3817,8 @@ public static class HomePageScenePanelsBuilder
         SetTopLeft(giftHint.rectTransform, new Vector2(52f, -370f), new Vector2(418f, 30f));
         Button gift = CreateButton("FriendsGiftButton", content.transform, "赠送体力", new Color(0.32f, 0.66f, 0.38f, 1f), Color.white, 19);
         SetTopLeft(gift.GetComponent<RectTransform>(), new Vector2(72f, -416f), new Vector2(174f, 50f));
-        Button dailyGift = CreateButton("FriendsDailyGiftButton", content.transform, "赠送物品", new Color(0.30f, 0.52f, 0.76f, 1f), Color.white, 17);
-        SetTopLeft(dailyGift.GetComponent<RectTransform>(), new Vector2(72f, -468f), new Vector2(174f, 46f));
         Button delete = CreateButton("FriendsDeleteButton", content.transform, "删除好友", new Color(0.84f, 0.38f, 0.30f, 1f), Color.white, 19);
         SetTopLeft(delete.GetComponent<RectTransform>(), new Vector2(276f, -416f), new Vector2(174f, 50f));
-        Button requestPrimary = CreateButton("FriendsRequestPrimaryButton", content.transform, "同意", new Color(0.32f, 0.66f, 0.38f, 1f), Color.white, 19);
-        SetTopLeft(requestPrimary.GetComponent<RectTransform>(), new Vector2(72f, -416f), new Vector2(174f, 50f));
-        Button requestSecondary = CreateButton("FriendsRequestSecondaryButton", content.transform, "拒绝", new Color(0.84f, 0.38f, 0.30f, 1f), Color.white, 19);
-        SetTopLeft(requestSecondary.GetComponent<RectTransform>(), new Vector2(276f, -416f), new Vector2(174f, 50f));
     }
 
     private static InputField CreateSceneInputField(string name, Transform parent, string placeholder, int fontSize)
@@ -3398,7 +3931,7 @@ public static class HomePageScenePanelsBuilder
     {
         Image slot = CreateImage("MailRewardSlot", parent, new Color(1f, 0.88f, 0.55f, 1f));
         SetTopLeft(slot.rectTransform, position, new Vector2(98f, 82f));
-        Text text = CreateText("MailRewardText", slot.transform, $"{label}\n{amount}", 15, FontStyle.Bold, new Color(0.36f, 0.16f, 0.07f, 1f), TextAnchor.MiddleCenter);
+        Text text = CreateText("MailRewardText", slot.transform, amount, 15, FontStyle.Bold, new Color(0.36f, 0.16f, 0.07f, 1f), TextAnchor.MiddleCenter);
         Stretch(text.rectTransform);
     }
 

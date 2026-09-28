@@ -139,6 +139,9 @@ public partial class HomePageUI
 
         Button previousButton = FindSceneComponent<Button>(root, "ShopPreviousButton");
         Button nextButton = FindSceneComponent<Button>(root, "ShopNextButton");
+        SetSceneObjectActive(root, "ShopPreviousButton", true);
+        SetSceneObjectActive(root, "ShopNextButton", true);
+        SetSceneObjectActive(root, "ShopPageText", true);
         if (previousButton != null)
         {
             previousButton.interactable = shopPageIndex > 0;
@@ -151,15 +154,11 @@ public partial class HomePageUI
         BindSceneButton(nextButton, () => ChangeShopPage(1));
 
         int pageStart = shopPageIndex * ShopPageSize;
-        for (int i = 0; i < ShopPageSize; i++)
+        List<Transform> cards = GetShopPageCards(root);
+        for (int index = 0; index < cards.Count; index++)
         {
-            Transform card = FindSceneTransform(root, "ShopProductCard" + i);
-            if (card == null)
-            {
-                continue;
-            }
-
-            int productIndex = pageStart + i;
+            Transform card = cards[index];
+            int productIndex = pageStart + index;
             bool visible = productIndex < visibleProducts.Count;
             card.gameObject.SetActive(visible);
             if (visible)
@@ -200,8 +199,7 @@ public partial class HomePageUI
         }
 
         Image categoryImage = button.targetGraphic as Image;
-        SpriteState spriteState = button.spriteState;
-        Sprite selectedSprite = spriteState.selectedSprite;
+        Sprite selectedSprite = button.spriteState.selectedSprite;
         if (categoryImage != null)
         {
             int buttonId = button.GetInstanceID();
@@ -212,15 +210,33 @@ public partial class HomePageUI
 
             Sprite normalSprite = shopCategoryNormalSprites[buttonId];
             categoryImage.sprite = selected && selectedSprite != null ? selectedSprite : normalSprite;
-            spriteState.highlightedSprite = selectedSprite;
-            spriteState.pressedSprite = selectedSprite;
-            spriteState.disabledSprite = selected && selectedSprite != null ? selectedSprite : normalSprite;
-            button.spriteState = spriteState;
-            button.transition = Selectable.Transition.None;
         }
 
         button.interactable = !coinShopCatalogLoading && !coinShopPurchaseRunning;
         BindSceneButton(button, button.interactable ? () => SelectShopCategory(category) : null);
+    }
+
+    private List<Transform> GetShopPageCards(Transform root)
+    {
+        List<Transform> cards = new List<Transform>(ShopPageSize);
+        for (int index = 0; index < ShopPageSize; index++)
+        {
+            Transform card = FindSceneTransform(root, "ShopProductCard" + index);
+            if (card != null)
+            {
+                cards.Add(card);
+            }
+        }
+
+        cards.Sort((left, right) =>
+        {
+            Vector3 leftPosition = root.InverseTransformPoint(left.position);
+            Vector3 rightPosition = root.InverseTransformPoint(right.position);
+            return Mathf.Abs(leftPosition.y - rightPosition.y) < 1f
+                ? leftPosition.x.CompareTo(rightPosition.x)
+                : rightPosition.y.CompareTo(leftPosition.y);
+        });
+        return cards;
     }
 
     private void ConfigureCoinShopProductCard(Transform card, CoinShopProductResponse product)
@@ -235,6 +251,10 @@ public partial class HomePageUI
 
         Button button = card.GetComponent<Button>();
         long productId = product.productId;
+        if (button != null)
+        {
+            button.interactable = !coinShopCatalogLoading && !coinShopPurchaseRunning;
+        }
         BindSceneButton(button, () => SelectCoinShopProduct(productId));
     }
 
@@ -932,13 +952,6 @@ public partial class HomePageUI
         {
             image.sprite = sprite;
             image.enabled = sprite != null;
-            if (sprite != null)
-            {
-                if (sprite.texture != null)
-                {
-                    sprite.texture.filterMode = FilterMode.Point;
-                }
-            }
         }
 
         if (fallback != null)

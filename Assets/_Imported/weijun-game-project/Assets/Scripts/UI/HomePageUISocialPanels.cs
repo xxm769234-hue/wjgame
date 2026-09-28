@@ -20,6 +20,7 @@ public partial class HomePageUI
     private bool profileRefreshRunning;
     private bool profileNicknamePolicyLoading;
     private bool profileNicknameSaving;
+    private bool profileNicknameEditing;
     private bool profileSwitchLoginConfirmation;
     private bool profileCancellationStatusLoading;
     private bool profileCancellationRequestRunning;
@@ -57,6 +58,7 @@ public partial class HomePageUI
         }
 
         accountProfilePanelObject = panel.gameObject;
+        profileNicknameEditing = false;
         profileSwitchLoginConfirmation = false;
         profileCancellationConfirmation = false;
         profileCancellationStatusLoading = false;
@@ -84,7 +86,6 @@ public partial class HomePageUI
         }
 
         EnsureAccountProfileTextMeshPro(root);
-        EnsureAccountProfileDetailControls(root);
 
         string nickname = PlayerPrefs.GetString("PlayerNickname", "玩家");
         string identifier = GetCurrentProfileIdentifier();
@@ -115,11 +116,29 @@ public partial class HomePageUI
             && profileNicknamePolicy != null
             && profileNicknamePolicy.enabled
             && profileNicknamePolicy.canChangeNow
+            && !profileRefreshRunning
             && !profileNicknameSaving
             && !profileNicknamePolicyLoading;
+        SetSceneText(root, "ProfileNicknameLabel", nickname);
+        SetSceneObjectActive(root, "ProfileNicknameLabel", !profileNicknameEditing);
+        SetSceneObjectActive(root, "ProfileNicknameInput", profileNicknameEditing);
+        SetSceneObjectActive(root, "ProfileNicknameHint", profileNicknameEditing);
         if (nicknameInput != null)
         {
-            nicknameInput.SetTextWithoutNotify(nickname);
+            // Background profile/status refreshes must not replace an unfinished nickname draft.
+            if (!profileNicknameEditing)
+            {
+                nicknameInput.SetTextWithoutNotify(nickname);
+            }
+            if (nicknameInput.textViewport == null)
+            {
+                nicknameInput.textViewport = nicknameInput.transform as RectTransform;
+            }
+            TMP_Text placeholder = nicknameInput.placeholder as TMP_Text;
+            if (placeholder != null)
+            {
+                placeholder.text = "请输入昵称";
+            }
             nicknameInput.characterLimit = 12;
             nicknameInput.readOnly = !canEditNickname;
             nicknameInput.interactable = isAuthenticated && !profileRefreshRunning && !profileNicknameSaving && !profileNicknamePolicyLoading;
@@ -128,15 +147,16 @@ public partial class HomePageUI
         Button saveButton = FindSceneComponent<Button>(root, "ProfileSaveNicknameButton");
         if (saveButton != null)
         {
-            saveButton.interactable = canEditNickname;
-            SetSceneButtonText(saveButton, profileNicknameSaving ? "保存中..." : "保存昵称");
-            BindSceneButton(saveButton, () => TrySaveProfileNickname(root));
+            saveButton.interactable = nicknameInput != null && (profileNicknameEditing
+                ? canEditNickname
+                : isAuthenticated && !profileRefreshRunning && !profileNicknameSaving && !profileNicknamePolicyLoading);
+            SetSceneButtonText(saveButton, profileNicknameSaving ? "保存中..." : profileNicknameEditing ? "保存昵称" : "编辑昵称");
+            BindSceneButton(saveButton, () =>
+            {
+                if (profileNicknameEditing) TrySaveProfileNickname(root);
+                else BeginEditProfileNickname(root);
+            });
         }
-
-        Button refreshButton = FindSceneComponent<Button>(root, "ProfileRefreshButton");
-        refreshButton.interactable = !profileRefreshRunning;
-        SetSceneButtonText(refreshButton, profileRefreshRunning ? "同步中..." : "刷新资料");
-        BindSceneButton(refreshButton, () => StartCoroutine(RefreshCurrentUserProfile(root)));
 
         Button switchButton = FindSceneComponent<Button>(root, "ProfileSwitchLoginButton");
         SetSceneButtonText(switchButton, profileSwitchLoginConfirmation ? "确认切换账号" : "切换账号");
@@ -277,56 +297,6 @@ public partial class HomePageUI
             default:
                 return FontStyles.Normal;
         }
-    }
-
-    private void EnsureAccountProfileDetailControls(Transform root)
-    {
-        if (FindSceneTransform(root, "ProfileDetailsCard") != null)
-        {
-            return;
-        }
-
-        Transform panel = FindSceneTransform(root, "ProfilePanel");
-        if (panel == null)
-        {
-            Debug.LogWarning("ProfilePanel was not found while creating account profile details.", this);
-            return;
-        }
-
-        Image card = CreateImage("ProfileDetailsCard", panel, new Color(1f, 0.90f, 0.69f, 1f));
-        SetRect(card.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(454f, -126f), new Vector2(746f, 160f));
-
-        TMP_Text title = CreateProfileRuntimeText(card.transform, "ProfileDetailsTitle", "账号与成长详情", 18, new Color(0.42f, 0.20f, 0.10f, 1f), TextAlignmentOptions.MidlineLeft);
-        SetRect(title.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(20f, -10f), new Vector2(700f, 26f));
-
-        TMP_Text experience = CreateProfileRuntimeText(card.transform, "ProfileExperienceText", "经验详情\n总经验：0\n本级经验：0/0", 14, new Color(0.40f, 0.31f, 0.22f, 1f), TextAlignmentOptions.TopLeft);
-        SetRect(experience.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(20f, -40f), new Vector2(342f, 48f));
-
-        TMP_Text accountStatus = CreateProfileRuntimeText(card.transform, "ProfileAccountStatusText", "账号状态\n状态：ACTIVE\n可正常进入游戏", 14, new Color(0.40f, 0.31f, 0.22f, 1f), TextAlignmentOptions.TopLeft);
-        SetRect(accountStatus.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(382f, -40f), new Vector2(342f, 48f));
-
-        TMP_Text cancellation = CreateProfileRuntimeText(card.transform, "ProfileCancellationDetailsText", "注销详情\n状态：未申请\n冷静期截止：未设置", 14, new Color(0.40f, 0.31f, 0.22f, 1f), TextAlignmentOptions.TopLeft);
-        SetRect(cancellation.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(20f, -92f), new Vector2(342f, 58f));
-
-        TMP_Text compliance = CreateProfileRuntimeText(card.transform, "ProfileComplianceText", "实名/防沉迷\n实名：UNKNOWN\n防沉迷：等待服务器状态", 14, new Color(0.40f, 0.31f, 0.22f, 1f), TextAlignmentOptions.TopLeft);
-        SetRect(compliance.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(382f, -92f), new Vector2(342f, 58f));
-    }
-
-    private static TMP_Text CreateProfileRuntimeText(Transform parent, string name, string value, int fontSize, Color color, TextAlignmentOptions alignment)
-    {
-        GameObject textObject = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
-        textObject.transform.SetParent(parent, false);
-        TextMeshProUGUI text = textObject.GetComponent<TextMeshProUGUI>();
-        text.font = RuntimeFontAssetProvider.Resolve();
-        text.text = value ?? string.Empty;
-        text.fontSize = fontSize;
-        text.fontStyle = FontStyles.Normal;
-        text.color = color;
-        text.alignment = alignment;
-        text.enableWordWrapping = true;
-        text.overflowMode = TextOverflowModes.Ellipsis;
-        text.raycastTarget = false;
-        return text;
     }
 
     private void HandleProfileSwitchLogin(Transform root)
@@ -985,7 +955,7 @@ public partial class HomePageUI
 
     private IEnumerator RefreshCurrentUserProfile(Transform root)
     {
-        if (profileRefreshRunning || !HasAuthSession())
+        if (profileRefreshRunning || profileNicknameSaving || !HasAuthSession())
         {
             yield break;
         }
@@ -1186,9 +1156,33 @@ public partial class HomePageUI
         }
     }
 
+    private void BeginEditProfileNickname(Transform root)
+    {
+        if (root == null || profileNicknameEditing || profileNicknameSaving
+            || profileNicknamePolicyLoading || profileRefreshRunning || !HasAuthSession())
+        {
+            return;
+        }
+
+        InputField nicknameInput = FindSceneComponent<InputField>(root, "ProfileNicknameInput");
+        if (nicknameInput == null)
+        {
+            Debug.LogWarning("[Profile] ProfileNicknameInput is missing.", this);
+            return;
+        }
+
+        profileNicknameEditing = true;
+        nicknameInput.SetTextWithoutNotify(string.Empty);
+        profileNicknamePolicy = null;
+        profileNicknamePolicyStatus = string.Empty;
+        // Always fetch the current cooldown and concurrency version when entering edit mode.
+        StartCoroutine(RefreshProfileNicknamePolicy(root));
+    }
+
     private void TrySaveProfileNickname(Transform root)
     {
-        if (profileNicknameSaving || profileNicknamePolicyLoading || !HasAuthSession())
+        if (!profileNicknameEditing || profileNicknameSaving || profileNicknamePolicyLoading
+            || profileRefreshRunning || !HasAuthSession())
         {
             return;
         }
@@ -1216,6 +1210,7 @@ public partial class HomePageUI
         string currentNickname = PlayerPrefs.GetString("PlayerNickname", string.Empty);
         if (string.Equals(requestedNickname, currentNickname, StringComparison.Ordinal))
         {
+            profileNicknameEditing = false;
             RefreshAccountProfileScenePanel(root, "昵称未变化");
             return;
         }
@@ -1260,6 +1255,7 @@ public partial class HomePageUI
             {
                 ApplyProfileNicknameUpdate(response.data);
                 profileNicknameSaving = false;
+                profileNicknameEditing = false;
                 profileNicknamePolicy = null;
                 yield return RefreshProfileNicknamePolicy(root);
                 RefreshAccountProfileScenePanel(root, "昵称已修改并同步到服务器");
@@ -1349,6 +1345,7 @@ public partial class HomePageUI
         }
 
         accountProfilePanelObject = null;
+        profileNicknameEditing = false;
         profileSwitchLoginConfirmation = false;
     }
 
@@ -1373,6 +1370,9 @@ public partial class HomePageUI
         }
 
         ResetServerFriendRequestPanel();
+        EnsureFriendRequestsEntry(panel.PanelRoot);
+        EnsureFriendSearchDialog(panel.PanelRoot);
+        EnsureFriendRequestsDialog(panel.PanelRoot);
         RefreshFriendsScenePanel(panel.PanelRoot, "正在同步服务器好友和申请摘要...");
         StartCoroutine(RefreshServerFriendRequestState(panel.PanelRoot, true, "服务器好友同步完成"));
         SetStatus("已打开好友列表");

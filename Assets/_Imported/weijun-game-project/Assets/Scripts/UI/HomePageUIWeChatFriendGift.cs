@@ -21,48 +21,8 @@ public partial class HomePageUI
 
     private void ConfigureWeChatFriendGiftButton(Transform root)
     {
-        Transform panel = FindSceneTransform(root, "FriendsPanel");
-        if (panel == null)
-        {
-            return;
-        }
-
-        Button button = FindSceneComponent<Button>(panel, "FriendsWeChatGiftButton");
-        if (button == null)
-        {
-            button = CreateButton(
-                panel,
-                "FriendsWeChatGiftButton",
-                "微信好友赠礼",
-                new Color(0.16f, 0.61f, 0.35f, 1f),
-                Color.white);
-            SetRect(
-                button.GetComponent<RectTransform>(),
-                TopLeftAnchor(),
-                TopLeftAnchor(),
-                TopLeftAnchor(),
-                new Vector2(718f, -122f),
-                new Vector2(208f, 50f));
-            ConfigureClearButtonLabel(button, 18);
-        }
-
-        bool authenticated = HasAuthSession();
-        bool unavailable = weChatFriendGiftCatalogLoaded && currentWeChatFriendGiftPackage == null;
-        button.gameObject.SetActive(authenticated && !unavailable);
-        if (!button.gameObject.activeSelf)
-        {
-            return;
-        }
-
-        button.interactable = !weChatFriendGiftCatalogRunning;
-        SetSceneButtonText(
-            button,
-            weChatFriendGiftCatalogRunning
-                ? "读取赠礼配置..."
-                : currentWeChatFriendGiftPackage != null
-                    ? currentWeChatFriendGiftPackage.giftName
-                    : "微信好友赠礼");
-        BindSceneButton(button, BeginWeChatFriendGift);
+        // The project only exposes game-friend stamina gifts.
+        SetSceneObjectActive(root, "FriendsWeChatGiftButton", false);
     }
 
     private void BeginWeChatFriendGift()

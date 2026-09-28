@@ -47,7 +47,7 @@ public static class InventoryPrefabBuilder
             TMP_Text titleText = CreateText(
                 "InventoryTitle",
                 panel.transform,
-                "背包",
+                "仓库",
                 36,
                 FontStyle.Bold,
                 new Color(1f, 0.88f, 0.47f, 1f),

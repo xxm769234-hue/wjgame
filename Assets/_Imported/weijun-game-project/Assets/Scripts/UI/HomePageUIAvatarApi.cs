@@ -52,39 +52,14 @@ public partial class HomePageUI
         avatarButtonComponent.interactable = !avatarMutationRunning;
         BindSceneButton(avatarButtonComponent, BeginAvatarSelection);
 
-        Transform parent = avatar.transform.parent;
-        Button chooseButton = FindSceneComponent<Button>(parent, "ProfileChooseAvatarButton");
-        if (chooseButton == null)
-        {
-            chooseButton = CreateButton(parent, "ProfileChooseAvatarButton", "选择头像", new Color(0.28f, 0.55f, 0.76f, 1f), Color.white);
-            SetRect(chooseButton.GetComponent<RectTransform>(), TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(260f, -40f), new Vector2(100f, 40f));
-            ShrinkButtonLabel(chooseButton, 15);
-        }
-
-        Button resetButton = FindSceneComponent<Button>(parent, "ProfileResetAvatarButton");
-        if (resetButton == null)
-        {
-            resetButton = CreateButton(parent, "ProfileResetAvatarButton", "恢复默认", new Color(0.65f, 0.45f, 0.27f, 1f), Color.white);
-            SetRect(resetButton.GetComponent<RectTransform>(), TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(260f, -88f), new Vector2(100f, 40f));
-            ShrinkButtonLabel(resetButton, 15);
-        }
-
-        chooseButton.gameObject.SetActive(true);
-        resetButton.gameObject.SetActive(isAuthenticated);
-        chooseButton.interactable = !avatarMutationRunning;
-        resetButton.interactable = !avatarMutationRunning
-            && (!string.IsNullOrEmpty(GetCurrentAvatarUrl()) || !string.IsNullOrEmpty(GetCurrentAvatarCode()));
-        SetSceneButtonText(chooseButton, avatarMutationRunning ? "处理中" : "选择头像");
-        BindSceneButton(chooseButton, BeginAvatarSelection);
-        BindSceneButton(resetButton, () => StartCoroutine(ResetCurrentAvatar()));
-
         ApplyAvatarImage(
             avatar,
             FindSceneComponent<TMP_Text>(root, "ProfileAvatarInitial"),
             GameSession.PlayerId,
             GetCurrentAvatarUrl(),
             GetCurrentAvatarCode(),
-            GetCurrentAvatarVersion());
+            GetCurrentAvatarVersion(),
+            true);
     }
 
     private void BeginAvatarSelection()
@@ -1185,7 +1160,8 @@ public partial class HomePageUI
         int playerId,
         string avatarUrl,
         string avatarCode,
-        long avatarVersion)
+        long avatarVersion,
+        bool preserveSceneStyle = false)
     {
         if (image == null)
         {
@@ -1193,6 +1169,7 @@ public partial class HomePageUI
         }
 
         AvatarImageState state = GetAvatarImageState(image);
+        state.preserveSceneStyle = preserveSceneStyle;
         if (!string.IsNullOrWhiteSpace(avatarCode))
         {
             string presetResourcePath = ResolvePresetAvatarResourcePathForDisplay(avatarCode.Trim());
@@ -1202,7 +1179,7 @@ public partial class HomePageUI
                 if (presetSprite != null)
                 {
                     state.requestKey = "preset:" + avatarCode;
-                    SetLoadedAvatar(image, fallbackText, presetSprite);
+                    SetLoadedAvatar(image, fallbackText, presetSprite, state);
                     return;
                 }
             }
@@ -1220,7 +1197,7 @@ public partial class HomePageUI
             if (localSprite != null)
             {
                 state.requestKey = "local:" + localResourcePath;
-                SetLoadedAvatar(image, fallbackText, localSprite);
+                SetLoadedAvatar(image, fallbackText, localSprite, state);
                 return;
             }
 
@@ -1238,7 +1215,7 @@ public partial class HomePageUI
         state.requestKey = key;
         if (avatarSpriteCache.TryGetValue(key, out Sprite cachedSprite) && cachedSprite != null)
         {
-            SetLoadedAvatar(image, fallbackText, cachedSprite);
+            SetLoadedAvatar(image, fallbackText, cachedSprite, state);
             return;
         }
 
@@ -1251,14 +1228,17 @@ public partial class HomePageUI
         if (defaultAvatar != null)
         {
             state.requestKey = "default:" + DefaultAvatarCode;
-            SetLoadedAvatar(image, fallbackText, defaultAvatar);
+            SetLoadedAvatar(image, fallbackText, defaultAvatar, state);
             return;
         }
 
         state.requestKey = string.Empty;
         image.sprite = state.defaultSprite;
-        image.color = state.defaultColor;
-        image.preserveAspect = state.defaultPreserveAspect;
+        if (!state.preserveSceneStyle)
+        {
+            image.color = state.defaultColor;
+            image.preserveAspect = state.defaultPreserveAspect;
+        }
         if (fallbackText != null)
         {
             fallbackText.gameObject.SetActive(true);
@@ -1303,7 +1283,7 @@ public partial class HomePageUI
                 && avatarImageStates.TryGetValue(image, out AvatarImageState state)
                 && state.requestKey == requestKey)
             {
-                SetLoadedAvatar(image, fallbackText, sprite);
+                SetLoadedAvatar(image, fallbackText, sprite, state);
             }
         }
     }
@@ -1323,11 +1303,14 @@ public partial class HomePageUI
         return state;
     }
 
-    private static void SetLoadedAvatar(Image image, Component fallbackText, Sprite sprite)
+    private static void SetLoadedAvatar(Image image, Component fallbackText, Sprite sprite, AvatarImageState state)
     {
         image.sprite = sprite;
-        image.color = Color.white;
-        image.preserveAspect = true;
+        if (!state.preserveSceneStyle)
+        {
+            image.color = Color.white;
+            image.preserveAspect = true;
+        }
         if (fallbackText != null)
         {
             fallbackText.gameObject.SetActive(false);
@@ -1472,6 +1455,7 @@ public partial class HomePageUI
         public Sprite defaultSprite;
         public Color defaultColor;
         public bool defaultPreserveAspect;
+        public bool preserveSceneStyle;
         public string requestKey;
     }
 }

@@ -13,14 +13,28 @@ public partial class HomePageUI
     private string pendingServerTaskCode = string.Empty;
 
     private SignInOverviewData serverSignInOverview;
+    private const int DailySignColumns = 4;
+    private const int DailySignVisibleRows = 2;
     private string serverSignPlanCode = "MONTHLY";
     private string serverSignStatus = string.Empty;
-    private int serverSignPage;
+    private readonly List<Transform> _dailySignCards = new List<Transform>();
+    private RectTransform _dailySignContent;
+    private RectTransform _dailySignCardTemplate;
+    private int _dailySignFocusDay;
+    private bool _dailySignResetScroll;
+    private readonly List<Transform> _activitySignCards = new List<Transform>();
+    private readonly List<Vector2> _activitySignCardPositions = new List<Vector2>();
+    private RectTransform _activitySignCardParent;
+    private RectTransform _activitySignCardTemplate;
+    private int _activitySignPage;
+    private readonly List<Button> _activityTypeButtons = new List<Button>();
+    private Transform _activityTypeRoot;
     private bool serverSignOverviewRunning;
     private bool serverSignMutationRunning;
     private bool serverSignOverviewReady;
     private bool serverSignFocusCurrentDay;
     private GameObject signMakeupConfirmObject;
+    private int signConfirmationVersion;
 
     private CardDrawPoolData serverCardDrawPool;
     private bool serverCardDrawPoolRunning;
@@ -78,10 +92,6 @@ public partial class HomePageUI
         }
 
         Transform root = profilePanel.PanelRoot;
-        SetSceneText(root, "ProfileGold", PlayerPrefs.GetInt("Gold", 1000).ToString());
-        SetSceneText(root, "ProfileWood", PlayerPrefs.GetInt("Wood", 500).ToString());
-        SetSceneText(root, "ProfileStone", PlayerPrefs.GetInt("Stone", 500).ToString());
-        SetSceneText(root, "ProfileIron", PlayerPrefs.GetInt("Iron", 300).ToString());
         SetSceneText(root, "ProfileVital", $"生命  {PlayerPrefs.GetInt("PlayerHp", 1000)}    体力  {GetHomeStamina()}");
     }
 
@@ -570,9 +580,12 @@ public partial class HomePageUI
 
     private void OpenServerSignIn(string planCode)
     {
-        string normalizedPlanCode = (planCode ?? string.Empty).Trim().ToUpperInvariant();
+        string normalizedPlanCode = (planCode ?? string.Empty).Trim();
         serverSignPlanCode = string.IsNullOrEmpty(normalizedPlanCode) ? "MONTHLY" : normalizedPlanCode;
-        serverSignPage = 0;
+        _dailySignResetScroll = true;
+        _dailySignFocusDay = 0;
+        _activitySignPage = 0;
+        serverSignInOverview = null;
         serverSignOverviewReady = false;
         serverSignFocusCurrentDay = true;
         serverSignStatus = "正在读取服务器签到配置...";
@@ -585,7 +598,7 @@ public partial class HomePageUI
 
     private void ShowCurrentServerSignPanel()
     {
-        if (serverSignPlanCode == "NEWBIE")
+        if (!string.Equals(serverSignPlanCode, "MONTHLY", StringComparison.OrdinalIgnoreCase))
         {
             ShowNewbieSignPanel(0, serverSignStatus);
         }
@@ -605,7 +618,14 @@ public partial class HomePageUI
         HomePageScenePanel panel = signPanelObject.GetComponent<HomePageScenePanel>();
         if (panel != null)
         {
-            ConfigureServerSignScenePanel(panel.PanelRoot, serverSignPlanCode, serverSignStatus);
+            if (panel.PanelType == HomePageScenePanelType.NewbieSign)
+            {
+                ConfigureActivitySignPanel(panel.PanelRoot, serverSignStatus);
+            }
+            else
+            {
+                ConfigureServerSignScenePanel(panel.PanelRoot, serverSignPlanCode, serverSignStatus);
+            }
         }
     }
 
@@ -676,10 +696,9 @@ public partial class HomePageUI
                 serverSignStatus = !string.IsNullOrEmpty(resultStatus) ? resultStatus : plan == null ? "当前签到计划未开放" : "签到配置已同步";
                 if ((focusCurrentDay || serverSignFocusCurrentDay) && plan != null && serverSignPlanCode == "MONTHLY" && plan.currentDay > 0)
                 {
-                    serverSignPage = Mathf.Max(0, (plan.currentDay - 1) / 14);
+                    _dailySignFocusDay = plan.currentDay;
                 }
                 serverSignFocusCurrentDay = false;
-                ClampServerSignPage(plan);
                 RefreshVisibleServerSignPanel();
                 RefreshSignInEntryBadges();
             }
@@ -696,34 +715,71 @@ public partial class HomePageUI
     {
         serverSignPlanCode = planCode;
         SignInPlanResponse plan = FindServerSignPlan(planCode);
-        int cardCount = planCode == "NEWBIE" ? 3 : 14;
-        string prefix = planCode == "NEWBIE" ? "NewbieSignCard" : "DailySignCard";
-        string statusName = planCode == "NEWBIE" ? "NewbieSignStatus" : "DailySignStatus";
-        int pageSize = planCode == "NEWBIE" ? 3 : 14;
-        ClampServerSignPage(plan);
+        SignInDayResponse[] days = plan == null || plan.days == null ? new SignInDayResponse[0] : plan.days;
+        if (days.Length > 0)
+        {
+            List<SignInDayResponse> availableDays = new List<SignInDayResponse>();
+            for (int index = 0; index < days.Length; index++)
+            {
+                if (days[index] != null) availableDays.Add(days[index]);
+            }
+            days = availableDays.ToArray();
+        }
+        int cardCount = days.Length;
+        bool activityPlan = FindSceneTransform(root, "ActivityType") != null;
+        string prefix = activityPlan ? "NewbieSignCard" : "DailySignCard";
+        string statusName = activityPlan ? "NewbieSignStatus" : "DailySignStatus";
+        List<Transform> activityCards = activityPlan ? PrepareActivitySignSceneCards(root, cardCount) : null;
+        List<Transform> dailyCards = planCode == "MONTHLY" ? PrepareDailySignSceneCards(root, cardCount) : null;
 
         ConfigureServerSignRefreshButton(root, planCode);
+        if (activityPlan)
+        {
+            ConfigureActivityTypeButtons(root);
+            ConfigureActivityDetails(root, plan);
+        }
 
         if (plan == null)
         {
-            for (int i = 0; i < cardCount; i++)
+            int missingCardCount = activityCards != null ? activityCards.Count : dailyCards != null ? dailyCards.Count : cardCount;
+            for (int i = 0; i < missingCardCount; i++)
             {
-                Transform missingCard = FindSceneTransform(root, prefix + (i + 1));
+                Transform missingCard = activityCards != null ? activityCards[i]
+                    : dailyCards != null ? dailyCards[i] : FindSceneTransform(root, prefix + (i + 1));
                 if (missingCard != null)
                 {
                     missingCard.gameObject.SetActive(false);
                 }
             }
             SetSceneText(root, statusName, string.IsNullOrEmpty(status) ? "当前签到计划未开放" : status);
-            ConfigureServerSignPaging(root, 1);
+            if (activityCards != null) ConfigureActivityPaging(root, 1);
             return;
         }
 
-        int firstDayIndex = serverSignPage * pageSize;
-        SignInDayResponse[] days = plan.days ?? new SignInDayResponse[0];
-        for (int i = 0; i < cardCount; i++)
+        if (dailyCards != null)
         {
-            Transform card = FindSceneTransform(root, prefix + (i + 1));
+            for (int index = cardCount; index < dailyCards.Count; index++)
+            {
+                dailyCards[index].gameObject.SetActive(false);
+            }
+        }
+
+        int pageSize = activityCards != null ? Mathf.Max(1, _activitySignCardPositions.Count) : cardCount;
+        int pageCount = activityCards == null ? 1 : Mathf.Max(1, Mathf.CeilToInt(days.Length / (float)pageSize));
+        if (activityCards != null)
+        {
+            _activitySignPage = Mathf.Clamp(_activitySignPage, 0, pageCount - 1);
+            ConfigureActivityPaging(root, pageCount);
+        }
+
+        int firstDayIndex = activityCards == null ? 0 : _activitySignPage * pageSize;
+        int displayCount = activityCards == null ? cardCount : pageSize;
+        for (int i = 0; i < displayCount; i++)
+        {
+            Transform card = activityCards != null
+                ? (firstDayIndex + i < activityCards.Count ? activityCards[firstDayIndex + i] : null)
+                : dailyCards != null ? (i < dailyCards.Count ? dailyCards[i] : null)
+                : FindSceneTransform(root, prefix + (i + 1));
             if (card == null)
             {
                 continue;
@@ -737,6 +793,11 @@ public partial class HomePageUI
                 continue;
             }
 
+            if (activityCards != null && card is RectTransform activityCardRect)
+            {
+                activityCardRect.anchoredPosition = _activitySignCardPositions[i];
+            }
+
             SignInDayResponse day = days[dayIndex];
             string rewardName;
             string rewardAmount;
@@ -744,7 +805,15 @@ public partial class HomePageUI
             bool claimed = day.claimed || string.Equals(day.status, "CLAIMED", StringComparison.OrdinalIgnoreCase);
             bool highlighted = !claimed && (day.canClaim || CanMakeupServerSignDay(plan, day));
             ConfigureSignSceneCard(card, day.rewardDay, rewardName, rewardAmount, claimed, highlighted);
-            SetSceneObjectActive(card, "ClaimedChip", true);
+            ApplySignRewardIcon(card, day.rewards);
+            if (planCode == "MONTHLY")
+            {
+                SetSceneObjectActive(card, "ClaimedChip", false);
+            }
+            else
+            {
+                SetSceneObjectActive(card, "ClaimedChip", true);
+            }
             SetSceneObjectActive(card, "ClaimedText", true);
             SetSceneText(card, "ClaimedText", GetServerSignDayStatus(plan, day));
 
@@ -753,6 +822,7 @@ public partial class HomePageUI
             {
                 cardButton = card.gameObject.AddComponent<Button>();
                 cardButton.targetGraphic = card.GetComponent<Image>();
+                cardButton.transition = Selectable.Transition.None;
             }
 
             SignInDayResponse capturedDay = day;
@@ -769,56 +839,351 @@ public partial class HomePageUI
             }
         }
 
-        int pageCount = Mathf.Max(1, Mathf.CeilToInt(days.Length / (float)pageSize));
-        ConfigureServerSignPaging(root, pageCount);
+        if (dailyCards != null) FocusDailySignDay(root, days);
         string mutation = serverSignMutationRunning ? "正在提交..." : status;
         string cost = !plan.allowMakeup ? " · 补签未开放" : plan.makeupCost == null
             ? " · 暂无补签费用配置"
             : " · 补签消耗 " + FormatSignInCost(plan.makeupCost);
-        if (planCode == "MONTHLY") SetSceneText(root, "DailySignSubtitle", "本月签到奖励");
         SetSceneText(
             root,
             statusName,
-            $"{plan.planName}  已领 {claimedCount}/{days.Length}  第{serverSignPage + 1}/{pageCount}页{cost}  {mutation}");
+            $"{plan.planName}  已领 {claimedCount}/{days.Length}{cost}  {mutation}");
     }
 
-    private void ConfigureServerSignPaging(Transform root, int pageCount)
+    private List<Transform> PrepareDailySignSceneCards(Transform root, int count)
     {
-        if (serverSignPlanCode != "MONTHLY")
+        ScrollRect scroll = FindSceneComponent<ScrollRect>(root, "DailySignCardP");
+        RectTransform content = scroll != null ? scroll.content : null;
+        RectTransform viewport = scroll != null ? scroll.viewport : null;
+        if (content == null || viewport == null)
         {
-            SetSceneObjectActive(root, "ServerSignPreviousButton", false);
-            SetSceneObjectActive(root, "ServerSignNextButton", false);
+            Debug.LogWarning("DailySignCardP requires its scene ScrollRect, viewport and content.", this);
+            return new List<Transform>();
+        }
+
+        if (_dailySignContent != content || _dailySignCardTemplate == null)
+        {
+            _dailySignContent = content;
+            _dailySignCards.Clear();
+            _dailySignCardTemplate = content.Find("DailySignCard1") as RectTransform;
+            _dailySignResetScroll = true;
+        }
+        if (_dailySignCardTemplate == null)
+        {
+            Debug.LogWarning("DailySignCard1 is missing; sign-in cards cannot be generated.", this);
+            return _dailySignCards;
+        }
+
+        for (int index = 0; index < content.childCount; index++)
+        {
+            Transform child = content.GetChild(index);
+            const string prefix = "DailySignCard";
+            if (child.name.StartsWith(prefix, StringComparison.Ordinal)
+                && int.TryParse(child.name.Substring(prefix.Length), out int cardNumber)
+                && cardNumber > 0)
+            {
+                child.gameObject.SetActive(false);
+            }
+        }
+
+        while (_dailySignCards.Count < count)
+        {
+            RectTransform card = Instantiate(_dailySignCardTemplate, content, false);
+            card.name = "DailySignRuntimeCard" + (_dailySignCards.Count + 1);
+            _dailySignCards.Add(card);
+        }
+
+        Vector2 origin = _dailySignCardTemplate.anchoredPosition;
+        float cardWidth = _dailySignCardTemplate.rect.width * Mathf.Abs(_dailySignCardTemplate.localScale.x);
+        float cardHeight = _dailySignCardTemplate.rect.height * Mathf.Abs(_dailySignCardTemplate.localScale.y);
+        RectTransform secondCard = content.Find("DailySignCard2") as RectTransform;
+        float columnStride = secondCard != null
+            ? secondCard.anchoredPosition.x - origin.x
+            : (viewport.rect.width - Mathf.Max(0f, origin.x) * 2f - cardWidth) / (DailySignColumns - 1);
+        columnStride = Mathf.Max(cardWidth, columnStride);
+        float topPadding = Mathf.Max(0f, -origin.y);
+        float rowStride = Mathf.Max(cardHeight,
+            (viewport.rect.height - topPadding * 2f - cardHeight) / (DailySignVisibleRows - 1));
+        int rows = Mathf.CeilToInt(count / (float)DailySignColumns);
+        float height = rows == 0 ? 0f : topPadding * 2f + cardHeight + (rows - 1) * rowStride;
+        float scrollOffset = _dailySignResetScroll ? 0f : content.anchoredPosition.y;
+        content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, Mathf.Max(viewport.rect.height, height));
+
+        for (int index = 0; index < _dailySignCards.Count; index++)
+        {
+            RectTransform card = _dailySignCards[index] as RectTransform;
+            if (card == null) continue;
+            bool visible = index < count;
+            card.gameObject.SetActive(visible);
+            if (visible)
+            {
+                card.anchoredPosition = origin + new Vector2(
+                    (index % DailySignColumns) * columnStride,
+                    -(index / DailySignColumns) * rowStride);
+            }
+        }
+
+        scroll.StopMovement();
+        content.anchoredPosition = new Vector2(content.anchoredPosition.x,
+            Mathf.Clamp(scrollOffset, 0f, Mathf.Max(0f, content.rect.height - viewport.rect.height)));
+        _dailySignResetScroll = false;
+        return _dailySignCards;
+    }
+
+    private static bool IsLimitedActivitySignPlan(SignInPlanResponse plan)
+    {
+        return plan != null && !string.IsNullOrWhiteSpace(plan.planCode)
+            && !string.Equals(plan.planCode, "NEWBIE", StringComparison.OrdinalIgnoreCase)
+            && !string.Equals(plan.planCode, "MONTHLY", StringComparison.OrdinalIgnoreCase)
+            && (!string.IsNullOrWhiteSpace(plan.activityCode)
+                || string.Equals(plan.planType, "ACTIVITY_WINDOW", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(plan.planType, "ACTIVITY", StringComparison.OrdinalIgnoreCase));
+    }
+
+    private static bool IsActivitySignPlan(SignInPlanResponse plan)
+    {
+        return plan != null && (string.Equals(plan.planCode, "NEWBIE", StringComparison.OrdinalIgnoreCase)
+            || IsLimitedActivitySignPlan(plan));
+    }
+
+    private void ConfigureActivitySignPanel(Transform root, string status)
+    {
+        SignInPlanResponse selected = FindServerSignPlan(serverSignPlanCode);
+        if (serverSignOverviewReady && !IsActivitySignPlan(selected))
+        {
+            selected = GetActivityPlan(0);
+            serverSignPlanCode = selected == null ? string.Empty : selected.planCode;
+            _activitySignPage = 0;
+        }
+        ConfigureServerSignScenePanel(root, serverSignPlanCode, status);
+    }
+
+    private List<Transform> PrepareActivitySignSceneCards(Transform root, int count)
+    {
+        Transform parent = FindSceneTransform(root, "SignCardP");
+        if (parent == null)
+        {
+            Debug.LogWarning("SignCardP is missing; activity sign-in cards cannot be generated.", this);
+            return _activitySignCards;
+        }
+
+        RectTransform parentRect = parent as RectTransform;
+        RectTransform template = parent.Find("NewbieSignCard1") as RectTransform;
+        if (parentRect == null || template == null)
+        {
+            Debug.LogWarning("SignCardP/NewbieSignCard1 is missing; activity sign-in cards cannot be generated.", this);
+            return _activitySignCards;
+        }
+
+        if (_activitySignCardParent != parentRect || _activitySignCardTemplate == null)
+        {
+            _activitySignCardParent = parentRect;
+            _activitySignCardTemplate = template;
+            _activitySignCards.Clear();
+            _activitySignCardPositions.Clear();
+            for (int index = 0; index < parent.childCount; index++)
+            {
+                Transform child = parent.GetChild(index);
+                if (child.name.StartsWith("NewbieSignCard", StringComparison.Ordinal))
+                {
+                    _activitySignCards.Add(child);
+                    _activitySignCardPositions.Add((child as RectTransform)?.anchoredPosition ?? Vector2.zero);
+                }
+            }
+            if (_activitySignCardPositions.Count == 0)
+            {
+                _activitySignCardPositions.Add(template.anchoredPosition);
+            }
+        }
+
+        while (_activitySignCards.Count < count)
+        {
+            RectTransform card = Instantiate(_activitySignCardTemplate, _activitySignCardParent, false);
+            card.name = "ActivitySignRuntimeCard" + (_activitySignCards.Count + 1);
+            _activitySignCards.Add(card);
+        }
+
+        for (int index = 0; index < _activitySignCards.Count; index++)
+        {
+            Transform card = _activitySignCards[index];
+            card.gameObject.SetActive(false);
+            RectTransform cardRect = card as RectTransform;
+            if (cardRect != null)
+            {
+                int positionIndex = Mathf.Min(index, _activitySignCardPositions.Count - 1);
+                Vector2 position = _activitySignCardPositions[positionIndex];
+                if (index >= _activitySignCardPositions.Count && _activitySignCardPositions.Count > 1)
+                {
+                    Vector2 first = _activitySignCardPositions[0];
+                    Vector2 second = _activitySignCardPositions[1];
+                    position = first + (second - first) * index;
+                }
+                cardRect.anchoredPosition = position;
+            }
+        }
+
+        return _activitySignCards;
+    }
+
+    private void ConfigureActivityTypeButtons(Transform root)
+    {
+        Transform typeRoot = FindSceneTransform(root, "ActivityType");
+        if (typeRoot == null)
+        {
             return;
         }
 
-        Transform panel = FindSceneTransform(root, "DailySignPanel");
-        if (panel == null)
+        for (int index = 0; index < typeRoot.childCount; index++)
         {
+            Transform child = typeRoot.GetChild(index);
+            if (child.name.StartsWith("ActivityBtn", StringComparison.Ordinal))
+            {
+                child.gameObject.SetActive(false);
+            }
+        }
+
+        SignInPlanResponse[] plans = serverSignInOverview == null ? null : serverSignInOverview.plans;
+        int activityCount = 0;
+        if (plans != null)
+        {
+            for (int index = 0; index < plans.Length; index++)
+            {
+                if (plans[index] != null && (plans[index].planCode == "NEWBIE" || IsLimitedActivitySignPlan(plans[index]))) activityCount++;
+            }
+        }
+
+        Transform template = typeRoot.Find("ActivityBtn");
+        if (template == null)
+        {
+            Debug.LogWarning("ActivityType/ActivityBtn is missing; activity type buttons cannot be generated.", this);
             return;
         }
 
-        Button previous = FindSceneComponent<Button>(panel, "ServerSignPreviousButton");
-        if (previous == null)
+        for (int index = 0; index < activityCount; index++)
         {
-            previous = CreateButton(panel, "ServerSignPreviousButton", "<", new Color(0.24f, 0.43f, 0.74f, 1f), Color.white);
-            SetRect(previous.GetComponent<RectTransform>(), TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(390f, -91f), new Vector2(52f, 42f));
-            ConfigureClearButtonLabel(previous, 24);
+            Transform buttonObject = index == 0 ? template : FindOrCreateActivityTypeButton(template, typeRoot, index + 1);
+            SignInPlanResponse plan = GetActivityPlan(index);
+            if (buttonObject == null || plan == null) continue;
+            buttonObject.gameObject.SetActive(true);
+            if (buttonObject is RectTransform buttonRect && index > 0 && template is RectTransform templateRect)
+            {
+                buttonRect.anchoredPosition = templateRect.anchoredPosition
+                    - new Vector2(0f, index * templateRect.rect.height);
+            }
+            SetSceneText(buttonObject, "ActivityName", GetActivityName(plan));
+            Button button = buttonObject.GetComponent<Button>();
+            BindSceneButton(button, () => OpenServerSignIn(plan.planCode));
         }
+    }
 
-        Button next = FindSceneComponent<Button>(panel, "ServerSignNextButton");
-        if (next == null)
+    private Transform FindOrCreateActivityTypeButton(Transform template, Transform parent, int number)
+    {
+        Transform existing = parent.Find("ActivityBtn" + number);
+        if (existing != null) return existing;
+        Transform created = Instantiate(template, parent, false);
+        created.name = "ActivityBtn" + number;
+        return created;
+    }
+
+    private SignInPlanResponse GetActivityPlan(int activityIndex)
+    {
+        if (serverSignInOverview == null || serverSignInOverview.plans == null) return null;
+        int currentIndex = 0;
+        for (int index = 0; index < serverSignInOverview.plans.Length; index++)
         {
-            next = CreateButton(panel, "ServerSignNextButton", ">", new Color(0.24f, 0.43f, 0.74f, 1f), Color.white);
-            SetRect(next.GetComponent<RectTransform>(), TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(768f, -91f), new Vector2(52f, 42f));
-            ConfigureClearButtonLabel(next, 24);
+            SignInPlanResponse plan = serverSignInOverview.plans[index];
+            if (plan == null || !IsActivitySignPlan(plan)) continue;
+            if (currentIndex++ == activityIndex) return plan;
         }
+        return null;
+    }
 
+    private void ConfigureActivityDetails(Transform root, SignInPlanResponse plan)
+    {
+        if (plan == null) return;
+        Transform activityPanel = FindSceneTransform(root, "ActivityPanel");
+        Transform detailRoot = activityPanel == null ? root : FindSceneTransform(activityPanel, "NewbieSignPanel");
+        if (detailRoot == null) detailRoot = root;
+        SetSceneText(detailRoot, "ActivityName", GetActivityName(plan));
+        SetSceneText(detailRoot, "Data", FormatActivityDate(plan));
+        SetSceneText(detailRoot, "Explain", BuildActivityDescription(plan));
+    }
+
+    private static string GetActivityName(SignInPlanResponse plan)
+    {
+        if (plan == null) return string.Empty;
+        return string.IsNullOrWhiteSpace(plan.activityName) ? plan.planName : plan.activityName;
+    }
+
+    private static string FormatActivityDate(SignInPlanResponse plan)
+    {
+        if (plan == null) return string.Empty;
+        string start = string.IsNullOrWhiteSpace(plan.activityStartTime) ? plan.startTime : plan.activityStartTime;
+        string end = string.IsNullOrWhiteSpace(plan.activityEndTime) ? plan.endTime : plan.activityEndTime;
+        if (string.IsNullOrEmpty(start) && string.Equals(plan.planCode, "NEWBIE", StringComparison.OrdinalIgnoreCase)) start = "首次登录";
+        if (string.IsNullOrEmpty(end)) end = plan.expiresAt;
+        if (string.IsNullOrEmpty(start)) return end;
+        if (string.IsNullOrEmpty(end)) return start;
+        return start + " - " + end;
+    }
+
+    private static string BuildActivityDescription(SignInPlanResponse plan)
+    {
+        if (plan == null) return string.Empty;
+        if (!string.IsNullOrWhiteSpace(plan.activityDescription)) return plan.activityDescription;
+        if (!string.IsNullOrWhiteSpace(plan.description)) return plan.description;
+        if (string.Equals(plan.planCode, "NEWBIE", StringComparison.OrdinalIgnoreCase)) return "首次登录后连续签到领取新手奖励";
+        return "活动期间每日签到领取服务器配置的活动奖励";
+    }
+
+    private void ConfigureActivityPaging(Transform root, int pageCount)
+    {
+        Transform cardParent = FindSceneTransform(root, "SignCardP");
+        if (cardParent == null) return;
+        Button previous = FindSceneComponent<Button>(cardParent, "ActivityRewardPreviousButton");
+        Button next = FindSceneComponent<Button>(cardParent, "ActivityRewardNextButton");
+        if (previous == null || next == null)
+        {
+            Debug.LogWarning("Activity reward page buttons are missing; add ActivityRewardPreviousButton and ActivityRewardNextButton under SignCardP.", this);
+            return;
+        }
         previous.gameObject.SetActive(pageCount > 1);
         next.gameObject.SetActive(pageCount > 1);
-        previous.interactable = serverSignPage > 0 && !serverSignMutationRunning && !serverSignOverviewRunning;
-        next.interactable = serverSignPage + 1 < pageCount && !serverSignMutationRunning && !serverSignOverviewRunning;
-        BindSceneButton(previous, () => ChangeServerSignPage(-1));
-        BindSceneButton(next, () => ChangeServerSignPage(1));
+        previous.interactable = _activitySignPage > 0 && !serverSignMutationRunning && !serverSignOverviewRunning;
+        next.interactable = _activitySignPage + 1 < pageCount && !serverSignMutationRunning && !serverSignOverviewRunning;
+        BindSceneButton(previous, () => ChangeActivitySignPage(-1));
+        BindSceneButton(next, () => ChangeActivitySignPage(1));
+    }
+
+    private void ChangeActivitySignPage(int offset)
+    {
+        if (serverSignMutationRunning || serverSignOverviewRunning) return;
+        SignInPlanResponse plan = FindServerSignPlan(serverSignPlanCode);
+        int pageSize = Mathf.Max(1, _activitySignCardPositions.Count);
+        int count = plan == null || plan.days == null ? 0 : plan.days.Length;
+        int pageCount = Mathf.Max(1, Mathf.CeilToInt(count / (float)pageSize));
+        _activitySignPage = Mathf.Clamp(_activitySignPage + offset, 0, pageCount - 1);
+        RefreshVisibleServerSignPanel();
+    }
+
+    private void FocusDailySignDay(Transform root, SignInDayResponse[] days)
+    {
+        if (_dailySignFocusDay <= 0 || _dailySignCardTemplate == null) return;
+        ScrollRect scroll = FindSceneComponent<ScrollRect>(root, "DailySignCardP");
+        if (scroll == null || scroll.content == null || scroll.viewport == null) return;
+
+        for (int index = 0; index < days.Length && index < _dailySignCards.Count; index++)
+        {
+            if (days[index].rewardDay != _dailySignFocusDay) continue;
+            RectTransform card = _dailySignCards[index] as RectTransform;
+            if (card == null) break;
+            float offset = _dailySignCardTemplate.anchoredPosition.y - card.anchoredPosition.y;
+            scroll.StopMovement();
+            scroll.content.anchoredPosition = new Vector2(scroll.content.anchoredPosition.x,
+                Mathf.Clamp(offset, 0f, Mathf.Max(0f, scroll.content.rect.height - scroll.viewport.rect.height)));
+            break;
+        }
+        _dailySignFocusDay = 0;
     }
 
     private void ConfigureServerSignRefreshButton(Transform root, string planCode)
@@ -828,33 +1193,12 @@ public partial class HomePageUI
         Button refresh = FindSceneComponent<Button>(panel, "ServerSignRefreshButton");
         if (refresh == null)
         {
-            refresh = CreateButton(panel, "ServerSignRefreshButton", "刷新", new Color(0.29f, 0.52f, 0.42f, 1f), Color.white);
-            Vector2 position = planCode == "NEWBIE" ? new Vector2(794f, -82f) : new Vector2(846f, -91f);
-            SetRect(refresh.GetComponent<RectTransform>(), TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), position, new Vector2(100f, 42f));
-            ConfigureClearButtonLabel(refresh, 20);
+            return;
         }
         refresh.interactable = !serverSignMutationRunning && !serverSignOverviewRunning;
         BindSceneButton(refresh, RefreshServerSignInStatus);
     }
 
-    private void ChangeServerSignPage(int offset)
-    {
-        if (serverSignMutationRunning || serverSignOverviewRunning) return;
-        HideSignMakeupConfirmation();
-        SignInPlanResponse plan = FindServerSignPlan(serverSignPlanCode);
-        int count = plan != null && plan.days != null ? plan.days.Length : 0;
-        int pageCount = Mathf.Max(1, Mathf.CeilToInt(count / 14f));
-        serverSignPage = Mathf.Clamp(serverSignPage + offset, 0, pageCount - 1);
-        RefreshVisibleServerSignPanel();
-    }
-
-    private void ClampServerSignPage(SignInPlanResponse plan)
-    {
-        int pageSize = serverSignPlanCode == "NEWBIE" ? 3 : 14;
-        int count = plan != null && plan.days != null ? plan.days.Length : 0;
-        int pageCount = Mathf.Max(1, Mathf.CeilToInt(count / (float)pageSize));
-        serverSignPage = Mathf.Clamp(serverSignPage, 0, pageCount - 1);
-    }
 
     private SignInPlanResponse FindServerSignPlan(string planCode)
     {
@@ -888,7 +1232,7 @@ public partial class HomePageUI
 
     private static bool CanMakeupServerSignDay(SignInPlanResponse plan, SignInDayResponse day)
     {
-        return plan != null && day != null && plan.allowMakeup && plan.canMakeup
+        return plan != null && day != null && !IsLimitedActivitySignPlan(plan) && plan.allowMakeup && plan.canMakeup
             && day.canMakeup && !day.claimed
             && string.Equals(day.status, "MISSED", StringComparison.OrdinalIgnoreCase)
             && day.rewardDay > 0 && day.rewardDay < plan.currentDay
@@ -941,74 +1285,227 @@ public partial class HomePageUI
 
     private void ShowSignMakeupConfirmation(SignInPlanResponse plan, SignInDayResponse day)
     {
-        if (!CanMakeupServerSignDay(plan, day) || signPanelObject == null || !signPanelObject.activeInHierarchy) return;
+        ShowSignConfirmation(plan, day, true);
+    }
+
+    private void ShowSignClaimConfirmation(SignInPlanResponse plan, SignInDayResponse day)
+    {
+        ShowSignConfirmation(plan, day, false);
+    }
+
+    private void ShowSignConfirmation(SignInPlanResponse plan, SignInDayResponse day, bool isMakeup)
+    {
+        if (plan == null || day == null || signPanelObject == null || !signPanelObject.activeInHierarchy) return;
+        if (isMakeup ? !CanMakeupServerSignDay(plan, day) : !day.canClaim) return;
         HideSignMakeupConfirmation();
         Transform existing = FindSceneTransform(signPanelObject.transform, "SignMakeupConfirmation");
-        if (existing == null)
+        Button cancelButton = FindSceneComponent<Button>(existing, "SignMakeupCancelButton");
+        Button confirmButton = FindSceneComponent<Button>(existing, "SignMakeupConfirmButton");
+        TMPro.TMP_Text details = FindSceneComponent<TMPro.TMP_Text>(existing, "SignMakeupDetails");
+        if (existing == null || cancelButton == null || confirmButton == null || details == null)
         {
-            Image blocker = CreateImage("SignMakeupConfirmation", signPanelObject.transform, new Color(0f, 0f, 0f, 0.65f));
-            Stretch(blocker.rectTransform);
-            blocker.raycastTarget = true;
-            Image panel = CreateImage("SignMakeupContent", blocker.transform, new Color(1f, 0.94f, 0.80f, 1f));
-            SetRect(panel.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(640f, 360f));
-            TMPro.TMP_Text title = CreateText("SignMakeupTitle", panel.transform, "补签确认", 30, FontStyle.Normal, InkColor, TextAnchor.MiddleCenter);
-            SetRect(title.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(24f, -18f), new Vector2(592f, 46f));
-            TMPro.TMP_Text details = CreateText("SignMakeupDetails", panel.transform, string.Empty, 22, FontStyle.Normal, InkColor, TextAnchor.MiddleCenter);
-            SetRect(details.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(24f, -80f), new Vector2(592f, 180f));
-            Button cancel = CreateButton(panel.transform, "SignMakeupCancelButton", "取消", new Color(0.48f, 0.48f, 0.48f, 1f), Color.white);
-            SetRect(cancel.GetComponent<RectTransform>(), TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(130f, -284f), new Vector2(170f, 52f));
-            Button confirm = CreateButton(panel.transform, "SignMakeupConfirmButton", "确认补签", new Color(0.29f, 0.52f, 0.42f, 1f), Color.white);
-            SetRect(confirm.GetComponent<RectTransform>(), TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(340f, -284f), new Vector2(170f, 52f));
-            existing = blocker.transform;
+            serverSignStatus = "补签确认界面未配置完整，请检查场景中的 SignMakeupConfirmation 节点";
+            Debug.LogWarning(serverSignStatus, signPanelObject);
+            RefreshVisibleServerSignPanel();
+            return;
         }
 
         signMakeupConfirmObject = existing.gameObject;
         existing.SetAsLastSibling();
         signMakeupConfirmObject.SetActive(true);
-        EnsureSignMakeupDetailsScroll(existing);
-        List<string> rewards = new List<string>();
-        if (day.rewards != null)
+        if (isMakeup)
         {
-            for (int index = 0; index < day.rewards.Length; index++)
-            {
-                SignInRewardPreview reward = day.rewards[index];
-                if (reward == null) continue;
-                string name = string.IsNullOrWhiteSpace(reward.rewardName) ? GetRewardDisplayName(reward.rewardType, reward.rewardKey) : reward.rewardName;
-                string description = name + " x" + reward.rewardAmount;
-                if (!string.IsNullOrEmpty(reward.fallbackRewardType))
-                {
-                    string fallbackName = string.IsNullOrWhiteSpace(reward.fallbackRewardName)
-                        ? GetRewardDisplayName(reward.fallbackRewardType, reward.fallbackRewardKey) : reward.fallbackRewardName;
-                    description += "（满足转换条件时：" + fallbackName + " x" + reward.fallbackRewardAmount + "）";
-                }
-                rewards.Add(description);
-            }
+            SignInCostResponse cost = plan.makeupCost;
+            string costName = cost == null || string.IsNullOrWhiteSpace(cost.itemName)
+                ? GetRewardDisplayName("ITEM", cost == null ? string.Empty : cost.itemKey)
+                : cost.itemName;
+            details.text = "消耗：" + costName + "*" + (cost == null ? 0 : cost.amount);
+            ApplySignMakeupCostIcon(existing, cost);
         }
-        SetSceneText(existing, "SignMakeupDetails", plan.planName + " · 第" + day.rewardDay + "天\n消耗：" + FormatSignInCost(plan.makeupCost)
-            + "\n奖励：\n" + string.Join("\n", rewards.ToArray()));
-        ScrollRect detailsScroll = FindSceneComponent<ScrollRect>(existing, "SignMakeupDetailsViewport");
-        if (detailsScroll != null && detailsScroll.content != null)
+        else
         {
-            LayoutRebuilder.ForceRebuildLayoutImmediate(detailsScroll.content);
-            detailsScroll.StopMovement();
-            detailsScroll.verticalNormalizedPosition = 1f;
+            details.text = "奖励：" + FormatSignInRewardSummary(day.rewards);
+            ApplySignClaimRewardIcon(existing, day.rewards);
         }
-        Button cancelButton = FindSceneComponent<Button>(existing, "SignMakeupCancelButton");
-        Button confirmButton = FindSceneComponent<Button>(existing, "SignMakeupConfirmButton");
+        SetSceneText(existing, "SignMakeupTitle", isMakeup ? "补签确认" : "领取奖励");
+        confirmButton.interactable = !isMakeup;
+        SetSceneButtonText(confirmButton, isMakeup ? "正在查询..." : "确认领取");
         ConfigureSignMakeupNavigation(cancelButton, confirmButton);
         ConfigureSignMakeupNavigation(confirmButton, cancelButton);
         BindSceneButton(cancelButton, HideSignMakeupConfirmation);
-        BindSceneButton(FindSceneComponent<Button>(existing, "SignMakeupConfirmButton"), () =>
+        BindSceneButton(confirmButton, () =>
         {
+            if (!confirmButton.interactable) return;
             if (!serverSignMutationRunning && !serverSignOverviewRunning && HasAuthSession())
             {
-                StartCoroutine(ConfirmServerSignMakeup(plan, day.rewardDay));
+                if (isMakeup)
+                {
+                    StartCoroutine(ConfirmServerSignMakeup(plan, day.rewardDay));
+                }
+                else
+                {
+                    HideSignMakeupConfirmation();
+                    StartCoroutine(ClaimServerSignIn(plan.planCode));
+                }
             }
         });
         if (cancelButton != null && UnityEngine.EventSystems.EventSystem.current != null)
         {
             UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(cancelButton.gameObject);
         }
+        if (isMakeup)
+        {
+            StartCoroutine(RefreshSignMakeupAffordability(plan.makeupCost, existing.gameObject, confirmButton, signConfirmationVersion));
+        }
+    }
+
+    private IEnumerator RefreshSignMakeupAffordability(SignInCostResponse cost, GameObject dialog, Button confirmButton, int version)
+    {
+        string requestToken = GameSession.Token;
+        int playerId = GameSession.PlayerId;
+        UnityWebRequest request = CreateAuthorizedGet($"/inventory/list/{playerId}");
+        if (request == null)
+        {
+            SetSceneButtonText(confirmButton, "查询失败");
+            serverSignStatus = "补签资源查询失败：" + requestCreationError;
+            RefreshVisibleServerSignPanel();
+            yield break;
+        }
+
+        using (request)
+        {
+            yield return request.SendWebRequest();
+            // A closed/reopened dialog or changed account must not receive an old balance result.
+            if (version != signConfirmationVersion || dialog == null || !dialog.activeInHierarchy || confirmButton == null
+                || playerId != GameSession.PlayerId || !string.Equals(requestToken, GameSession.Token, StringComparison.Ordinal))
+            {
+                yield break;
+            }
+            if (HandleUnauthorizedResponse(request)) yield break;
+
+            InventoryListApiResponse response = ParseJson<InventoryListApiResponse>(request.downloadHandler.text);
+            if (request.result != UnityWebRequest.Result.Success || response == null || response.code != 200 || response.data == null)
+            {
+                SetSceneButtonText(confirmButton, "查询失败");
+                serverSignStatus = "补签资源查询失败，请关闭后重试：" + (response == null
+                    ? ApiRequestUtility.GetErrorMessage(request, "请求失败") : GetApiError(response));
+                RefreshVisibleServerSignPanel();
+                yield break;
+            }
+
+            bool enough = HasEnoughSignMakeupCost(cost, response.data);
+            confirmButton.interactable = enough;
+            SetSceneButtonText(confirmButton, enough ? "确认补签" : "资源不足");
+        }
+    }
+
+    private static bool HasEnoughSignMakeupCost(SignInCostResponse cost, InventoryItemResponse[] items)
+    {
+        if (cost == null || cost.amount <= 0 || string.IsNullOrWhiteSpace(cost.itemKey) || items == null) return false;
+
+        long remaining = cost.amount;
+        for (int index = 0; index < items.Length; index++)
+        {
+            InventoryItemResponse item = items[index];
+            if (item == null || item.quantity <= 0) continue;
+            // Match server identifiers, not display names or local currency aliases.
+            bool matches = cost.itemId > 0 && item.itemId > 0
+                ? cost.itemId == item.itemId
+                : string.Equals(cost.itemKey.Trim(), (item.itemKey ?? string.Empty).Trim(), StringComparison.OrdinalIgnoreCase);
+            if (!matches) continue;
+            remaining -= item.quantity;
+            if (remaining <= 0) return true;
+        }
+        return false;
+    }
+
+    private static string FormatSignInRewardSummary(SignInRewardPreview[] rewards)
+    {
+        if (rewards == null || rewards.Length == 0) return "暂无奖励";
+        List<string> entries = new List<string>();
+        for (int index = 0; index < rewards.Length; index++)
+        {
+            SignInRewardPreview reward = rewards[index];
+            if (reward == null) continue;
+            string name = string.IsNullOrWhiteSpace(reward.rewardName)
+                ? GetRewardDisplayName(reward.rewardType, reward.rewardKey)
+                : reward.rewardName;
+            entries.Add(name + "*" + Math.Max(0L, reward.rewardAmount));
+        }
+        return entries.Count == 0 ? "暂无奖励" : string.Join("、", entries.ToArray());
+    }
+
+    private void ApplySignMakeupCostIcon(Transform root, SignInCostResponse cost)
+    {
+        Transform viewport = FindSceneTransform(root, "SignMakeupDetailsViewport");
+        Transform iconFrame = viewport != null ? viewport.Find("Icon") : null;
+        Image icon = iconFrame != null ? FindSceneComponent<Image>(iconFrame, "Image") : null;
+        if (icon == null)
+        {
+            Debug.LogWarning("补签费用图标未配置，请检查 SignMakeupDetailsViewport/Icon/Image", root);
+            return;
+        }
+
+        Sprite sprite = null;
+        if (cost != null)
+        {
+            string[] candidates = { cost.icon, cost.itemKey, cost.itemName };
+            for (int index = 0; index < candidates.Length && sprite == null; index++)
+            {
+                sprite = LoadMailAttachmentResourceSprite(candidates[index]);
+                if (sprite != null) continue;
+                string assetPath = GetMailAttachmentAssetPath(candidates[index], "ITEM", cost.itemCategory);
+                sprite = LoadNewbieSignResourceSprite(assetPath);
+                if (sprite == null && !string.IsNullOrEmpty(assetPath)) sprite = LoadSpriteFromAsset(assetPath);
+            }
+        }
+
+        icon.sprite = sprite;
+        icon.enabled = sprite != null;
+        if (sprite == null && cost != null) Debug.LogWarning("未找到补签费用物品图标：" + cost.itemKey, icon);
+    }
+
+    private void ApplySignClaimRewardIcon(Transform root, SignInRewardPreview[] rewards)
+    {
+        Transform viewport = FindSceneTransform(root, "SignMakeupDetailsViewport");
+        Transform iconFrame = viewport != null ? viewport.Find("Icon") : null;
+        Image icon = iconFrame != null ? FindSceneComponent<Image>(iconFrame, "Image") : null;
+        if (icon == null)
+        {
+            Debug.LogWarning("签到奖励图标未配置，请检查 SignMakeupDetailsViewport/Icon/Image", root);
+            return;
+        }
+
+        SignInRewardPreview reward = null;
+        if (rewards != null)
+        {
+            for (int index = 0; index < rewards.Length; index++)
+            {
+                if (rewards[index] != null)
+                {
+                    reward = rewards[index];
+                    break;
+                }
+            }
+        }
+
+        Sprite sprite = null;
+        if (reward != null)
+        {
+            string[] candidates = { reward.rewardIcon, reward.rewardKey, reward.rewardName };
+            for (int index = 0; index < candidates.Length && sprite == null; index++)
+            {
+                sprite = LoadMailAttachmentResourceSprite(candidates[index]);
+                if (sprite != null) continue;
+                string assetPath = GetMailAttachmentAssetPath(candidates[index], reward.rewardType, reward.rewardCategory);
+                sprite = LoadNewbieSignResourceSprite(assetPath);
+                if (sprite == null && !string.IsNullOrEmpty(assetPath)) sprite = LoadSpriteFromAsset(assetPath);
+            }
+        }
+
+        icon.sprite = sprite;
+        icon.enabled = sprite != null;
+        if (sprite == null && reward != null) Debug.LogWarning("未找到签到奖励图标：" + reward.rewardKey, icon);
     }
 
     private static void ConfigureSignMakeupNavigation(Button button, Button other)
@@ -1023,38 +1520,9 @@ public partial class HomePageUI
         button.navigation = navigation;
     }
 
-    private void EnsureSignMakeupDetailsScroll(Transform root)
-    {
-        if (FindSceneTransform(root, "SignMakeupDetailsViewport") != null) return;
-        TMPro.TMP_Text details = FindSceneComponent<TMPro.TMP_Text>(root, "SignMakeupDetails");
-        if (details == null) return;
-        RectTransform textRect = details.rectTransform;
-        Image viewport = CreateImage("SignMakeupDetailsViewport", textRect.parent, Color.clear);
-        SetRect(viewport.rectTransform, textRect.anchorMin, textRect.anchorMax, textRect.pivot, textRect.anchoredPosition, textRect.sizeDelta);
-        viewport.raycastTarget = true;
-        viewport.gameObject.AddComponent<RectMask2D>();
-        ScrollRect scroll = viewport.gameObject.AddComponent<ScrollRect>();
-        textRect.SetParent(viewport.transform, false);
-        SetRect(textRect, new Vector2(0f, 1f), Vector2.one, new Vector2(0.5f, 1f), Vector2.zero, Vector2.zero);
-        details.enableAutoSizing = false;
-        details.enableWordWrapping = true;
-        details.overflowMode = TMPro.TextOverflowModes.Overflow;
-        details.alignment = TMPro.TextAlignmentOptions.TopLeft;
-        details.richText = false;
-        ContentSizeFitter fitter = details.GetComponent<ContentSizeFitter>();
-        if (fitter == null) fitter = details.gameObject.AddComponent<ContentSizeFitter>();
-        fitter.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
-        fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-        scroll.viewport = viewport.rectTransform;
-        scroll.content = textRect;
-        scroll.horizontal = false;
-        scroll.vertical = true;
-        scroll.movementType = ScrollRect.MovementType.Clamped;
-        scroll.scrollSensitivity = 24f;
-    }
-
     private void HideSignMakeupConfirmation()
     {
+        signConfirmationVersion++;
         if (signMakeupConfirmObject != null && UnityEngine.EventSystems.EventSystem.current != null)
         {
             GameObject selected = UnityEngine.EventSystems.EventSystem.current.currentSelectedGameObject;
@@ -1064,6 +1532,15 @@ public partial class HomePageUI
             }
         }
         if (signMakeupConfirmObject != null) signMakeupConfirmObject.SetActive(false);
+        HideSceneSignMakeupConfirmation(HomePageScenePanelType.DailySign);
+        HideSceneSignMakeupConfirmation(HomePageScenePanelType.NewbieSign);
+    }
+
+    private void HideSceneSignMakeupConfirmation(HomePageScenePanelType panelType)
+    {
+        HomePageScenePanel panel = GetRegisteredScenePanel(panelType);
+        Transform confirmation = panel != null ? FindSceneTransform(panel.transform, "SignMakeupConfirmation") : null;
+        if (confirmation != null) confirmation.gameObject.SetActive(false);
     }
 
     private IEnumerator ConfirmServerSignMakeup(SignInPlanResponse preview, int rewardDay)
@@ -1134,7 +1611,7 @@ public partial class HomePageUI
 
         if (day.canClaim)
         {
-            StartCoroutine(ClaimServerSignIn(planCode));
+            ShowSignClaimConfirmation(plan, day);
         }
         else if (CanMakeupServerSignDay(plan, day))
         {
@@ -1379,8 +1856,7 @@ public partial class HomePageUI
             return;
         }
 
-        List<string> names = new List<string>();
-        long singleAmount = 0;
+        List<string> entries = new List<string>();
         for (int i = 0; i < rewards.Length; i++)
         {
             SignInRewardPreview reward = rewards[i];
@@ -1389,14 +1865,159 @@ public partial class HomePageUI
                 continue;
             }
 
-            names.Add(string.IsNullOrWhiteSpace(reward.rewardName)
+            string name = string.IsNullOrWhiteSpace(reward.rewardName)
                 ? GetRewardDisplayName(reward.rewardType, reward.rewardKey)
-                : reward.rewardName);
-            singleAmount = Math.Max(0L, reward.rewardAmount);
+                : reward.rewardName;
+            entries.Add(name + " x" + Math.Max(0L, reward.rewardAmount));
         }
 
-        rewardName = names.Count == 0 ? "暂无奖励" : string.Join("/", names.ToArray());
-        rewardAmount = names.Count == 1 ? "x" + singleAmount : names.Count + "项奖励";
+        rewardName = entries.Count == 0 ? "暂无奖励" : string.Join("\n", entries.ToArray());
+        rewardAmount = string.Empty;
+    }
+
+    private void ApplySignRewardIcon(Transform card, SignInRewardPreview[] rewards)
+    {
+        if (card != null && card.name.StartsWith("NewbieSignCard", StringComparison.Ordinal))
+        {
+            ApplyNewbieSignRewardIcon(card, rewards);
+            return;
+        }
+
+        if (card == null)
+        {
+            return;
+        }
+
+        Transform iconFrame = FindSceneTransform(card, "RewardIcon");
+        Image rewardIcon = iconFrame != null ? FindSceneComponent<Image>(iconFrame, "Icon") : null;
+        if (rewardIcon == null)
+        {
+            rewardIcon = FindSceneComponent<Image>(card, "RewardIcon");
+        }
+        if (rewardIcon == null)
+        {
+            return;
+        }
+
+        SignInRewardPreview reward = null;
+        if (rewards != null)
+        {
+            for (int index = 0; index < rewards.Length; index++)
+            {
+                if (rewards[index] != null)
+                {
+                    reward = rewards[index];
+                    break;
+                }
+            }
+        }
+
+        rewardIcon.sprite = null;
+        rewardIcon.enabled = false;
+        if (reward == null)
+        {
+            SetSceneObjectActive(card, "RewardIconText", false);
+            return;
+        }
+
+        string[] candidates = { reward.rewardIcon, reward.rewardKey, reward.rewardName };
+        for (int candidateIndex = 0; candidateIndex < candidates.Length; candidateIndex++)
+        {
+            Sprite sprite = LoadMailAttachmentResourceSprite(candidates[candidateIndex]);
+            if (sprite == null)
+            {
+                string assetPath = GetMailAttachmentAssetPath(
+                    candidates[candidateIndex],
+                    reward.rewardType,
+                    reward.rewardCategory);
+                sprite = LoadNewbieSignResourceSprite(assetPath);
+                if (sprite == null && !string.IsNullOrEmpty(assetPath))
+                {
+                    sprite = LoadSpriteFromAsset(assetPath);
+                }
+            }
+
+            if (sprite == null)
+            {
+                continue;
+            }
+
+            rewardIcon.sprite = sprite;
+            rewardIcon.enabled = true;
+            SetSceneObjectActive(card, "RewardIconText", false);
+            return;
+        }
+
+        SetSceneObjectActive(card, "RewardIconText", true);
+    }
+
+    private void ApplyNewbieSignRewardIcon(Transform card, SignInRewardPreview[] rewards)
+    {
+        Image image = FindSceneComponent<Image>(card, "RewardResourceImage");
+        if (image == null)
+        {
+            return;
+        }
+
+        Sprite sprite = null;
+        SignInRewardPreview reward = null;
+        if (rewards != null)
+        {
+            for (int i = 0; i < rewards.Length; i++)
+            {
+                if (rewards[i] != null)
+                {
+                    reward = rewards[i];
+                    break;
+                }
+            }
+        }
+
+        if (reward != null)
+        {
+            string[] candidates = { reward.rewardIcon, reward.rewardKey, reward.rewardName };
+            for (int i = 0; i < candidates.Length && sprite == null; i++)
+            {
+                sprite = LoadMailAttachmentResourceSprite(candidates[i]);
+                if (sprite == null)
+                {
+                    string path = GetMailAttachmentAssetPath(candidates[i], reward.rewardType, reward.rewardCategory);
+                    sprite = LoadNewbieSignResourceSprite(path);
+                    if (sprite == null && !string.IsNullOrEmpty(path))
+                    {
+                        sprite = LoadSpriteFromAsset(path);
+                    }
+                }
+            }
+        }
+
+        // Only reward data changes. The slot background and all authored layout/style stay untouched.
+        image.sprite = sprite;
+        image.enabled = sprite != null;
+    }
+
+    private Sprite LoadNewbieSignResourceSprite(string assetPath)
+    {
+        if (string.IsNullOrEmpty(assetPath)
+            || assetPath.IndexOf("UI/资源图标/", StringComparison.OrdinalIgnoreCase) < 0)
+        {
+            return null;
+        }
+
+        // Reuse serialized resource references so icons also work without loose Assets files in builds.
+        string iconName = System.IO.Path.GetFileNameWithoutExtension(assetPath);
+        HomePageScenePanel inventoryPanel = GetRegisteredScenePanel(HomePageScenePanelType.Inventory);
+        InventoryPanelView icons = inventoryPanel != null
+            ? inventoryPanel.GetComponentInChildren<InventoryPanelView>(true)
+            : null;
+        Sprite sprite = icons != null ? icons.ResolveIcon(iconName, null, null) : null;
+        if (sprite != null)
+        {
+            return sprite;
+        }
+
+        InventoryPanelView prefab = Resources.Load<InventoryPanelView>("UI/InventoryPanel");
+        return prefab != null ? prefab.ResolveIcon(iconName, null, null) : null;
     }
 
     private static string GetRewardDisplayName(string rewardType, string rewardKey)
@@ -2293,6 +2914,7 @@ public partial class HomePageUI
                 $"共 {announcements.Length} 条 · 未读 {response.data.unreadCount}",
                 string.IsNullOrEmpty(first.startTime) ? string.Empty : "发布时间 " + first.startTime,
                 BuildServerAnnouncementBody(announcements));
+            announcementPanelView.SetAnnouncements(BuildAnnouncementPanelItems(announcements));
             announcementPanelView.BindClose(HideAnnouncementPanel);
             SetStatus($"已读取 {announcements.Length} 条服务器公告");
 
@@ -2343,6 +2965,69 @@ public partial class HomePageUI
                 Debug.LogWarning("公告已读状态提交失败：" + ApiRequestUtility.GetErrorMessage(request, "请求失败"));
             }
         }
+    }
+
+    private AnnouncementPanelView.AnnouncementItem[] BuildAnnouncementPanelItems(AnnouncementResponse[] announcements)
+    {
+        List<AnnouncementPanelView.AnnouncementItem> items = new List<AnnouncementPanelView.AnnouncementItem>();
+        if (announcements == null)
+        {
+            return items.ToArray();
+        }
+
+        for (int index = 0; index < announcements.Length; index++)
+        {
+            AnnouncementResponse announcement = announcements[index];
+            if (announcement == null)
+            {
+                continue;
+            }
+
+            string categoryKey = ResolveAnnouncementCategoryKey(announcement);
+            string categoryName = ResolveAnnouncementCategoryName(announcement, categoryKey);
+            items.Add(new AnnouncementPanelView.AnnouncementItem
+            {
+                categoryKey = categoryKey,
+                categoryName = categoryName,
+                title = announcement.title,
+                version = announcement.announcementCode,
+                publishDate = string.IsNullOrEmpty(announcement.startTime)
+                    ? string.Empty
+                    : "发布时间 " + announcement.startTime,
+                body = announcement.content
+            });
+        }
+
+        return items.ToArray();
+    }
+
+    private string ResolveAnnouncementCategoryKey(AnnouncementResponse announcement)
+    {
+        if (announcement == null)
+        {
+            return "SYSTEM";
+        }
+
+        if (!string.IsNullOrEmpty(announcement.announcementType)) return announcement.announcementType;
+        if (!string.IsNullOrEmpty(announcement.type)) return announcement.type;
+        if (!string.IsNullOrEmpty(announcement.category)) return announcement.category;
+        if (!string.IsNullOrEmpty(announcement.announcementCode)) return announcement.announcementCode;
+        if (!string.IsNullOrEmpty(announcement.title)) return announcement.title;
+        return "SYSTEM";
+    }
+
+    private string ResolveAnnouncementCategoryName(AnnouncementResponse announcement, string categoryKey)
+    {
+        if (announcement == null)
+        {
+            return "系统公告";
+        }
+
+        if (!string.IsNullOrEmpty(announcement.announcementType)) return announcement.announcementType;
+        if (!string.IsNullOrEmpty(announcement.type)) return announcement.type;
+        if (!string.IsNullOrEmpty(announcement.category)) return announcement.category;
+        if (!string.IsNullOrEmpty(announcement.title)) return announcement.title;
+        return string.IsNullOrEmpty(categoryKey) ? "系统公告" : categoryKey;
     }
 
     private string BuildServerAnnouncementBody(AnnouncementResponse[] announcements)
@@ -2746,6 +3431,14 @@ public partial class HomePageUI
         public string planCode;
         public string planName;
         public string planType;
+        public string activityCode;
+        public string activityName;
+        public string activityDescription;
+        public string description;
+        public string startTime;
+        public string endTime;
+        public string activityStartTime;
+        public string activityEndTime;
         public string periodKey;
         public int currentDay;
         public int windowDays;
@@ -2969,6 +3662,9 @@ public partial class HomePageUI
     {
         public long id;
         public string announcementCode;
+        public string announcementType;
+        public string type;
+        public string category;
         public string title;
         public string content;
         public int priority;

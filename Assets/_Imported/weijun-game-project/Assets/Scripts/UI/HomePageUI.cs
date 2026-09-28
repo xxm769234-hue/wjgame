@@ -66,7 +66,6 @@ public partial class HomePageUI : MonoBehaviour
     private string inventoryStatusMessage = string.Empty;
     private bool inventoryServerBacked;
     private bool lotteryRolling;
-    private bool settingsLogoutConfirmation;
     private Text popupNameText;
     private Text popupAccountText;
     private Text popupLevelText;
@@ -135,6 +134,12 @@ public partial class HomePageUI : MonoBehaviour
         if (scenePanels != null)
         {
             scenePanels.HideAll();
+        }
+
+        AnnouncementPanelView initialAnnouncementPanel = FindSceneAnnouncementPanel();
+        if (initialAnnouncementPanel != null)
+        {
+            initialAnnouncementPanel.gameObject.SetActive(false);
         }
 
         EnsureEventSystem();
@@ -1491,7 +1496,6 @@ public partial class HomePageUI : MonoBehaviour
 
     private void ShowSettingsContent()
     {
-        settingsLogoutConfirmation = false;
         HideEquipmentPanel();
         HideShopPanel();
         if (TryShowSettingsScenePanel("设置修改后会即时生效"))
@@ -1502,11 +1506,8 @@ public partial class HomePageUI : MonoBehaviour
         SetLeftContent(
             "设置",
             $"音乐：{(GameSettingsRuntime.MusicEnabled ? "开启" : "关闭")}  {GameSettingsRuntime.MusicVolume}%\n" +
-            $"音效：{(GameSettingsRuntime.SoundEnabled ? "开启" : "关闭")}  {GameSettingsRuntime.SoundVolume}%\n" +
-            $"画质：{QualitySettings.names[GameSettingsRuntime.QualityLevel]}\n" +
-            $"全屏：{(GameSettingsRuntime.FullScreen ? "开启" : "关闭")}\n" +
-            $"帧率：{GameSettingsRuntime.TargetFrameRate} FPS",
-            "设置面板暂不可用"
+            $"音效：{(GameSettingsRuntime.SoundEnabled ? "开启" : "关闭")}  {GameSettingsRuntime.SoundVolume}%",
+            "声音设置修改后会即时生效"
         );
     }
 
@@ -2094,7 +2095,7 @@ public partial class HomePageUI : MonoBehaviour
         SetRect(headerLight.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), Vector2.zero, new Vector2(1688f, 9f));
         headerLight.raycastTarget = false;
 
-        Text title = CreateMailText("InventoryTitle", panel.transform, "背包", 36, FontStyle.Bold, new Color(1f, 0.88f, 0.47f, 1f), TextAnchor.MiddleLeft);
+        Text title = CreateMailText("InventoryTitle", panel.transform, "仓库", 36, FontStyle.Bold, new Color(1f, 0.88f, 0.47f, 1f), TextAnchor.MiddleLeft);
         SetRect(title.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(120f, -28f), new Vector2(170f, 52f));
 
         Text subtitle = CreateMailText("InventorySubtitle", panel.transform, "领地物资与道具管理", 17, FontStyle.Bold, new Color(1f, 0.89f, 0.67f, 0.88f), TextAnchor.MiddleLeft);
@@ -2138,18 +2139,13 @@ public partial class HomePageUI : MonoBehaviour
 
         Vector2 slotStart = new Vector2(16f, -38f);
         Vector2 slotSize = new Vector2(106f, 106f);
-        for (int slotIndex = 0; slotIndex < Mathf.Min(InventoryCapacity, visibleItems.Count); slotIndex++)
+        for (int slotIndex = 0; slotIndex < InventoryCapacity; slotIndex++)
         {
             int row = slotIndex / InventoryColumns;
             int column = slotIndex % InventoryColumns;
             Vector2 position = slotStart + new Vector2(column * 118f, -row * 118f);
-            AddInventorySlot(itemParent.transform, visibleItems[slotIndex], slotIndex, position, slotSize, false);
-        }
-
-        if (visibleItems.Count == 0)
-        {
-            Text emptyText = CreateMailText("InventoryEmptyText", panel.transform, "暂无物品，请获取", 22, FontStyle.Bold, new Color(0.48f, 0.27f, 0.12f, 0.72f), TextAnchor.MiddleCenter);
-            SetRect(emptyText.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(510f, -390f), new Vector2(430f, 42f));
+            InventoryItemResponse item = slotIndex < visibleItems.Count ? visibleItems[slotIndex] : null;
+            AddInventorySlot(itemParent.transform, item, slotIndex, position, slotSize, false);
         }
 
         AddInventoryFooter(panel.transform, ownedCount, visibleItems.Count, unlockedSlots);
@@ -2183,7 +2179,7 @@ public partial class HomePageUI : MonoBehaviour
         view.SetResourceIcon("Diamond", view.ResolveIcon("diamond", "钻石", "diamond"));
         view.SetCounts(ownedCount, visibleItems.Count, InventoryCapacity, unlockedSlots);
         view.SetStatus(inventoryStatusMessage);
-        view.SetEmptyVisible(visibleItems.Count == 0);
+        view.SetEmptyVisible(false);
         view.BindChromeActions(HideInventoryPanel, ExpandInventorySlots, SortInventoryItems, ShowRechargeContent);
         view.SetCategoriesVisible(false);
         view.BindSideActions(null, ShowShopContent);
@@ -2199,9 +2195,10 @@ public partial class HomePageUI : MonoBehaviour
 
             InventoryItemResponse item = slotIndex < visibleItems.Count ? visibleItems[slotIndex] : null;
             bool hasItem = item != null && item.quantity > 0;
-            view.SetSlotVisible(slotIndex, hasItem);
+            view.SetSlotVisible(slotIndex, true);
             if (!hasItem)
             {
+                slot.ShowEmpty();
                 continue;
             }
 
@@ -2223,7 +2220,8 @@ public partial class HomePageUI : MonoBehaviour
             InventorySlotView slot = view.GetSlot(slotIndex);
             if (slot != null)
             {
-                view.SetSlotVisible(slotIndex, false);
+                view.SetSlotVisible(slotIndex, true);
+                slot.ShowEmpty();
             }
         }
 
@@ -4247,10 +4245,6 @@ public partial class HomePageUI : MonoBehaviour
         ConfigureClearButtonLabel(claim, 22);
         claim.onClick.AddListener(ClaimSelectedMailAttachment);
 
-        AddMailTabButton(panel.transform, new Vector2(1118f, -146f), "系统", true);
-        AddMailTabButton(panel.transform, new Vector2(1118f, -226f), "奖励", false);
-        AddMailTabButton(panel.transform, new Vector2(1118f, -306f), "公告", false);
-
         BuildMailListItems(leftList.transform, mails, message, detailTitle, detailBody);
         SetStatus("已打开系统邮件");
     }
@@ -4299,7 +4293,9 @@ public partial class HomePageUI : MonoBehaviour
 
             string sender = string.IsNullOrEmpty(mail.senderName) ? "系统" : mail.senderName;
             string attachment = mail.hasAttachment ? (mail.attachmentClaimed ? "附件已领" : "可领取") : "无附件";
-            Text itemMeta = CreateMailText("Meta", card.transform, $"{sender}  {attachment}", 15, FontStyle.Normal, MutedColor, TextAnchor.MiddleLeft);
+            string type = string.IsNullOrEmpty(mail.mailType) ? "SYSTEM" : mail.mailType;
+            string expiry = string.IsNullOrEmpty(mail.expireTime) ? string.Empty : $"  Expires: {mail.expireTime}";
+            Text itemMeta = CreateMailText("Meta", card.transform, $"{sender}  {type}  {attachment}{expiry}", 15, FontStyle.Normal, MutedColor, TextAnchor.MiddleLeft);
             SetRect(itemMeta.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(38f, -42f), new Vector2(258f, 24f));
 
             MailResponse capturedMail = mail;
@@ -4321,6 +4317,15 @@ public partial class HomePageUI : MonoBehaviour
 
         detailTitle.text = title;
         detailBody.text = $"{content}\n\n发件人：{sender}\n{time}\n{attachment}\n{BuildMailAttachmentSummary(mail)}";
+
+        Button claimButton = mailPanelObject == null
+            ? null
+            : FindSceneComponent<Button>(mailPanelObject.transform, "ClaimMailButton");
+        if (claimButton != null)
+        {
+            claimButton.interactable = mail.hasAttachment && !mail.attachmentClaimed && !mail.expired && !mailMutationRunning;
+            SetSceneButtonText(claimButton, mail.attachmentClaimed ? "已领取" : "领取");
+        }
     }
 
     private void AddAirmailBorder(Transform parent, Vector2 size)
@@ -4373,7 +4378,7 @@ public partial class HomePageUI : MonoBehaviour
         SetRect(gem.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(30f, -10f), new Vector2(38f, 34f));
         gem.raycastTarget = false;
 
-        Text label = CreateMailText("RewardText", slot.transform, $"{name}\n{amount}", 15, FontStyle.Bold, new Color(0.36f, 0.16f, 0.07f, 1f), TextAnchor.MiddleCenter);
+        Text label = CreateMailText("RewardText", slot.transform, amount, 15, FontStyle.Bold, new Color(0.36f, 0.16f, 0.07f, 1f), TextAnchor.MiddleCenter);
         SetRect(label.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(6f, -42f), new Vector2(86f, 34f));
     }
 

@@ -1,9 +1,10 @@
 # Weijun Game Project 后端接口文档
 
 重新生成时间：2026-08-28
-更新日期：2026-09-01
-同步说明：已按当前玩家端、微信公共回调和 `/api/ops/**` 管理端路由复核并同步至 Flyway V107。V97～V100 的历史头像迁移保持冻结；V101 以原始 CRC32 `1155793846` 新增数据库驱动的固定头像目录、Unity 清单验收证据、稳定编号分配、生命周期状态和多节点刷新；V102 以固定 CRC32 `-707871511` 前向加固目录与清单合同；V103 以固定 CRC32 `-172308135` 取消 `AVATAR_001` 的无摘要历史例外并无条件降为 `STAGED`；V104 使用 `V104__complete_avatar_client_version_contract.sql`，以固定 CRC32 `-37724955` 将该未验收条目的最低客户端版本号从 0 提升为 1，并收紧目录正整数约束。升级 V102 前的清单空表前置条件仍然有效，任一表非空都会安全阻断并保留原数据，不得执行 `repair` 绕过。V1-V106 执行成功后均禁止修改，后续数据库变化从 V107 开始。文中明确标注为历史交付边界的旧版本说明保留原始事实；当前头像部署和 Unity 联调以第 65 节为准。
+更新日期：2026-09-17
+同步说明：已按当前玩家端、微信公共回调和 `/api/ops/**` 管理端路由复核，并同步当前仓库至 Flyway V127 的接口合同。V97～V100 的历史头像迁移保持冻结；V101～V104 完成数据库驱动的固定头像目录与 Unity 清单验收。V113～V114 新增限时活动、专属抽奖券和卡池隔离，V115～V116 仅作为历史迁移保留；V118～V122 补充活动签到、钻石购券及到期出售，V123/V124 增加普通每日任务在指定限时活动内手动领取一张专属券并加固时间，V125 清理历史独立 `ACTIVITY` 任务及其旧字段/约束。V126 首次将经营场景升级为完整 32 格坐标级规则；数据库已经执行的 V126 原文以 checksum `1602461842` 永久冻结。V127 不改变玩家端或管理端接口，使用前向迁移归一历史权益、恢复无法证明的快照空值并收紧成交审计约束，checksum 为 `-376022642`。当前活动券来源仅包括每日任务 `activityBonus`、活动签到和钻石商城；任务完成不会自动发券。升级 V102 前的清单空表前置条件仍然有效，任一表非空都会安全阻断并保留原数据，不得执行 `repair` 绕过。已成功执行的迁移均禁止修改；文中明确标注为历史交付边界的旧版本说明保留原始事实，当前合同以对应最新章节为准。
 Unity 本次需要修改：保留既有 NPC 获取渠道改造，并新增 `GET /api/customer-service/entry` 预取；玩家点击客服按钮的 touch/click 回调中调用微信官方 `wx.openCustomerServiceConversation`，支持 `sessionFrom` 过期重拉、最低基础库 `2.0.3`、关闭状态和 SDK 失败提示。管理端工单、微信回调和 Outbox 不需要 Unity 实现。
+经营地图本次需要 Unity 修改：所有场景与地块请求携带 `X-Client-Version-Code`；场景列表读取 `minimumClientVersionCode`；从 `landSlots[]` 读取坐标级 `requiredLevel / unlockMode / tierCode / tierName / costAmount / purchaseCost / ruleFingerprint / sceneConfigVersion`；购买时回传包含 `expectedCurrencyItemId` 在内的完整 `expected*` 报价字段；区分金币和钻石图标、余额与确认文案；购买成功后刷新完整 32 格。首个完整能力版本号为 `10003`，低版本按 `426/7603` 进入更新引导。
 本次头像改造：Unity 删除微信头像授权、临时文件读取、上传和远程下载逻辑；玩家目录新增可直接传给 `Resources.Load<Sprite>` 的 `resourceKey`，旧 Unity 仍可继续按 `avatarCode` 从包内资源显式映射加载。服务端仅保存编号和资源合同，`avatarUrl` 始终为 `null`。V103 后 `AVATAR_001` 也必须重新通过真实 SHA-256 清单验收；后续头像可在管理端登记，但必须经过“待客户端发布 → Unity Editor/可信 CI 自动清单验收 → 管理员显式启用”。管理端不提供手工 JSON 导入；图片必须随对应 Unity 包发布，清单验收不会上传或下发图片。旧 Unity 不带版本头时统一使用包内默认头像，不会获得未验收目录项。
 客户端：Unity / 微信小游戏前端
 后端基础地址：`http://localhost:8080/api`
@@ -530,9 +531,9 @@ Authorization: Bearer <token>
 后端处理：
 
 1. 查询 `users` 表获取玩家等级，并从 `player_item` 查询玩家资源。
-2. 查询全部 `land_config` 配置。
+2. 查询 `land_config` 中 `enabled=true` 的配置。
 3. 使用 `gold_cost/wood_cost/stone_cost/iron_cost` 数字字段计算消耗；`cost` 仅作为前端展示文本，例如 `gold:100,wood:50`。
-4. 根据玩家等级和背包资源计算每种地块是否可放置。
+4. 根据玩家等级和背包资源计算每种地块是否可放置；停用地块不会出现在列表中。
 
 返回 data：`LandConfigResponse[]`
 
@@ -554,6 +555,8 @@ Authorization: Bearer <token>
   }
 ]
 ```
+
+说明：地块类型使用稳定编码，管理端显示中文，例如 `DESERT` 显示为“沙漠”。V110 预置的沙漠模板 `landId=1010` 默认停用，运营需在配置中心 `LAND_BUILDING / WORLD` 中补齐解锁等级、金币/木材/石材/铁矿费用及允许建造类型后再开启。停用只阻止新的查询和放置，不删除玩家已经放置的地块及其建筑；地图接口仍会返回存量地块。
 
 ### 3.3 放置地块
 
@@ -581,7 +584,7 @@ Authorization: Bearer <token>
 | 字段 | 类型 | 必填 | 限制 | 说明 |
 | --- | --- | --- | --- | --- |
 | playerId | number | 是 | 必须等于当前登录用户 ID | 玩家 ID |
-| landId | number | 是 | 必须存在于 `land_config` | 地块配置 ID |
+| landId | number | 是 | 必须存在且 `enabled=true` | 地块配置 ID |
 | positionX | number | 是 | 非负整数，且小于地图大小 | X 坐标 |
 | positionY | number | 是 | 非负整数，且小于地图大小 | Y 坐标 |
 
@@ -590,7 +593,7 @@ Authorization: Bearer <token>
 1. 校验请求体 `playerId` 是否等于当前 token 用户。
 2. 查询 `users` 表确认玩家存在。
 3. 查询或创建 `player_map`。
-4. 查询 `land_config`。
+4. 查询 `land_config` 并校验地块处于开放状态；服务端会重新读取最新配置，旧列表中的停用地块不能绕过校验。
 5. 校验坐标是否在地图范围内。
 6. 校验玩家等级是否满足 `unlock_level`。
 7. 查询 `player_land`，校验该坐标没有已有地块。
@@ -3046,7 +3049,7 @@ V1 至 V80 数据库迁移已补充外键约束、安全清理、令牌摘要、
 
 ### 11.2 Flyway 版本迁移和测试数据边界
 
-先创建空数据库，应用启动时 Flyway 自动执行 `src/main/resources/db/migration` 下的版本脚本。当前新库依次执行 V1 至 V104（其中包含 V81.1）。`FLYWAY_BASELINE_ON_MIGRATE` 默认是 `false`。
+先创建空数据库，应用启动时 Flyway 自动执行 `src/main/resources/db/migration` 下的版本脚本。当前新库依次执行 V1 至 V127（其中包含 V81.1；V117 未占用，V127 为当前最新版本）。`FLYWAY_BASELINE_ON_MIGRATE` 默认是 `false`。
 
 只有“已有业务表但没有 `flyway_schema_history`”的旧库首次接入时，才在完整备份后临时设置 `FLYWAY_BASELINE_ON_MIGRATE=true`。当前 `baseline-version=0`，会先记录版本 0，再执行 V1 到最新版本。迁移成功并核对记录后必须立即恢复为 `false`，防止误连其他非空数据库时被自动基线化。已经由 Flyway 管理的环境升级时始终保持 `false`。
 
@@ -3177,7 +3180,7 @@ mysql -u root -p < src/main/resources/db/dev-seed.sql
 
 `dev-seed.sql` 会创建使用 BCrypt 密码散列的测试账号，以及对应背包、NPC、地图、地块和建筑数据。生产环境禁止执行该文件。
 
-已有数据库升级时不要手工执行任何版本迁移；保持 `FLYWAY_ENABLED=true`，停止旧版本 API/Worker 写入并备份数据库，执行 V102 前确认 `avatar_resource_manifest_import` 和 `avatar_resource_manifest_item` 均为空，再只启动一个新版本实例完成迁移到 V104，最后启动其他实例。任一清单表非空时 V102 会在持久化结构变更前安全失败并保留原数据，必须停止发布并准备专门兼容迁移，不得删除记录或执行 `repair` 绕过。V103 成功后 `AVATAR_001` 无条件为 `STAGED/resourceVerified=false/legacyCompatible=false/minimumClientVersionCode=0`；V104 成功后最低客户端版本号为 1，重新导入真实 Unity 清单并由管理员发布为 `ACTIVE` 后才能供玩家选择。已经执行 V83 的环境必须保持其校验和为 `1070104245`，由 Flyway 正常执行 V84 至 V104；V85 至 V104 校验和必须与仓库 `src/main/resources/db/migration` 和 `docs/database-script-guide.md` 中记录的固定值一致，其中 V101 原始校验和为 `1155793846`、V102 校验和为 `-707871511`、V103 校验和为 `-172308135`、V104 校验和为 `-37724955`，均已冻结且不得 `repair`。已应用 V92 的数据库会先校验其原始脚本，再自动执行 V93 至 V104；如果 V92 渠道脏数据不符合新约束，V93 会明确失败而不会截断数据。手工执行 `init.sql` 后数据库已经非空，首次启动也必须临时开启一次 baseline，成功后再关闭。V1 至 V104 执行成功后同样冻结，后续正式变化从 V105 开始新增迁移。旧迁移中的 MySQL `VALUES()` 弃用警告不能通过修改历史文件消除，新迁移必须使用别名语法。
+已有数据库升级时不要手工执行任何版本迁移；保持 `FLYWAY_ENABLED=true`，停止旧版本 API/Worker 写入并备份数据库，执行 V102 前确认 `avatar_resource_manifest_import` 和 `avatar_resource_manifest_item` 均为空，再只启动一个新版本实例完成尚未应用的迁移至 V127，最后启动其他实例。任一清单表非空时 V102 会在持久化结构变更前安全失败并保留原数据，必须停止发布并准备专门兼容迁移，不得删除记录或执行 `repair` 绕过。V103 成功后 `AVATAR_001` 无条件为 `STAGED/resourceVerified=false/legacyCompatible=false/minimumClientVersionCode=0`；V104 成功后最低客户端版本号为 1，重新导入真实 Unity 清单并由管理员发布为 `ACTIVE` 后才能供玩家选择。已经执行 V83 的环境必须保持其校验和为 `1070104245`，由 Flyway 正常执行后续未应用版本；所有既有校验和必须与仓库和数据库执行原文一致，其中 V101 原始校验和为 `1155793846`、V102 为 `-707871511`、V103 为 `-172308135`、V104 为 `-37724955`、V115 为 `1897283922`、V116 为 `-1701383866`、V123 为 `1737150770`、V124 为 `-1941686628`、V126 为 `1602461842`、V127 为 `-376022642`，均已冻结且不得 `repair`。V125 会在外键顺序下线旧独立 `ACTIVITY` 任务及其字段/约束，但保留每日 `activityBonus`、活动签到、钻石购券、限定卡池和活动券出售数据；V126 增加经营场景 32 格规则和购买快照，V127 只以前向方式修正历史分类和严格约束，不改变接口。手工执行 `init.sql` 后数据库已经非空，首次启动也必须临时开启一次 baseline，成功后再关闭。V1 至 V127 执行成功后均冻结，后续正式变化从 V128 开始新增迁移。旧迁移中的 MySQL `VALUES()` 弃用警告不能通过修改历史文件消除，新迁移必须使用别名语法。
 
 ## 12. 当前实现注意事项
 
@@ -3903,7 +3906,7 @@ GET /api/card-draw/current
 Authorization: Bearer <token>
 ```
 
-请求体和查询参数：无。返回唯一生效卡池、完整展示奖项和服务端可用抽奖档位。奖项数量由 `card_draw_pool.card_count` 配置，范围为 1 至 100，绝不是固定九宫格。下面使用 3 项活动池演示动态响应；真实接口的 `cards.length` 必须等于当前 `cardCount`：
+请求体和查询参数：无。返回当前生效的普通卡池、完整展示奖项和服务端可用抽奖档位，不返回限定活动卡池。限定池通过 `/api/card-draw/pools/{poolCode}` 查询。奖项数量由 `card_draw_pool.card_count` 配置，范围为 1 至 100，绝不是固定九宫格。下面使用 3 项卡池演示动态响应；真实接口的 `cards.length` 必须等于当前 `cardCount`：
 
 ```json
 {
@@ -4098,7 +4101,7 @@ Authorization: Bearer <operator-token>
 | `moduleCode` | 可管理内容 | 典型 `configKey` |
 | --- | --- | --- |
 | `SIGN_IN` | 新手/月度每日多项奖励、补签开关与费用、NPC 重复补偿 | `NEWBIE:DEFAULT`、`MONTHLY:yyyy-MM` |
-| `CARD_DRAW` | 当前活动池、1 至 100 个奖项、百分比概率、单抽/五连钻石价格 | `ACTIVE_POOL` |
+| `CARD_DRAW` | 普通/限定卡池、1 至 100 个奖项、百分比概率、抽奖费用和自动编码 | `STANDARD_POOL`、`LIMITED_POOL`；普通池兼容 `ACTIVE_POOL` |
 | `ITEM_CATALOG` | 物品基础资料、新增物品、启停和引用保护 | `ITEMS` |
 | `EQUIPMENT_CATALOG` | 装备基础资料、新增装备、启停和引用保护 | `EQUIPMENTS` |
 | `NPC_CATALOG` | NPC 基础资料、新增 NPC、专属碎片、运行/获取状态和引用保护 | `NPCS` |
@@ -4115,7 +4118,7 @@ Authorization: Bearer <operator-token>
 | `PLAYER_FRIEND_REQUEST` | 好友申请开关、好友容量、待处理容量、每日额度、冷却和有效期 | `POLICY` |
 | `RESOURCE_SALE` | 资源到金币的整数兑换比例、单笔批次、北京时间每日额度和全局开关 | `EXCHANGE_OPTIONS` |
 
-界面将地块/建筑类型、装备部位/品质、曲线适用类型和字典名称显示为中文，但请求和数据库仍使用稳定编码。V24 只转换仍等于系统英文默认值的名称，不覆盖已由运营自定义的名称。
+界面将地块/建筑类型、装备部位/品质、曲线适用类型和字典名称显示为中文，但请求和数据库仍使用稳定编码。V24 只转换仍等于系统英文默认值的名称，不覆盖已由运营自定义的名称。`LAND_BUILDING / WORLD` 支持新增地块、解锁等级、金币/木材/石材/铁矿放置费用、允许建造类型和 `enabled` 开关；新增地块编号由服务端在发布事务中自动生成，默认停用。停用只影响新的可放置列表和放置校验，不删除玩家已有地块。
 
 模块目录响应中的 `adminOnlyWrite=true` 是写权限唯一真源：`CONFIG_VIEWER` 与 `CONFIG_EDITOR` 只能读取，只有 `CONFIG_ADMIN` 可以保存、发布或丢弃草稿；`adminOnlyWrite=false` 的模块允许 `CONFIG_EDITOR` 按通用流程编辑。`genericRollbackSupported=false` 表示历史版本仅供查看，不能创建整份回滚草稿（当前固定头像目录即如此）。页面只把这些字段作为界面提示，后端仍会在每个写接口再次校验权限。
 
@@ -7621,11 +7624,11 @@ users 玩家聚合行锁
 
 ---
 
-## 30. 钻石商城（V41/V70）
+## 30. 钻石商城（V41/V70/V118/V121）
 
 ### 30.1 功能效果
 
-钻石商城是“高级货币购买已发布商品”的白名单商城。玩家只能购买管理端 `DIAMOND_SHOP / PRODUCT_CATALOG` 已发布且启用的商品；没有配置、已停用、已归档或配置版本已变化时，后端会拒绝购买。
+钻石商城是“高级货币购买已发布商品”的白名单商城。普通商品与限时活动抽奖券商品使用同一套玩家接口；玩家只能购买管理端 `DIAMOND_SHOP / PRODUCT_CATALOG` 已发布且启用的商品，后端同时校验配置版本、活动时间、活动专属券和玩家额度。
 
 当前支持：
 
@@ -7633,6 +7636,7 @@ users 玩家聚合行锁
 - 钻石购买已启用的非货币物品，例如资源、产品、NPC 碎片。
 - 钻石购买装备，后端创建独立 1 级仓库装备实例。
 - 钻石购买体力，体力不进入背包，按统一体力事务服务直接增加玩家余额。
+- 钻石购买限时活动专属抽奖券；同一活动可配置多个价格档位，但跨商品共享每名玩家的活动累计购券上限。
 - 管理端配置每份获得数量、单份钻石价格、单次最少/最多购买份数、北京时间每日奖励上限、排序、图标、说明、启停。
 - 禁止奖励钻石本身，禁止奖励除金币以外的其他货币。
 - 幂等订单、余额快照、每日额度、配置版本冲突 HTTP 409、购买成功 WebSocket 推送。
@@ -7651,7 +7655,9 @@ Authorization: Bearer <token>
 - `usageDate`：北京时间自然日。
 - `diamondBalance`：玩家当前钻石余额。
 - `products[]`：已发布且启用的商品。
-- `products[].maxPurchasableLots`：当前最多可购买份数，已综合钻石余额和每日额度。
+- `products[].maxPurchasableLots`：当前最多可购买份数，普通商品综合钻石余额和每日额度；活动券商品还会综合活动开放状态及活动累计剩余额度。
+- 活动券商品额外返回 `activityCode`、`activityName`、`activityStartTime`、`activityEndTime`、`activityOpen`、`activityRewardQuantityLimit`、`usedActivityRewardQuantity`、`remainingActivityRewardQuantity`；普通商品这些字段全部为 `null`。
+- 未开始或已结束的活动商品仍可返回供页面展示，但 `activityOpen=false`、`maxPurchasableLots=0`，Unity 不得自行绕过该状态发起购买。
 
 管理端和玩家界面统一使用“份”：购买 1 份会消耗 `diamondPricePerLot` 钻石，并获得 `rewardQuantityPerLot` 数量的同一种奖励。JSON 中的 `PerLot`、`Lots` 和 `lotCount` 是为兼容既有接口保留的技术字段名，不表示一次购买多种奖励。
 
@@ -7676,6 +7682,7 @@ Content-Type: application/json
 - `grantedQuantity`：实际发放奖励数量。
 - `diamondBalanceBefore / diamondBalanceAfter`：扣钻石前后余额。
 - `rewardItemBalanceBefore / rewardItemBalanceAfter`：物品奖励前后余额，装备和体力奖励时为 `null`。
+- 活动券订单额外返回 `activityCode`、活动名称及起止时间、`activityRewardQuantityLimit`、`remainingActivityRewardQuantityAfter`；历史接口返回同一份不可变成交快照。
 - `replayed`：同一幂等键重放时为 `true`。
 
 ```http
@@ -7708,7 +7715,7 @@ Unity 如果使用旧目录提交购买，返回 HTTP 409：
 
 配置键：`PRODUCT_CATALOG`
 
-只有 `CONFIG_ADMIN` 可以保存、发布、回滚。管理端已提供钻石商城表格化编辑器，可直接通过开关、商品行、奖励类型、奖励内容、每份获得数量、单份钻石价格、单次购买份数、北京时间每日上限、排序、图标和说明配置，不需要手写 JSON。选择“体力”后页面自动固定 `rewardType=STAMINA`、`rewardItemKey=stamina`，隐藏物品与装备选择；后端发布时强制生成名称“体力”、分类 `STAMINA` 和空图标快照。正式配置初始关闭且没有预置商品。
+只有 `CONFIG_ADMIN` 可以保存、发布、回滚。管理端编辑器分为“普通商品”和“活动抽奖券”两栏：普通商品继续选择物品、装备或体力；活动券商品只选择已发布、尚未开始且已绑定专属券的活动，奖励物品由活动自动带入。管理员配置每份券数、单份钻石价格、单次购买份数、每日上限和活动累计上限，不需要手写活动编码或券编码。同一活动多个商品必须使用相同累计上限，活动开始后禁止改绑或修改活动券商品。
 
 示例商品：
 
@@ -7722,6 +7729,9 @@ Unity 如果使用旧目录提交购买，返回 HTTP 409：
     {
       "productId": null,
       "productCode": "DIAMOND_GOLD_10000",
+      "activityCode": null,
+      "activityTicketItemId": null,
+      "activityTicketItemKey": null,
       "displayName": "10000金币",
       "description": "钻石兑换金币",
       "icon": "gold",
@@ -7735,6 +7745,7 @@ Unity 如果使用旧目录提交购买，返回 HTTP 409：
       "minLotsPerOrder": 1,
       "maxLotsPerOrder": 10,
       "dailyRewardQuantityLimit": 100000,
+      "activityRewardQuantityLimit": null,
       "sortOrder": 10,
       "enabled": true
     }
@@ -7758,6 +7769,7 @@ Unity 如果使用旧目录提交购买，返回 HTTP 409：
 | 7508 | 幂等请求与首次请求不一致 |
 | 7509 | 正式配置不可用 |
 | 7510 | 钻石或背包余额并发变化 |
+| 7511 | 本活动跨商品共享的剩余可购抽奖券数量不足 |
 | 6512 | 购买后体力将超过物理上限，体力、钻石、订单和每日额度全部回滚 |
 
 ### 30.6 本次验证
@@ -7771,7 +7783,7 @@ Unity 如果使用旧目录提交购买，返回 HTTP 409：
 
 ### 31.1 功能效果
 
-管理端新增 `ITEM_CATALOG / ITEMS` 配置模块，用于维护 `item_config` 物品基础资料。运营可以新增金币、资源、产物、NPC 碎片等基础物品，也可以修改展示名称、图标、说明、排序和启停状态。已发布物品不能删除，只能停用。
+管理端新增 `ITEM_CATALOG / ITEMS` 配置模块，用于维护 `item_config` 物品基础资料。运营可以新增货币、资源、产物、NPC 碎片、活动抽奖券等基础物品，也可以修改展示名称、图标、说明、排序和启停状态。已发布物品不能删除，只能停用。活动抽奖券选择 `CARD_DRAW_TICKET` 类型，启用并发布后，返回限定卡池重新读取配置，即可在“专属抽奖券”下拉框中选择。
 
 新增物品的 `itemId` 不由运营填写，后端通过 `config_asset_id_sequence` 在发布事务内串行分配，默认从 `200000` 以上开始，避免和历史迁移写死的物品 ID 冲突。
 
@@ -7800,7 +7812,7 @@ configKey  = ITEMS
 | `itemId` | 数据库主键 | 后端分配，运营不填写 |
 | `itemKey` | 稳定业务编码，如 `wood`、`magic_dust`、`npc_fragment_mage` | 被引用后禁止修改 |
 | `name` | 展示名称 | 可修改 |
-| `itemType` | `CURRENCY`、`RESOURCE`、`PRODUCT`、`NPC_FRAGMENT` | 被引用后禁止修改 |
+| `itemType` | `CURRENCY`、`RESOURCE`、`PRODUCT`、`NPC_FRAGMENT`、`CARD_DRAW_TICKET` | 对应货币、资源、产物、NPC 碎片、活动抽奖券；被引用后禁止修改 |
 | `icon` | Unity 图标资源 Key | 可修改 |
 | `description` | 说明 | 可修改 |
 | `sortOrder` | 管理端和字典排序 | 可修改 |
@@ -8289,7 +8301,7 @@ Authorization: Bearer <operator-token>
 
 | 页面模块 | 配置键 | 可选资产 |
 | --- | --- | --- |
-| `CARD_DRAW` | `ACTIVE_POOL` | ITEM / EQUIPMENT / NPC |
+| `CARD_DRAW` | `STANDARD_POOL`、`LIMITED_POOL` | ITEM / EQUIPMENT / NPC |
 | `SIGN_IN` | `planCode:DEFAULT` 或月份键 | ITEM / EQUIPMENT / NPC |
 | `SYSTEM_REWARD` | `PACKAGES` | ITEM / EQUIPMENT / NPC |
 | `COIN_SHOP` | `PRODUCT_CATALOG` | ITEM / EQUIPMENT |
@@ -8749,6 +8761,8 @@ V51 新增 5 张表并扩展玩法、关卡、固定奖励和待结算奖励结�
 后端全量测试 587 项通过，0 failure、0 error，63 项条件用例跳过；其中 V51/V52 已发布迁移校验和测试均通过。管理端 TypeScript 检查和生产构建通过；真实 Spring Boot 启动、Flyway V52、MyBatis Mapper 和定时任务装配通过。完整契约见桌面 `IdleAdventure模式接口文档.md`。
 
 ## 38. V53-V58/V60 地块、加工生产与装备升级扩展
+
+> **历史合同提示：** 本节保留 V53-V60 阶段的统一金币价接口，用于理解旧客户端兼容，不得作为当前 Unity 接入依据。当前 32 格独立等级、免费/金币/钻石解锁、完整报价回传和版本守卫统一以第 66 节为准。
 
 更新日期：2026-08-10
 适用迁移：V53-V58、V60-V61
@@ -9421,6 +9435,8 @@ V61 新增：
 
 ## 41. V62 多经营场景、32 格进度与生产收取
 
+> **历史合同提示：** 本节保留 V62 阶段的多场景初版合同，其中统一金币价、旧报价字段和示例响应已经被后续版本扩展。当前 Unity 必须按第 66 节携带 `X-Client-Version-Code`，读取完整 `landSlots` 字段并回传全部 `expected*` 报价快照。
+
 ### 41.1 最终游戏效果
 
 - 每个经营场景固定为 `8×4` 共 32 格，地块、建筑、NPC 入驻、生产状态、购买和净化记录均按 `sceneId` 隔离。
@@ -9604,16 +9620,18 @@ Content-Type: application/json
 
 | `type` | 核心字段 | Unity 处理 |
 | --- | --- | --- |
-| `LAND_SCENE_UNLOCKED` | `sourceSceneId, sceneId` | 刷新场景列表并播放解锁效果 |
-| `LAND_SCENE_SWITCHED` | `sceneId, sceneKey, sceneName, configVersion` | 更新当前场景界面 |
-| `LAND_SLOT_STATE_CHANGED` | 完整格子状态 | 按 `sceneId + positionX + positionY` 替换格子 |
+| `LAND_SCENE_UNLOCKED` | `sourceSceneId, sceneId, configVersion, minimumClientVersionCode, refreshRequired` | `refreshRequired=true` 时刷新场景列表并播放解锁效果；版本不足时显示更新提示，不直接进入新场景 |
+| `LAND_SCENE_SWITCHED` | `sceneId, sceneKey, sceneName, configVersion, minimumClientVersionCode, refreshRequired` | `refreshRequired=true` 时重新查询当前场景地图；版本不足时进入统一更新引导 |
+| `LAND_SLOT_STATE_CHANGED` | 完整 `LandSlotStateResponse` 字段，并额外包含 `refreshRequired=true` | 兼容旧 Unity 继续读取原格子字段；格子购买或净化可能同时改变邻格的可购买状态，新 Unity 收到后必须重新 `GET` 当前场景整图，不能只替换目标格 |
 | `PRODUCTION_COLLECTED` | `sceneId, collectScope, idempotencyKey, collectedItems` | 刷新对应生产列表和背包 |
 
 WebSocket 只用于及时刷新，HTTP 响应和重新查询始终是权威状态。事件均在数据库事务提交后发送。
 
+`LAND_SLOT_STATE_CHANGED` 不会缩减为三个字段。其顶层仍保留坐标、等级、净化、购买、解锁方式、价格、规则指纹和 `sceneConfigVersion` 等完整格子状态，并新增 `refreshRequired=true`。这样旧 Unity 不会因字段被删除而失效，新 Unity 则应在收到事件后重新拉取整图，以同步相邻格的 `purchaseAvailable` 等联动状态。
+
 ### 41.7 管理端配置
 
-入口：`配置中心 -> 地块与建筑 -> 经营场景目录`。
+当前入口：`配置中心 → 基础资料 → 经营场景目录`。
 
 ```text
 moduleCode = LAND_SCENE_CATALOG
@@ -11818,18 +11836,33 @@ V79 文件为 `V79__add_unique_special_buildings_and_purification_agent.sql`，�
 
 ### 55.2 管理端配置
 
-配置入口为“配置中心 -> 抽卡奖池”，通用配置键：
+配置入口为“配置中心 -> 抽卡奖池”，下拉框仅展示两个真实可选入口：
+
+- 普通卡池（钻石）：配置键 `STANDARD_POOL`，仅对应 `poolType=STANDARD`。
+- 限定活动卡池（专属抽奖券）：配置键 `LIMITED_POOL`，仅对应 `poolType=LIMITED_ACTIVITY`，可配置活动名称和起止时间；“暂无配置”时仍可进入空白配置。
+
+历史配置键 `ACTIVE_POOL` 继续兼容普通卡池；配置键不是 Unity 使用的 `poolCode`。卡池类型由入口决定且只读。
+
+普通与限定卡池的奖池编码、限定卡池的活动编码都由后端首次发布时自动生成，无需管理员填写。读取空配置、校验或保存草稿时不生成编码，页面显示“首次发布时由系统自动生成”；发布成功后显示只读、可复制的正式编码。格式为 `POOL_yyyyMMdd_<32位大写UUID>`、`ACT_yyyyMMdd_<32位大写UUID>`，日期使用服务端业务时间，长度不超过 64。
+
+已有编码（含历史手填编码）原样保留。后续修改名称、奖励、时间或保底规则不改变编码，不重置原有保底进度；后端禁止篡改。旧未发布草稿如含手填编码，需丢弃旧草稿后从空配置重新填写业务字段。新建活动应先发布卡池，再在任务等配置中选择已发布活动。
+
+Unity 不自行生成或解析这些编码。普通池继续使用 `/api/card-draw/current`、`/api/card-draw/draw`；限定池继续使用实际 `poolCode` 调用指定卡池接口。若 Unity 已按服务端编码配置接入，无需改协议；新限定池首次发布后需将生成的实际 `poolCode` 接入对应活动入口，不能使用 `LIMITED_POOL` 代替。本次自动编码不新增 Flyway 迁移。
+
+当前已交付：物品目录登记活动抽奖券，限定卡池按活动时间扣除专属券，普通每日任务活动加送和活动签到由玩家手动领取奖励，钻石商城按活动时间购买专属券并执行跨商品共享累计上限。旧的独立活动收获任务已由 V125 下线。每张专属券只能绑定一个活动，不能跨卡池使用。活动结束后券不能继续抽奖；管理端可在活动开始前选择保留，或配置为由玩家主动出售成金币/钻石。系统不静默删除、不自动转换玩家券。
+
+普通卡池通用配置键示例（限定池将键替换为 `LIMITED_POOL`）：
 
 ```text
 moduleCode = CARD_DRAW
-configKey  = ACTIVE_POOL
+configKey  = STANDARD_POOL
 ```
 
 ```http
-GET  /api/ops/config/CARD_DRAW/ACTIVE_POOL
-POST /api/ops/config/CARD_DRAW/ACTIVE_POOL/validate
-PUT  /api/ops/config/CARD_DRAW/ACTIVE_POOL/draft
-POST /api/ops/config/CARD_DRAW/ACTIVE_POOL/publish
+GET  /api/ops/config/CARD_DRAW/STANDARD_POOL
+POST /api/ops/config/CARD_DRAW/STANDARD_POOL/validate
+PUT  /api/ops/config/CARD_DRAW/STANDARD_POOL/draft
+POST /api/ops/config/CARD_DRAW/STANDARD_POOL/publish
 Authorization: Bearer <operator-token>
 ```
 
@@ -13403,6 +13436,7 @@ V101 原始固定 CRC32 为 `1155793846`，执行成功后已经冻结，禁止�
 | `PRODUCTION_FUEL` | 生产加速消耗 |
 | `REFUND_RECOVERY` | 退款追回 |
 | `GAMEPLAY_CONSUMPTION` | 玩法消耗 |
+| `LAND_SLOT_PURCHASE` | 地块格子购买 |
 | `LEGACY_UNCLASSIFIED` | 历史未分类 |
 | `UNKNOWN` | 未识别来源 |
 
@@ -13486,7 +13520,7 @@ GET /api/ops/analytics/economy/player-source-details
 
 # 建筑供给按数量计费与持续生产（V108/V109，2026-09-08）
 
-本节更新建筑供给的计算规则；前文若仍按所有建筑共用固定兑换秒数描述，以本节为准。当前迁移最高版本为 V109，下一份新迁移使用 V110；前文 V104/V105 边界属于历史说明。既有玩家剩余工作时间不回写，历史扣费记录不重算。所有玩家接口使用 `/api` 前缀及 `Authorization: Bearer <player-token>`，身份从令牌取得，不接收其他玩家 ID。V109 仅修复迁移兼容性并加固数据库约束，接口路径、请求和响应均不变；已按本节接入的 Unity 无需因本次修复再次修改。
+本节更新建筑供给的计算规则；前文若仍按所有建筑共用固定兑换秒数描述，以本节为准。当前迁移最高版本为 V110；前文 V104/V105 边界属于历史说明。既有玩家剩余工作时间不回写，历史扣费记录不重算。所有玩家接口使用 `/api` 前缀及 `Authorization: Bearer <player-token>`，身份从令牌取得，不接收其他玩家 ID。V109 仅修复迁移兼容性并加固数据库约束，V110 增加可配置沙漠地块和地块启停状态；接口路径、请求和响应均不变；已按本节接入的 Unity 无需因本次修复再次修改。
 
 ## 一、计费与运行规则
 
@@ -13611,3 +13645,357 @@ V109 使用 `V109__harden_continuous_production_contract.sql` 前向补齐两项
 本次迁移验收流程：独立临时 MySQL 库执行 V107→原始 V108→V109，检查重复迁移零变更、异常历史审计阻断且保留、策略时间归一和版本变化、余额/已付时钟/玩家选择不变，并继续验证并发只扣一次、审计失败时业务事务回滚和资源不足等待。实际测试结果以交付说明为准，不以自动启动游戏后端替代测试。部署预检和只读核对 SQL 见项目 `docs/database-script-guide.md` 顶部“当前迁移边界”。
 
 2026-09-08 验证结果：上述独立 MySQL 集成测试共 7 项全部通过，临时测试库已清理；后端全量测试共 1571 项，实际执行 1482 项、条件跳过 89 项，失败和错误均为 0。V108 固定校验和为 `-143402381`，V109 为 `-804663872`，均已补齐回归保护。实际游戏库的只读检查显示 V109 已于 16:41:14 成功执行，110 条 SQL 迁移校验和与源码和编译资源完全一致，应用日志已记录启动成功。本次修复不改变 Unity 接口；已完成持续生产接入的客户端无需再次修改。
+
+## 限时活动抽奖（V113-V114）
+
+- 查询：`GET /api/card-draw/pools/{poolCode}`；抽奖：`POST /api/card-draw/pools/{poolCode}/draw`，请求体仅传 `optionCode`，请求头必须传每次操作唯一的 `Idempotency-Key`。
+- 普通卡池仍使用旧的 `/api/card-draw/current`、`/api/card-draw/draw`，费用固定为钻石；限时卡池使用独立 `poolCode`，费用固定为登记到活动的 `CARD_DRAW_TICKET`。
+- 活动时间使用服务端数据库时间，规则为开始包含、结束不包含。服务端负责时间、随机、保底、重复 NPC 转碎片、扣券和发奖，Unity 只展示接口返回内容。
+- 配置中心 → 抽卡奖池的限定卡池入口为 `LIMITED_POOL`，填写活动名称、开始/结束时间，启用档位统一选择同一种活动券。奖池编码与活动编码首次发布时由系统生成并只读展示，历史编码不变；普通卡池使用 `STANDARD_POOL` 单独维护。发布会校验券绑定、引用资产、概率、保底传说候选和碎片配置。
+- V113 增加活动表、卡池生效范围、按卡池隔离的幂等键和首次接纳时间；V114 增加活动专属券绑定。后端启动时 Flyway 自动执行，禁止修改 V111/V112 或使用 `repair`。
+
+### 旧独立活动收获任务下线（V125）
+
+- V115/V116 曾为 `periodType=ACTIVITY` 的独立活动收获任务增加活动绑定、时间快照和数据库约束；这两份已执行迁移保持原文不变，仅作为历史记录保留。
+- V125 以前向迁移清理历史 `ACTIVITY` 任务配置、玩家任务实例、奖励快照、奖励领取流水及随机 NPC/固定奖励子配置，然后移除 `activity_code`、活动时间快照字段、旧索引/外键/检查约束，并把任务周期收紧为 `DAILY`、`WEEKLY`、`LIFETIME`。
+- V125 不删除或改写普通每日任务的 `activityBonus` 快照，也不影响活动签到、钻石购买活动券、限定卡池和活动券到期出售。当前活动抽奖券不得通过独立活动任务或普通固定奖励发放。
+- V125 由 Flyway 在备份后自动执行；不得手工重复执行 SQL、修改 V115/V116 原文或使用 `flyway repair` 掩盖校验和不一致。先只启动一个新版本节点，确认 V125 为 `success=1` 后再启动其他 API/Worker 节点。
+
+### 活动签到、钻石购券与到期处理（V118-V122）
+
+- V118 建立钻石商城活动券基础结构，已执行原文 checksum 固定为 `-1164195219`；V119 增加绑定限时活动周期的签到计划；V120 增加活动券到期策略，已执行原文 checksum 固定为 `1978746044`。
+- V121 只做前向加固，不重复创建 V118 已有字段：一张券只能绑定一个活动，活动商品必须绑定该活动的专属券，同一活动多个商品共享玩家累计购券上限，订单保留完整活动快照。
+- V122 增加活动结束后的玩家主动出售订单。策略为 `RETAIN` 时只保留在背包；策略为 `SELL` 时玩家可按活动开始前冻结的价格出售为金币或钻石。系统不自动删除或转换。
+
+#### 活动签到专属券绑定校验（发布时）
+
+活动签到只能绑定已经发布且启用的限时活动。管理端保存或发布时，服务端会按 `activityCode` 重新读取活动权威记录，并在同一校验事务中核对以下内容；浏览器提交的名称、时间、版本和券快照只用于比对，不能作为信任来源：
+
+1. 签到计划编码必须由活动编码自动派生，且活动名称、开始时间、结束时间、配置版本快照与已发布活动完全一致；活动不存在、未发布、已停用或快照过期时阻止发布。
+2. 活动必须恰好关联一条已发布并启用的 `LIMITED_ACTIVITY` 卡池。卡池的活动编码、起止时间、专属券物品 ID、物品编码和类型必须分别与活动登记值一致；缺少卡池、重复卡池或绑定不一致均阻止发布。
+3. 专属券必须存在、启用且物品类型为 `CARD_DRAW_TICKET`，ID 与编码必须是一对一的有效组合。签到奖励、NPC 重复补偿、补签消耗等所有引用到的物品中，只要是活动抽奖券，就只能引用当前活动专属券，不能混用其他活动券。
+4. 活动签到不允许补签；活动开始后活动身份、时间和专属券绑定冻结。普通 `NEWBIE`/`MONTHLY` 签到不进入上述活动券校验，原有奖励规则保持不变。
+
+发布验收至少覆盖：正确绑定通过；其他活动券、券 ID/编码/类型不匹配、无效或重复限定卡池、活动快照被篡改、NPC 重复补偿引用其他活动券及 fallback 快照 ID 错配均被拒绝。对应回归用例位于 `SignInOperatorConfigHandlerTest`，包括 `acceptsCorrectlyBoundActivitySignInTicket`、`rejectsActivitySignInRewardUsingAnotherActivityTicket`、`rejectsActivitySignInTicketWhenIdAndKeyDoNotMatch`、`rejectsActivitySignInWhenRegisteredTicketTypeIsNotCardDrawTicket`、`rejectsActivitySignInWhenLimitedPoolBindingIsInvalid`、`rejectsActivitySignInWhenActivityPoolRowsAreDuplicated`、`rejectsActivitySignInWhenSnapshotDoesNotMatchPublishedActivity`、`rejectsActivitySignInWhenFallbackReferencesAnotherActivityTicket` 和 `rejectsActivitySignInWhenFallbackTicketSnapshotIdDoesNotMatch`。
+
+- 活动券商品继续使用 `GET /api/diamond-shop/catalog`、`POST /api/diamond-shop/purchases`、`GET /api/diamond-shop/purchases/history`。目录活动字段为 `activityCode`、`activityName`、`activityStartTime`、`activityEndTime`、`activityOpen`、`activityRewardQuantityLimit`、`usedActivityRewardQuantity`、`remainingActivityRewardQuantity`；普通商品这些字段为 `null`。
+- 未开始或已结束时活动商品返回 `activityOpen=false`、`maxPurchasableLots=0`。成交及历史新增 `remainingActivityRewardQuantityAfter` 等活动快照；同一幂等键重试只返回首次成交结果。
+
+```http
+GET /api/activity-ticket-sales/quotes
+Authorization: Bearer <玩家令牌>
+
+POST /api/activity-ticket-sales
+Authorization: Bearer <玩家令牌>
+Idempotency-Key: <标准UUID>
+Content-Type: application/json
+
+GET /api/activity-ticket-sales/history?beforeId=<订单ID>&limit=20
+Authorization: Bearer <玩家令牌>
+```
+
+```json
+{
+  "activityCode": "ACT_20260915_0123456789ABCDEF0123456789ABCDEF",
+  "quantity": 10
+}
+```
+
+出售接口不接受券物品 ID、目标币种或单价。后端从活动与冻结策略推导这些值，按固定锁顺序原子扣券、加金币/钻石并写不可变订单；活动未结束、策略不是 `SELL`、余额不足、绑定损坏或幂等键复用到不同请求时整笔拒绝。
+
+Flyway 上线时保持校验开启并先执行 `mvn clean`，避免 `target/classes` 残留旧迁移。V123 的原始校验和为 `1737150770`，V124 的定稿校验和为 `-1941686628`；V125 是新的前向清理迁移，首次执行前应备份数据库并确认旧 `ACTIVITY` 任务数据范围。V125 会按外键顺序清理旧独立活动任务及其奖励流水，再移除旧活动字段和约束，保留每日 `activityBonus`、活动签到、钻石购券和活动券出售数据。临时 MySQL 应验证空库顺序迁移、已有 V124 库升级、重复迁移为零以及 V125 清理后任务周期约束只允许 `DAILY/WEEKLY/LIFETIME`。禁止删除或改写已执行迁移，也禁止用 `flyway repair` 掩盖校验和不一致。
+
+### 普通每日任务活动期间加送专属券（V123-V124，V125 后仍保留）
+
+V123 实现的是“普通每日任务在某一个限时活动期间额外送一张该活动专属券”，不是自动发券，也不是把所有抽奖券开放给所有限时卡池。玩家必须在活动时间内完成任务，并在活动时间内主动领取，服务端才会在原任务基础奖励之外增加 `1` 张对应活动券。
+
+#### 管理端配置
+
+入口：配置中心 → 玩家任务（`PLAYER_TASK / TASKS`）。展开一条普通每日任务，在“活动期间加送专属券”中选择活动。页面会自动展示活动名称、活动阶段、对应限定卡池、专属券名称与图标、固定数量 `×1` 及北京时间窗口；管理员不填写券 ID、券编码、券数量或卡池编码。
+
+配置中心单条任务的新增字段：
+
+```json
+{
+  "taskCategory": "ROUTINE",
+  "periodType": "DAILY",
+  "activityBonus": {
+    "activityCode": "ACT_20260920_0123456789ABCDEF0123456789ABCDEF"
+  }
+}
+```
+
+未配置活动加送时提交：
+
+```json
+{
+  "activityBonus": null
+}
+```
+
+配置约束如下：
+
+1. `activityBonus` 只允许 `taskCategory=ROUTINE` 且 `periodType=DAILY` 的普通每日任务使用；周常和永久成就必须为 `null`。V125 后不存在可新建或继续物化的独立 `ACTIVITY` 任务。
+2. 选择活动后，后端自动派生该活动唯一专属 `CARD_DRAW_TICKET`，数量固定为 `1`，不能由请求覆盖。
+3. 活动必须已发布并启用，且必须绑定唯一处于 `ACTIVE` 状态的 `LIMITED_ACTIVITY` 限定卡池；卡池范围、活动编码和起止时间必须完全对应。
+4. 专属券必须存在、启用且类型为 `CARD_DRAW_TICKET`。限定卡池至少有一个启用抽奖档位，并且所有启用档位都只能消耗该活动绑定的专属券。
+5. 活动 A 的券不能用于活动 B 的卡池。普通固定奖励也禁止直接选择活动抽奖券，避免活动结束后仍通过基础奖励错误发券。
+6. 新增或切换活动绑定必须在活动开始日北京时间 `00:00` 前发布。例如活动在 `2026-09-20 10:00` 开始，发布截止仍为 `2026-09-20 00:00`。
+7. 从活动开始日 `00:00` 起至活动结束，已绑定任务的整份配置被冻结，名称、描述、启停状态、目标、数量、经验、固定奖励、随机奖励、排序和活动绑定均不能修改；活动结束后才可在后续配置版本中调整。这样可以保证当天零点已经生成任务的玩家和稍后登录的玩家获得一致快照。
+8. 限定卡池抽奖会同时核对活动专属券的物品 ID、编码和 `CARD_DRAW_TICKET` 类型；不同活动券不能互用，普通池与限定池的相同幂等请求号也不会跨卡池重放。
+
+管理端活动字典 `GET /api/ops/config/dictionaries` 的 `activities` 会同时返回 `activityCode/activityName`、`poolCode/poolName`、`startTime/endTime`、专属券摘要，以及 `phase`、`dailyTaskBonusBindingValid`、`dailyTaskBonusSelectable`、`dailyTaskBonusBindingFrozen`、`dailyTaskBonusUnavailableReason`。页面以这些服务端字段显示可选状态和中文原因，不使用浏览器时间自行判断；活动、券或限定卡池链路异常时显示红色并阻止发布，不会把“不可配置”误显示为正常。
+
+#### Unity 查询与展示
+
+接口不变：
+
+```http
+GET /api/tasks
+Authorization: Bearer <player-token>
+```
+
+活动开放且任务存在有效加送快照时，任务元素新增 `activityBonus`：
+
+```json
+{
+  "id": 92001,
+  "taskCode": "DAILY_WOOD_COLLECTION",
+  "taskName": "每日收获木材",
+  "taskCategory": "ROUTINE",
+  "periodType": "DAILY",
+  "progressAmount": 5,
+  "targetAmount": 5,
+  "activityBonus": {
+    "activityCode": "ACT_20260920_0123456789ABCDEF0123456789ABCDEF",
+    "activityName": "金秋收获季",
+    "startTime": "2026-09-20T10:00:00",
+    "endTime": "2026-09-27T10:00:00",
+    "ticketItemId": 8001,
+    "ticketItemKey": "TICKET_AUTUMN_2026",
+    "ticketItemName": "金秋活动抽奖券",
+    "ticketItemIcon": "item/ticket_autumn_2026",
+    "ticketQuantity": 1,
+    "status": "ELIGIBLE",
+    "canClaim": true
+  },
+  "status": "COMPLETED",
+  "canClaim": true
+}
+```
+
+当前任务响应不再提供独立活动任务归属字段；普通 `DAILY` 任务的加送只看 `activityBonus`，Unity 不能把活动编码当作独立任务入口。`activityBonus.status` 可见值为 `PENDING / ELIGIBLE / GRANTED`，其中只有 `ELIGIBLE` 且 `activityBonus.canClaim=true` 时显示“随任务领取专属券”。
+
+以下情况 `activityBonus=null`：未配置加送、任务没有形成有效快照、任务在活动窗口外完成、加送已经逾期，或数据库业务时间已经到达活动结束时刻。Unity 收到空值必须隐藏加送区域并清除本地缓存，不能使用手机时间恢复入口。
+
+#### 玩家主动领取
+
+仍使用原接口，不新增请求字段：
+
+```http
+POST /api/tasks/{playerTaskId}/claim
+Authorization: Bearer <player-token>
+```
+
+活动期内成功发放时，领取响应新增：
+
+```json
+{
+  "activityBonusGrant": {
+    "activityCode": "ACT_20260920_0123456789ABCDEF0123456789ABCDEF",
+    "activityName": "金秋收获季",
+    "startTime": "2026-09-20T10:00:00",
+    "endTime": "2026-09-27T10:00:00",
+    "ticketItemId": 8001,
+    "ticketItemKey": "TICKET_AUTUMN_2026",
+    "ticketItemName": "金秋活动抽奖券",
+    "ticketItemIcon": "item/ticket_autumn_2026",
+    "ticketQuantity": 1,
+    "status": "GRANTED",
+    "canClaim": false
+  }
+}
+```
+
+实际完整响应仍包含原有 `task`、`experienceGrant` 和 `rewardGrants`。未配置加送、完成时间不合格，或首次领取已经到达活动结束时刻时，`activityBonusGrant=null`，但基础经验、固定奖励和随机奖励照常领取。任务完成本身不发券；Unity 也不能在完成回调中直接增加背包数量。
+
+任务实例会冻结活动编码、名称、配置版本、活动时间以及券的 ID、编码、名称、图标、类型和数量。完成与领取均使用数据库北京时间，并分别满足 `startTime <= businessTime < endTime`。临界规则如下：
+
+| 场景 | 加送结果 | 基础任务奖励 |
+| --- | --- | --- |
+| 未配置 `activityBonus` | 无加送 | 正常领取 |
+| 活动开始前完成，活动期间领取 | 无加送 | 正常领取 |
+| 活动开始时刻完成并在窗口内领取 | 加送 1 张专属券 | 正常领取 |
+| 活动期内完成，结束时刻或之后首次领取 | 加送过期，不发券 | 正常领取 |
+| 活动结束时刻完成 | 不符合窗口，不发券 | 正常领取 |
+| 活动期内已成功领取，网络重试发生在活动结束后 | 只重放首次 `GRANTED` 快照，不重复发券 | 只重放首次结果 |
+
+#### Unity 接入和向后兼容
+
+1. 旧 Unity 不认识 `activityBonus` 和 `activityBonusGrant` 时可以忽略新增 JSON 字段，原任务列表、进度与基础领奖流程不受影响。
+2. 新 Unity 在任务卡片或奖励预览中读取非空 `task.activityBonus`，展示服务端返回的券图标、名称和数量；不要根据活动编码本地映射任意券。
+3. 点击原任务领取按钮后，以非空 `activityBonusGrant` 播放专属券到账效果，以 `rewardGrants` 播放基础实际奖励；返回空值时不要补发。
+4. 任务完成、领取成功、应用回到前台以及活动倒计时到点后重新调用 `GET /api/tasks`。活动结束后服务端不再返回加送，客户端应立即移除旧展示。
+5. 网络超时使用同一个 `playerTaskId` 重试。任务 ID 是稳定幂等键；已经成功发放的专属券不会重复增加。
+6. V123 不新增任务进度上报接口，不改变生产收取接口，也不要求 Unity 提交活动、卡池、券或数量。
+
+V125 执行后不再支持 `ROUTINE + ACTIVITY` 独立活动收获任务；历史实例及其奖励流水由迁移清理。V123/V124 的普通每日任务加送继续使用独立快照和状态，活动签到、钻石购券、限定卡池及活动券到期出售合同不变。
+
+V123 已按数据库记录的原始 CRC32 `1737150770` 冻结，V124 定稿 CRC32 为 `-1941686628`；二者均不得改写。V125 使用新的前向迁移清理旧独立活动任务及其字段/约束，不改变 V123/V124 的文件内容。V125 执行后任务周期数据库约束只允许 `DAILY/WEEKLY/LIFETIME`，后续任务规则变更必须继续新建更高版本迁移。
+
+## 66. V126-V127 经营场景 32 格独立规则与历史成交归一
+
+本节是经营地图的最新权威合同；前文仍描述“8 个 2×2 单元统一等级、8 格免费、24 格统一金币价”的内容仅用于理解历史兼容。V126 首次建立 8×4 共 32 个坐标级正式规则，已执行原文以 checksum `1602461842` 冻结；V127 只前向修正历史成交分类和约束，checksum 为 `-376022642`，不改变以下 Unity/HTTP 合同：
+
+- 每格独立 `requiredLevel`。
+- `unlockMode` 支持 `FREE / GOLD / DIAMOND`。
+- `tierCode / tierName / costAmount` 表达运营价格阶梯；相同编码必须同名称、同币种、同价格。
+- 首个完整支持新版规则的 Unity 数字版本为 `10003`。
+- 旧 `requiredLevels / paidSlotGoldCost / goldCost` 只做兼容摘要，新 Unity 不得用它们自行计算报价或权限。
+
+Unity 完整接入顺序如下；场景切换、净化、放置的请求体和完整响应结构可继续参考第 41.1～41.6 节，但凡价格、等级、版本或购买字段与本节冲突，一律以本节为准：
+
+1. 调用 `GET /api/land/scenes/list/{playerId}` 获取场景列表。
+2. 玩家选择场景时调用 `POST /api/land/scenes/switch`。
+3. 调用 `GET /api/land/map/{playerId}?sceneId={sceneId}` 获取完整 32 格地图及权威报价。
+4. 需要净化时调用 `POST /api/land/slot/purify`，成功后重新读取整图。
+5. 付费解锁时调用 `POST /api/land/slot/purchase`，必须原样回传本节规定的全部 `expected*` 报价字段。
+6. 放置地块时调用 `POST /api/land/place` 并显式携带 `sceneId`。
+7. 接入 `LAND_SCENE_UNLOCKED / LAND_SCENE_SWITCHED / LAND_SLOT_STATE_CHANGED`；收到刷新提示、WebSocket 重连或应用回到前台时重新查询场景列表或整图，不能把实时消息当作最终权威状态。
+
+### 66.1 Unity 请求头
+
+场景列表、场景切换、地图、购买、净化和放置请求统一携带：
+
+```http
+X-Client-Version-Code: 10003
+Authorization: Bearer <player-token>
+```
+
+场景仍完全兼容旧模型时，管理端可设置 `minimumClientVersionCode=0`；一旦使用钻石、每格差异、多个阶梯或不同免费布局，最低版本不得低于 `10003`。场景列表只按玩家当前场景校验，列表中其他高版本场景不会让整份列表失败；每个列表项都会返回自己的 `minimumClientVersionCode`，Unity 应在场景卡片上显示“需要更新”。场景切换按目标场景校验，地图和写操作按实际场景校验。请求头缺失、为 0、低于对应门槛或格式非法时，服务端返回 HTTP `426 Upgrade Required`、业务码 `7603`。Unity 必须进入更新引导，不能按旧金币界面继续操作。
+
+### 66.2 场景与地图接口
+
+```http
+GET /api/land/scenes/list/{playerId}
+GET /api/land/map/{playerId}?sceneId={sceneId}
+```
+
+场景列表项和地图顶层都会返回 `minimumClientVersionCode`；地图固定返回 32 条 `landSlots`。单格核心结构：
+
+```json
+{
+  "sceneId": 1,
+  "positionX": 2,
+  "positionY": 3,
+  "unitIndex": 6,
+  "requiredLevel": 20,
+  "levelUnlocked": true,
+  "requiresPurification": true,
+  "purified": true,
+  "purificationAvailable": false,
+  "purificationItemId": 200000,
+  "purificationItemKey": "purification_agent",
+  "purificationItemAmount": 1,
+  "unlockMode": "DIAMOND",
+  "tierCode": "DIAMOND_PREMIUM",
+  "tierName": "高级钻石格",
+  "costAmount": 30,
+  "requiresPurchase": true,
+  "purchased": false,
+  "purchaseAvailable": true,
+  "placementUnlocked": false,
+  "purchaseCost": {
+    "itemId": 2,
+    "itemKey": "diamond",
+    "itemName": "钻石",
+    "icon": "diamond",
+    "amount": 30
+  },
+  "ruleFingerprint": "64位小写SHA-256",
+  "sceneConfigVersion": 12,
+  "goldCost": 0
+}
+```
+
+Unity 处理规则：
+
+1. 使用 `landGridWidth=8 / landGridHeight=4 / landSlotCount=32` 创建网格。
+2. 直接使用 `placementUnlocked` 控制放置，不在本地重新组合权限。
+3. `FREE` 不显示购买；`GOLD` 使用 `purchaseCost` 的金币信息；`DIAMOND` 使用钻石信息。
+4. `goldCost` 仅兼容旧 Unity：金币格等于金额，免费格和钻石格为 0，不能用 `goldCost=0` 判断免费。
+5. 购买成功后重新查询完整地图，因为相邻格的 `purchaseAvailable` 可能一起变化。
+
+### 66.3 购买接口与确认报价
+
+```http
+POST /api/land/slot/purchase
+Content-Type: application/json
+Authorization: Bearer <player-token>
+X-Client-Version-Code: 10003
+```
+
+```json
+{
+  "playerId": 5,
+  "sceneId": 1,
+  "positionX": 2,
+  "positionY": 3,
+  "expectedSceneVersion": 12,
+  "expectedUnlockMode": "DIAMOND",
+  "expectedCurrencyItemId": 2,
+  "expectedCurrencyItemKey": "diamond",
+  "expectedCostAmount": 30,
+  "expectedRuleFingerprint": "64位小写SHA-256"
+}
+```
+
+客户端把地图确认框实际展示的版本、方式、货币物品 ID、货币编码、金额和指纹原样回传。服务端在玩家锁后重新共享锁定数据库场景和坐标规则，实际扣款只使用数据库中的货币 ID 与金额；客户端字段只用于阻止旧报价误扣。规则变化返回 HTTP `409`、业务码 `7601`，必须刷新地图并重新确认；HTTP `503`、业务码 `7602` 是兼容保留的策略不可用处理，客户端应防御性处理但不能依赖当前版本一定返回；客户端版本不足返回 HTTP `426`、业务码 `7603`。
+
+相同玩家、场景和坐标重复提交已完成购买时，服务端先返回既有永久权益，不重复扣款，也不因后来调价失败。首次成功后刷新对应金币或钻石余额、完整 32 格地图及场景里程碑。
+
+### 66.4 成交快照
+
+`player_land_slot_unlock` 保存成交审计字段；V126 后的新成交完整冻结。V127 以前向迁移归一 V126 执行前的历史记录，只保存旧数据能够证明的事实：
+
+- `acquisition_type`：`LEGACY_GRANT / LEGACY_PAID_PURCHASE / PAID_PURCHASE`。
+- `unlock_mode_snapshot`。
+- `tier_code_snapshot / tier_name_snapshot`。
+- `currency_item_id / currency_item_key_snapshot / currency_item_name_snapshot / currency_item_icon_snapshot`。
+- `actual_cost`。
+- `required_level_snapshot`。
+- `scene_config_version_snapshot`。
+- `rule_fingerprint`。
+- `unlocked_at`。
+
+历史 `gold_cost=0` 的权益标记为 `LEGACY_GRANT`；历史非零金币成交标记为 `LEGACY_PAID_PURCHASE`，只回填 `GOLD`、金币物品身份和原实付金额。旧表无法证明的阶梯、等级门槛、场景版本、规则指纹、货币名称和图标必须保持 `null`，不能套用迁移时的当前规则伪造历史。只有 V126 后的新 `PAID_PURCHASE` 才要求上述字段全部完整。金币交易继续让兼容列 `gold_cost=actual_cost`，钻石新交易的兼容列为 0；管理端经济来源将本次扣款显示为“地块格子购买”（编码 `LAND_SLOT_PURCHASE`）。
+
+### 66.5 管理端配置
+
+入口：`配置中心 → 基础资料 → 经营场景目录`，对应：
+
+```text
+moduleCode = LAND_SCENE_CATALOG
+configKey  = WORLD
+```
+
+页面提供 8×4 地图、点击整张地块卡片多选或取消选择、全选、按阶梯选择、批量设置等级与价格、单格覆盖、独立阶梯、免费/金币/钻石统计、总成本和最低 Unity 版本。标准操作：先确认 Unity 已支持版本 10003，再配置场景资源和版本门槛，批量绑定阶梯，处理全部校验错误，保存草稿、校验、发布，最后使用正式 Unity 验证。
+
+发布强制校验：
+
+- 正好 32 格且坐标完整唯一。
+- 免费格固定 `FREE / 免费 / 0`；付费金额 `1..1000000000`。
+- 至少一个免费入口；每个付费格在其要求等级下可从免费格正交到达。
+- 首个启用场景 `(6,0)、(7,0)、(6,1)、(7,1)` 必须全部为 1 级免费，保护新手引导。
+- 已有玩家进入的场景不能停用、提高任何坐标等级或把免费格变为付费。
+- 已购买和已放置权益永久有效；后续调价、金币/钻石切换只影响尚未购买的格子。
+
+### 66.6 V126/V127 数据库上线顺序
+
+1. 停止旧版本 API 和 Worker，完整备份数据库；预检历史地块记录的场景、坐标及 `gold_cost`，金额必须位于 `0..1000000000`。
+2. 保持 Flyway 开启，只启动一个新版本实例。新库会依次执行 V126、V127；已经执行 V126 的数据库必须先确认其 checksum 为 `1602461842`，再让 Flyway 自动执行 V127。不要手工运行脚本。
+3. 确认 `flyway_schema_history` 中 V126/V127 均为 `success=1`，checksum 分别为 `1602461842`、`-376022642`；每个场景在 `land_scene_slot_config` 恰好 32 行且版本与场景一致；全部记录都有 `acquisition_type/actual_cost`，新 `PAID_PURCHASE` 具有完整快照，历史未知字段保持 `NULL`。
+4. 再启动其他同版本 API/Worker。不要执行 `repair`，不要修改已经执行的 V126/V127；后续变化必须使用 V128 或更高版本前向迁移。
+5. 先发布并验证 Unity 10003 或更高版本，再在管理端发布钻石或差异化地块配置。
+
+详细可维护说明同步在项目文档 `docs/land-production-equipment-api.md`、`docs/operator-config-center.md` 和 `docs/database-script-guide.md`。

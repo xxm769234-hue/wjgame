@@ -21926,7 +21926,7 @@ MonoBehaviour:
   detailQuantityText: {fileID: 7983287433465813535}
   detailDescriptionText: {fileID: 5750203410919695758}
   fontAsset: {fileID: 11400000, guid: cafaaab41c0837c428487aaa621739f2, type: 2}
-  inventoryTitle: "\u80CC\u5305"
+  inventoryTitle: "\u4ED3\u5E93"
   inventorySubtitle: "\u9886\u5730\u7269\u8D44\u4E0E\u9053\u5177\u7BA1\u7406"
   inventoryGridTitle: "\u7269\u54C1\u680F"
   localInventoryHint: "\u672C\u5730\u5956\u52B1\u5E93\u5B58\n\u4EC5\u7528\u4E8E\u672C\u5730\u4EFB\u52A1\u5956\u52B1"
@@ -24556,7 +24556,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u80CC\u5305"
+  m_text: "\u4ED3\u5E93"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: cafaaab41c0837c428487aaa621739f2, type: 2}
   m_sharedMaterial: {fileID: -8365653805726088682, guid: cafaaab41c0837c428487aaa621739f2, type: 2}
