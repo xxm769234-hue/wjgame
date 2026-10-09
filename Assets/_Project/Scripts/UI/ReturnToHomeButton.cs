@@ -49,14 +49,15 @@ public sealed class ReturnToHomeButton : MonoBehaviour
             labelRect.offsetMin = new Vector2(8f, 4f);
             labelRect.offsetMax = new Vector2(-8f, -4f);
             label = labelObject.GetComponent<TextMeshProUGUI>();
+            label.font = RuntimeFontAssetProvider.Resolve();
+            label.fontSize = 20f;
+            label.fontStyle = FontStyles.Bold;
+            label.alignment = TextAlignmentOptions.Center;
+            label.color = Color.white;
         }
 
-        label.font = RuntimeFontAssetProvider.Resolve();
+        if (label.font == null) label.font = RuntimeFontAssetProvider.Resolve();
         label.text = buttonLabel;
-        label.fontSize = 20f;
-        label.fontStyle = FontStyles.Bold;
-        label.alignment = TextAlignmentOptions.Center;
-        label.color = Color.white;
         label.raycastTarget = false;
     }
 }

@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 
 /// <summary>
-/// Resolves the shared Source Han Sans TMP font and applies it to loaded UI text.
+/// Resolves the fallback TMP font without replacing fonts assigned in the scene.
 /// </summary>
 public sealed class RuntimeFontAssetProvider : MonoBehaviour
 {
@@ -22,31 +22,13 @@ public sealed class RuntimeFontAssetProvider : MonoBehaviour
         }
 
         TMP_Text[] texts = FindObjectsOfType<TMP_Text>(true);
-        for (int i = 0; i < texts.Length; i++)
+        foreach (TMP_Text text in texts)
         {
-            if (texts[i] != null)
+            if (text != null && text.font == null)
             {
-                if (texts[i].font != null && IsAccountProfileText(texts[i].transform))
-                {
-                    continue;
-                }
-
-                texts[i].font = resolvedFont;
+                text.font = resolvedFont;
             }
         }
-    }
-
-    private static bool IsAccountProfileText(Transform target)
-    {
-        for (Transform current = target; current != null; current = current.parent)
-        {
-            if (current.name == "AccountProfileScenePanel")
-            {
-                return true;
-            }
-        }
-
-        return false;
     }
 
     /// <summary>Loads the project-wide Source Han Sans TMP font.</summary>

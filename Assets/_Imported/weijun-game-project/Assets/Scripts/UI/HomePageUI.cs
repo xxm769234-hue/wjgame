@@ -23,7 +23,7 @@ public partial class HomePageUI : MonoBehaviour
     private const string LotteryChanceKey = "LotteryChanceCount";
     private const int DefaultLotteryChanceCount = 100;
     private const int InventoryCapacity = 40;
-    private const int InventoryColumns = 8;
+    private const int InventoryColumns = InventoryPanelView.GridColumns;
     private const int InventoryRows = 5;
     private const int DefaultInventoryUnlockedSlots = 32;
     private const float HomeFeatureButtonAlphaHitTestThreshold = 0.1f;
@@ -51,6 +51,8 @@ public partial class HomePageUI : MonoBehaviour
     private GameObject signPanelObject;
     private GameObject lotteryPanelObject;
     private GameObject rechargePanelObject;
+    private bool rechargeSceneAuthoredStateCaptured;
+    private readonly Dictionary<string, bool> rechargeSceneAuthoredActiveStates = new Dictionary<string, bool>();
     private GameObject taskPanelObject;
     private GameObject inventoryPanelObject;
     private GameObject inventoryInputBlockerObject;
@@ -302,11 +304,7 @@ public partial class HomePageUI : MonoBehaviour
             return;
         }
 
-        TMP_Text metricText = metricTexts[index];
-        int separatorIndex = metricText.text.IndexOf(' ');
-        metricText.text = separatorIndex >= 0
-            ? metricText.text.Substring(0, separatorIndex + 1) + value
-            : value;
+        metricTexts[index].text = value;
     }
 
     private static int GetHomePurificationAgent()
@@ -771,7 +769,7 @@ public partial class HomePageUI : MonoBehaviour
         icon.raycastTarget = false;
         SetRect(icon.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(10f, -10f), new Vector2(28f, 28f));
 
-        Text text = CreateText("BookMetricText", box.transform, $"{label} {value}", 18, FontStyle.Bold, InkColor, TextAnchor.MiddleLeft);
+        Text text = CreateText("BookMetricText", box.transform, value, 18, FontStyle.Bold, InkColor, TextAnchor.MiddleLeft);
         SetRect(text.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(46f, -7f), new Vector2(hasPlus ? size.x - 84f : size.x - 56f, 34f));
 
         if (!hasPlus || onPlus == null)
@@ -2139,7 +2137,27 @@ public partial class HomePageUI : MonoBehaviour
 
         Vector2 slotStart = new Vector2(16f, -38f);
         Vector2 slotSize = new Vector2(106f, 106f);
-        for (int slotIndex = 0; slotIndex < InventoryCapacity; slotIndex++)
+        int generatedSlotCount = InventoryPanelView.GetRequiredSlotCount(visibleItems.Count);
+        float viewportHeight = -slotStart.y * 2f + slotSize.y + (InventoryPanelView.GridVisibleRows - 1) * 118f;
+        float contentHeight = -slotStart.y * 2f + slotSize.y + (generatedSlotCount / InventoryColumns - 1) * 118f;
+        gridPaper.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, viewportHeight);
+        gridPaper.raycastTarget = true;
+        gridPaper.gameObject.AddComponent<RectMask2D>();
+        RectTransform itemContent = itemParent.GetComponent<RectTransform>();
+        itemContent.anchorMin = new Vector2(0f, 1f);
+        itemContent.anchorMax = new Vector2(1f, 1f);
+        itemContent.pivot = new Vector2(0f, 1f);
+        itemContent.anchoredPosition = Vector2.zero;
+        itemContent.sizeDelta = new Vector2(0f, contentHeight);
+        ScrollRect itemScroll = gridPaper.gameObject.AddComponent<ScrollRect>();
+        itemScroll.viewport = gridPaper.rectTransform;
+        itemScroll.content = itemContent;
+        itemScroll.horizontal = false;
+        itemScroll.vertical = visibleItems.Count > InventoryColumns * InventoryPanelView.GridVisibleRows;
+        itemScroll.enabled = itemScroll.vertical;
+        itemScroll.movementType = ScrollRect.MovementType.Clamped;
+        itemScroll.scrollSensitivity = 118f;
+        for (int slotIndex = 0; slotIndex < generatedSlotCount; slotIndex++)
         {
             int row = slotIndex / InventoryColumns;
             int column = slotIndex % InventoryColumns;
@@ -2177,14 +2195,14 @@ public partial class HomePageUI : MonoBehaviour
         view.SetResourceValue("Diamond", GetInventoryResourceValue("Crystal"));
         view.SetResourceIcon("Gold", view.ResolveIcon("gold", "金币", "gold"));
         view.SetResourceIcon("Diamond", view.ResolveIcon("diamond", "钻石", "diamond"));
-        view.SetCounts(ownedCount, visibleItems.Count, InventoryCapacity, unlockedSlots);
+        int slotCount = view.PrepareSlotGrid(visibleItems.Count);
+        view.SetCounts(ownedCount, visibleItems.Count, slotCount, slotCount);
         view.SetStatus(inventoryStatusMessage);
         view.SetEmptyVisible(false);
         view.BindChromeActions(HideInventoryPanel, ExpandInventorySlots, SortInventoryItems, ShowRechargeContent);
         view.SetCategoriesVisible(false);
         view.BindSideActions(null, ShowShopContent);
 
-        int slotCount = Mathf.Min(InventoryCapacity, view.SlotCount);
         for (int slotIndex = 0; slotIndex < slotCount; slotIndex++)
         {
             InventorySlotView slot = view.GetSlot(slotIndex);
@@ -2212,6 +2230,7 @@ public partial class HomePageUI : MonoBehaviour
                 item.quantity,
                 itemKey == selectedInventoryItemKey,
                 GetInventoryFallbackColor(item),
+                view.ResolveQualityBackground(item.quality),
                 () => SelectInventoryItem(itemKey));
         }
 
@@ -2220,8 +2239,8 @@ public partial class HomePageUI : MonoBehaviour
             InventorySlotView slot = view.GetSlot(slotIndex);
             if (slot != null)
             {
-                view.SetSlotVisible(slotIndex, true);
                 slot.ShowEmpty();
+                view.SetSlotVisible(slotIndex, false);
             }
         }
 
@@ -2320,7 +2339,7 @@ public partial class HomePageUI : MonoBehaviour
             }
         }
 
-        return Mathf.Min(count, InventoryCapacity);
+        return count;
     }
 
     private int FindFilteredInventoryIndex(List<InventoryItemResponse> items, string itemKey)
@@ -2613,6 +2632,7 @@ public partial class HomePageUI : MonoBehaviour
             itemKey = sourceItem.itemKey,
             name = sourceItem.name,
             itemType = sourceItem.itemType,
+            quality = sourceItem.quality,
             icon = sourceItem.icon,
             description = sourceItem.description,
             quantity = sourceItem.quantity
@@ -2625,6 +2645,7 @@ public partial class HomePageUI : MonoBehaviour
         if (string.IsNullOrWhiteSpace(targetItem.itemKey)) targetItem.itemKey = sourceItem.itemKey;
         if (string.IsNullOrWhiteSpace(targetItem.name)) targetItem.name = sourceItem.name;
         if (string.IsNullOrWhiteSpace(targetItem.itemType)) targetItem.itemType = sourceItem.itemType;
+        if (string.IsNullOrWhiteSpace(targetItem.quality)) targetItem.quality = sourceItem.quality;
         if (string.IsNullOrWhiteSpace(targetItem.icon)) targetItem.icon = sourceItem.icon;
         if (string.IsNullOrWhiteSpace(targetItem.description)) targetItem.description = sourceItem.description;
     }
@@ -3220,9 +3241,10 @@ public partial class HomePageUI : MonoBehaviour
 
     private void ShowRechargePanel(PaymentProductResponse[] products, string status, bool disabled)
     {
-        if (mainPageTransform == null)
+        if (GetRegisteredScenePanel(HomePageScenePanelType.Recharge) == null)
         {
-            SetLeftContent("充值", status, status);
+            Debug.LogWarning("RechargeScenePanel is missing. Restore the authored scene panel to open recharge.", this);
+            SetStatus("充值面板未配置，请检查场景中的 RechargeScenePanel。");
             return;
         }
 
@@ -3238,76 +3260,7 @@ public partial class HomePageUI : MonoBehaviour
 
         PaymentProductResponse[] displayProducts = GetAvailableRechargeProducts(products);
 
-        if (TryShowRechargeScenePanel(displayProducts, status, disabled))
-        {
-            return;
-        }
-
-        Image shadow = CreateImage("RechargePanelShadow", mainPageTransform, new Color(0.11f, 0.05f, 0.02f, 0.46f));
-        SetRect(shadow.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(256f, -112f), new Vector2(1418f, 808f));
-        shadow.raycastTarget = false;
-
-        Image panel = CreateImage("RechargePanel", mainPageTransform, new Color(0.47f, 0.26f, 0.12f, 0.98f));
-        rechargePanelObject = panel.gameObject;
-        SetRect(panel.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(240f, -94f), new Vector2(1410f, 800f));
-
-        AddRechargeBackground(panel.transform, new Vector2(1410f, 800f));
-
-        Button close = CreateButton(panel.transform, "RechargeCloseButton", "<", new Color(0.30f, 0.17f, 0.09f, 0.92f), new Color(1f, 0.86f, 0.58f, 1f));
-        close.onClick.AddListener(HideRechargePanel);
-        SetRect(close.GetComponent<RectTransform>(), TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(16f, -18f), new Vector2(48f, 48f));
-        ConfigureClearButtonLabel(close, 28);
-
-        AddRechargeVipBadge(panel.transform, new Vector2(88f, -28f));
-        AddRechargeResourceBadge(panel.transform, new Vector2(300f, -20f), "金币", PlayerPrefs.GetInt("Gold", 1000));
-        AddRechargeResourceBadge(panel.transform, new Vector2(548f, -20f), "钻石", PlayerPrefs.GetInt("Crystal", 0));
-
-        Image vipPanel = CreateImage("RechargeVipPanel", panel.transform, new Color(0.62f, 0.37f, 0.18f, 0.55f));
-        SetRect(vipPanel.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(214f, -68f), new Vector2(850f, 64f));
-
-        Text vipText = CreateMailText("VipText", vipPanel.transform, "再充值 55    可成为贵族 1", 22, FontStyle.Bold, new Color(1f, 0.86f, 0.46f, 1f), TextAnchor.MiddleLeft);
-        SetRect(vipText.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(18f, -6f), new Vector2(420f, 30f));
-
-        Image progressBg = CreateImage("VipProgressBg", vipPanel.transform, new Color(0.25f, 0.13f, 0.07f, 0.88f));
-        SetRect(progressBg.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(430f, -14f), new Vector2(330f, 18f));
-        Image progress = CreateImage("VipProgress", progressBg.transform, new Color(0.96f, 0.63f, 0.22f, 1f));
-        SetRect(progress.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), Vector2.zero, new Vector2(64f, 18f));
-        Text progressText = CreateMailText("VipProgressText", vipPanel.transform, "5/60", 18, FontStyle.Bold, new Color(1f, 0.94f, 0.76f, 1f), TextAnchor.MiddleRight);
-        SetRect(progressText.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(772f, -6f), new Vector2(62f, 30f));
-
-        Text tipText = CreateMailText("RechargeTip", vipPanel.transform, "每天花费增加 5 点贵族经验", 18, FontStyle.Bold, new Color(1f, 0.87f, 0.60f, 0.95f), TextAnchor.MiddleLeft);
-        SetRect(tipText.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(18f, -34f), new Vector2(520f, 24f));
-
-        Button guide = CreateButton(panel.transform, "RechargeGuideButton", "贵族特权", new Color(0.54f, 0.40f, 0.22f, 0.92f), new Color(1f, 0.90f, 0.66f, 1f));
-        guide.onClick.AddListener(ShowRefundCenter);
-        SetSceneButtonText(guide, HasAuthSession() ? "退款/进度" : "账号功能");
-        SetRect(guide.GetComponent<RectTransform>(), TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(1168f, -72f), new Vector2(168f, 54f));
-        ConfigureClearButtonLabel(guide, 21);
-
-        int count = Mathf.Min(displayProducts.Length, 8);
-        for (int i = 0; i < count; i++)
-        {
-            int row = i / 4;
-            int col = i % 4;
-            Vector2 position = new Vector2(118f + col * 316f, -154f - row * 292f);
-            AddRechargeProductCard(panel.transform, displayProducts[i], i, position, disabled);
-        }
-
-        Image giftTab = CreateImage("RechargeGiftTab", panel.transform, new Color(0.68f, 0.43f, 0.20f, 0.86f));
-        SetRect(giftTab.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(72f, -724f), new Vector2(220f, 56f));
-        Text giftText = CreateMailText("GiftText", giftTab.transform, "充值赠礼", 25, FontStyle.Bold, new Color(1f, 0.95f, 0.80f, 1f), TextAnchor.MiddleCenter);
-        Stretch(giftText.rectTransform);
-
-        Text echo = CreateMailText("RechargeEcho", panel.transform, "已充值 0 回声", 20, FontStyle.Bold, new Color(0.94f, 0.78f, 0.50f, 1f), TextAnchor.MiddleLeft);
-        SetRect(echo.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(316f, -736f), new Vector2(240f, 34f));
-
-        Text warning = CreateMailText("RechargeWarning", panel.transform, "适度娱乐，理性消费", 24, FontStyle.Bold, new Color(1f, 0.84f, 0.42f, 1f), TextAnchor.MiddleRight);
-        SetRect(warning.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(960f, -704f), new Vector2(360f, 36f));
-
-        Text minor = CreateMailText("RechargeMinor", panel.transform, "未成年人消费限制说明  ?", 18, FontStyle.Bold, new Color(0.82f, 0.70f, 0.50f, 0.95f), TextAnchor.MiddleRight);
-        SetRect(minor.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(960f, -744f), new Vector2(360f, 30f));
-
-        SetStatus(status);
+        TryShowRechargeScenePanel(displayProducts, status, disabled);
     }
 
     private void AddRechargeProductCard(Transform parent, PaymentProductResponse product, int index, Vector2 position, bool disabled)
@@ -5333,9 +5286,15 @@ public partial class HomePageUI : MonoBehaviour
 
     private Sprite LoadSpriteFromAsset(string relativePath)
     {
-        string normalizedPath = relativePath.Replace("/", Path.DirectorySeparatorChar.ToString());
+        string assetRelativePath = relativePath.Replace('\\', '/');
+        bool isResourceIcon = assetRelativePath.StartsWith("UI/资源图标/", StringComparison.OrdinalIgnoreCase);
+        if (isResourceIcon)
+        {
+            assetRelativePath = "_Project/Art/" + assetRelativePath;
+        }
+        string normalizedPath = assetRelativePath.Replace('/', Path.DirectorySeparatorChar);
         string path = Path.Combine(Application.dataPath, normalizedPath);
-        if (!File.Exists(path))
+        if (!File.Exists(path) && !isResourceIcon)
         {
             path = Path.Combine(Application.dataPath, "_Imported", "weijun-game-project", "Assets", normalizedPath);
         }

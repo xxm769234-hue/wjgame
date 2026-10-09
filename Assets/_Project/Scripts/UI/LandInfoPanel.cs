@@ -1107,18 +1107,18 @@ public sealed class LandInfoPanel : MonoBehaviour
         panelRect.anchorMax = new Vector2(0.5f, 0.5f);
         panelRect.pivot = new Vector2(0.5f, 0.5f);
         panelRect.sizeDelta = panelSize;
-        if (productionText == null) productionText = CreatePanelText("Production Status", panelRect);
-        if (npcText == null) npcText = CreatePanelText("NPC Status", panelRect);
+        if (productionText == null) productionText = CreatePanelText("Production Status", panelRect, 17f);
+        if (npcText == null) npcText = CreatePanelText("NPC Status", panelRect, 19f);
 
-        ConfigureTextRect(nameText, new Vector2(0f, 142f), new Vector2(620f, 58f), 38f);
-        ConfigureTextRect(descText, new Vector2(0f, 70f), new Vector2(620f, 70f), 24f);
-        ConfigureTextRect(levelText, new Vector2(-185f, 8f), new Vector2(420f, 36f), 22f);
-        ConfigureTextRect(buildingText, new Vector2(-135f, -42f), new Vector2(370f, 58f), 20f);
-        ConfigureTextRect(productionText, new Vector2(-145f, -108f), new Vector2(370f, 72f), 17f);
-        ConfigureTextRect(npcText, new Vector2(-150f, -166f), new Vector2(350f, 38f), 19f);
+        ConfigureTextRect(nameText, new Vector2(0f, 142f), new Vector2(620f, 58f));
+        ConfigureTextRect(descText, new Vector2(0f, 70f), new Vector2(620f, 70f));
+        ConfigureTextRect(levelText, new Vector2(-185f, 8f), new Vector2(420f, 36f));
+        ConfigureTextRect(buildingText, new Vector2(-135f, -42f), new Vector2(370f, 58f));
+        ConfigureTextRect(productionText, new Vector2(-145f, -108f), new Vector2(370f, 72f));
+        ConfigureTextRect(npcText, new Vector2(-150f, -166f), new Vector2(350f, 38f));
     }
 
-    private static void ConfigureTextRect(TMP_Text text, Vector2 position, Vector2 size, float fontSize)
+    private static void ConfigureTextRect(TMP_Text text, Vector2 position, Vector2 size)
     {
         if (text == null) return;
 
@@ -1128,8 +1128,6 @@ public sealed class LandInfoPanel : MonoBehaviour
         rect.pivot = new Vector2(0.5f, 0.5f);
         rect.anchoredPosition = position;
         rect.sizeDelta = size;
-        text.fontSize = fontSize;
-        text.enableWordWrapping = true;
     }
 
     private void EnsureBuildControls()
@@ -1273,13 +1271,14 @@ public sealed class LandInfoPanel : MonoBehaviour
         npcListPanel.gameObject.SetActive(false);
     }
 
-    private TMP_Text CreatePanelText(string objectName, Transform parent)
+    private TMP_Text CreatePanelText(string objectName, Transform parent, float fontSize)
     {
         GameObject textObject = new GameObject(objectName, typeof(RectTransform), typeof(TextMeshProUGUI));
         textObject.transform.SetParent(parent, false);
 
         TMP_Text text = textObject.GetComponent<TMP_Text>();
         text.font = RuntimeFontAssetProvider.Resolve();
+        text.fontSize = fontSize;
         text.color = Color.black;
         text.alignment = TextAlignmentOptions.MidlineLeft;
         text.enableWordWrapping = true;

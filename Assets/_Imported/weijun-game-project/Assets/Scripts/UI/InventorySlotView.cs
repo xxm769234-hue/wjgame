@@ -25,17 +25,15 @@ public sealed class InventorySlotView : MonoBehaviour
     [SerializeField] private Color innerColor = new Color(1f, 0.86f, 0.54f, 0.68f);
     [SerializeField] private Color lockedInnerColor = new Color(0.70f, 0.70f, 0.67f, 1f);
 
-    private Sprite prefabItemIcon;
+    private Sprite _emptyBackgroundSprite;
+    private Color _emptyBackgroundColor;
+    private bool _backgroundInitialized;
 
     private void Awake()
     {
         UpgradeFontAsset();
         UpgradeLegacyTextComponents();
         ResolveTextReferences();
-        if (itemIconImage != null)
-        {
-            prefabItemIcon = itemIconImage.sprite;
-        }
     }
 
     public void ShowEmpty()
@@ -60,18 +58,26 @@ public sealed class InventorySlotView : MonoBehaviour
         int quantity,
         bool selected,
         Color fallbackColor,
+        Sprite qualityBackground,
         UnityAction onClick)
     {
         ResetState();
 
-        Sprite displaySprite = itemSprite != null ? itemSprite : prefabItemIcon;
-        if (itemIconImage != null)
+        if (backgroundImage != null && qualityBackground != null)
         {
-            itemIconImage.sprite = displaySprite;
-            itemIconImage.enabled = displaySprite != null;
+            backgroundImage.sprite = qualityBackground;
+            backgroundImage.overrideSprite = null;
+            backgroundImage.color = Color.white;
         }
 
-        bool useFallback = displaySprite == null;
+        if (itemIconImage != null)
+        {
+            itemIconImage.overrideSprite = null;
+            itemIconImage.sprite = itemSprite;
+            itemIconImage.enabled = itemSprite != null;
+        }
+
+        bool useFallback = itemSprite == null;
         SetActive(fallbackBackgroundImage, useFallback);
         if (fallbackBackgroundImage != null)
         {
@@ -96,6 +102,8 @@ public sealed class InventorySlotView : MonoBehaviour
 
     private void ResetState()
     {
+        RestoreEmptyBackground();
+
         if (slotButton != null)
         {
             slotButton.onClick.RemoveAllListeners();
@@ -112,6 +120,33 @@ public sealed class InventorySlotView : MonoBehaviour
         SetActive(quantityText, false);
         SetActive(selectedImage, false);
         SetActive(lockRoot, false);
+    }
+
+    /// <summary>Restores the authored empty slot style before binding another item.</summary>
+    private void RestoreEmptyBackground()
+    {
+        if (!_backgroundInitialized)
+        {
+            _backgroundInitialized = true;
+            if (backgroundImage == null)
+            {
+                backgroundImage = GetComponent<Image>();
+            }
+            if (backgroundImage == null)
+            {
+                Debug.LogWarning("Inventory slot has no background Image: " + name, this);
+                return;
+            }
+            _emptyBackgroundSprite = backgroundImage.sprite;
+            _emptyBackgroundColor = backgroundImage.color;
+        }
+
+        if (backgroundImage != null)
+        {
+            backgroundImage.sprite = _emptyBackgroundSprite;
+            backgroundImage.overrideSprite = null;
+            backgroundImage.color = _emptyBackgroundColor;
+        }
     }
 
     private void BindClick(UnityAction onClick)

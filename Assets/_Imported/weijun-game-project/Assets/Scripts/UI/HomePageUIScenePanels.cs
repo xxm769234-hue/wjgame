@@ -25,10 +25,29 @@ public partial class HomePageUI
             scenePanels = FindObjectOfType<HomePageScenePanels>(true);
         }
 
-        return scenePanels != null ? scenePanels.Get(type) : null;
+        HomePageScenePanel panel = scenePanels != null ? scenePanels.Get(type) : null;
+        if (panel == null && type == HomePageScenePanelType.Recharge)
+        {
+            HomePageScenePanel[] candidates = FindObjectsOfType<HomePageScenePanel>(true);
+            for (int panelIndex = 0; panelIndex < candidates.Length; panelIndex++)
+            {
+                HomePageScenePanel candidate = candidates[panelIndex];
+                if (candidate.PanelType == type && candidate.gameObject.scene == gameObject.scene)
+                {
+                    return candidate;
+                }
+            }
+        }
+
+        return panel;
     }
 
     private HomePageScenePanel OpenRegisteredScenePanel(HomePageScenePanelType type)
+    {
+        return OpenRegisteredScenePanel(type, true);
+    }
+
+    private HomePageScenePanel OpenRegisteredScenePanel(HomePageScenePanelType type, bool bringToFront)
     {
         HomePageScenePanel panel = GetRegisteredScenePanel(type);
         if (panel == null)
@@ -48,7 +67,10 @@ public partial class HomePageUI
         }
 
         panel.SetVisible(true);
-        panel.transform.SetAsLastSibling();
+        if (bringToFront)
+        {
+            panel.transform.SetAsLastSibling();
+        }
         return panel;
     }
 
@@ -311,7 +333,7 @@ public partial class HomePageUI
 
     private bool TryShowRechargeScenePanel(PaymentProductResponse[] products, string status, bool disabled)
     {
-        HomePageScenePanel panel = OpenRegisteredScenePanel(HomePageScenePanelType.Recharge);
+        HomePageScenePanel panel = OpenRegisteredScenePanel(HomePageScenePanelType.Recharge, false);
         if (panel == null)
         {
             return false;
@@ -327,12 +349,25 @@ public partial class HomePageUI
             FindSceneComponent<Button>(root, "RechargeGuideButton"),
             HasAuthSession() ? "退款/进度" : "账号功能");
 
-        SetSceneText(root, "RechargeTitle", "钻石充值");
+        SetSceneText(root, "RechargeTitle", "充值");
         SetSceneText(root, "RechargeGoldText", $"金币  {PlayerPrefs.GetInt("Gold", 1000)}");
         SetSceneText(root, "RechargeCrystalText", $"钻石  {PlayerPrefs.GetInt("Crystal", 0)}");
-        SetSceneObjectActive(root, "RechargeSoulCrystalTextBadge", false);
-        SetSceneObjectActive(root, "RechargePurpleCrystalTextBadge", false);
         SetSceneText(root, "RechargeStatus", status);
+
+        if (!rechargeSceneAuthoredStateCaptured)
+        {
+            rechargeSceneAuthoredActiveStates.Clear();
+            for (int i = 0; i < 8; i++)
+            {
+                Transform authoredCard = FindSceneTransform(root, "RechargeProductCard" + i);
+                if (authoredCard != null)
+                {
+                    rechargeSceneAuthoredActiveStates[authoredCard.name] = authoredCard.gameObject.activeSelf;
+                }
+            }
+
+            rechargeSceneAuthoredStateCaptured = true;
+        }
 
         int count = Mathf.Min(products != null ? products.Length : 0, 8);
         for (int i = 0; i < 8; i++)
@@ -343,10 +378,17 @@ public partial class HomePageUI
                 continue;
             }
 
-            bool visible = i < count;
-            card.gameObject.SetActive(visible);
-            if (!visible)
+            bool authoredActive = !rechargeSceneAuthoredActiveStates.TryGetValue(card.name, out bool capturedActive)
+                || capturedActive;
+            card.gameObject.SetActive(authoredActive);
+            if (!authoredActive || i >= count)
             {
+                Button unavailablePriceButton = FindSceneComponent<Button>(card, "RechargePriceButton");
+                if (unavailablePriceButton != null)
+                {
+                    unavailablePriceButton.interactable = false;
+                    BindSceneButton(unavailablePriceButton, null);
+                }
                 continue;
             }
 

@@ -154,6 +154,7 @@ public sealed class InventoryItemResponse
     public string itemKey;
     public string name;
     public string itemType;
+    public string quality;
     public string icon;
     public long quantity;
     public string description;

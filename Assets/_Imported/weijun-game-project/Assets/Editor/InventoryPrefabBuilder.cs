@@ -11,11 +11,11 @@ public static class InventoryPrefabBuilder
     private const string PrefabPath = PrefabDirectory + "/InventoryPanel.prefab";
     private const string ImportedPrefabPath = "Assets/_Imported/weijun-game-project/Assets/Resources/UI/InventoryPanel.prefab";
     private const int PrefabSchemaVersion = 5;
-    private const int InventoryCapacity = 40;
-    private const int InventoryColumns = 8;
+    private const int InventoryColumns = InventoryPanelView.GridColumns;
+    private const int InventoryCapacity = InventoryColumns * InventoryPanelView.GridVisibleRows;
     private const string InventoryArtDirectory = "Assets/_Project/Art/UI/二级界面/仓库二级界面/";
     private const string FontPath = "Assets/_Imported/weijun-game-project/Assets/Sprites/font/SourceHanSansSC-Normal SDF.asset";
-    private const string ResourceIconDirectory = "Assets/_Imported/weijun-game-project/Assets/UI/资源图标/";
+    private const string ResourceIconDirectory = "Assets/_Project/Art/UI/资源图标/";
 
     private static TMP_FontAsset fontAsset;
 
@@ -193,6 +193,12 @@ public static class InventoryPrefabBuilder
                 detail.DescriptionText,
                 fontAsset);
             view.EditorSetSchemaVersion(PrefabSchemaVersion);
+            view.EditorSetQualityBackgrounds(
+                LoadInventoryArtSprite("品质框/格子（白）"),
+                LoadInventoryArtSprite("品质框/格子（绿）"),
+                LoadInventoryArtSprite("品质框/格子（蓝）"),
+                LoadInventoryArtSprite("品质框/格子（紫）"),
+                LoadInventoryArtSprite("品质框/格子（金）"));
 
             PrefabUtility.SaveAsPrefabAsset(root, PrefabPath, out bool saved);
             if (!saved)
@@ -311,7 +317,7 @@ public static class InventoryPrefabBuilder
             out _);
         SetTopLeft(button.GetComponent<RectTransform>(), position, size);
         Image background = button.GetComponent<Image>();
-        background.sprite = LoadInventoryArtSprite("格子（无点击）");
+        background.sprite = LoadInventoryArtSprite("品质框/格子（无点击）");
         background.color = Color.white;
         background.type = Image.Type.Simple;
 
@@ -537,7 +543,11 @@ public static class InventoryPrefabBuilder
             BuildIconControl("metal", "金属"),
             BuildIconControl("stamina", "体力"),
             BuildIconControl("purificationagent", "净化剂"),
-            BuildIconControl("chest", "宝箱（未打开）")
+            BuildIconControl("chest", "宝箱（未打开）"),
+            BuildIconControl("plank", "木板"),
+            BuildIconControl("grilledfish", "烤鱼"),
+            BuildIconControl("grilledmeat", "烤肉"),
+            BuildIconControl("carddrawticket", "抽奖券")
         };
     }
 

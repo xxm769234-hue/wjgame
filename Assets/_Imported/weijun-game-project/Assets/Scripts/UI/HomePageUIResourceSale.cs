@@ -380,21 +380,15 @@ public partial class HomePageUI
             resourceSaleDialogView = parent.GetComponentInChildren<ResourceSaleDialogView>(true);
             if (resourceSaleDialogView == null)
             {
-                GameObject dialog = new GameObject(
-                    "ResourceSaleDialog",
-                    typeof(RectTransform),
-                    typeof(CanvasRenderer),
-                    typeof(Image),
-                    typeof(ResourceSaleDialogView));
-                dialog.transform.SetParent(parent, false);
-                resourceSaleDialogView = dialog.GetComponent<ResourceSaleDialogView>();
+                Debug.LogError("Inventory scene is missing ResourceSaleDialog; sale UI will not be created at runtime.", this);
+                return;
             }
-
-            resourceSaleDialogView.EnsureBuilt(defaultFont);
         }
-        else if (resourceSaleDialogView.transform.parent != parent)
+
+        if (!resourceSaleDialogView.EnsureBuilt(defaultFont))
         {
-            resourceSaleDialogView.transform.SetParent(parent, false);
+            Debug.LogError("ResourceSaleDialog is missing authored sale controls; sale UI will not be created at runtime.", resourceSaleDialogView);
+            resourceSaleDialogView = null;
         }
     }
 
@@ -933,6 +927,10 @@ public partial class HomePageUI
     {
         resourceSaleDialogVisible = false;
         resourceSaleHistoryVisible = false;
+        activeResourceSaleLotCount = 0;
+        resourceSaleQuoteStatus = string.Empty;
+        resourceSaleSubmissionBlocked = false;
+        ClearPendingResourceSaleIntent();
         if (resourceSaleDialogView != null)
         {
             resourceSaleDialogView.Hide();

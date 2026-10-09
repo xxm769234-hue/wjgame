@@ -13,7 +13,8 @@ public partial class HomePageUI
     private string pendingServerTaskCode = string.Empty;
 
     private SignInOverviewData serverSignInOverview;
-    private const int DailySignColumns = 4;
+    private const int SupportedSignInContractVersion = 2;
+    private const int DailySignColumns = 5;
     private const int DailySignVisibleRows = 2;
     private string serverSignPlanCode = "MONTHLY";
     private string serverSignStatus = string.Empty;
@@ -681,9 +682,20 @@ public partial class HomePageUI
                 if (request.result != UnityWebRequest.Result.Success || response == null || response.code != 200 || response.data == null)
                 {
                     serverSignOverviewRunning = false;
-                    serverSignStatus = "签到同步失败：" + (response == null
-                        ? ApiRequestUtility.GetErrorMessage(request, "返回数据格式错误")
-                        : GetApiError(response));
+                    bool versionRejected = request.responseCode == 426 || response != null && response.code == 6009;
+                    serverSignStatus = versionRejected
+                        ? "当前客户端版本不支持签到配置，请更新客户端"
+                        : "签到同步失败：" + (response == null
+                            ? ApiRequestUtility.GetErrorMessage(request, "返回数据格式错误")
+                            : GetApiError(response));
+                    if (versionRejected)
+                    {
+                        Debug.LogWarning(
+                            "签到接口拒绝当前客户端版本：HTTP=" + request.responseCode
+                            + ", code=" + (response == null ? 0 : response.code)
+                            + ", clientVersion=" + ApiRuntimeConfig.GetClientVersionCode(),
+                            this);
+                    }
                     if (!string.IsNullOrEmpty(resultStatus)) serverSignStatus = resultStatus + "；" + serverSignStatus;
                     RefreshVisibleServerSignPanel();
                     yield break;
@@ -693,8 +705,44 @@ public partial class HomePageUI
                 serverSignOverviewReady = true;
                 serverSignOverviewRunning = false;
                 SignInPlanResponse plan = FindServerSignPlan(serverSignPlanCode);
-                serverSignStatus = !string.IsNullOrEmpty(resultStatus) ? resultStatus : plan == null ? "当前签到计划未开放" : "签到配置已同步";
-                if ((focusCurrentDay || serverSignFocusCurrentDay) && plan != null && serverSignPlanCode == "MONTHLY" && plan.currentDay > 0)
+                if (plan == null)
+                {
+                    serverSignStatus = !string.IsNullOrEmpty(resultStatus)
+                        ? resultStatus + "；当前签到计划未开放"
+                        : "当前签到计划未开放：" + serverSignPlanCode;
+                    Debug.LogWarning(
+                        "签到接口未返回请求的计划：requested=" + serverSignPlanCode
+                        + ", plans=" + FormatSignInPlanCodes(serverSignInOverview.plans),
+                        this);
+                }
+                else if (plan.days == null || plan.days.Length == 0)
+                {
+                    serverSignStatus = !string.IsNullOrEmpty(resultStatus)
+                        ? resultStatus + "；当前签到计划没有 days 数据"
+                        : "当前签到计划没有可展示的签到数据";
+                    Debug.LogWarning(
+                        "签到接口返回空 days：plan=" + plan.planCode
+                        + ", rewardMode=" + plan.rewardMode
+                        + ", rewardWindowDays=" + plan.rewardWindowDays,
+                        this);
+                }
+                else if (!IsSignInPlanVersionSupported(plan))
+                {
+                    serverSignStatus = !string.IsNullOrEmpty(resultStatus)
+                        ? resultStatus + "；签到配置需要更新客户端"
+                        : "签到配置需要更新客户端";
+                    Debug.LogWarning(
+                        "签到计划版本高于客户端：plan=" + plan.planCode
+                        + ", contractVersion=" + plan.contractVersion
+                        + ", minimumClientVersionCode=" + plan.minimumClientVersionCode
+                        + ", clientVersion=" + ApiRuntimeConfig.GetClientVersionCode(),
+                        this);
+                }
+                else
+                {
+                    serverSignStatus = !string.IsNullOrEmpty(resultStatus) ? resultStatus : "签到配置已同步";
+                }
+                if ((focusCurrentDay || serverSignFocusCurrentDay) && plan != null && IsMonthlySignPlan(serverSignPlanCode) && plan.currentDay > 0)
                 {
                     _dailySignFocusDay = plan.currentDay;
                 }
@@ -716,6 +764,10 @@ public partial class HomePageUI
         serverSignPlanCode = planCode;
         SignInPlanResponse plan = FindServerSignPlan(planCode);
         SignInDayResponse[] days = plan == null || plan.days == null ? new SignInDayResponse[0] : plan.days;
+        if (plan != null && !IsSignInPlanVersionSupported(plan))
+        {
+            days = new SignInDayResponse[0];
+        }
         if (days.Length > 0)
         {
             List<SignInDayResponse> availableDays = new List<SignInDayResponse>();
@@ -730,7 +782,7 @@ public partial class HomePageUI
         string prefix = activityPlan ? "NewbieSignCard" : "DailySignCard";
         string statusName = activityPlan ? "NewbieSignStatus" : "DailySignStatus";
         List<Transform> activityCards = activityPlan ? PrepareActivitySignSceneCards(root, cardCount) : null;
-        List<Transform> dailyCards = planCode == "MONTHLY" ? PrepareDailySignSceneCards(root, cardCount) : null;
+        List<Transform> dailyCards = IsMonthlySignPlan(planCode) ? PrepareDailySignSceneCards(root, cardCount) : null;
 
         ConfigureServerSignRefreshButton(root, planCode);
         if (activityPlan)
@@ -806,7 +858,7 @@ public partial class HomePageUI
             bool highlighted = !claimed && (day.canClaim || CanMakeupServerSignDay(plan, day));
             ConfigureSignSceneCard(card, day.rewardDay, rewardName, rewardAmount, claimed, highlighted);
             ApplySignRewardIcon(card, day.rewards);
-            if (planCode == "MONTHLY")
+            if (IsMonthlySignPlan(planCode))
             {
                 SetSceneObjectActive(card, "ClaimedChip", false);
             }
@@ -894,20 +946,28 @@ public partial class HomePageUI
         }
 
         Vector2 origin = _dailySignCardTemplate.anchoredPosition;
-        float cardWidth = _dailySignCardTemplate.rect.width * Mathf.Abs(_dailySignCardTemplate.localScale.x);
-        float cardHeight = _dailySignCardTemplate.rect.height * Mathf.Abs(_dailySignCardTemplate.localScale.y);
-        RectTransform secondCard = content.Find("DailySignCard2") as RectTransform;
-        float columnStride = secondCard != null
-            ? secondCard.anchoredPosition.x - origin.x
-            : (viewport.rect.width - Mathf.Max(0f, origin.x) * 2f - cardWidth) / (DailySignColumns - 1);
-        columnStride = Mathf.Max(cardWidth, columnStride);
-        float topPadding = Mathf.Max(0f, -origin.y);
-        float rowStride = Mathf.Max(cardHeight,
-            (viewport.rect.height - topPadding * 2f - cardHeight) / (DailySignVisibleRows - 1));
+        GridLayoutGroup grid = content.GetComponent<GridLayoutGroup>();
+        bool useSceneGrid = grid != null && grid.enabled;
+        float columnStride = 0f;
+        float rowStride = 0f;
         int rows = Mathf.CeilToInt(count / (float)DailySignColumns);
-        float height = rows == 0 ? 0f : topPadding * 2f + cardHeight + (rows - 1) * rowStride;
+        float height = 0f;
+        if (!useSceneGrid)
+        {
+            float cardWidth = _dailySignCardTemplate.rect.width * Mathf.Abs(_dailySignCardTemplate.localScale.x);
+            float cardHeight = _dailySignCardTemplate.rect.height * Mathf.Abs(_dailySignCardTemplate.localScale.y);
+            RectTransform secondCard = content.Find("DailySignCard2") as RectTransform;
+            float availableStride = (viewport.rect.width - Mathf.Max(0f, origin.x) * 2f - cardWidth) / (DailySignColumns - 1);
+            columnStride = secondCard != null
+                ? Mathf.Min(secondCard.anchoredPosition.x - origin.x, availableStride)
+                : availableStride;
+            columnStride = Mathf.Max(cardWidth, columnStride);
+            float topPadding = Mathf.Max(0f, -origin.y);
+            rowStride = Mathf.Max(cardHeight,
+                (viewport.rect.height - topPadding * 2f - cardHeight) / (DailySignVisibleRows - 1));
+            height = rows == 0 ? 0f : topPadding * 2f + cardHeight + (rows - 1) * rowStride;
+        }
         float scrollOffset = _dailySignResetScroll ? 0f : content.anchoredPosition.y;
-        content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, Mathf.Max(viewport.rect.height, height));
 
         for (int index = 0; index < _dailySignCards.Count; index++)
         {
@@ -915,7 +975,7 @@ public partial class HomePageUI
             if (card == null) continue;
             bool visible = index < count;
             card.gameObject.SetActive(visible);
-            if (visible)
+            if (visible && !useSceneGrid)
             {
                 card.anchoredPosition = origin + new Vector2(
                     (index % DailySignColumns) * columnStride,
@@ -923,11 +983,53 @@ public partial class HomePageUI
             }
         }
 
+        if (useSceneGrid)
+        {
+            LayoutRebuilder.ForceRebuildLayoutImmediate(content);
+            height = LayoutUtility.GetPreferredHeight(content);
+        }
+        content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, Mathf.Max(viewport.rect.height, height));
+        LayoutRebuilder.ForceRebuildLayoutImmediate(content);
+        float maximumOffset = Mathf.Max(0f, content.rect.height - viewport.rect.height);
         scroll.StopMovement();
+        scroll.horizontal = false;
+        scroll.vertical = maximumOffset > 0.01f;
+        scroll.movementType = ScrollRect.MovementType.Clamped;
         content.anchoredPosition = new Vector2(content.anchoredPosition.x,
-            Mathf.Clamp(scrollOffset, 0f, Mathf.Max(0f, content.rect.height - viewport.rect.height)));
+            Mathf.Clamp(scrollOffset, 0f, maximumOffset));
         _dailySignResetScroll = false;
         return _dailySignCards;
+    }
+
+    private static bool IsSignInPlanVersionSupported(SignInPlanResponse plan)
+    {
+        if (plan == null)
+        {
+            return false;
+        }
+
+        return (plan.contractVersion <= 0 || plan.contractVersion <= SupportedSignInContractVersion)
+            && (plan.minimumClientVersionCode <= 0
+                || plan.minimumClientVersionCode <= ApiRuntimeConfig.GetClientVersionCode());
+    }
+
+    private static bool IsMonthlySignPlan(string planCode)
+    {
+        return string.Equals(planCode, "MONTHLY", StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static string FormatSignInPlanCodes(SignInPlanResponse[] plans)
+    {
+        if (plans == null || plans.Length == 0) return "<empty>";
+        List<string> codes = new List<string>();
+        for (int index = 0; index < plans.Length; index++)
+        {
+            if (plans[index] != null && !string.IsNullOrWhiteSpace(plans[index].planCode))
+            {
+                codes.Add(plans[index].planCode);
+            }
+        }
+        return codes.Count == 0 ? "<empty>" : string.Join(",", codes.ToArray());
     }
 
     private static bool IsLimitedActivitySignPlan(SignInPlanResponse plan)
@@ -1395,7 +1497,7 @@ public partial class HomePageUI
 
             bool enough = HasEnoughSignMakeupCost(cost, response.data);
             confirmButton.interactable = enough;
-            SetSceneButtonText(confirmButton, enough ? "确认补签" : "资源不足");
+            SetSceneButtonText(confirmButton, enough ? "确认" : "资源不足");
         }
     }
 
@@ -1920,6 +2022,8 @@ public partial class HomePageUI
             return;
         }
 
+        ApplySignRewardQualityBackground(iconFrame, reward.rewardQuality);
+
         string[] candidates = { reward.rewardIcon, reward.rewardKey, reward.rewardName };
         for (int candidateIndex = 0; candidateIndex < candidates.Length; candidateIndex++)
         {
@@ -1949,6 +2053,30 @@ public partial class HomePageUI
         }
 
         SetSceneObjectActive(card, "RewardIconText", true);
+    }
+
+    private static void ApplySignRewardQualityBackground(Transform iconFrame, string quality)
+    {
+        if (iconFrame == null || string.IsNullOrWhiteSpace(quality))
+        {
+            return;
+        }
+
+        Image qualityBackground = iconFrame.GetComponent<Image>();
+        if (qualityBackground == null)
+        {
+            return;
+        }
+
+        InventoryPanelView inventoryView = Resources.Load<InventoryPanelView>("UI/InventoryPanel");
+        Sprite sprite = inventoryView == null ? null : inventoryView.ResolveQualityBackground(quality);
+        if (sprite == null)
+        {
+            return;
+        }
+
+        qualityBackground.sprite = sprite;
+        qualityBackground.color = Color.white;
     }
 
     private void ApplyNewbieSignRewardIcon(Transform card, SignInRewardPreview[] rewards)
@@ -3415,12 +3543,14 @@ public partial class HomePageUI
     [Serializable]
     private class SignInOverviewApiResponse : BasicApiResponse
     {
+        public int contractVersion;
         public SignInOverviewData data;
     }
 
     [Serializable]
     private class SignInOverviewData
     {
+        public int contractVersion;
         public string businessTime;
         public SignInPlanResponse[] plans;
     }
@@ -3429,6 +3559,9 @@ public partial class HomePageUI
     private class SignInPlanResponse
     {
         public string planCode;
+        public int contractVersion;
+        public int planVersion;
+        public long minimumClientVersionCode;
         public string planName;
         public string planType;
         public string activityCode;
@@ -3440,6 +3573,8 @@ public partial class HomePageUI
         public string activityStartTime;
         public string activityEndTime;
         public string periodKey;
+        public string rewardMode;
+        public int rewardWindowDays;
         public int currentDay;
         public int windowDays;
         public string expiresAt;
@@ -3458,6 +3593,7 @@ public partial class HomePageUI
         public bool claimed;
         public bool canClaim;
         public bool canMakeup;
+        public string claimedAt;
         public SignInRewardPreview[] rewards;
     }
 
@@ -3467,6 +3603,7 @@ public partial class HomePageUI
         public int rewardSeq;
         public string rewardType;
         public string rewardKey;
+        public string rewardQuality;
         public long rewardAssetId;
         public string rewardName;
         public string rewardIcon;
@@ -3475,6 +3612,7 @@ public partial class HomePageUI
         public string fallbackCondition;
         public string fallbackRewardType;
         public string fallbackRewardKey;
+        public string fallbackRewardQuality;
         public long fallbackRewardAssetId;
         public string fallbackRewardName;
         public string fallbackRewardIcon;
@@ -3533,6 +3671,7 @@ public partial class HomePageUI
         public int rewardSeq;
         public string configuredRewardType;
         public string configuredRewardKey;
+        public string configuredRewardQuality;
         public long configuredAssetId;
         public string configuredRewardName;
         public string configuredRewardIcon;
@@ -3540,6 +3679,7 @@ public partial class HomePageUI
         public long configuredRewardAmount;
         public string grantedRewardType;
         public string grantedRewardKey;
+        public string grantedRewardQuality;
         public long grantedAssetId;
         public string grantedRewardName;
         public string grantedRewardIcon;

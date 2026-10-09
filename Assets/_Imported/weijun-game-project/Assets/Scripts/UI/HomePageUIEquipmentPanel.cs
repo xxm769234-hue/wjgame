@@ -28,6 +28,7 @@ public partial class HomePageUI
     private readonly List<RectTransform> _equipmentRows = new List<RectTransform>();
     private float _equipmentGridMinimumHeight;
     private int _equipmentReadVersion;
+    private bool _equipmentDataReadSucceeded;
     private readonly Dictionary<string, Sprite> _equipmentIconCache = new Dictionary<string, Sprite>();
     private readonly Dictionary<long, EquipmentLoadoutData> _equipmentLoadouts = new Dictionary<long, EquipmentLoadoutData>();
     private readonly Dictionary<long, PlayerNpcResponse> _equipmentWearers = new Dictionary<long, PlayerNpcResponse>();
@@ -94,6 +95,12 @@ public partial class HomePageUI
         HideFriendsPanel();
         HideSettingsPanel();
 
+        if (equipmentMutationRunning)
+        {
+            ShowEquipmentScenePanel(currentEquipmentItems, true, "正在处理装备操作，请稍候...");
+            return;
+        }
+
         activeEquipmentCategory = "all";
         selectedEquipmentItemKey = string.Empty;
         equipmentStatusMessage = string.Empty;
@@ -134,9 +141,11 @@ public partial class HomePageUI
         SetStatus(equipmentStatusMessage);
     }
 
-    private IEnumerator GetEquipmentInventoryList()
+    private IEnumerator GetEquipmentInventoryList(bool allowHidden = false)
     {
         int readVersion = ++_equipmentReadVersion;
+        string sessionToken = GameSession.Token;
+        _equipmentDataReadSucceeded = false;
         serverEquipmentLoadout = null;
         ResetEquipmentUpgradePreview();
         ResetEquipmentAutoUpgradePreviews();
@@ -154,9 +163,9 @@ public partial class HomePageUI
         using (npcRequest)
         {
             yield return npcRequest.SendWebRequest();
-            if (readVersion != _equipmentReadVersion) yield break;
+            if (readVersion != _equipmentReadVersion || playerId != GameSession.PlayerId || sessionToken != GameSession.Token) yield break;
 
-            if (equipmentPanelObject == null)
+            if (equipmentPanelObject == null && !allowHidden)
             {
                 equipmentRefreshRunning = false;
                 yield break;
@@ -194,9 +203,9 @@ public partial class HomePageUI
             }
         }
 
-        yield return RefreshServerEquipmentWarehouse();
-        if (readVersion != _equipmentReadVersion) yield break;
-        if (!equipmentRefreshRunning || equipmentPanelObject == null)
+        yield return RefreshServerEquipmentWarehouse(allowHidden);
+        if (readVersion != _equipmentReadVersion || playerId != GameSession.PlayerId || sessionToken != GameSession.Token) yield break;
+        if (!equipmentRefreshRunning || (equipmentPanelObject == null && !allowHidden))
         {
             yield break;
         }
@@ -206,9 +215,9 @@ public partial class HomePageUI
         {
             PlayerNpcResponse npc = serverPlayerNpcs[npcIndex];
             if (npc == null) continue;
-            yield return RefreshEquipmentNpcLoadout(npc);
-            if (readVersion != _equipmentReadVersion) yield break;
-            if (!equipmentRefreshRunning || equipmentPanelObject == null)
+            yield return RefreshEquipmentNpcLoadout(npc, allowHidden);
+            if (readVersion != _equipmentReadVersion || playerId != GameSession.PlayerId || sessionToken != GameSession.Token) yield break;
+            if (!equipmentRefreshRunning || (equipmentPanelObject == null && !allowHidden))
             {
                 RebuildServerEquipmentItems();
                 RenderEquipmentScenePanel(GetEquipmentPanelRoot());
@@ -220,6 +229,7 @@ public partial class HomePageUI
             ? _equipmentLoadouts[selectedNpc.playerNpcId] : null;
 
         RebuildServerEquipmentItems();
+        _equipmentDataReadSucceeded = true;
         equipmentRefreshRunning = false;
         equipmentStatusMessage = serverPlayerNpcs.Length == 0
             ? "装备仓库已刷新；当前账号还没有可穿戴装备的 NPC"
@@ -227,9 +237,11 @@ public partial class HomePageUI
         RenderEquipmentScenePanel(GetEquipmentPanelRoot());
     }
 
-    private IEnumerator RefreshServerEquipmentWarehouse()
+    private IEnumerator RefreshServerEquipmentWarehouse(bool allowHidden = false)
     {
         int readVersion = _equipmentReadVersion;
+        int playerId = GameSession.PlayerId;
+        string sessionToken = GameSession.Token;
         UnityWebRequest request = CreateAuthorizedGet("/equipment/warehouse");
         if (request == null)
         {
@@ -242,7 +254,8 @@ public partial class HomePageUI
         using (request)
         {
             yield return request.SendWebRequest();
-            if (readVersion != _equipmentReadVersion || equipmentPanelObject == null) yield break;
+            if (readVersion != _equipmentReadVersion || playerId != GameSession.PlayerId || sessionToken != GameSession.Token
+                || (equipmentPanelObject == null && !allowHidden)) yield break;
             if (HandleUnauthorizedResponse(request))
             {
                 equipmentRefreshRunning = false;
@@ -279,9 +292,11 @@ public partial class HomePageUI
         serverEquipmentLoadout = _equipmentLoadouts.TryGetValue(npc.playerNpcId, out loadout) ? loadout : null;
     }
 
-    private IEnumerator RefreshEquipmentNpcLoadout(PlayerNpcResponse npc)
+    private IEnumerator RefreshEquipmentNpcLoadout(PlayerNpcResponse npc, bool allowHidden = false)
     {
         int readVersion = _equipmentReadVersion;
+        int playerId = GameSession.PlayerId;
+        string sessionToken = GameSession.Token;
         if (npc == null)
         {
             serverEquipmentLoadout = null;
@@ -299,7 +314,8 @@ public partial class HomePageUI
         using (request)
         {
             yield return request.SendWebRequest();
-            if (readVersion != _equipmentReadVersion || equipmentPanelObject == null) yield break;
+            if (readVersion != _equipmentReadVersion || playerId != GameSession.PlayerId || sessionToken != GameSession.Token
+                || (equipmentPanelObject == null && !allowHidden)) yield break;
             if (HandleUnauthorizedResponse(request))
             {
                 equipmentRefreshRunning = false;
@@ -662,9 +678,6 @@ public partial class HomePageUI
                 : "本地奖励库存 · 可穿戴");
         SetSceneText(root, "EquipmentCount", $"装备 {allVisibleItems.Count} 件");
         SetSceneText(root, "EquipmentStatus", equipmentStatusMessage);
-        SetSceneText(root, "EquipmentHint", !string.IsNullOrEmpty(equipmentStatusMessage) ? equipmentStatusMessage : equipmentServerBacked
-            ? "装备操作以服务器实例状态为准；锁定装备不会被自动选作突破材料"
-            : "点击装备栏可卸下，选择物品后可穿戴");
         SetSceneText(root, "EquipmentAttackText", $"攻击  {totalStats.Attack}");
         SetSceneText(root, "EquipmentDefenseText", $"防御  {totalStats.Defense}");
         SetSceneText(root, "EquipmentHealthText", $"生命  {totalStats.Health}");
@@ -677,11 +690,16 @@ public partial class HomePageUI
         {
             refresh.interactable = HasAuthSession() && !equipmentRefreshRunning && !equipmentMutationRunning;
         }
-        SetSceneButtonText(refresh, equipmentRefreshRunning ? "同步中..." : (HasAuthSession() ? "刷新背包" : "本地已同步"));
+        SetSceneButtonText(refresh, equipmentRefreshRunning ? "同步中..." : HasPendingEquipmentGrowthRequest() ? "核对上次结果" : (HasAuthSession() ? "刷新背包" : "本地已同步"));
         BindSceneButton(refresh, () =>
         {
-            if (HasAuthSession() && !equipmentRefreshRunning)
+            if (HasAuthSession() && !equipmentRefreshRunning && !equipmentMutationRunning)
             {
+                if (HasPendingEquipmentGrowthRequest())
+                {
+                    ResumePendingEquipmentGrowthRequest();
+                    return;
+                }
                 equipmentRefreshRunning = true;
                 equipmentStatusMessage = "正在同步服务器背包...";
                 RenderEquipmentScenePanel(root);
@@ -932,16 +950,7 @@ public partial class HomePageUI
             ApplyEquipmentIcon(icon, fallback, item);
             SetEquipmentCellText(row, "EquipmentRowName", item.name);
             SetEquipmentCellText(row, "EquipmentRowMeta", "Lv." + item.level);
-            Transform badge = FindSceneTransform(row, "EquipmentRowNPC");
-            PlayerNpcResponse wearer;
-            bool worn = _equipmentWearers.TryGetValue(item.playerEquipmentId, out wearer);
-            if (badge != null)
-            {
-                badge.gameObject.SetActive(worn);
-                Text label = badge.GetComponentInChildren<Text>(true);
-                if (label != null) label.text = worn && !string.IsNullOrEmpty(wearer.name)
-                    ? System.Globalization.StringInfo.GetNextTextElement(wearer.name) : string.Empty;
-            }
+            ConfigureEquipmentWearerBadge(row, item);
             Button button = row.GetComponent<Button>();
             if (button != null) button.interactable = !equipmentRefreshRunning && !equipmentMutationRunning;
             BindSceneButton(button, () => SelectEquipmentItem(root, itemKey));
@@ -954,6 +963,56 @@ public partial class HomePageUI
         {
             RectTransform row = _equipmentRows[index];
             if (row != null) row.gameObject.SetActive(false);
+        }
+    }
+
+    private void ConfigureEquipmentWearerBadge(Transform row, InventoryItemResponse item)
+    {
+        Transform badge = FindSceneTransform(row, "EquipmentRowNPC");
+        if (badge == null) return;
+
+        PlayerNpcResponse wearer;
+        bool worn = _equipmentWearers.TryGetValue(item.playerEquipmentId, out wearer) && wearer != null;
+        Sprite portrait = null;
+        if (worn)
+        {
+            string npcId = wearer.npcId > 0 ? wearer.npcId.ToString(System.Globalization.CultureInfo.InvariantCulture) : null;
+            string[] keys = { wearer.icon, wearer.npcCode, npcId, npcId != null ? "Npc_" + npcId : null, wearer.modelKey };
+            portrait = ResolveRoleSprite(keys, false);
+        }
+
+        Image head = FindSceneComponent<Image>(badge, "NPCHead");
+        if (head != null)
+        {
+            head.overrideSprite = null;
+            head.sprite = portrait;
+            head.enabled = portrait != null;
+        }
+
+        Image background = badge.GetComponent<Image>();
+        if (background != null)
+        {
+            background.color = worn ? GetEquipmentWearerQualityColor(wearer.quality) : Color.white;
+        }
+
+        Text label = badge.GetComponentInChildren<Text>(true);
+        if (label != null)
+        {
+            label.text = worn && (head == null || portrait == null) && !string.IsNullOrEmpty(wearer.name)
+                ? System.Globalization.StringInfo.GetNextTextElement(wearer.name) : string.Empty;
+        }
+        badge.gameObject.SetActive(worn);
+    }
+
+    private static Color GetEquipmentWearerQualityColor(string quality)
+    {
+        switch (GetEquipmentQualityRank(quality))
+        {
+            case 4: return new Color(1f, 0.75f, 0.2f, 1f);
+            case 3: return new Color(0.65f, 0.32f, 0.86f, 1f);
+            case 2: return new Color(0.15f, 0.55f, 0.82f, 1f);
+            case 1: return new Color(0.22f, 0.68f, 0.38f, 1f);
+            default: return Color.white;
         }
     }
 
@@ -1032,6 +1091,7 @@ public partial class HomePageUI
         if (action != null)
         {
             action.interactable = !equipmentMutationRunning && !equipmentRefreshRunning
+                && !HasPendingEquipmentGrowthRequest()
                 && (!equipmentServerBacked || (GetCurrentEquipmentNpc() != null && serverEquipmentLoadout != null))
                 && !wornByOther
                 && (equipped || string.IsNullOrEmpty(GetEquippedItemKey(GetEquipmentSlot(item))));
@@ -1058,6 +1118,7 @@ public partial class HomePageUI
 
         if (selectedEquipmentItemKey != itemKey)
         {
+            CloseEquipmentBreakthroughPanel();
             equipmentUpgradeConfirmation = string.Empty;
         }
         if (activeEquipmentCategory != "all" && activeEquipmentCategory != GetEquipmentSlot(item))
@@ -1071,7 +1132,7 @@ public partial class HomePageUI
 
     private void ToggleEquipment(Transform root, InventoryItemResponse item)
     {
-        if (item == null || equipmentMutationRunning || equipmentRefreshRunning)
+        if (item == null || equipmentMutationRunning || equipmentRefreshRunning || HasPendingEquipmentGrowthRequest())
         {
             return;
         }
@@ -1212,6 +1273,8 @@ public partial class HomePageUI
     {
         int qualityOrder = GetEquipmentQualityRank(right.quality).CompareTo(GetEquipmentQualityRank(left.quality));
         if (qualityOrder != 0) return qualityOrder;
+        int levelOrder = right.level.CompareTo(left.level);
+        if (levelOrder != 0) return levelOrder;
         int nameOrder = string.Compare(left.name, right.name, StringComparison.OrdinalIgnoreCase);
         return nameOrder != 0 ? nameOrder : left.playerEquipmentId.CompareTo(right.playerEquipmentId);
     }
@@ -1553,12 +1616,12 @@ public partial class HomePageUI
                 : resourceCost.itemName;
             costs.Add($"{displayName} x{resourceCost.amount}（持有 {resourceCost.availableAmount}）");
         }
-        if (equipmentUpgradePreview.sameEquipmentCount > 0)
+        if (equipmentUpgradePreview.isBreakthrough)
         {
-            costs.Add($"同款1级装备 x{equipmentUpgradePreview.sameEquipmentCount}");
+            costs.Add($"同款任意等级装备 x{equipmentUpgradePreview.requiredMaterialCount}（手动选择，永久消耗）");
         }
         return description
-            + $"\n升至 Lv.{equipmentUpgradePreview.targetLevel}：{string.Join("，", costs)}";
+            + $"\n{(equipmentUpgradePreview.isBreakthrough ? "突破" : "升级")}至 Lv.{equipmentUpgradePreview.targetLevel}：{string.Join("，", costs)}";
     }
 
     private string BuildEquipmentAutoUpgradePreviewText(InventoryItemResponse item)
@@ -1571,6 +1634,11 @@ public partial class HomePageUI
             && equipmentUpgradePreview.maxLevelReached)
         {
             return $"已达到最高等级 Lv.{equipmentUpgradePreview.maxLevel}";
+        }
+        if (equipmentUpgradePreviewRequestId == item.playerEquipmentId && equipmentUpgradePreview != null
+            && equipmentUpgradePreview.isBreakthrough)
+        {
+            return "已到达突破门槛，请先选择材料手动突破，再继续一键升级";
         }
         if (equipmentAutoUpgradePreviewId != item.playerEquipmentId || equipmentAutoUpgradePreviewRunning)
         {
@@ -1613,10 +1681,10 @@ public partial class HomePageUI
                 {
                     continue;
                 }
-                long deltaAttack = step.deltaAttack != 0 ? step.deltaAttack : step.afterAttack - step.beforeAttack;
-                long deltaDefense = step.deltaDefense != 0 ? step.deltaDefense : step.afterDefense - step.beforeDefense;
-                long deltaHealth = step.deltaHealth != 0 ? step.deltaHealth : step.afterHealth - step.beforeHealth;
-                long deltaSpeed = step.deltaSpeed != 0 ? step.deltaSpeed : step.afterSpeed - step.beforeSpeed;
+                long deltaAttack = GetEquipmentStepDeltaAttack(step);
+                long deltaDefense = GetEquipmentStepDeltaDefense(step);
+                long deltaHealth = GetEquipmentStepDeltaHealth(step);
+                long deltaSpeed = GetEquipmentStepDeltaSpeed(step);
                 result += $"\nLv.{step.targetLevel} 攻{deltaAttack:+#;-#;0} 防{deltaDefense:+#;-#;0} 生{deltaHealth:+#;-#;0} 速{deltaSpeed:+#;-#;0}，金币 {step.goldCost}";
                 if (step.requirements != null)
                 {
@@ -1633,6 +1701,30 @@ public partial class HomePageUI
         return result;
     }
 
+    private static long GetEquipmentStepDeltaHealth(EquipmentAutoUpgradeStepData step)
+    {
+        return step.deltaHealth != 0 ? step.deltaHealth : step.healthBonusDelta != 0
+            ? step.healthBonusDelta : step.afterHealthBonus - step.beforeHealthBonus;
+    }
+
+    private static long GetEquipmentStepDeltaAttack(EquipmentAutoUpgradeStepData step)
+    {
+        return step.deltaAttack != 0 ? step.deltaAttack : step.attackBonusDelta != 0
+            ? step.attackBonusDelta : step.afterAttackBonus - step.beforeAttackBonus;
+    }
+
+    private static long GetEquipmentStepDeltaDefense(EquipmentAutoUpgradeStepData step)
+    {
+        return step.deltaDefense != 0 ? step.deltaDefense : step.defenseBonusDelta != 0
+            ? step.defenseBonusDelta : step.afterDefenseBonus - step.beforeDefenseBonus;
+    }
+
+    private static long GetEquipmentStepDeltaSpeed(EquipmentAutoUpgradeStepData step)
+    {
+        return step.deltaSpeed != 0 ? step.deltaSpeed : step.speedBonusDelta != 0
+            ? step.speedBonusDelta : step.afterSpeedBonus - step.beforeSpeedBonus;
+    }
+
     private static string FormatAutoUpgradeOutcome(string outcome)
     {
         if (string.Equals(outcome, "TARGET_REACHED", StringComparison.OrdinalIgnoreCase))
@@ -1642,6 +1734,10 @@ public partial class HomePageUI
         if (string.Equals(outcome, "PARTIAL", StringComparison.OrdinalIgnoreCase))
         {
             return "资源不足，部分升级";
+        }
+        if (string.Equals(outcome, "BREAKTHROUGH_REQUIRED", StringComparison.OrdinalIgnoreCase))
+        {
+            return "已到突破门槛，需要手动突破";
         }
         return string.IsNullOrEmpty(outcome) ? "待确认" : outcome;
     }
@@ -1654,6 +1750,7 @@ public partial class HomePageUI
 
     private void ResetEquipmentUpgradePreview()
     {
+        CloseEquipmentBreakthroughPanel();
         _equipmentSinglePreviewVersion++;
         equipmentUpgradePreview = null;
         equipmentUpgradePreviewRequestId = 0L;
@@ -1666,6 +1763,7 @@ public partial class HomePageUI
         if (!equipmentServerBacked
             || item == null
             || item.playerEquipmentId <= 0L
+            || !_equipmentDataReadSucceeded
             || equipmentRefreshRunning
             || equipmentMutationRunning)
         {
@@ -1690,6 +1788,8 @@ public partial class HomePageUI
     {
         int previewVersion = ++_equipmentSinglePreviewVersion;
         int readVersion = _equipmentReadVersion;
+        int playerId = GameSession.PlayerId;
+        string sessionToken = GameSession.Token;
         UnityWebRequest request = CreateAuthorizedGet($"/equipment/{playerEquipmentId}/upgrade-preview");
         if (request == null)
         {
@@ -1707,6 +1807,7 @@ public partial class HomePageUI
             yield return request.SendWebRequest();
             if (equipmentUpgradePreviewRequestId != playerEquipmentId
                 || previewVersion != _equipmentSinglePreviewVersion || readVersion != _equipmentReadVersion
+                || playerId != GameSession.PlayerId || sessionToken != GameSession.Token
                 || equipmentPanelObject == null)
             {
                 yield break;
@@ -1728,9 +1829,7 @@ public partial class HomePageUI
                     ? ApiRequestUtility.GetErrorMessage(request, "请求失败")
                     : GetApiError(response);
             }
-            else if (response.data.playerEquipmentId != playerEquipmentId
-                || response.data.currentLevel != expectedLevel
-                || response.data.currentLevel < 1 || response.data.maxLevel < response.data.currentLevel)
+            else if (!IsValidEquipmentSinglePreview(response.data, playerEquipmentId, expectedLevel))
             {
                 equipmentUpgradePreview = null;
                 equipmentUpgradePreviewError = "装备等级或配置已变化，请重新同步后预览";
@@ -1932,42 +2031,57 @@ public partial class HomePageUI
             && equipmentUpgradePreview.currentLevel == item.level && !equipmentUpgradePreviewRunning;
         bool maxLevelReached = singleReady && (equipmentUpgradePreview.maxLevelReached
             || item.level >= equipmentUpgradePreview.maxLevel);
-        bool singleError = previewMatches && !equipmentUpgradePreviewRunning
-            && !string.IsNullOrEmpty(equipmentUpgradePreviewError);
+        bool breakthrough = singleReady && equipmentUpgradePreview.isBreakthrough;
+        bool singleInsufficient = singleReady && !HasEquipmentUpgradeFunds(equipmentUpgradePreview);
+        bool pending = HasPendingEquipmentGrowthRequest();
+        bool singleError = !equipmentRefreshRunning && (!_equipmentDataReadSucceeded || (previewMatches && !equipmentUpgradePreviewRunning
+            && !string.IsNullOrEmpty(equipmentUpgradePreviewError)));
         bool autoMatches = item != null && equipmentAutoUpgradePreviewId == item.playerEquipmentId;
         bool autoError = autoMatches && !equipmentAutoUpgradePreviewRunning
             && !string.IsNullOrEmpty(equipmentAutoUpgradePreviewError);
         bool autoReady = HasCurrentEquipmentAutoUpgradePreview(item)
             && !equipmentAutoUpgradePreviewRunning;
         bool canAutoUpgrade = autoReady && equipmentAutoUpgradePreview.payableTargetLevel > item.level;
-        bool insufficient = autoReady && !canAutoUpgrade && !maxLevelReached;
-        string singleKey = item == null ? string.Empty : "single:" + item.playerEquipmentId + ":" + item.level;
+        bool insufficient = autoReady && !canAutoUpgrade && !maxLevelReached && !breakthrough;
+        string singleKey = item == null ? string.Empty : "single:" + item.playerEquipmentId + ":" + item.level
+            + ":" + (equipmentUpgradePreview != null ? equipmentUpgradePreview.planFingerprint : string.Empty);
         string autoKey = autoReady ? "auto:" + item.playerEquipmentId + ":" + item.level + ":"
             + equipmentAutoUpgradePreview.requestedTargetLevel + ":" + equipmentAutoUpgradePreview.planFingerprint : string.Empty;
 
-        if (upgrade != null) upgrade.interactable = !busy && item != null && !maxLevelReached
-            && !insufficient && (singleReady || singleError);
-        if (autoUpgrade != null) autoUpgrade.interactable = !busy && item != null && !maxLevelReached
+        if (upgrade != null) upgrade.interactable = !busy && (pending || (item != null && !maxLevelReached
+            && !singleInsufficient && (singleReady || singleError)));
+        if (autoUpgrade != null) autoUpgrade.interactable = !busy && !pending && !breakthrough && item != null && !maxLevelReached
             && (canAutoUpgrade || singleError || autoError);
-        if (lockButton != null) lockButton.interactable = item != null && !busy;
+        if (lockButton != null) lockButton.interactable = item != null && !busy && !pending;
 
-        SetSceneButtonText(upgrade, maxLevelReached ? "已满级" : insufficient ? "资源不足"
+        SetSceneButtonText(upgrade, pending ? "核对上次结果" : maxLevelReached ? "已满级" : singleInsufficient ? "资源不足"
             : singleError ? "重试预览" : !singleReady ? "读取中..."
-            : equipmentUpgradeConfirmation == singleKey ? "确认升级" : "升级");
-        SetSceneButtonText(autoUpgrade, maxLevelReached ? "已满级" : insufficient ? "资源不足"
+            : breakthrough ? "突破" : equipmentUpgradeConfirmation == singleKey ? "确认升级" : "升级");
+        SetSceneButtonText(autoUpgrade, pending ? "等待核对" : maxLevelReached ? "已满级" : breakthrough ? "请先突破" : insufficient ? "资源不足"
             : singleError || autoError ? "重试预览" : !autoReady ? "读取中..."
             : equipmentUpgradeConfirmation == autoKey ? "确认升级" : "一键升级");
         SetSceneButtonText(lockButton, item != null && item.locked ? "解锁" : "锁定");
 
         BindSceneButton(upgrade, () =>
         {
-            if (busy || item == null || equipmentMutationRunning || equipmentRefreshRunning) return;
+            if (busy || equipmentMutationRunning || equipmentRefreshRunning) return;
+            if (HasPendingEquipmentGrowthRequest())
+            {
+                ResumePendingEquipmentGrowthRequest();
+                return;
+            }
+            if (item == null) return;
             if (singleError)
             {
                 RetryEquipmentUpgradePreview(root);
                 return;
             }
-            if (!singleReady || maxLevelReached || insufficient) return;
+            if (!singleReady || maxLevelReached || singleInsufficient) return;
+            if (breakthrough)
+            {
+                ShowEquipmentBreakthroughPanel(item);
+                return;
+            }
             if (equipmentUpgradeConfirmation != singleKey)
             {
                 equipmentUpgradeConfirmation = singleKey;
@@ -1980,7 +2094,8 @@ public partial class HomePageUI
         });
         BindSceneButton(autoUpgrade, () =>
         {
-            if (busy || item == null || equipmentMutationRunning || equipmentRefreshRunning) return;
+            if (busy || item == null || equipmentMutationRunning || equipmentRefreshRunning
+                || HasPendingEquipmentGrowthRequest() || breakthrough) return;
             if (singleError || autoError)
             {
                 RetryEquipmentUpgradePreview(root);
@@ -2018,7 +2133,7 @@ public partial class HomePageUI
 
     private bool HasCurrentEquipmentAutoUpgradePreview(InventoryItemResponse item)
     {
-        return item != null && equipmentAutoUpgradePreviewId == item.playerEquipmentId
+        return _equipmentDataReadSucceeded && item != null && equipmentAutoUpgradePreviewId == item.playerEquipmentId
             && IsValidEquipmentAutoUpgradePreview(equipmentAutoUpgradePreview, item.playerEquipmentId,
                 item.level, equipmentUpgradePreview != null ? equipmentUpgradePreview.maxLevel : 0);
     }
@@ -2032,18 +2147,30 @@ public partial class HomePageUI
             || preview.requestedTargetLevel > Math.Min(maxLevel, 100)
             || preview.payableTargetLevel < currentLevel || preview.payableTargetLevel > preview.requestedTargetLevel
             || preview.upgradeLevelCount != preview.payableTargetLevel - currentLevel
-            || string.IsNullOrEmpty(preview.planFingerprint) || preview.planFingerprint.Length != 64) return false;
-        for (int index = 0; index < preview.planFingerprint.Length; index++)
-        {
-            char character = preview.planFingerprint[index];
-            if (!((character >= '0' && character <= '9') || (character >= 'a' && character <= 'f'))) return false;
-        }
+            || !IsValidUpgradePlanFingerprint(preview.planFingerprint)) return false;
         return true;
+    }
+
+    private static bool IsValidNpcAutoUpgradePreview(
+        NpcAutoUpgradePreviewData preview,
+        long playerNpcId,
+        int requestedTargetLevel)
+    {
+        return preview != null
+            && preview.playerNpcId == playerNpcId
+            && preview.currentLevel >= 1
+            && preview.requestedTargetLevel == requestedTargetLevel
+            && preview.requestedTargetLevel > preview.currentLevel
+            && preview.payableTargetLevel >= preview.currentLevel
+            && preview.payableTargetLevel <= preview.requestedTargetLevel
+            && preview.upgradeLevelCount == preview.payableTargetLevel - preview.currentLevel
+            && IsValidUpgradePlanFingerprint(preview.planFingerprint);
     }
 
     private void UpgradeServerEquipment(InventoryItemResponse item)
     {
-        if (item != null && !equipmentMutationRunning && !equipmentRefreshRunning)
+        if (item != null && !equipmentMutationRunning && !equipmentRefreshRunning
+            && !HasPendingEquipmentGrowthRequest())
         {
             StartCoroutine(UpgradeServerEquipmentRequest(item.playerEquipmentId));
         }
@@ -2051,7 +2178,7 @@ public partial class HomePageUI
 
     private void ToggleServerEquipmentLock(InventoryItemResponse item)
     {
-        if (item != null && !equipmentMutationRunning && !equipmentRefreshRunning)
+        if (item != null && !equipmentMutationRunning && !equipmentRefreshRunning && !HasPendingEquipmentGrowthRequest())
         {
             StartCoroutine(SetServerEquipmentLock(item.playerEquipmentId, !item.locked));
         }
@@ -2153,6 +2280,11 @@ public partial class HomePageUI
                     ? ApiRequestUtility.GetErrorMessage(request, "请求失败")
                     : GetApiError(response);
             }
+            else if (!IsValidNpcAutoUpgradePreview(response.data, playerNpcId, targetLevel))
+            {
+                npcAutoUpgradePreview = null;
+                npcAutoUpgradePreviewError = "NPC 升级预览与当前角色不一致，请重新预览";
+            }
             else
             {
                 npcAutoUpgradePreview = response.data;
@@ -2168,7 +2300,8 @@ public partial class HomePageUI
     {
         if (npc == null || npcAutoUpgradePreview == null || string.IsNullOrEmpty(npcAutoUpgradePreview.planFingerprint))
         {
-            UpgradeCurrentServerNpc();
+            equipmentStatusMessage = "NPC 一键升级预览已失效，请重新读取升级方案";
+            RenderEquipmentScenePanel(GetEquipmentPanelRoot());
             yield break;
         }
         if (npcAutoUpgradePreview.payableTargetLevel <= npcAutoUpgradePreview.currentLevel)
@@ -2195,13 +2328,13 @@ public partial class HomePageUI
 
     private void EnsureEquipmentAutoUpgradePreview(InventoryItemResponse item)
     {
-        if (!equipmentServerBacked || item == null || item.playerEquipmentId <= 0L || equipmentRefreshRunning || equipmentMutationRunning)
+        if (!equipmentServerBacked || !_equipmentDataReadSucceeded || item == null || item.playerEquipmentId <= 0L || equipmentRefreshRunning || equipmentMutationRunning)
         {
             return;
         }
 
         if (equipmentUpgradePreviewRequestId != item.playerEquipmentId || equipmentUpgradePreview == null
-            || equipmentUpgradePreviewRunning || equipmentUpgradePreview.maxLevelReached)
+            || equipmentUpgradePreviewRunning || equipmentUpgradePreview.maxLevelReached || equipmentUpgradePreview.isBreakthrough)
         {
             return;
         }
@@ -2234,6 +2367,8 @@ public partial class HomePageUI
     {
         int previewVersion = ++_equipmentAutoPreviewVersion;
         int readVersion = _equipmentReadVersion;
+        int playerId = GameSession.PlayerId;
+        string sessionToken = GameSession.Token;
         int currentLevel = equipmentUpgradePreview != null ? equipmentUpgradePreview.currentLevel : 0;
         UnityWebRequest request = CreateAuthorizedGet($"/equipment/{playerEquipmentId}/auto-upgrade-preview?targetLevel={targetLevel}");
         if (request == null)
@@ -2248,6 +2383,7 @@ public partial class HomePageUI
         {
             yield return request.SendWebRequest();
             if (equipmentAutoUpgradePreviewId != playerEquipmentId || equipmentPanelObject == null
+                || playerId != GameSession.PlayerId || sessionToken != GameSession.Token
                 || previewVersion != _equipmentAutoPreviewVersion || readVersion != _equipmentReadVersion)
             {
                 yield break;
@@ -2284,7 +2420,8 @@ public partial class HomePageUI
 
     private IEnumerator AutoUpgradeServerEquipment(InventoryItemResponse item)
     {
-        if (equipmentMutationRunning || equipmentRefreshRunning)
+        if (equipmentMutationRunning || equipmentRefreshRunning || HasPendingEquipmentGrowthRequest()
+            || (equipmentUpgradePreview != null && equipmentUpgradePreview.isBreakthrough))
         {
             yield break;
         }
@@ -2301,9 +2438,6 @@ public partial class HomePageUI
             yield break;
         }
 
-        equipmentMutationRunning = true;
-        equipmentStatusMessage = "正在执行装备一键升级...";
-        RenderEquipmentScenePanel(GetEquipmentPanelRoot());
         EquipmentAutoUpgradeRequestPayload payload = new EquipmentAutoUpgradeRequestPayload
         {
             playerEquipmentId = item.playerEquipmentId,
@@ -2311,7 +2445,16 @@ public partial class HomePageUI
             targetLevel = equipmentAutoUpgradePreview.requestedTargetLevel,
             planFingerprint = equipmentAutoUpgradePreview.planFingerprint
         };
-        yield return SendAutoUpgradeRequest("/equipment/auto-upgrade", JsonUtility.ToJson(payload), false, item.playerEquipmentId);
+        yield return SendEquipmentGrowthRequest(new EquipmentGrowthRequest
+        {
+            playerId = GameSession.PlayerId,
+            playerEquipmentId = item.playerEquipmentId,
+            expectedLevel = item.level,
+            targetLevel = payload.targetLevel,
+            path = "/equipment/auto-upgrade",
+            json = JsonUtility.ToJson(payload),
+            idempotencyKey = Guid.NewGuid().ToString("D")
+        });
     }
 
     private IEnumerator SendAutoUpgradeRequest(string path, string json, bool npc, long targetId)
@@ -2433,7 +2576,7 @@ public partial class HomePageUI
         string pendingMessage,
         string successMessage)
     {
-        if (equipmentMutationRunning)
+        if (equipmentMutationRunning || HasPendingEquipmentGrowthRequest())
         {
             yield break;
         }
@@ -2498,53 +2641,19 @@ public partial class HomePageUI
 
     private IEnumerator UpgradeServerEquipmentRequest(long playerEquipmentId)
     {
-        equipmentMutationRunning = true;
-        equipmentStatusMessage = "正在升级装备...";
-        RenderEquipmentScenePanel(GetEquipmentPanelRoot());
+        EquipmentUpgradePreviewData preview = equipmentUpgradePreview;
+        if (!_equipmentDataReadSucceeded || preview == null || preview.playerEquipmentId != playerEquipmentId || preview.isBreakthrough
+            || preview.maxLevelReached || !HasEquipmentUpgradeFunds(preview)) yield break;
         EquipmentInstanceRequest payload = new EquipmentInstanceRequest { playerEquipmentId = playerEquipmentId };
-        if (!TryCreateAuthorizedPost("/equipment/upgrade", JsonUtility.ToJson(payload), out UnityWebRequest request, out string error))
+        yield return SendEquipmentGrowthRequest(new EquipmentGrowthRequest
         {
-            equipmentMutationRunning = false;
-            equipmentStatusMessage = error;
-            RenderEquipmentScenePanel(GetEquipmentPanelRoot());
-            yield break;
-        }
-
-        EquipmentUpgradeData result = null;
-        using (request)
-        {
-            yield return request.SendWebRequest();
-            if (HandleUnauthorizedResponse(request))
-            {
-                equipmentMutationRunning = false;
-                yield break;
-            }
-
-            EquipmentUpgradeApiResponse response = ParseJson<EquipmentUpgradeApiResponse>(request.downloadHandler.text);
-            if (request.result != UnityWebRequest.Result.Success || response == null || response.code != 200 || response.data == null)
-            {
-                equipmentMutationRunning = false;
-                equipmentStatusMessage = "装备升级失败：" + (response == null
-                    ? ApiRequestUtility.GetErrorMessage(request, "请求失败")
-                    : GetApiError(response));
-                RenderEquipmentScenePanel(GetEquipmentPanelRoot());
-                yield break;
-            }
-            result = response.data;
-        }
-
-        SyncEquipmentUpgradeResourceBalances(result);
-        equipmentMutationRunning = false;
-        ResetEquipmentAutoUpgradePreviews();
-        equipmentRefreshRunning = true;
-        yield return RefreshGeneralInventoryAfterEquipmentMutation();
-        yield return GetEquipmentInventoryList();
-        string resourceCost = FormatEquipmentUpgradeResourceCosts(result.resourceCosts);
-        string materialCost = result.sameEquipmentCount > 0
-            ? $"，消耗同款装备 {result.sameEquipmentCount} 件"
-            : string.Empty;
-        equipmentStatusMessage = $"{result.name} 已升级到 Lv.{result.level}，消耗金币 {result.goldCost}{resourceCost}{materialCost}";
-        RenderEquipmentScenePanel(GetEquipmentPanelRoot());
+            playerId = GameSession.PlayerId,
+            playerEquipmentId = playerEquipmentId,
+            expectedLevel = preview.currentLevel,
+            targetLevel = preview.targetLevel,
+            path = "/equipment/upgrade",
+            json = JsonUtility.ToJson(payload)
+        });
     }
 
     private void SyncEquipmentUpgradeResourceBalances(EquipmentUpgradeData result)
@@ -2555,7 +2664,7 @@ public partial class HomePageUI
         balances[0] = new InventoryItemResponse
         {
             itemKey = "gold",
-            quantity = Mathf.Max(0, result.remainingGold)
+            quantity = ClampEquipmentInventoryQuantity(result.remainingGold)
         };
         for (int i = 0; i < resourceCosts.Length; i++)
         {
@@ -2617,6 +2726,7 @@ public partial class HomePageUI
 
     private IEnumerator SetServerEquipmentLock(long playerEquipmentId, bool locked)
     {
+        if (equipmentMutationRunning || HasPendingEquipmentGrowthRequest()) yield break;
         equipmentMutationRunning = true;
         equipmentStatusMessage = locked ? "正在锁定装备..." : "正在解锁装备...";
         RenderEquipmentScenePanel(GetEquipmentPanelRoot());
@@ -2739,7 +2849,8 @@ public partial class HomePageUI
 
     private void HideEquipmentPanel()
     {
-        _equipmentReadVersion++;
+        CloseEquipmentBreakthroughPanel();
+        if (!equipmentMutationRunning) _equipmentReadVersion++;
         HomePageScenePanel panel = GetRegisteredScenePanel(HomePageScenePanelType.Equipment);
         if (panel != null)
         {
@@ -2747,7 +2858,7 @@ public partial class HomePageUI
         }
 
         equipmentPanelObject = null;
-        equipmentRefreshRunning = false;
+        if (!equipmentMutationRunning) equipmentRefreshRunning = false;
     }
 
 #pragma warning disable 0649
@@ -2881,6 +2992,16 @@ public partial class HomePageUI
         public long goldCost;
         public long availableGold;
         public int sameEquipmentCount;
+        public bool isBreakthrough;
+        public int requiredMaterialCount;
+        public int materialCandidateCount;
+        public EquipmentBreakthroughMaterial[] materialCandidates;
+        public long[] safeRecommendedMaterialIds;
+        public long[] completeRecommendedMaterialIds;
+        public bool recommendationContainsHighLevel;
+        public string materialPolicy;
+        public string refundPolicy;
+        public string planFingerprint;
         public EquipmentUpgradeResourceCostPreviewData[] resourceCosts;
     }
 
@@ -2904,10 +3025,10 @@ public partial class HomePageUI
         public int fromLevel;
         public int level;
         public string status;
-        public int goldCost;
+        public long goldCost;
         public int sameEquipmentCount;
         public long[] consumedPlayerEquipmentIds;
-        public int remainingGold;
+        public long remainingGold;
         public EquipmentUpgradeResourceCostData[] resourceCosts;
         public int healthBonus;
         public int attackBonus;
@@ -2983,10 +3104,18 @@ public partial class HomePageUI
     private class NpcAutoUpgradePreviewData
     {
         public long playerNpcId;
+        public int contractVersion;
         public int currentLevel;
         public int requestedTargetLevel;
         public int payableTargetLevel;
+        public int upgradeLevelCount;
+        public bool targetReached;
+        public string outcome;
+        public string stopReason;
+        public int blockedLevel;
+        public EquipmentAutoUpgradeBlockedRequirementData[] blockedRequirements;
         public string planFingerprint;
+        public EquipmentAutoUpgradeStepData[] upgradeSteps;
     }
 
     [Serializable]
@@ -2999,6 +3128,7 @@ public partial class HomePageUI
     private class EquipmentAutoUpgradePreviewData
     {
         public long playerEquipmentId;
+        public int contractVersion;
         public int currentLevel;
         public int requestedTargetLevel;
         public int payableTargetLevel;
@@ -3007,6 +3137,8 @@ public partial class HomePageUI
         public string outcome;
         public string stopReason;
         public int blockedLevel;
+        public int maxLevel;
+        public bool resourceSufficient;
         public EquipmentAutoUpgradeBlockedRequirementData[] blockedRequirements;
         public string planFingerprint;
         public EquipmentAutoUpgradeStepData[] upgradeSteps;
@@ -3026,6 +3158,7 @@ public partial class HomePageUI
     [Serializable]
     private class EquipmentAutoUpgradeStepData
     {
+        public int fromLevel;
         public int targetLevel;
         public long beforeHealth;
         public long afterHealth;
@@ -3044,7 +3177,35 @@ public partial class HomePageUI
         public long deltaDefense;
         public long deltaSpeed;
         public long goldCost;
+        public long beforeHealthBonus;
+        public long afterHealthBonus;
+        public long healthBonusDelta;
+        public long beforeAttackBonus;
+        public long afterAttackBonus;
+        public long attackBonusDelta;
+        public long beforeDefenseBonus;
+        public long afterDefenseBonus;
+        public long defenseBonusDelta;
+        public long beforeSpeedBonus;
+        public long afterSpeedBonus;
+        public long speedBonusDelta;
+        public long goldItemId;
+        public string goldItemKey;
+        public bool payable;
+        public long[] consumedPlayerEquipmentIds;
+        public EquipmentAutoUpgradeResourceCostData[] resourceCosts;
         public EquipmentAutoUpgradeBlockedRequirementData[] requirements;
+    }
+
+    [Serializable]
+    private class EquipmentAutoUpgradeResourceCostData
+    {
+        public long itemId;
+        public string itemKey;
+        public string itemName;
+        public long amount;
+        public long availableAmount;
+        public long remainingAmount;
     }
 
     [Serializable]
@@ -3056,13 +3217,22 @@ public partial class HomePageUI
     [Serializable]
     private class AutoUpgradeData
     {
+        public int contractVersion;
+        public string requestNo;
         public long playerNpcId;
         public long playerEquipmentId;
         public int fromLevel;
+        public int requestedTargetLevel;
         public int reachedLevel;
+        public int upgradedLevelCount;
         public int level;
         public bool targetReached;
         public string outcome;
+        public long totalGoldCost;
+        public long remainingGold;
+        public EquipmentAutoUpgradeResourceCostData[] totalResourceCosts;
+        public string planFingerprint;
+        public string businessTime;
         public EquipmentAutoUpgradeStepData[] upgradeSteps;
     }
 #pragma warning restore 0649

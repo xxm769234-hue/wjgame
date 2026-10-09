@@ -40,9 +40,6 @@ public sealed class ResourceBubbleController : MonoBehaviour
         iconRenderer.enabled = true;
 
         amountText.text = $"+{amount}";
-        amountText.color = Color.black;
-        amountText.fontSize = 3.2f;
-        amountText.alignment = TextAlignmentOptions.Center;
         MeshRenderer textRenderer = amountText.GetComponent<MeshRenderer>();
         if (textRenderer != null)
         {
@@ -98,11 +95,20 @@ public sealed class ResourceBubbleController : MonoBehaviour
 
         if (amountText == null)
         {
+            Transform existing = transform.Find("Amount");
+            if (existing != null) amountText = existing.GetComponent<TextMeshPro>();
+        }
+        if (amountText == null)
+        {
             GameObject textObject = new GameObject("Amount", typeof(RectTransform));
             textObject.transform.SetParent(transform, false);
             textObject.transform.localPosition = new Vector3(0.32f, -0.03f, -0.03f);
             textObject.transform.localScale = Vector3.one * 0.08f;
             amountText = textObject.AddComponent<TextMeshPro>();
+            amountText.font = RuntimeFontAssetProvider.Resolve();
+            amountText.color = Color.black;
+            amountText.fontSize = 3.2f;
+            amountText.alignment = TextAlignmentOptions.Center;
             amountText.enableWordWrapping = false;
             amountText.rectTransform.sizeDelta = new Vector2(18f, 8f);
         }

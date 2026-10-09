@@ -32,25 +32,23 @@ public sealed class ResourceSaleDialogView : MonoBehaviour
     private Button submitButton;
     private Button closeButton;
 
-    public void EnsureBuilt(TMP_FontAsset fontAsset)
+    public bool EnsureBuilt(TMP_FontAsset fontAsset)
     {
         if (initialized)
         {
-            return;
+            return true;
         }
-
-        initialized = true;
-        fontAsset = fontAsset != null
-            ? fontAsset
-            : RuntimeFontAssetProvider.Resolve();
 
         if (TryBindSceneLayout())
         {
             initialized = true;
-            GetComponent<Image>().raycastTarget = true;
-            gameObject.SetActive(false);
-            return;
+            return true;
         }
+
+        Debug.LogError("ResourceSaleDialog is missing authored sale controls.", this);
+        return false;
+
+#if false
 
         RectTransform root = GetComponent<RectTransform>();
         root.anchorMin = Vector2.zero;
@@ -79,6 +77,8 @@ public sealed class ResourceSaleDialogView : MonoBehaviour
         BuildQuoteContent(quoteContent.transform, fontAsset);
 
         gameObject.SetActive(false);
+    }
+#endif
     }
 
     public void ShowQuote(
@@ -218,7 +218,7 @@ public sealed class ResourceSaleDialogView : MonoBehaviour
         Transform ratioCard = panel.Find("QuoteContent/RatioCard");
         if (ratioCard != null)
         {
-            sourceItemIconImage = EnsureIcon(ratioCard, "SourceItemIcon", new Vector2(12f, -18f));
+            sourceItemIconImage = FindComponent<Image>(ratioCard, "SourceItemIcon");
         }
         limitsText = FindText(panel, "QuoteContent/LimitsCard/Limits");
         lotCountText = FindText(panel, "QuoteContent/LotValue/LotCount");
@@ -237,7 +237,7 @@ public sealed class ResourceSaleDialogView : MonoBehaviour
             && limitsText != null
             && lotCountText != null
             && summaryText != null
-            && quoteStatusText != null
+            && sourceItemIconImage != null
             && submitButton != null
             && submitButtonText != null
             && decreaseButton != null
@@ -259,9 +259,6 @@ public sealed class ResourceSaleDialogView : MonoBehaviour
 
         image.sprite = sprite;
         image.enabled = sprite != null;
-        image.type = Image.Type.Simple;
-        image.preserveAspect = true;
-        image.raycastTarget = false;
     }
 
     private static Sprite ResolveResourceIcon(string iconKey, string fallbackName)
@@ -319,6 +316,14 @@ public sealed class ResourceSaleDialogView : MonoBehaviour
         string relativeAssetPath = normalizedPath.StartsWith("Assets/", System.StringComparison.OrdinalIgnoreCase)
             ? normalizedPath
             : "Assets/_Imported/weijun-game-project/Assets/" + normalizedPath;
+        if (normalizedPath.StartsWith("UI/资源图标/", System.StringComparison.OrdinalIgnoreCase))
+        {
+            relativeAssetPath = "Assets/_Project/Art/" + normalizedPath;
+        }
+        else if (normalizedPath.StartsWith("资源图标/", System.StringComparison.OrdinalIgnoreCase))
+        {
+            relativeAssetPath = "Assets/_Project/Art/UI/" + normalizedPath;
+        }
 #if UNITY_EDITOR
         Sprite editorSprite = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>(relativeAssetPath + ".png");
         if (editorSprite != null)

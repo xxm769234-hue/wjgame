@@ -21833,35 +21833,43 @@ MonoBehaviour:
   categoryRoot: {fileID: 6463176884334102428}
   icons:
   - Key: gold
-    Icon: {fileID: 21300000, guid: ca956f9be0cdf034e810e51141693392, type: 3}
+    Icon: {fileID: 21300000, guid: 78aacc80fa347764ea5173fe7cd8332c, type: 3}
   - Key: diamond
-    Icon: {fileID: 21300000, guid: 66dcc7baa3360674a902421ba72cfa17, type: 3}
+    Icon: {fileID: 21300000, guid: 514c0178fb2c88d4ca16002dabea2af3, type: 3}
   - Key: wood
-    Icon: {fileID: 21300000, guid: b71ba1db322ee76489ebebbf34fcb945, type: 3}
+    Icon: {fileID: 21300000, guid: f92d460d3cbecc84cad7b1cede20291a, type: 3}
   - Key: stone
-    Icon: {fileID: 21300000, guid: c83bff13119fd9a4da90b0557990e42e, type: 3}
+    Icon: {fileID: 21300000, guid: 756c46821bdd37c40b0f407b1e9f0f43, type: 3}
   - Key: iron
-    Icon: {fileID: 21300000, guid: 6ceaa7f7accfe0a4fb3c76e45d6d7e52, type: 3}
+    Icon: {fileID: 21300000, guid: 2888f8d62952dd543be40ec6c68ed3cb, type: 3}
   - Key: ore
-    Icon: {fileID: 21300000, guid: 6ceaa7f7accfe0a4fb3c76e45d6d7e52, type: 3}
+    Icon: {fileID: 21300000, guid: 2888f8d62952dd543be40ec6c68ed3cb, type: 3}
   - Key: wheat
-    Icon: {fileID: 21300000, guid: 01b59d20cb6455f4db6e531efa23b3c9, type: 3}
+    Icon: {fileID: 21300000, guid: 5e8975bf9013d8a46bd4fa86088bd473, type: 3}
   - Key: fish
-    Icon: {fileID: 21300000, guid: 7fec9ea32a82a3d49a2bc5b2283decd9, type: 3}
+    Icon: {fileID: 21300000, guid: 586001b9e634b2846b5280ad9000c6e5, type: 3}
   - Key: meat
-    Icon: {fileID: 21300000, guid: 109c99aa393ddd64ea8a64f57b4ee9e5, type: 3}
+    Icon: {fileID: 21300000, guid: 23e1910629e14324088795c3b19b85dd, type: 3}
   - Key: bread
-    Icon: {fileID: 21300000, guid: 49fdb2e99fb9f6d4bbcb8d43c456320f, type: 3}
+    Icon: {fileID: 21300000, guid: 935b107bb784b2c45820963d4a96f822, type: 3}
   - Key: food
-    Icon: {fileID: 21300000, guid: 49fdb2e99fb9f6d4bbcb8d43c456320f, type: 3}
+    Icon: {fileID: 21300000, guid: 935b107bb784b2c45820963d4a96f822, type: 3}
   - Key: metal
-    Icon: {fileID: 21300000, guid: 2201f5ac6bfe83642946e4d2bf417277, type: 3}
+    Icon: {fileID: 21300000, guid: 372f9ff442784b048933d9c3329cc9e4, type: 3}
   - Key: stamina
-    Icon: {fileID: 21300000, guid: 29a926e7641d7594ebf6690ce400fdb3, type: 3}
+    Icon: {fileID: 21300000, guid: a357a43fd9c33184b88199fdfda824a6, type: 3}
   - Key: purificationagent
-    Icon: {fileID: 21300000, guid: 1b6d1292f73dd8247bda39968f7990a1, type: 3}
+    Icon: {fileID: 21300000, guid: 21caa76a3de317240bec1bdde87de2d2, type: 3}
   - Key: chest
-    Icon: {fileID: 21300000, guid: 0325ca3390337b248bf5d0793818a703, type: 3}
+    Icon: {fileID: 21300000, guid: 46bf4336a76a82040ae25fd52a4741f1, type: 3}
+  - Key: plank
+    Icon: {fileID: 21300000, guid: 48abe36e53222634cacf183bce4cc7c1, type: 3}
+  - Key: grilledfish
+    Icon: {fileID: 21300000, guid: 457b08a8fef3c3a4fba0876a76dc122d, type: 3}
+  - Key: grilledmeat
+    Icon: {fileID: 21300000, guid: 5a5a9b6e67edfb042842928c2f66e265, type: 3}
+  - Key: carddrawticket
+    Icon: {fileID: 21300000, guid: 545258d133341394f978bcf6bb419883, type: 3}
   slots:
   - {fileID: 4808916476548025384}
   - {fileID: 4514867433467575570}
@@ -21912,6 +21920,11 @@ MonoBehaviour:
     Button: {fileID: 725353891100294829}
     Background: {fileID: 3513135990248970880}
     Label: {fileID: 6137557987972666550}
+  _commonBackground: {fileID: 21300000, guid: f2002721ae7af1d43a67259aa40bdd1b, type: 3}
+  _fineBackground: {fileID: 21300000, guid: 7d32a5dfe5ce7e849b65323194396b75, type: 3}
+  _excellentBackground: {fileID: 21300000, guid: 6c36e3e960ecd0141a854bd9cd0412fa, type: 3}
+  _epicBackground: {fileID: 21300000, guid: ecbc5d44c9e905540879181139173448, type: 3}
+  _legendaryBackground: {fileID: 21300000, guid: 3849154adc7954e49903ffe452092e3a, type: 3}
   contextMenu: {fileID: 0}
   contextNameText: {fileID: 0}
   contextTypeText: {fileID: 0}

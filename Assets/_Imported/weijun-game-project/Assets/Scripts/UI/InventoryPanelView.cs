@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
@@ -8,6 +9,9 @@ using LegacyText = UnityEngine.UI.Text;
 [DisallowMultipleComponent]
 public sealed class InventoryPanelView : MonoBehaviour
 {
+    public const int GridColumns = 7;
+    public const int GridVisibleRows = 4;
+
     [SerializeField, HideInInspector] private int schemaVersion;
 
     [Serializable]
@@ -68,6 +72,26 @@ public sealed class InventoryPanelView : MonoBehaviour
     [SerializeField] private IconControl[] icons = new IconControl[0];
     [SerializeField] private InventorySlotView[] slots = new InventorySlotView[0];
     [SerializeField] private SideActionControl[] sideActions = new SideActionControl[0];
+
+    private InventorySlotView slotTemplate;
+    private RectTransform slotContent;
+    private GridLayoutGroup slotGrid;
+    private ScrollRect slotScroll;
+    private readonly List<InventorySlotView> runtimeSlots = new List<InventorySlotView>();
+
+    [Header("Item Quality Backgrounds")]
+    [Tooltip("COMMON / 普通：白色品质框")]
+    [SerializeField] private Sprite _commonBackground;
+    [Tooltip("FINE / 优秀：绿色品质框")]
+    [SerializeField] private Sprite _fineBackground;
+    [Tooltip("EXCELLENT / 稀有：蓝色品质框")]
+    [SerializeField] private Sprite _excellentBackground;
+    [Tooltip("EPIC / 史诗：紫色品质框")]
+    [SerializeField] private Sprite _epicBackground;
+    [Tooltip("LEGENDARY / 传说：金色品质框")]
+    [SerializeField] private Sprite _legendaryBackground;
+
+    private readonly HashSet<string> _qualityWarnings = new HashSet<string>();
 
     [Header("Item Action Menu")]
     [SerializeField] private RectTransform contextMenu;
@@ -173,6 +197,156 @@ public sealed class InventoryPanelView : MonoBehaviour
         return slots != null && index >= 0 && index < slots.Length ? slots[index] : null;
     }
 
+    public static int GetRequiredSlotCount(int itemCount)
+    {
+        int rows = Mathf.Max(GridVisibleRows, Mathf.CeilToInt(Mathf.Max(0, itemCount) / (float)GridColumns));
+        return rows * GridColumns;
+    }
+
+    public int PrepareSlotGrid(int itemCount)
+    {
+        if (slotTemplate == null && !InitializeSlotGrid()) return 0;
+
+        int requiredCount = GetRequiredSlotCount(itemCount);
+        while (runtimeSlots.Count < requiredCount)
+        {
+            InventorySlotView slot = Instantiate(slotTemplate, slotContent, false);
+            slot.name = "InventoryRuntimeSlot_" + runtimeSlots.Count.ToString("00");
+            slot.ShowEmpty();
+            runtimeSlots.Add(slot);
+        }
+        slots = runtimeSlots.ToArray();
+        for (int slotIndex = 0; slotIndex < slots.Length; slotIndex++)
+        {
+            slots[slotIndex].gameObject.SetActive(slotIndex < requiredCount);
+        }
+
+        slotGrid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+        slotGrid.constraintCount = GridColumns;
+        slotGrid.startCorner = GridLayoutGroup.Corner.UpperLeft;
+        slotGrid.startAxis = GridLayoutGroup.Axis.Horizontal;
+        float rowStride = slotGrid.cellSize.y + slotGrid.spacing.y;
+        float viewportHeight = slotGrid.padding.vertical + GridVisibleRows * rowStride - slotGrid.spacing.y;
+        float contentHeight = slotGrid.padding.vertical + (requiredCount / GridColumns) * rowStride - slotGrid.spacing.y;
+        float scrollOffset = slotContent.anchoredPosition.y;
+        slotScroll.viewport.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, viewportHeight);
+        slotContent.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, contentHeight);
+        LayoutRebuilder.ForceRebuildLayoutImmediate(slotContent);
+
+        bool canScroll = itemCount > GridColumns * GridVisibleRows;
+        slotScroll.StopMovement();
+        slotScroll.horizontal = false;
+        slotScroll.vertical = canScroll;
+        slotScroll.enabled = canScroll;
+        slotContent.anchoredPosition = new Vector2(0f,
+            canScroll ? Mathf.Clamp(scrollOffset, 0f, contentHeight - viewportHeight) : 0f);
+        return requiredCount;
+    }
+
+    private bool InitializeSlotGrid()
+    {
+        GameObject parentObject = FindObject("ItemParent");
+        slotContent = parentObject != null ? parentObject.transform as RectTransform : null;
+        Transform templateTransform = slotContent != null ? slotContent.Find("InventorySlot_02") : null;
+        InventorySlotView template = templateTransform != null ? templateTransform.GetComponent<InventorySlotView>() : null;
+        RectTransform contentParent = slotContent != null ? slotContent.parent as RectTransform : null;
+        if (template == null || contentParent == null)
+        {
+            Debug.LogWarning("Inventory requires ItemParent/InventorySlot_02 to create its item grid.", this);
+            return false;
+        }
+
+        slotGrid = slotContent.GetComponent<GridLayoutGroup>();
+        if (slotGrid == null)
+        {
+            slotGrid = slotContent.gameObject.AddComponent<GridLayoutGroup>();
+            RectTransform templateRect = template.transform as RectTransform;
+            slotGrid.cellSize = templateRect.rect.size;
+            slotGrid.spacing = new Vector2(12f, 12f);
+        }
+        ContentSizeFitter fitter = slotContent.GetComponent<ContentSizeFitter>();
+        if (fitter != null) fitter.enabled = false;
+
+        Vector3 topLeft = contentParent.InverseTransformPoint(
+            slotContent.TransformPoint(new Vector3(slotContent.rect.xMin, slotContent.rect.yMax, 0f)));
+        GameObject viewportObject = new GameObject("InventoryItemsViewport", typeof(RectTransform),
+            typeof(CanvasRenderer), typeof(Image), typeof(RectMask2D), typeof(ScrollRect));
+        viewportObject.layer = parentObject.layer;
+        RectTransform viewport = viewportObject.GetComponent<RectTransform>();
+        viewport.SetParent(contentParent, false);
+        viewport.SetSiblingIndex(slotContent.GetSiblingIndex());
+        viewport.anchorMin = viewport.anchorMax = viewport.pivot = new Vector2(0f, 1f);
+        viewport.anchoredPosition = new Vector2(topLeft.x - contentParent.rect.xMin, topLeft.y - contentParent.rect.yMax);
+        viewport.sizeDelta = slotContent.rect.size;
+        Image hitArea = viewportObject.GetComponent<Image>();
+        hitArea.color = Color.clear;
+        hitArea.raycastTarget = true;
+
+        slotContent.SetParent(viewport, false);
+        slotContent.anchorMin = new Vector2(0f, 1f);
+        slotContent.anchorMax = new Vector2(1f, 1f);
+        slotContent.pivot = new Vector2(0f, 1f);
+        slotContent.anchoredPosition = Vector2.zero;
+        slotContent.sizeDelta = new Vector2(0f, viewport.rect.height);
+        slotScroll = viewportObject.GetComponent<ScrollRect>();
+        slotScroll.viewport = viewport;
+        slotScroll.content = slotContent;
+        slotScroll.horizontal = false;
+        slotScroll.movementType = ScrollRect.MovementType.Clamped;
+        slotScroll.scrollSensitivity = Mathf.Max(1f, slotGrid.cellSize.y + slotGrid.spacing.y);
+
+        for (int childIndex = 0; childIndex < slotContent.childCount; childIndex++)
+        {
+            Transform child = slotContent.GetChild(childIndex);
+            const string prefix = "InventorySlot_";
+            if (child.name.StartsWith(prefix, StringComparison.Ordinal)
+                && int.TryParse(child.name.Substring(prefix.Length), out int slotNumber))
+            {
+                child.gameObject.SetActive(false);
+            }
+        }
+        slotTemplate = template;
+        return true;
+    }
+
+    /// <summary>
+    /// Resolves the server quality code to an Inspector-assigned slot background.
+    /// Missing or unknown quality uses the common style without changing item data.
+    /// </summary>
+    public Sprite ResolveQualityBackground(string quality)
+    {
+        string qualityCode = (quality ?? string.Empty).Trim().ToUpperInvariant();
+        Sprite background;
+        switch (qualityCode)
+        {
+            case "COMMON": background = _commonBackground; break;
+            case "FINE": background = _fineBackground; break;
+            case "EXCELLENT": background = _excellentBackground; break;
+            case "EPIC": background = _epicBackground; break;
+            case "LEGENDARY": background = _legendaryBackground; break;
+            default:
+                if (_qualityWarnings.Add("quality:" + qualityCode))
+                {
+                    Debug.LogWarning("Inventory quality is missing or unknown: '" + quality
+                        + "'. Using the COMMON background; check the server item configuration.", this);
+                }
+                background = _commonBackground;
+                break;
+        }
+
+        if (background == null)
+        {
+            if (_qualityWarnings.Add("sprite:" + qualityCode))
+            {
+                Debug.LogWarning("Inventory quality background is not assigned for '" + quality
+                    + "'. Check Item Quality Backgrounds on InventoryPanelView.", this);
+            }
+            return _commonBackground;
+        }
+
+        return background;
+    }
+
     public void SetSlotVisible(int index, bool visible)
     {
         InventorySlotView slot = GetSlot(index);
@@ -267,26 +441,22 @@ public sealed class InventoryPanelView : MonoBehaviour
 
     public Sprite ResolveIcon(string itemKey, string itemName, string iconKey)
     {
-        string[] candidates = { itemKey, iconKey, itemName };
-        for (int candidateIndex = 0; candidateIndex < candidates.Length; candidateIndex++)
+        if (icons == null) return null;
+
+        string[] candidates = { iconKey, itemKey, itemName };
+        foreach (string value in candidates)
         {
-            string candidate = NormalizeIconKey(candidates[candidateIndex]);
-            if (string.IsNullOrEmpty(candidate))
+            for (int matchPass = 0; matchPass < 2; matchPass++)
             {
-                continue;
-            }
+                string candidate = matchPass == 0 ? NormalizeIconLookupKey(value) : NormalizeIconKey(value);
+                if (string.IsNullOrEmpty(candidate)) continue;
 
-            if (icons == null)
-            {
-                continue;
-            }
-
-            for (int i = 0; i < icons.Length; i++)
-            {
-                IconControl icon = icons[i];
-                if (icon != null && NormalizeKey(icon.Key) == candidate && icon.Icon != null)
+                foreach (IconControl icon in icons)
                 {
-                    return icon.Icon;
+                    if (icon != null && icon.Icon != null && NormalizeIconLookupKey(icon.Key) == candidate)
+                    {
+                        return icon.Icon;
+                    }
                 }
             }
         }
@@ -296,26 +466,54 @@ public sealed class InventoryPanelView : MonoBehaviour
 
     private static string NormalizeIconKey(string value)
     {
-        string normalized = NormalizeKey(value);
-        if (string.IsNullOrEmpty(normalized))
+        string normalized = NormalizeIconLookupKey(value);
+        switch (normalized)
         {
-            return string.Empty;
+            case "金币": return "gold";
+            case "crystal":
+            case "bluecrystal":
+            case "钻石":
+            case "万能彩墨": return "diamond";
+            case "木材": return "wood";
+            case "woodplank":
+            case "woodboard":
+            case "木板": return "plank";
+            case "石材": return "stone";
+            case "iron":
+            case "ironore":
+            case "矿石":
+            case "铁矿": return "ore";
+            case "小麦": return "wheat";
+            case "鱼": return "fish";
+            case "cookedfish":
+            case "roastfish":
+            case "roastedfish":
+            case "烤鱼": return "grilledfish";
+            case "肉": return "meat";
+            case "cookedmeat":
+            case "roastmeat":
+            case "roastedmeat":
+            case "烤肉": return "grilledmeat";
+            case "food":
+            case "面包":
+            case "食物": return "bread";
+            case "金属": return "metal";
+            case "体力": return "stamina";
+            case "purification":
+            case "净化剂": return "purificationagent";
+            case "宝箱":
+            case "宝箱（未打开）": return "chest";
+            case "lotteryticket":
+            case "抽奖券": return "carddrawticket";
+            default: return normalized;
         }
+    }
 
-        if (normalized.Contains("gold") || normalized.Contains("金币")) return "gold";
-        if (normalized.Contains("diamond") || normalized.Contains("crystal") || normalized.Contains("bluecrystal") || normalized.Contains("钻石") || normalized.Contains("万能彩墨")) return "diamond";
-        if (normalized.Contains("wood") || normalized.Contains("木材")) return "wood";
-        if (normalized.Contains("stone") || normalized.Contains("石材")) return "stone";
-        if (normalized.Contains("iron") || normalized.Contains("ore") || normalized.Contains("矿石") || normalized.Contains("铁矿")) return "ore";
-        if (normalized.Contains("wheat") || normalized.Contains("小麦")) return "wheat";
-        if (normalized.Contains("fish") || normalized.Contains("鱼")) return "fish";
-        if (normalized.Contains("meat") || normalized.Contains("肉")) return "meat";
-        if (normalized.Contains("bread") || normalized.Contains("food") || normalized.Contains("面包") || normalized.Contains("食物")) return "bread";
-        if (normalized.Contains("metal") || normalized.Contains("金属")) return "metal";
-        if (normalized.Contains("stamina") || normalized.Contains("体力")) return "stamina";
-        if (normalized.Contains("purification") || normalized.Contains("净化剂")) return "purificationagent";
-        if (normalized.Contains("chest") || normalized.Contains("宝箱")) return "chest";
-        return normalized;
+    private static string NormalizeIconLookupKey(string value)
+    {
+        if (string.IsNullOrWhiteSpace(value)) return string.Empty;
+        string fileName = System.IO.Path.GetFileNameWithoutExtension(value.Trim().Replace('\\', '/'));
+        return NormalizeKey(fileName);
     }
 
     public void SetCounts(int ownedCount, int visibleCount, int capacity, int unlockedSlots)
@@ -521,6 +719,16 @@ public sealed class InventoryPanelView : MonoBehaviour
     }
 
 #if UNITY_EDITOR
+    /// <summary>Assigns serialized quality sprites when creating an inventory prefab.</summary>
+    public void EditorSetQualityBackgrounds(Sprite common, Sprite fine, Sprite excellent, Sprite epic, Sprite legendary)
+    {
+        _commonBackground = common;
+        _fineBackground = fine;
+        _excellentBackground = excellent;
+        _epicBackground = epic;
+        _legendaryBackground = legendary;
+    }
+
     public void EditorSetReferences(
         RectTransform panel,
         Button back,

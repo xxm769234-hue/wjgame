@@ -73,7 +73,7 @@ public static class HomePageScenePanelsBuilder
     private static Font defaultFont;
     private static Font fallbackFont;
     private static TMP_FontAsset roleFontAsset;
-    private const string ResourceIconDirectory = "Assets/_Imported/weijun-game-project/Assets/UI/\u8D44\u6E90\u56FE\u6807/";
+    private const string ResourceIconDirectory = "Assets/_Project/Art/UI/\u8D44\u6E90\u56FE\u6807/";
 
     [InitializeOnLoadMethod]
     private static void RegisterEquipmentIconBindingSync()
@@ -1768,25 +1768,6 @@ public static class HomePageScenePanelsBuilder
             }
         }
 
-        Image scrollbarBackground = FindImage(panelTransform, "RoleListScrollbarBackground");
-        if (scrollbarBackground != null)
-        {
-            SetTopLeft(scrollbarBackground.rectTransform, new Vector2(486f, -244f), new Vector2(16f, 700f));
-            scrollbarBackground.sprite = LoadTaskSprite(TaskArtDirectory + "滑动条.png");
-            scrollbarBackground.color = Color.white;
-            scrollbarBackground.type = Image.Type.Simple;
-            scrollbarBackground.preserveAspect = true;
-        }
-
-        Image scrollbarHandle = FindImage(panelTransform, "RoleListScrollbarHandle");
-        if (scrollbarHandle != null)
-        {
-            scrollbarHandle.sprite = LoadTaskSprite(TaskArtDirectory + "滑动条（内）.png");
-            scrollbarHandle.color = Color.white;
-            scrollbarHandle.type = Image.Type.Simple;
-            scrollbarHandle.preserveAspect = true;
-        }
-
         Transform detailTransform = FindTransformByName(panelTransform, "RoleDetailCard");
         if (detailTransform != null)
         {
@@ -1838,8 +1819,9 @@ public static class HomePageScenePanelsBuilder
             TMP_Text upgradePreview = FindText(detailTransform, "RoleDetailUpgradePreview");
             if (upgradePreview == null)
             {
-                upgradePreview = CreateTMPText("RoleDetailUpgradePreview", detailTransform, "升级预览  等待服务器返回...", 16, new Color(0.38f, 0.30f, 0.22f, 1f), TextAlignmentOptions.TopLeft);
+                upgradePreview = CreateTMPText("RoleDetailUpgradePreview", detailTransform, "所需资源", 16, new Color(0.38f, 0.30f, 0.22f, 1f), TextAlignmentOptions.TopLeft);
             }
+            upgradePreview.text = "所需资源";
             SetTopLeft(upgradePreview.rectTransform, new Vector2(34f, -475f), new Vector2(1230f, 48f));
             upgradePreview.fontSize = 16f;
             upgradePreview.fontStyle = FontStyles.Normal;
@@ -1985,13 +1967,22 @@ public static class HomePageScenePanelsBuilder
             return;
         }
 
-        image.sprite = LoadTaskSprite(TaskActionSpritePath);
+        bool selectedByDefault = name == "RoleOwnedTab";
+        image.sprite = LoadTaskSprite(selectedByDefault
+            ? SecondaryActionSpritePath
+            : SecondaryActionDisabledSpritePath);
         image.color = Color.white;
         image.type = Image.Type.Simple;
         image.preserveAspect = true;
-        SetTopLeft(image.rectTransform, name == "RoleOwnedTab"
-            ? new Vector2(42f, -122f)
-            : new Vector2(236f, -122f), new Vector2(180f, 78f));
+        Button button = image.GetComponent<Button>();
+        if (button != null)
+        {
+            button.transition = Selectable.Transition.None;
+            SpriteState spriteState = button.spriteState;
+            spriteState.selectedSprite = LoadTaskSprite(SecondaryActionSpritePath);
+            spriteState.disabledSprite = LoadTaskSprite(SecondaryActionDisabledSpritePath);
+            button.spriteState = spriteState;
+        }
         TMP_Text label = FindText(image.transform, "Text");
         if (label != null)
         {
@@ -2351,6 +2342,12 @@ public static class HomePageScenePanelsBuilder
 
     private static HomePageScenePanel BuildRechargePanel(Transform parent)
     {
+        HomePageScenePanel existing = FindExistingScenePanel(parent, HomePageScenePanelType.Recharge);
+        if (existing != null)
+        {
+            return existing;
+        }
+
         HomePageScenePanel scenePanel = CreateScenePanel(parent, "RechargeScenePanel", HomePageScenePanelType.Recharge);
         Transform root = scenePanel.transform;
         CreateDimmer(root);
@@ -2362,7 +2359,7 @@ public static class HomePageScenePanelsBuilder
 
         Button close = CreateButton("RechargeCloseButton", panel.transform, "<", new Color(0.30f, 0.17f, 0.09f, 1f), new Color(1f, 0.86f, 0.58f, 1f), 28);
         SetTopLeft(close.GetComponent<RectTransform>(), new Vector2(24f, -24f), new Vector2(48f, 48f));
-        Text title = CreateText("RechargeTitle", panel.transform, "钻石充值", 34, FontStyle.Bold, new Color(0.39f, 0.17f, 0.06f, 1f), TextAnchor.MiddleLeft);
+        Text title = CreateText("RechargeTitle", panel.transform, "充值", 34, FontStyle.Bold, new Color(0.39f, 0.17f, 0.06f, 1f), TextAnchor.MiddleLeft);
         SetTopLeft(title.rectTransform, new Vector2(92f, -24f), new Vector2(220f, 48f));
 
         BuildRechargeResource(panel.transform, "RechargeGoldText", "金币  1000", new Vector2(330f, -22f), new Color(1f, 0.72f, 0.18f, 1f));
@@ -2821,7 +2818,15 @@ public static class HomePageScenePanelsBuilder
     private static void EnsureDailySignScrollView(Transform root)
     {
         RectTransform viewport = FindTransformByName(root, "DailySignCardP") as RectTransform;
-        if (viewport == null || viewport.GetComponent<ScrollRect>() != null) return;
+        if (viewport == null) return;
+
+        ScrollRect existingScroll = viewport.GetComponent<ScrollRect>();
+        if (existingScroll != null)
+        {
+            existingScroll.horizontal = false;
+            existingScroll.movementType = ScrollRect.MovementType.Clamped;
+            return;
+        }
 
         RectTransform content = viewport.Find("DailySignCardsContent") as RectTransform;
         if (content == null)
@@ -3001,7 +3006,7 @@ public static class HomePageScenePanelsBuilder
         RectTransform cancelLabel = cancel.GetComponentInChildren<TMP_Text>().rectTransform;
         cancelLabel.anchoredPosition = new Vector2(0f, 4.6143f);
         cancelLabel.sizeDelta = new Vector2(0f, -9.2286f);
-        Button confirm = CreateButton("SignMakeupConfirmButton", content.transform, "确认补签", Color.white, Color.white, 18);
+        Button confirm = CreateButton("SignMakeupConfirmButton", content.transform, "确认", Color.white, Color.white, 18);
         confirm.GetComponent<Image>().sprite = AssetDatabase.LoadAssetAtPath<Sprite>(TaskActionSpritePath);
         SetTopLeft(confirm.GetComponent<RectTransform>(), new Vector2(338f, -284f), new Vector2(119.7493f, 62.2098f));
         RectTransform confirmLabel = confirm.GetComponentInChildren<TMP_Text>().rectTransform;
@@ -3426,18 +3431,6 @@ public static class HomePageScenePanelsBuilder
         scrollRect.movementType = ScrollRect.MovementType.Elastic;
         scrollRect.scrollSensitivity = 30f;
 
-        Image scrollbarBackground = CreateImage("RoleListScrollbarBackground", panel.transform, new Color(0.45f, 0.27f, 0.13f, 0.62f));
-        SetTopLeft(scrollbarBackground.rectTransform, new Vector2(486f, -244f), new Vector2(16f, 490f));
-        Image scrollbarHandle = CreateImage("RoleListScrollbarHandle", scrollbarBackground.transform, new Color(0.22f, 0.48f, 0.55f, 1f));
-        SetTopLeft(scrollbarHandle.rectTransform, new Vector2(2f, -2f), new Vector2(12f, 120f));
-        Scrollbar scrollbar = scrollbarBackground.gameObject.AddComponent<Scrollbar>();
-        scrollbar.direction = Scrollbar.Direction.BottomToTop;
-        scrollbar.handleRect = scrollbarHandle.rectTransform;
-        scrollbar.targetGraphic = scrollbarHandle;
-        scrollRect.verticalScrollbar = scrollbar;
-        scrollRect.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.Permanent;
-        scrollRect.verticalScrollbarSpacing = 4f;
-
         for (int i = 1; i <= RoleListRows; i++)
         {
             BuildRoleListRow(contentObject.transform, i);
@@ -3665,8 +3658,6 @@ public static class HomePageScenePanelsBuilder
         Text detailStatus = CreateText("EquipmentDetailStatus", detailContent.transform, "同部位已穿戴时请先卸下", 15, FontStyle.Normal, new Color(0.45f, 0.36f, 0.27f, 1f), TextAnchor.MiddleCenter);
         SetTopLeft(detailStatus.rectTransform, new Vector2(28f, -520f), new Vector2(418f, 20f));
 
-        Text hint = CreateText("EquipmentHint", panel.transform, "点击装备栏可卸下，选择物品后可穿戴", 15, FontStyle.Normal, new Color(0.48f, 0.39f, 0.29f, 1f), TextAnchor.MiddleLeft);
-        SetTopLeft(hint.rectTransform, new Vector2(50f, -758f), new Vector2(1060f, 28f));
         Text attack = CreateText("EquipmentAttackText", panel.transform, "攻击  10", 16, FontStyle.Bold, new Color(0.85f, 0.39f, 0.27f, 1f), TextAnchor.MiddleRight);
         SetTopLeft(attack.rectTransform, new Vector2(1120f, -728f), new Vector2(110f, 28f));
         Text defense = CreateText("EquipmentDefenseText", panel.transform, "防御  8", 16, FontStyle.Bold, new Color(0.28f, 0.55f, 0.76f, 1f), TextAnchor.MiddleRight);

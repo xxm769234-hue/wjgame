@@ -154,13 +154,6 @@ public partial class HomePageUI
         button.colors = template.colors;
         button.spriteState = template.spriteState;
         SetFriendDialogRect((RectTransform)button.transform, new Vector2(0.5f, 0.5f), position, new Vector2(150f, 64f));
-        Text label = button.GetComponentInChildren<Text>(true);
-        if (label != null)
-        {
-            label.enableAutoSizing = true;
-            label.fontSize = label.fontSizeMax = 22f;
-            label.fontSizeMin = 14f;
-        }
     }
 
     private static void SetFriendDialogRect(RectTransform rect, Vector2 anchor, Vector2 position, Vector2 size)

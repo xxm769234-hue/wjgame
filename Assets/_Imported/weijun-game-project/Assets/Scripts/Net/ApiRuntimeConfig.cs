@@ -8,7 +8,7 @@ public static class ApiRuntimeConfig
     private const string EnvironmentVariableName = "WEIJUN_API_BASE_URL";
     private const string DefaultDevelopmentUrl = "http://localhost:8080/api";
     private const string DefaultClientChannel = "DEFAULT";
-    private const long DefaultClientVersionCode = 10001L;
+    private const long DefaultClientVersionCode = 10005L;
 
     private static ApiConfigData cachedConfig;
     private static bool configLoaded;

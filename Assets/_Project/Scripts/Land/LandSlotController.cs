@@ -80,6 +80,7 @@ public sealed class LandSlotController : MonoBehaviour
     private bool hasRemoteUnlockState;
     private bool hasRuntimeLayoutGridPosition;
     private TextMeshPro purchaseIndicator;
+    private bool runtimePurchaseIndicatorStyle;
     private int purificationPanelOpenedFrame = -1;
     private readonly List<ProductionResponse> latestProductions = new List<ProductionResponse>();
     private static Material outlineMaterial;
@@ -544,6 +545,7 @@ public sealed class LandSlotController : MonoBehaviour
         {
             Transform existing = transform.Find("Land Purchase Indicator");
             if (existing != null) purchaseIndicator = existing.GetComponent<TextMeshPro>();
+            runtimePurchaseIndicatorStyle = false;
         }
         if (purchaseIndicator == null)
         {
@@ -557,6 +559,7 @@ public sealed class LandSlotController : MonoBehaviour
             purchaseIndicator.fontStyle = FontStyles.Bold;
             purchaseIndicator.color = new Color(1f, 0.78f, 0.2f, 1f);
             purchaseIndicator.rectTransform.sizeDelta = new Vector2(3.2f, 1f);
+            runtimePurchaseIndicatorStyle = true;
         }
 
         Vector3 localCenter = polygonCollider != null
@@ -565,10 +568,13 @@ public sealed class LandSlotController : MonoBehaviour
         purchaseIndicator.transform.localPosition = new Vector3(localCenter.x, localCenter.y, -0.15f);
         purchaseIndicator.sortingLayerID = SortingLayer.NameToID(buildingSortingLayer);
         purchaseIndicator.sortingOrder = GetRuntimeSortingOrder() + npcSortingOrderOffset + 1;
-        purchaseIndicator.fontSize = showPurificationAction ? 1f : 1.25f;
-        purchaseIndicator.color = showPurificationAction
-            ? new Color(0.42f, 1f, 0.86f, 1f)
-            : new Color(1f, 0.78f, 0.2f, 1f);
+        if (runtimePurchaseIndicatorStyle)
+        {
+            purchaseIndicator.fontSize = showPurificationAction ? 1f : 1.25f;
+            purchaseIndicator.color = showPurificationAction
+                ? new Color(0.42f, 1f, 0.86f, 1f)
+                : new Color(1f, 0.78f, 0.2f, 1f);
+        }
         purchaseIndicator.text = showPurificationAction ? "PURIFY" : $"{runtimePurchaseGoldCost:N0} G";
         purchaseIndicator.gameObject.SetActive(true);
     }

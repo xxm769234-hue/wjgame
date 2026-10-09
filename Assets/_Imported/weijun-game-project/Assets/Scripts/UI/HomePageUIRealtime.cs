@@ -865,6 +865,7 @@ public partial class HomePageUI
         }
 
         Transform textTransform = FindSceneTransform(viewportTransform, "LotteryRareBroadcastText");
+        bool createText = textTransform == null;
         if (textTransform == null)
         {
             GameObject textObject = new GameObject(
@@ -883,14 +884,21 @@ public partial class HomePageUI
             return;
         }
 
-        rareCardDrawBroadcastText.font = RuntimeFontAssetProvider.Resolve();
-        rareCardDrawBroadcastText.fontStyle = FontStyles.Normal;
-        rareCardDrawBroadcastText.fontSize = 16f;
-        rareCardDrawBroadcastText.alignment = TextAlignmentOptions.MidlineLeft;
-        rareCardDrawBroadcastText.enableWordWrapping = false;
-        rareCardDrawBroadcastText.overflowMode = TextOverflowModes.Overflow;
+        if (createText)
+        {
+            rareCardDrawBroadcastText.font = RuntimeFontAssetProvider.Resolve();
+            rareCardDrawBroadcastText.fontStyle = FontStyles.Normal;
+            rareCardDrawBroadcastText.fontSize = 16f;
+            rareCardDrawBroadcastText.alignment = TextAlignmentOptions.MidlineLeft;
+            rareCardDrawBroadcastText.enableWordWrapping = false;
+            rareCardDrawBroadcastText.overflowMode = TextOverflowModes.Overflow;
+            rareCardDrawBroadcastText.color = new Color(1f, 0.91f, 0.63f, 1f);
+        }
+        else if (rareCardDrawBroadcastText.font == null)
+        {
+            rareCardDrawBroadcastText.font = RuntimeFontAssetProvider.Resolve();
+        }
         rareCardDrawBroadcastText.raycastTarget = false;
-        rareCardDrawBroadcastText.color = new Color(1f, 0.91f, 0.63f, 1f);
 
         RectTransform textRect = rareCardDrawBroadcastText.rectTransform;
         textRect.anchorMin = new Vector2(0.5f, 0.5f);
