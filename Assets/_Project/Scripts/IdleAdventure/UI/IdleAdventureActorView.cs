@@ -7,6 +7,9 @@ using UnityEngine.UI;
 public sealed class IdleAdventureActorView : MonoBehaviour
 {
     private const int MaxVisibleBuffIcons = 6;
+    private const float HealthBarHeight = 18f;
+    private const float NameHeight = 26f;
+    private const float HealthFillInset = 1.5f;
     private const float EnemyFacingRightScaleX = 1f;
     private const float ForestSlimeHorizontalFlipScaleX = -1f;
     private const string CharacterSpriteResourceName = "IdleAdventureCharacter";
@@ -37,6 +40,7 @@ public sealed class IdleAdventureActorView : MonoBehaviour
     private readonly TextMeshProUGUI[] buffFallbackLabels = new TextMeshProUGUI[MaxVisibleBuffIcons];
     private readonly TextMeshProUGUI[] buffDirectionLabels = new TextMeshProUGUI[MaxVisibleBuffIcons];
     private Image nameBackdrop;
+    private float healthRatio = 1f;
 
     public RectTransform Root => root != null ? root : transform as RectTransform;
     public RectTransform ActorRoot => actorRoot;
@@ -123,7 +127,7 @@ public sealed class IdleAdventureActorView : MonoBehaviour
         }
 
         nameText.text = FrontendTextLocalization.Normalize(combatant.CombatantName);
-        healthFill.fillAmount = combatant.HealthRatio;
+        SetHealthRatio(combatant.HealthRatio);
         healthFill.color = combatant.IsFriendly ? new Color(0.23f, 0.74f, 0.43f, 1f) : new Color(0.88f, 0.25f, 0.22f, 1f);
         healthText.text = $"{combatant.CurrentHealth}/{combatant.MaxHealth}";
         ApplyBuffIcons(combatant);
@@ -163,11 +167,11 @@ public sealed class IdleAdventureActorView : MonoBehaviour
 
     private void ConfigureTextLayout()
     {
-        ConfigureLabel(nameText, 14f, 17f);
-        ConfigureLabel(healthText, 9f, 11f);
+        ConfigureLabel(nameText, 18f, 22f);
+        ConfigureLabel(healthText, 13f, 15f);
         foreach (TextMeshProUGUI label in buffIconLabels)
         {
-            ConfigureLabel(label, 10f, 12f);
+            ConfigureLabel(label, 12f, 14f);
             if (label != null) label.margin = Vector4.zero;
         }
     }
@@ -182,22 +186,19 @@ public sealed class IdleAdventureActorView : MonoBehaviour
         float width = battleAnimation != null && battleAnimation.IsBound
             ? (bodyHeight / Mathf.Max(0.01f, fit) > BattleActorAnimation.ReferenceBodyHeight * 1.5f ? 200f : 128f) * fit : 128f;
         float barBottom = bodyHeight + 12f;
-        ConfigureHeaderRect(healthBar, width, 14f, barBottom);
-        ConfigureHeaderRect(nameText.rectTransform, width + 12f, 22f, barBottom + 18f);
+        ConfigureHeaderRect(healthBar, width, HealthBarHeight, barBottom);
+        ConfigureHeaderRect(nameText.rectTransform, width + 12f, NameHeight, barBottom + HealthBarHeight + 4f);
         nameText.alignment = TextAlignmentOptions.Center;
         nameText.color = new Color(0.98f, 0.96f, 0.9f, 1f);
         nameText.raycastTarget = false;
-        ConfigureNameBackdrop(width + 12f, barBottom + 18f);
+        ConfigureNameBackdrop(width + 12f, barBottom + HealthBarHeight + 4f);
         Image healthBackground = healthBar.GetComponent<Image>();
         if (healthBackground != null)
         {
             healthBackground.color = new Color(0.06f, 0.07f, 0.1f, 0.88f);
             healthBackground.raycastTarget = false;
         }
-        healthFill.rectTransform.anchorMin = Vector2.zero;
-        healthFill.rectTransform.anchorMax = Vector2.one;
-        healthFill.rectTransform.offsetMin = new Vector2(1.5f, 1.5f);
-        healthFill.rectTransform.offsetMax = new Vector2(-1.5f, -1.5f);
+        ApplyHealthFillLayout();
         healthFill.raycastTarget = false;
         healthText.rectTransform.anchorMin = Vector2.zero;
         healthText.rectTransform.anchorMax = Vector2.one;
@@ -205,6 +206,25 @@ public sealed class IdleAdventureActorView : MonoBehaviour
         healthText.rectTransform.offsetMax = new Vector2(-2f, 0f);
         healthText.alignment = TextAlignmentOptions.Center;
         healthText.raycastTarget = false;
+    }
+
+    private void SetHealthRatio(float ratio)
+    {
+        healthRatio = Mathf.Clamp01(ratio);
+        ApplyHealthFillLayout();
+    }
+
+    // The fill has no sprite, and a sprite-less UGUI Image ignores fillAmount (it always
+    // draws the whole rect), so the bar is sized through its anchors instead.
+    private void ApplyHealthFillLayout()
+    {
+        if (healthFill == null) return;
+        RectTransform fill = healthFill.rectTransform;
+        healthFill.type = Image.Type.Simple;
+        fill.anchorMin = Vector2.zero;
+        fill.anchorMax = new Vector2(healthRatio, 1f);
+        fill.offsetMin = new Vector2(HealthFillInset, HealthFillInset);
+        fill.offsetMax = new Vector2(HealthFillInset - 2f * HealthFillInset * healthRatio, -HealthFillInset);
     }
 
     private void ConfigureHeaderRect(RectTransform rect, float width, float height, float bottom)
@@ -238,7 +258,7 @@ public sealed class IdleAdventureActorView : MonoBehaviour
             nameBackdrop.color = new Color(0.16f, 0.14f, 0.12f, 0.72f);
             nameBackdrop.raycastTarget = false;
         }
-        ConfigureHeaderRect(nameBackdrop.rectTransform, width, 22f, bottom);
+        ConfigureHeaderRect(nameBackdrop.rectTransform, width, NameHeight, bottom);
         nameBackdrop.gameObject.SetActive(nameText.gameObject.activeSelf);
         nameBackdrop.transform.SetSiblingIndex(nameText.transform.GetSiblingIndex());
     }
@@ -407,7 +427,7 @@ public sealed class IdleAdventureActorView : MonoBehaviour
         badgeRect.anchorMin = badgeRect.anchorMax = new Vector2(1f, 0f);
         badgeRect.pivot = new Vector2(1f, 0f);
         badgeRect.anchoredPosition = new Vector2(2f, -2f);
-        badgeRect.sizeDelta = new Vector2(22f, 15f);
+        badgeRect.sizeDelta = new Vector2(24f, 17f);
         rounds.rectTransform.SetParent(badgeRect, false);
         rounds.rectTransform.anchorMin = Vector2.zero;
         rounds.rectTransform.anchorMax = Vector2.one;

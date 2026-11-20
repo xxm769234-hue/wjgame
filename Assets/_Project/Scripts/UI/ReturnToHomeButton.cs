@@ -61,12 +61,15 @@ public static class SmallButtonIconUtility
     public static void ApplyOutlinedLabel(TMP_Text label)
     {
         if (label == null) return;
+        // A UGUI Outline is a mesh effect for Graphic vertices; TextMeshPro builds its own mesh and
+        // ignores it, which left white text unoutlined on mid-tone buttons. Use the SDF outline.
         label.color = Color.white;
         Outline outline = label.GetComponent<Outline>();
-        if (outline == null) outline = label.gameObject.AddComponent<Outline>();
-        outline.effectColor = Color.black;
-        outline.effectDistance = new Vector2(1.5f, -1.5f);
-        outline.useGraphicAlpha = false;
+        if (outline != null) outline.enabled = false;
+        label.outlineColor = new Color32(74, 45, 28, 255);
+        label.outlineWidth = 0.18f;
+        label.extraPadding = true;
+        label.UpdateMeshPadding();
     }
 
     public static void ApplyNavigationLabel(TMP_Text label)

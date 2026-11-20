@@ -5457,7 +5457,7 @@ public partial class HomePageUI : MonoBehaviour
         label.color = color;
         label.alignment = ConvertTextAlignment(alignment);
         label.enableAutoSizing = true;
-        label.fontSizeMin = 12;
+        label.fontSizeMin = Mathf.Min(size, 16);
         label.fontSizeMax = size;
         label.raycastTarget = false;
         return label;
@@ -5550,7 +5550,7 @@ public partial class HomePageUI : MonoBehaviour
 
         label.fontSize = fontSize;
         label.enableAutoSizing = true;
-        label.fontSizeMin = 10;
+        label.fontSizeMin = Mathf.Min(fontSize, 16);
         label.fontSizeMax = fontSize;
     }
 
@@ -5564,7 +5564,7 @@ public partial class HomePageUI : MonoBehaviour
         label.fontSize = fontSize;
         label.enableAutoSizing = false;
         label.enableWordWrapping = true;
-        label.overflowMode = TextOverflowModes.Truncate;
+        label.overflowMode = TextOverflowModes.Ellipsis;
     }
 
     private void ConfigureClearButtonLabel(Button button, int fontSize)
