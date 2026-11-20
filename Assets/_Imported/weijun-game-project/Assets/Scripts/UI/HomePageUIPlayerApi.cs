@@ -1695,7 +1695,14 @@ public partial class HomePageUI
         {
             Image image = CreateImage("SignAvailableBadge", button.transform, new Color(0.85f, 0.12f, 0.12f, 1f));
             image.raycastTarget = false;
-            SetRect(image.rectTransform, Vector2.one, Vector2.one, new Vector2(0.5f, 0.5f), new Vector2(-8f, -8f), new Vector2(14f, 14f));
+            Sprite badgeSprite = Resources.Load<Sprite>("UI/ApprovedUi/Controls/18_alert_dot");
+            if (badgeSprite != null)
+            {
+                image.sprite = badgeSprite;
+                image.preserveAspect = true;
+                image.color = Color.white;
+            }
+            SetRect(image.rectTransform, Vector2.one, Vector2.one, new Vector2(0.5f, 0.5f), new Vector2(-8f, -8f), badgeSprite != null ? new Vector2(26f, 26f) : new Vector2(14f, 14f));
             badge = image.transform;
         }
         if (badge != null) badge.gameObject.SetActive(available);

@@ -112,6 +112,7 @@ public static class SmallButtonIconUtility
             case "一键收取": approvedName = "18_resource_reward"; break;
             case "编队": approvedName = "13_formation"; break;
             case "对战副": approvedName = "19_battle"; break;
+            case "一键清除": approvedName = "20_formation_clear"; break;
             default: return null;
         }
         return Resources.Load<Sprite>("UI/ApprovedUi/Icons/" + approvedName);
