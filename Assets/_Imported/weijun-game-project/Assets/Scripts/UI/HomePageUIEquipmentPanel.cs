@@ -635,6 +635,18 @@ public partial class HomePageUI
             }
         }
         if (sprite == null) sprite = LoadMailAttachmentResourceSprite(iconKey);
+        if (sprite == null)
+        {
+            // 打包后也能用：查打包前生成的登记表（ProjectSpriteRegistry），候选路径与下方编辑器分支一致
+            string registryPath = iconKey.Replace('\\', '/');
+            if (registryPath.StartsWith("Assets/", StringComparison.Ordinal)) registryPath = registryPath.Substring(7);
+            string[] registryCandidates = { registryPath, "Sprites/" + registryPath, "Sprites/Arts/" + registryPath, "Sprites/Arts/png/" + registryPath };
+            for (int index = 0; index < registryCandidates.Length && sprite == null; index++)
+            {
+                sprite = ProjectSpriteRegistry.Find(registryCandidates[index])
+                    ?? ProjectSpriteRegistry.Find("_Imported/weijun-game-project/Assets/" + registryCandidates[index]);
+            }
+        }
 #if UNITY_EDITOR
         if (sprite == null)
         {

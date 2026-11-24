@@ -283,8 +283,8 @@ public sealed class LandInfoPanel : MonoBehaviour
 
         landPreviewImage = EnsurePreviewImage("Land Preview", ArtPoint(425f, 618f), new Vector2(163f, 174f));
         terrainBadge = EnsurePreviewImage("Terrain Type Stamp", ArtPoint(1133f, 343f), new Vector2(20f, 20f));
-        CreateArchiveStamp("Building Stamp", 1585f, 343f, Resources.Load<Sprite>("UI/SmallIcons/建造副"));
-        CreateArchiveStamp("Production Stamp", 1133f, 692f, Resources.Load<Sprite>("UI/SmallIcons/一键收取"));
+        CreateArchiveStamp("Building Stamp", 1585f, 343f, SmallButtonIconUtility.LoadIcon("建造副"));
+        CreateArchiveStamp("Production Stamp", 1133f, 692f, SmallButtonIconUtility.LoadIcon("一键收取"));
         CreateArchiveStamp("Resident Stamp", 1585f, 692f, GetPanelSkinSprite("AssignNpc"));
         foreach (string legacy in new[] { "Building Preview", "NPC Preview" })
         {

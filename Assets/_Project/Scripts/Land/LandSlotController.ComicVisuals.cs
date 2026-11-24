@@ -4,6 +4,21 @@ using UnityEngine;
 public sealed partial class LandSlotController
 {
     private SpriteRenderer residentPortraitFrame;
+    private Vector2 residentPortraitCenter;
+    private float residentPortraitRadius;
+    private static readonly List<LandSlotController> ResidentPortraitSlots = new List<LandSlotController>();
+
+    /// <summary>显示过入驻头像的地块（可能含已隐藏的，用 TryGetResidentPortraitCircle 过滤）。</summary>
+    public static IReadOnlyList<LandSlotController> SlotsWithResidentPortrait => ResidentPortraitSlots;
+
+    /// <summary>入驻角色头像圆（地块本地坐标）。产出气泡用它避让，避免把头像盖住。</summary>
+    public bool TryGetResidentPortraitCircle(out Vector2 center, out float radius)
+    {
+        center = residentPortraitCenter;
+        radius = residentPortraitRadius;
+        return residentPortraitRadius > 0f && residentPortraitFrame != null && residentPortraitFrame.enabled
+            && residentPortraitFrame.gameObject.activeInHierarchy;
+    }
     private static Sprite residentFrameSprite;
     private static Sprite unknownResidentSprite;
     private static readonly Dictionary<Sprite, Sprite> CircularPortraits = new Dictionary<Sprite, Sprite>();
@@ -79,6 +94,10 @@ public sealed partial class LandSlotController
             }
         }
         Sprite circle = GetCircularPortrait(portrait);
+        residentPortraitCenter = center;
+        residentPortraitRadius = radius;
+        ResidentPortraitSlots.RemoveAll(slot => slot == null);
+        if (!ResidentPortraitSlots.Contains(this)) ResidentPortraitSlots.Add(this);
         SetResidentRenderer(residentPortraitFrame, GetResidentFrameSprite(), center, radius * 2f, 0);
         SetResidentRenderer(npcRenderer, circle, center, radius * 1.77f, 1);
     }

@@ -20,6 +20,30 @@ public sealed partial class BackendGameService
     public IdleAdventureStaminaResponse CurrentStamina { get; private set; }
     public IdleAdventureAfkRewardStateResponse CurrentIdleAdventureAfkReward { get; private set; }
     public ProductionWorkStateResponse CurrentWorkState { get; private set; }
+    private double workStateReceivedAt;
+
+    public bool IsProductionClockRunning => CurrentWorkState != null && CurrentWorkState.productionRunning
+        && Time.realtimeSinceStartupAsDouble - workStateReceivedAt < CurrentWorkState.remainingWorkSeconds;
+
+    // The server work clock advances only while the player has production time left.
+    public double ProductionWorkClockSeconds
+    {
+        get
+        {
+            if (CurrentWorkState == null) return 0d;
+            double elapsed = CurrentWorkState.productionRunning
+                ? Math.Min(Time.realtimeSinceStartupAsDouble - workStateReceivedAt, CurrentWorkState.remainingWorkSeconds)
+                : 0d;
+            return CurrentWorkState.currentWorkClockSeconds + elapsed;
+        }
+    }
+
+    private void ApplyProductionWorkState(int playerId, ProductionWorkStateResponse state)
+    {
+        CurrentWorkState = state;
+        workStateReceivedAt = Time.realtimeSinceStartupAsDouble;
+        RememberProductionWorkStateSnapshots(playerId, state);
+    }
 
     private void OnApplicationFocus(bool hasFocus)
     {
@@ -577,8 +601,7 @@ public sealed partial class BackendGameService
         }
         if (result != null && result.Success && result.Data != null)
         {
-            CurrentWorkState = result.Data;
-            RememberProductionWorkStateSnapshots(session.PlayerId, result.Data);
+            ApplyProductionWorkState(session.PlayerId, result.Data);
         }
         onComplete?.Invoke(result);
     }
@@ -631,8 +654,7 @@ public sealed partial class BackendGameService
                 onComplete?.Invoke(Failed<ProductionWorkTimeConsumeResponse>("Production work-time response was superseded by a newer request."));
                 yield break;
             }
-            CurrentWorkState = result.Data.workState;
-            RememberProductionWorkStateSnapshots(session.PlayerId, result.Data.workState);
+            ApplyProductionWorkState(session.PlayerId, result.Data.workState);
         }
         if (result != null && result.Success)
         {

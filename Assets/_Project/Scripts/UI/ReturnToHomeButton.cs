@@ -102,6 +102,12 @@ public static class SmallButtonIconUtility
         return true;
     }
 
+    /// <summary>按功能名取图标：优先纸本水彩风格的 ApprovedUi/Icons，没有对应图才退回旧的 SmallIcons。</summary>
+    public static Sprite LoadIcon(string resourceName)
+    {
+        return LoadApprovedIcon(resourceName) ?? Resources.Load<Sprite>(ResourcePath + resourceName);
+    }
+
     private static Sprite LoadApprovedIcon(string resourceName)
     {
         string approvedName;
@@ -111,6 +117,15 @@ public static class SmallButtonIconUtility
             case "建造副": approvedName = "06_build"; break;
             case "一键收取": approvedName = "18_resource_reward"; break;
             case "对战副": approvedName = "19_battle"; break;
+            case "编队": approvedName = "13_formation"; break;
+            case "挂机奖励": approvedName = "17_afk"; break;
+            // 自动编队 / 清空编队：新图（22/23）放进 ApprovedUi/Icons 前，先退回现有的编队图
+            case "自动编队":
+                return Resources.Load<Sprite>("UI/ApprovedUi/Icons/22_auto_formation")
+                    ?? Resources.Load<Sprite>("UI/ApprovedUi/Icons/13_formation");
+            case "一键清除":
+                return Resources.Load<Sprite>("UI/ApprovedUi/Icons/23_clear_formation")
+                    ?? Resources.Load<Sprite>("UI/ApprovedUi/Icons/20_formation_clear");
             default: return null;
         }
         return Resources.Load<Sprite>("UI/ApprovedUi/Icons/" + approvedName);

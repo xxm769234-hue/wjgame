@@ -207,6 +207,21 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
     private bool recoveryCanRetry;
     private bool recoveryDismissed;
     private string snoozedStepIdentity;
+    private readonly PlayerOnboardingPresentationFx presentationFx = new PlayerOnboardingPresentationFx();
+
+    // 主引导步骤数来自接口文档第 56 节；服务端快照不返回总步数，其它教程未知时仍显示「第 N 步」文字
+    private static int KnownStepCount(string guideCode)
+    {
+        return guideCode == "MAIN_FLOW" ? 7 : 0;
+    }
+
+    private void LateUpdate()
+    {
+        presentationFx.Tick(
+            Time.unscaledDeltaTime,
+            messageMode ? "message" : StepIdentity(currentSnapshot),
+            compactPresentation);
+    }
 
     /// <summary>Returns the persistent onboarding manager instance.</summary>
     public static PlayerOnboardingManager Instance => instance;
@@ -576,6 +591,7 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         currentSnapshot = selected;
         if (snoozedStepIdentity != StepIdentity(selected)) snoozedStepIdentity = null;
         messageMode = false;
+        presentationFx.HideToast();   // 查询恢复成功：顶部提示自己收起
         presentationUnsupported = false;
         if (selected == null)
         {
@@ -692,7 +708,9 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         bool needsMap = NeedsMapNavigation(step);
 
         titleText.text = FrontendTextLocalization.NormalizePlayerMessage(step.title, "新手引导");
-        stepText.text = step.sequence > 0 ? "第 " + step.sequence + " 步" : "新手引导";
+        presentationFx.SetProgress(step.sequence, KnownStepCount(currentSnapshot.guideCode));
+        stepText.text = presentationFx.ShowsProgressDots ? string.Empty
+            : step.sequence > 0 ? "第 " + step.sequence + " 步" : "新手引导";
         SetContentText(string.IsNullOrEmpty(step.content) ? "请按照当前提示完成操作。" : step.content);
         targetText.text = string.Empty;
         stateText.text = isBusinessEvent
@@ -762,6 +780,10 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
                 Debug.LogWarning("新手引导场景面板缺少必要组件，请检查 Overlay/Panel。", this);
             return;
         }
+
+        // 场景里没有配置引导面板素材时（例如启动页），退回项目里现成的纸张面板和主按钮
+        if (panelBackground == null) panelBackground = Resources.Load<Sprite>(PlayerOnboardingPresentationFx.PaperPanelPath);
+        if (actionButtonBackground == null) actionButtonBackground = Resources.Load<Sprite>(PlayerOnboardingPresentationFx.PrimaryButtonPath);
 
         GameObject canvasObject = new GameObject(
             "PlayerOnboardingCanvas",
@@ -991,6 +1013,7 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         EnsureContentScrollbar();
         CapturePanelLayout();
         ConfigureTargetHighlight();
+        presentationFx.Bind(overlayObject, overlayImage, panelRect, targetHighlight, targetArrow, stepText, CreateText);
     }
 
     private sealed class PanelElementLayout
@@ -1099,6 +1122,7 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         panelSurface.sprite = authoredPanelSprite;
         panelSurface.color = authoredPanelColor;
         panelSurface.type = authoredPanelType;
+        panelSurface.pixelsPerUnitMultiplier = 1f;
         compactPanelFrame.gameObject.SetActive(false);
         foreach (KeyValuePair<RectTransform, PanelElementLayout> pair in authoredElementLayouts)
         {
@@ -1131,25 +1155,49 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         appliedCompactSize = size;
         appliedCompactButtons = buttonVisibility;
         panelRect.sizeDelta = size;
-        panelSurface.sprite = null;
-        panelSurface.type = Image.Type.Simple;
-        panelSurface.color = new Color(.98f, .95f, .86f, .99f);
-        compactPanelFrame.gameObject.SetActive(true);
         Transform icon = panelRect.Find("GuideIcon");
         if (icon != null) icon.gameObject.SetActive(false);
         targetText.gameObject.SetActive(false);
         float width = size.x;
         float height = size.y;
-        SetRect(titleText.rectTransform, new Vector2(22f, height - 50f), new Vector2(width - 110f, height - 18f));
-        SetRect(stepText.rectTransform, new Vector2(width - 102f, height - 48f), new Vector2(width - 20f, height - 20f));
-        SetRect(contentScroll.viewport, new Vector2(22f, 98f), new Vector2(width - 22f, height - 58f));
-        SetRect(stateText.rectTransform, new Vector2(22f, 68f), new Vector2(width - 22f, 90f));
         bool bothButtons = acknowledgeButton.gameObject.activeSelf && skipButton.gameObject.activeSelf;
-        float buttonWidth = bothButtons ? (width - 56f) * .5f : Mathf.Min(228f, width - 44f);
-        float left = bothButtons ? 22f : (width - buttonWidth) * .5f;
-        SetRect(skipButton.transform as RectTransform, new Vector2(left, 16f), new Vector2(left + buttonWidth, 60f));
-        float acknowledgeLeft = bothButtons ? width - 22f - buttonWidth : left;
-        SetRect(acknowledgeButton.transform as RectTransform, new Vector2(acknowledgeLeft, 16f), new Vector2(acknowledgeLeft + buttonWidth, 60f));
+        Sprite paper = PlayerOnboardingPresentationFx.PaperSliced();
+        if (paper != null)
+        {
+            // 用现有的纸张面板图：九宫格拉伸，胶带/星星/墨点角饰保持原样。
+            // 标题和进度点放在纸张顶边与内框线之间的页眉带里，正文、状态、按钮放在内框里并避开下方两角的墨点。
+            panelSurface.sprite = paper;
+            panelSurface.type = Image.Type.Sliced;
+            panelSurface.pixelsPerUnitMultiplier = PlayerOnboardingPresentationFx.PaperPixelsPerUnitMultiplier;
+            panelSurface.color = Color.white;
+            compactPanelFrame.gameObject.SetActive(false);
+            SetRect(titleText.rectTransform, new Vector2(66f, height - 54f), new Vector2(width - 156f, height - 22f));
+            SetRect(stepText.rectTransform, new Vector2(width - 152f, height - 52f), new Vector2(width - 70f, height - 24f));
+            SetRect(contentScroll.viewport, new Vector2(46f, 106f), new Vector2(width - 44f, height - 66f));
+            SetRect(stateText.rectTransform, new Vector2(46f, 76f), new Vector2(width - 44f, 98f));
+            const float sideInset = 80f;
+            float paperButtonWidth = bothButtons ? (width - sideInset * 2f - 14f) * .5f : Mathf.Min(220f, width - sideInset * 2f);
+            float paperLeft = bothButtons ? sideInset : (width - paperButtonWidth) * .5f;
+            SetRect(skipButton.transform as RectTransform, new Vector2(paperLeft, 24f), new Vector2(paperLeft + paperButtonWidth, 68f));
+            float paperAcknowledgeLeft = bothButtons ? width - sideInset - paperButtonWidth : paperLeft;
+            SetRect(acknowledgeButton.transform as RectTransform, new Vector2(paperAcknowledgeLeft, 24f), new Vector2(paperAcknowledgeLeft + paperButtonWidth, 68f));
+        }
+        else
+        {
+            panelSurface.sprite = null;
+            panelSurface.type = Image.Type.Simple;
+            panelSurface.color = new Color(.98f, .95f, .86f, .99f);
+            compactPanelFrame.gameObject.SetActive(true);
+            SetRect(titleText.rectTransform, new Vector2(22f, height - 50f), new Vector2(width - 110f, height - 18f));
+            SetRect(stepText.rectTransform, new Vector2(width - 102f, height - 48f), new Vector2(width - 20f, height - 20f));
+            SetRect(contentScroll.viewport, new Vector2(22f, 98f), new Vector2(width - 22f, height - 58f));
+            SetRect(stateText.rectTransform, new Vector2(22f, 68f), new Vector2(width - 22f, 90f));
+            float buttonWidth = bothButtons ? (width - 56f) * .5f : Mathf.Min(228f, width - 44f);
+            float left = bothButtons ? 22f : (width - buttonWidth) * .5f;
+            SetRect(skipButton.transform as RectTransform, new Vector2(left, 16f), new Vector2(left + buttonWidth, 60f));
+            float acknowledgeLeft = bothButtons ? width - 22f - buttonWidth : left;
+            SetRect(acknowledgeButton.transform as RectTransform, new Vector2(acknowledgeLeft, 16f), new Vector2(acknowledgeLeft + buttonWidth, 60f));
+        }
         titleText.alignment = TextAlignmentOptions.MidlineLeft;
         ConfigureShortText(titleText, 20f, 25f);
         ConfigureShortText(stepText, 16f, 18f);
@@ -1473,13 +1521,31 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
             ? "完成目标操作后继续" : "准备好后，继续下一步";
         if (targetArrow != null)
         {
-            targetArrow.gameObject.SetActive(string.Equals(step.presentationType, "ARROW", StringComparison.OrdinalIgnoreCase));
+            // 有高亮的目标都配一个弹动箭头；服务端没指定方向时，箭头放在提示面板的对侧，避免被面板盖住
+            targetArrow.gameObject.SetActive(showHighlight
+                || string.Equals(step.presentationType, "ARROW", StringComparison.OrdinalIgnoreCase));
             string direction = NormalizeKey(step.presentationParams == null ? null : step.presentationParams.arrowDirection);
+            if (string.IsNullOrEmpty(direction))
+            {
+                RectTransform overlayRect = overlayObject.GetComponent<RectTransform>();
+                Vector2 panelCenter = overlayRect.InverseTransformPoint(panelRect.TransformPoint(panelRect.rect.center));
+                Vector2 toPanel = panelCenter - targetRect.center;
+                bool vertical = Mathf.Abs(toPanel.y) >= Mathf.Abs(toPanel.x);
+                direction = vertical ? (toPanel.y > 0f ? "UP" : "DOWN") : (toPanel.x > 0f ? "RIGHT" : "LEFT");
+                // 对侧放不下（会出屏）时退回另一侧
+                Rect overlayBounds = overlayRect.rect;
+                const float arrowReach = 100f;
+                if (direction == "UP" && targetRect.yMin - arrowReach < overlayBounds.yMin) direction = "DOWN";
+                else if (direction == "DOWN" && targetRect.yMax + arrowReach > overlayBounds.yMax) direction = "UP";
+                else if (direction == "RIGHT" && targetRect.xMin - arrowReach < overlayBounds.xMin) direction = "LEFT";
+                else if (direction == "LEFT" && targetRect.xMax + arrowReach > overlayBounds.xMax) direction = "RIGHT";
+            }
             Vector2 offset = direction == "LEFT" ? Vector2.right : direction == "RIGHT" ? Vector2.left
                 : direction == "UP" ? Vector2.down : Vector2.up;
-            Vector2 center = targetRect.center + Vector2.Scale(offset, targetRect.size * 0.5f + Vector2.one * 34f);
-            SetRect(targetArrow.rectTransform, new Rect(center - Vector2.one * 24f, Vector2.one * 48f));
-            targetArrow.text = "^";
+            Vector2 center = targetRect.center + Vector2.Scale(offset, targetRect.size * 0.5f + Vector2.one * 34f)
+                + offset * PlayerOnboardingPresentationFx.ArrowBob();
+            SetRect(targetArrow.rectTransform, new Rect(center - Vector2.one * 36f, Vector2.one * 72f));
+            targetArrow.text = presentationFx.HasArrowGraphic ? string.Empty : "^";
             targetArrow.rectTransform.localRotation = Quaternion.Euler(0f, 0f,
                 direction == "LEFT" ? 90f : direction == "RIGHT" ? -90f : direction == "UP" ? 0f : 180f);
         }
@@ -1742,7 +1808,7 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
             return;
         }
 
-        blocker.color = ShadeColor;
+        blocker.color = presentationFx.Shade(ShadeColor);
         blocker.raycastTarget = true;
         SetRect(blocker.rectTransform, rect);
     }
@@ -1775,7 +1841,7 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         }
 
         overlayImage.raycastTarget = blocksInput;
-        overlayImage.color = color;
+        overlayImage.color = presentationFx.IsBound ? presentationFx.ResolveBackdrop(color) : color;   // 遮罩渐变到目标颜色
     }
 
     private void PositionPanelAwayFrom(Rect targetRect)
@@ -1864,10 +1930,12 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
     private float CompactPanelHeight(float width)
     {
         if (measuredCompactWidth == width && measuredCompactContent == contentText.text) return measuredCompactHeight;
-        float bodyHeight = contentText.GetPreferredValues(contentText.text, Mathf.Max(200f, width - 66f), float.PositiveInfinity).y;
+        // 纸张面板的页眉带和内框比纯色版多占一些边距
+        bool paperSkin = PlayerOnboardingPresentationFx.PaperSliced() != null;
+        float bodyHeight = contentText.GetPreferredValues(contentText.text, Mathf.Max(200f, width - (paperSkin ? 112f : 66f)), float.PositiveInfinity).y;
         measuredCompactWidth = width;
         measuredCompactContent = contentText.text;
-        measuredCompactHeight = 156f + Mathf.Clamp(bodyHeight + 4f, 44f, 112f);
+        measuredCompactHeight = (paperSkin ? 172f : 156f) + Mathf.Clamp(bodyHeight + 4f, 44f, 112f);
         return measuredCompactHeight;
     }
 
@@ -2399,12 +2467,12 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         }
         if (code == 8001)
         {
-            ShowRecoveryMessage("新手引导暂不可用", "引导配置暂时不可用，请稍后重新查询。可以先收起提示继续游戏。", true);
+            ShowRecoveryMessage("新手引导暂不可用", "引导配置暂时不可用，请稍后重新查询。可以先收起提示继续游戏。", true, true);
             ScheduleQueryRetry();
         }
         else if (code == 8004)
         {
-            ShowRecoveryMessage("引导状态同步中", "正在重新查询当前进度，可以先收起提示。", true);
+            ShowRecoveryMessage("引导状态同步中", "正在重新查询当前进度，可以先收起提示。", true, true);
             ScheduleQueryRetry();
         }
         else
@@ -2415,7 +2483,7 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
                 || request.responseCode >= 500))
             {
                 if (currentSnapshot != null)
-                    ShowRecoveryMessage("引导连接恢复中", "暂时无法同步引导进度，可以重试查询或先收起提示。", true);
+                    ShowRecoveryMessage("引导连接恢复中", "暂时无法同步引导进度，可以重试查询或先收起提示。", true, true);
                 ScheduleQueryRetry();
             }
         }
@@ -2442,7 +2510,7 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
             pendingMutationKey = string.Empty;
             pendingMutationStepCode = string.Empty;
             pendingMutationRequest = null;
-            ShowRecoveryMessage("引导状态同步中", "正在重新查询当前进度，可以先收起提示。", true);
+            ShowRecoveryMessage("引导状态同步中", "正在重新查询当前进度，可以先收起提示。", true, true);
             RefreshCurrent();
             return;
         }
@@ -2485,6 +2553,8 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         PlayerPrefs.SetString("weijun.onboarding.stepCode", string.Empty);
         UseFullPanelLayout();
         ResetTargetPresentation();
+        presentationFx.HideToast();
+        presentationFx.SetProgress(0, 0);
         titleText.text = FrontendTextLocalization.NormalizePlayerMessage(title, "温馨提示");
         stepText.text = string.Empty;
         SetContentText(message);
@@ -2494,8 +2564,7 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         acknowledgeButton.interactable = showAcknowledge && !mutationRunning;
         skipButton.gameObject.SetActive(showSkip);
         bool shouldBlockInput = blockInput;
-        overlayImage.raycastTarget = shouldBlockInput;
-        overlayImage.color = shouldBlockInput ? ShadeColor : Color.clear;
+        SetBackdrop(shouldBlockInput, shouldBlockInput ? ShadeColor : Color.clear);
         PlayerOnboardingInputLock.SetState(shouldBlockInput, false, string.Empty);
         ShowOverlayHierarchy();
     }
@@ -2541,6 +2610,8 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         returnToUpdateFlow = false;
         PlayerPrefs.SetString("weijun.onboarding.stepCode", string.Empty);
         messageMode = false;
+        presentationFx.HideToast();
+        presentationFx.PlayHide();   // 先留一个淡出的残影，再真正隐藏
         ResetTargetPresentation();
         if (overlayObject != null)
         {
@@ -2548,6 +2619,41 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         }
 
         PlayerOnboardingInputLock.SetState(false, false, string.Empty);
+    }
+
+    /// <summary>
+    /// 网络类的可恢复异常：不再占屏幕正中，改成顶部一条不挡操作的提示。
+    /// 状态标记与整块面板版完全一致（messageMode / recoveryMessageMode），按钮也走同一套处理。
+    /// </summary>
+    private void ShowRecoveryToast(string title, bool canRetry)
+    {
+        EnsureOverlay();
+        if (overlayObject == null || !presentationFx.IsBound) return;
+
+        messageMode = true;
+        returnToUpdateFlow = false;
+        targetMissing = false;
+        retryPendingOnClick = false;
+        PlayerPrefs.SetString("weijun.onboarding.stepCode", string.Empty);
+        presentationFx.PlayHide();
+        ResetTargetPresentation();
+        PlayerOnboardingInputLock.SetState(false, false, string.Empty);
+
+        ShowOverlayHierarchy();           // 保证画布链是激活的
+        overlayObject.SetActive(false);   // 但不显示面板和遮罩
+        recoveryMessageMode = true;
+        recoveryCanRetry = canRetry;
+        presentationFx.ShowToast(
+            FrontendTextLocalization.NormalizePlayerMessage(title, "引导连接恢复中") + (canRetry ? "，稍后自动重试" : string.Empty),
+            canRetry,
+            RetryFromRecoveryToast,
+            SkipCurrentOnboarding);
+    }
+
+    private void RetryFromRecoveryToast()
+    {
+        presentationFx.SetToastBusy("正在重新查询引导进度…");
+        AcknowledgeCurrentStep();
     }
 
     private void ClearSnapshot()
@@ -2707,12 +2813,17 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         acknowledgeButtonText.text = "重试确认";
     }
 
-    private void ShowRecoveryMessage(string title, string message, bool canRetry)
+    private void ShowRecoveryMessage(string title, string message, bool canRetry, bool asToast = false)
     {
         if (recoveryDismissed)
         {
             HideOverlay();
             return;
+        }
+        if (asToast)
+        {
+            ShowRecoveryToast(title, canRetry);
+            if (presentationFx.ToastVisible) return;
         }
         ShowMessage(title, message, true, canRetry, false);
         recoveryMessageMode = true;

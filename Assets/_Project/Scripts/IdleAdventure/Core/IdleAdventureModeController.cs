@@ -4479,12 +4479,10 @@ public sealed class IdleAdventureModeController : MonoBehaviour
         backendHighestStage = Mathf.Max(backendHighestStage, highestStage);
         if (string.IsNullOrEmpty(backendRunningSessionKey))
         {
-            int resolvedLastStage = progress.ResolvedLastStage;
-            backendNextStage = Mathf.Max(
-                1,
-                highestStage > 0
-                    ? highestStage + 1
-                    : resolvedLastStage > 0 ? resolvedLastStage + 1 : backendNextStage);
+            // 下一关只由「已通关的最高关」决定。last_stage 是最近一次打过的关（不一定打赢），
+            // 以前在没有通关记录时拿它 +1 当下一关：新号打过一次第 1 关没过，就会直接跳到第 2 关，
+            // 而且因为最高通关为 0，关卡切换也被禁用，退不回第 1 关。
+            backendNextStage = Mathf.Max(1, highestStage + 1);
         }
 
         if (stageProgress != null) stageProgress.SetProgressFromServer(highestStage);

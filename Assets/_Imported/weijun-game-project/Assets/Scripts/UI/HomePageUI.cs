@@ -153,6 +153,14 @@ public partial class HomePageUI : MonoBehaviour
             LoadServerOnboarding();
         }
         BeginRealtimeConnection();
+
+        // 模拟经营页资源栏万能彩墨格的「+」会写入这个键再切回主页（键名与 SimulationResourceBar.PendingHomeEntryKey 一致）
+        if (PlayerPrefs.GetString("PendingHomeEntry", string.Empty) == "recharge")
+        {
+            PlayerPrefs.DeleteKey("PendingHomeEntry");
+            PlayerPrefs.Save();
+            ShowRechargeContent();
+        }
     }
 
     private void Build()
@@ -5234,6 +5242,17 @@ public partial class HomePageUI : MonoBehaviour
         {
             assetRelativePath = "_Project/Art/" + assetRelativePath;
         }
+        // 打包后 Assets/ 散图不存在，先查打包前生成的登记表（ProjectSpriteRegistry）
+        Sprite registeredSprite = ProjectSpriteRegistry.Find(assetRelativePath);
+        if (registeredSprite == null && !isResourceIcon)
+        {
+            registeredSprite = ProjectSpriteRegistry.Find("_Imported/weijun-game-project/Assets/" + assetRelativePath);
+        }
+        if (registeredSprite != null)
+        {
+            return registeredSprite;
+        }
+
         string normalizedPath = assetRelativePath.Replace('/', Path.DirectorySeparatorChar);
         string path = Path.Combine(Application.dataPath, normalizedPath);
         if (!File.Exists(path) && !isResourceIcon)

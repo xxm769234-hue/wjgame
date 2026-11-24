@@ -507,6 +507,13 @@ public sealed class ResourceSaleDialogView : MonoBehaviour
         {
             relativeAssetPath = "Assets/_Project/Art/UI/" + normalizedPath;
         }
+
+        // 打包后 Assets/ 散图不存在，先查打包前生成的登记表（ProjectSpriteRegistry）
+        Sprite registeredSprite = ProjectSpriteRegistry.Find(relativeAssetPath);
+        if (registeredSprite != null)
+        {
+            return registeredSprite;
+        }
 #if UNITY_EDITOR
         Sprite editorSprite = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>(relativeAssetPath + ".png");
         if (editorSprite != null)

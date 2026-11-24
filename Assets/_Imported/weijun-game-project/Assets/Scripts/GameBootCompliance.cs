@@ -137,6 +137,7 @@ public partial class GameBoot
         privacyPolicyButton.onClick.RemoveListener(ShowPrivacyPolicyOverlay);
         privacyPolicyButton.onClick.AddListener(ShowPrivacyPolicyOverlay);
         EnsureAgeRatingControl(root);
+        EnsureLegalDocumentControls(root);
         if (privacyConsentToggle != null)
         {
             privacyConsentToggle.isOn = false;
@@ -177,6 +178,7 @@ public partial class GameBoot
         if (inDialog && statusText != null)
             SetRect(statusText.rectTransform, CenterAnchor(), CenterAnchor(), CenterAnchor(),
                 new Vector2(0f, -324f), new Vector2(650f, 30f));
+        PlaceLegalDocumentControls(inDialog);
     }
 
     private IEnumerator LoadPrivacyPolicies()

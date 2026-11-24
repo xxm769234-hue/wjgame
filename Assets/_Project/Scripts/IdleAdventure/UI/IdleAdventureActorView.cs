@@ -513,12 +513,19 @@ public sealed class IdleAdventureActorView : MonoBehaviour
             background.color = ResolveBuffColor(buff);
             EnsureBuffArtwork(i);
             string iconKey = ResolveBuffIconKey(buff);
-            Sprite icon = LoadStatusSprite(iconKey);
+            string direction = ResolveBuffDirection(buff);
+            // 优先用带升降箭头的成套图标（AttackUp / DefenseDown / StatUp …）；没有对应图时退回旧图标 + 文字箭头
+            string directionalKey = ResolveDirectionalBuffIconKey(iconKey, direction);
+            Sprite icon = LoadStatusSprite(directionalKey);
+            bool directionalArt = icon != null;
+            if (!directionalArt) icon = LoadStatusSprite(iconKey);
             buffArtwork[i].sprite = icon;
             buffArtwork[i].enabled = icon != null;
+            // 有图标时底色透明，只显示图标本身；没有图标、只能显示文字时才保留红/绿底色方便辨认
+            if (icon != null) background.color = Color.clear;
             buffFallbackLabels[i].text = icon == null ? buff.EffectShortLabel : string.Empty;
-            bool bakedDirection = iconKey == "01_fire_damage_down_candidate" || iconKey == "02_fire_field_up_candidate";
-            buffDirectionLabels[i].text = bakedDirection ? string.Empty : ResolveBuffDirection(buff);
+            bool bakedDirection = directionalArt || iconKey == "01_fire_damage_down_candidate" || iconKey == "02_fire_field_up_candidate";
+            buffDirectionLabels[i].text = bakedDirection ? string.Empty : direction;
             label.text = buff.RemainingRounds.ToString(CultureInfo.InvariantCulture);
             RectTransform badge = (RectTransform)label.transform.parent;
             badge.sizeDelta = new Vector2(Mathf.Max(13f, 5f + label.text.Length * 6f), 14f);
@@ -629,6 +636,18 @@ public sealed class IdleAdventureActorView : MonoBehaviour
             && Mathf.Approximately(buff.AttributeDamageMultiplier, 0f) && !Mathf.Approximately(buff.NormalDamageMultiplier, 0f))
             return "Attack";
         return string.Empty;
+    }
+
+    /// <summary>
+    /// 成套的升降图标：单一属性用 Attack/Defense/Speed + Up/Down，其余（多属性、属性伤害、场地等）用通用的 StatUp/StatDown。
+    /// 火属性两张专用图已经自带方向，不替换；升降方向不明确（有增有减）时不用成套图标。
+    /// </summary>
+    private static string ResolveDirectionalBuffIconKey(string iconKey, string direction)
+    {
+        if (string.IsNullOrEmpty(direction)) return string.Empty;
+        string suffix = direction == "↑" ? "Up" : "Down";
+        if (iconKey == "Attack" || iconKey == "Defense" || iconKey == "Speed") return iconKey + suffix;
+        return string.IsNullOrEmpty(iconKey) ? "Stat" + suffix : string.Empty;
     }
 
     private static string ResolveBuffDirection(IdleAdventureBattleBuff buff)

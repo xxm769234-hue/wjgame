@@ -100,7 +100,7 @@ public sealed partial class IdleAdventureStartPreviewLayout
         SetBookObjectActive(layoutRoot.Find("Reward Preview Frame"), false);
 
         SetBookObjectActive(startPanel.Find("Open Formation Button"), false);
-        ConfigureBookFormationIcon(quickAutoFillButton, "编队", "自动编队", 830f);
+        ConfigureBookFormationIcon(quickAutoFillButton, "自动编队", "自动编队", 830f);
         ConfigureBookFormationIcon(quickClearButton, "一键清除", "清空编队", 930f);
         EnsureBookRoster();
         ConfigureBookButton(FindButton(startPanel, "Start Battle Button"), "StartBattle", "开始挑战", true);

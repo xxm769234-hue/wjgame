@@ -40994,7 +40994,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: ""
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: cafaaab41c0837c428487aaa621739f2, type: 2}
   m_sharedMaterial: {fileID: -8365653805726088682, guid: cafaaab41c0837c428487aaa621739f2, type: 2}
@@ -56901,7 +56901,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: ""
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: cafaaab41c0837c428487aaa621739f2, type: 2}
   m_sharedMaterial: {fileID: -8365653805726088682, guid: cafaaab41c0837c428487aaa621739f2, type: 2}
@@ -68790,6 +68790,7 @@ MonoBehaviour:
   - iconKey: LEGENDARY:gloves
     sprite: {fileID: 21300000, guid: 12411f7372c6a6840a08e111f60cb838, type: 3}
   equipmentGridSpacing: {x: 20.232, y: 37.209}
+  limitedSummonPoolCode: 
   roleQualityWhiteBackground: {fileID: 21300000, guid: f2002721ae7af1d43a67259aa40bdd1b, type: 3}
   roleQualityPurpleBackground: {fileID: 21300000, guid: ecbc5d44c9e905540879181139173448, type: 3}
   roleQualityRedBackground: {fileID: 21300000, guid: 3e268f9d7df84304dbd475f9b2745af3, type: 3}

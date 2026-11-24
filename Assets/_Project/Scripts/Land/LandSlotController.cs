@@ -40,6 +40,10 @@ public sealed partial class LandSlotController : MonoBehaviour
     [Header("Resource Bubble")]
     [SerializeField] private Vector2 resourceBubbleOffset = new Vector2(0f, 2.1f);
     [SerializeField] private int resourceBubbleSortingOrderOffset = 12;
+    [Tooltip("气泡A：生产中是否在建筑上方显示「图标注色」纸圆")]
+    [SerializeField] private bool showProducingIndicator = true;
+    [Tooltip("气泡A：全局工时有效时，仍隐藏以下建筑状态的生产中纸圆")]
+    [SerializeField] private string[] nonProducingStatuses = { "PAUSED", "STOPPED", "IDLE", "FULL", "NO_FUEL", "WAITING" };
 
     private int runtimeSortingOrder = UnassignedSortingOrder;
     private int runtimePlayerLandId;
@@ -64,6 +68,14 @@ public sealed partial class LandSlotController : MonoBehaviour
     private bool resourceReady;
     private string remoteResourceName;
     private long remoteResourceAmount;
+    // 气泡A
+    private readonly List<ResourceBubbleOutput> readyOutputs = new List<ResourceBubbleOutput>();
+    private bool storageFull;
+    private double? productionSnapshotWorkClock;
+    private bool productionClockRunning;
+    private bool productionClockKnown;
+    private bool productionDueRefreshPending;
+    private static float nextProductionDueRefreshAt;
     private bool runtimeUnlocked = true;
     private int runtimeUnlockUnitIndex = -1;
     private int runtimeRequiredPlayerLevel = 1;
@@ -104,6 +116,8 @@ public sealed partial class LandSlotController : MonoBehaviour
     public float BuildingRemainingSeconds => IsBuildingInProgress ? Mathf.Max(0f, buildingEndsAt - Time.realtimeSinceStartup) : 0f;
     public float BuildingProgress => IsBuildingInProgress && buildingDuration > 0f ? Mathf.Clamp01((Time.realtimeSinceStartup - buildingStartedAt) / buildingDuration) : IsBuildingCompleted ? 1f : 0f;
     public bool HasResourceReady => resourceReady;
+    /// <summary>气泡A：有可收取产出且至少一种已达仓库上限（满仓会暂停产出）。</summary>
+    public bool IsStorageFull => resourceReady && storageFull;
     public IReadOnlyList<ProductionResponse> LatestProductions => latestProductions;
     public PolygonCollider2D Collider => polygonCollider;
     public Vector3 CenterWorld => polygonCollider != null ? ShapeHelper.GetWorldCentroid(polygonCollider) : transform.position;
@@ -180,6 +194,7 @@ public sealed partial class LandSlotController : MonoBehaviour
         HandlePurificationPointerDown();
         UpdateBuildingLifecycle();
         UpdateResourceProduction();
+        UpdateCloudCover();
     }
 
     public bool CanBuild() => currentLand == null;
@@ -191,8 +206,11 @@ public sealed partial class LandSlotController : MonoBehaviour
         BackendGameService service = BackendGameService.Instance;
         if (service != null && service.IsAuthenticated)
         {
+            if (resourceBubble != null && resourceBubble.IsPending) return;   // 气泡A：收取中再点无效
+            BeginCollectFeedback();
             service.CollectProduction(this, (success, message) =>
             {
+                FinishCollectFeedback(success);
                 if (!success)
                 {
                     Debug.LogWarning($"Backend production collect failed: {message}", this);
@@ -205,6 +223,48 @@ public sealed partial class LandSlotController : MonoBehaviour
 
         Debug.LogWarning("Backend production collect failed: Backend session is not authenticated.", this);
         if (LandInfoPanel.Instance != null) LandInfoPanel.Instance.SetProductionMessage("请先登录账号再收取产出。");
+    }
+
+    /// <summary>气泡A：气泡进入「收取中」，登记升字和飞入（服务器确认后由 ResourceCollectFeedback 播放）。</summary>
+    public bool BeginCollectFeedback()
+    {
+        if (!resourceReady || readyOutputs.Count == 0 || resourceBubble == null || resourceBubble.IsPending) return false;
+        resourceBubble.SetPending(true);
+        ResourceCollectFeedback feedback = ResourceCollectFeedback.Instance;
+        if (feedback != null) feedback.BeginCollect(this, new List<ResourceBubbleOutput>(readyOutputs), resourceBubble.IconWorldPosition);
+        return true;
+    }
+
+    /// <summary>气泡A：请求结束。成功但反馈组件没接管（例如资源栏未创建）时直接播放消失；失败则轻摇恢复。</summary>
+    public void FinishCollectFeedback(bool success)
+    {
+        if (resourceBubble == null) return;
+        if (success)
+        {
+            if (resourceBubble.IsPending) resourceBubble.PlayCollected();
+            return;
+        }
+        ResourceCollectFeedback feedback = ResourceCollectFeedback.Instance;
+        if (feedback != null) feedback.Cancel(this);
+        if (resourceBubble.IsPending) resourceBubble.PlayFailShake();
+    }
+
+    /// <summary>气泡A：服务器确认收取成功（由 ResourceCollectFeedback 按顺序调用）。</summary>
+    public void ConfirmCollectFeedback()
+    {
+        if (resourceBubble != null) resourceBubble.PlayCollected();
+    }
+
+    /// <summary>气泡A：生产中纸圆本地倒计时到点 → 请求一次产出刷新（多块同时到点只刷新一次）。</summary>
+    public void NotifyProductionDue()
+    {
+        productionDueRefreshPending = true;
+    }
+
+    /// <summary>气泡A：气泡播完「收取成功」后按当前数据重画。</summary>
+    public void RefreshResourceBubbleState()
+    {
+        RefreshResourceBubble();
     }
 
     public bool CanReceiveMovedBuilding(BuildingConfig config, out string reason)
@@ -447,46 +507,101 @@ public sealed partial class LandSlotController : MonoBehaviour
     {
         if (response == null || response.playerBuildingId != playerBuildingId) return;
 
-        remoteResourceName = string.IsNullOrEmpty(response.itemName) ? response.itemKey : response.itemName;
-        remoteResourceAmount = System.Math.Max(0L, response.storedAmount);
         UpsertProduction(response);
         ApplyRemoteSettledNpc(response.settledNpc);
-        resourceReady = response.canCollect && remoteResourceAmount > 0;
-        if (resourceReady)
-        {
-            RefreshResourceBubble();
-        }
-        else
-        {
-            ClearRemoteProductionState(response.remainingSeconds);
-        }
+        RebuildProductionState();
     }
 
     public void ReplaceRemoteProductions(ProductionResponse[] productions)
     {
         latestProductions.Clear();
-        resourceReady = false;
-        remoteResourceName = string.Empty;
-        remoteResourceAmount = 0L;
         ApplyRemoteSettledNpc(null);
-        HideResourceBubble();
 
-        if (productions == null) return;
-        for (int index = 0; index < productions.Length; index++)
+        if (productions != null)
         {
-            ProductionResponse production = productions[index];
-            if (production != null && production.playerBuildingId == playerBuildingId)
+            for (int index = 0; index < productions.Length; index++)
             {
-                ApplyRemoteProduction(production);
+                ProductionResponse production = productions[index];
+                if (production != null && production.playerBuildingId == playerBuildingId)
+                {
+                    UpsertProduction(production);
+                    ApplyRemoteSettledNpc(production.settledNpc);
+                }
             }
         }
+        RebuildProductionState();
     }
 
     public void ClearRemoteProductionState(long remainingSeconds = 0L)
     {
         resourceReady = false;
+        storageFull = false;
+        readyOutputs.Clear();
         remoteResourceAmount = 0;
         HideResourceBubble();
+    }
+
+    // 气泡A：由 latestProductions 统一推出「可收取的全部产出」「是否满仓」，再刷新气泡
+    private void RebuildProductionState()
+    {
+        BackendGameService service = BackendGameService.Instance;
+        productionSnapshotWorkClock = service != null && service.CurrentWorkState != null
+            ? (double?)service.ProductionWorkClockSeconds : null;
+        productionDueRefreshPending = false;
+        readyOutputs.Clear();
+        storageFull = false;
+        for (int i = 0; i < latestProductions.Count; i++)
+        {
+            ProductionResponse production = latestProductions[i];
+            if (production == null) continue;
+            long stored = System.Math.Max(0L, production.storedAmount);
+            bool full = production.storageCapacity > 0 && stored >= production.storageCapacity;
+            if (!production.canCollect || stored <= 0) continue;
+            string displayName = string.IsNullOrEmpty(production.itemName) ? production.itemKey : production.itemName;
+            ResourceBubbleOutput output = new ResourceBubbleOutput(
+                SimResourceIcons.Canonical(production.itemKey, production.itemName, production.icon), displayName, stored);
+            if (full) readyOutputs.Insert(0, output);   // 满仓的那种排第一，纸签上显示它
+            else readyOutputs.Add(output);
+            storageFull |= full;
+        }
+
+        resourceReady = readyOutputs.Count > 0;
+        remoteResourceName = resourceReady ? readyOutputs[0].displayName : string.Empty;
+        remoteResourceAmount = resourceReady ? readyOutputs[0].amount : 0L;
+        RefreshResourceBubble();
+    }
+
+    private ProductionResponse FindProducingProduction()
+    {
+        ProductionResponse best = null;
+        for (int i = 0; i < latestProductions.Count; i++)
+        {
+            ProductionResponse production = latestProductions[i];
+            if (production == null || production.produceIntervalSeconds <= 0 || production.remainingSeconds <= 0) continue;
+            if (production.storageCapacity > 0 && production.storedAmount >= production.storageCapacity) continue;
+            if (!IsPausedStatus(production.status) && IsNonProducingStatus(production.status)) continue;
+            if (best == null || production.remainingSeconds < best.remainingSeconds) best = production;
+        }
+        return best;
+    }
+
+    // 暂停不算「不在生产」：纸圆照常显示，只是进度和倒计时停住
+    private static bool IsPausedStatus(string status)
+    {
+        if (string.IsNullOrEmpty(status)) return false;
+        string trimmed = status.Trim();
+        return string.Equals(trimmed, "PAUSED", System.StringComparison.OrdinalIgnoreCase)
+            || string.Equals(trimmed, "NO_FUEL", System.StringComparison.OrdinalIgnoreCase);
+    }
+
+    private bool IsNonProducingStatus(string status)
+    {
+        if (string.IsNullOrEmpty(status) || nonProducingStatuses == null) return false;
+        for (int i = 0; i < nonProducingStatuses.Length; i++)
+        {
+            if (string.Equals(status.Trim(), nonProducingStatuses[i], System.StringComparison.OrdinalIgnoreCase)) return true;
+        }
+        return false;
     }
 
     private void UpsertProduction(ProductionResponse response)
@@ -588,6 +703,7 @@ public sealed partial class LandSlotController : MonoBehaviour
 
     private void RefreshPurchaseIndicator()
     {
+        RefreshCloudCover();
         bool showPurificationOutline = Application.isPlaying
             && !IsBuilt
             && runtimeUnlocked
@@ -930,12 +1046,33 @@ public sealed partial class LandSlotController : MonoBehaviour
 
     private void UpdateResourceProduction()
     {
-        if (!resourceReady) HideResourceBubble();
+        if (latestProductions.Count == 0 || resourceReady || !showProducingIndicator) return;
+        BackendGameService service = BackendGameService.Instance;
+        bool known = service != null && service.CurrentWorkState != null;
+        bool running = known && service.IsProductionClockRunning;
+        if (running != productionClockRunning || known != productionClockKnown) RefreshResourceBubble();
+        if (!running || !productionDueRefreshPending || Time.unscaledTime < nextProductionDueRefreshAt) return;
+        productionDueRefreshPending = false;
+        nextProductionDueRefreshAt = Time.unscaledTime + 3f;   // RefreshProductions 是整场景刷新，3 秒内只发一次
+        if (service.IsAuthenticated) service.RefreshProductions();
     }
 
     private void RefreshResourceBubble()
     {
-        if (!resourceReady || currentBuilding == null)
+        BackendGameService service = BackendGameService.Instance;
+        productionClockKnown = service != null && service.CurrentWorkState != null;
+        productionClockRunning = productionClockKnown && service.IsProductionClockRunning;
+        if (!productionClockRunning) productionDueRefreshPending = false;
+        if (currentBuilding == null || !IsBuildingCompleted)
+        {
+            HideResourceBubble();
+            return;
+        }
+
+        bool ready = resourceReady && readyOutputs.Count > 0;
+        // 工时暂停时纸圆不隐藏：工时钟停走，进度和倒计时自然停在原地；只有还没拿到工时状态时才不显示
+        ProductionResponse producing = !ready && showProducingIndicator && productionClockKnown ? FindProducingProduction() : null;
+        if (!ready && producing == null)
         {
             HideResourceBubble();
             return;
@@ -945,13 +1082,22 @@ public sealed partial class LandSlotController : MonoBehaviour
         if (bubble == null) return;
 
         bubble.transform.localPosition = CalculateResourceBubbleLocalPosition();
-        bubble.Show(
-            GetDisplayedResourceName(),
-            GetDisplayedResourceAmount(),
-            currentBuilding.resourceIcon,
-            currentBuilding.resourceColor,
+        int order = GetRuntimeSortingOrder() + resourceBubbleSortingOrderOffset;
+        if (ready)
+        {
+            bubble.ShowReady(readyOutputs, storageFull, buildingSortingLayer, order);
+            return;
+        }
+
+        double workClock = service.ProductionWorkClockSeconds;
+        if (!productionSnapshotWorkClock.HasValue) productionSnapshotWorkClock = workClock;
+        bubble.ShowProducing(
+            SimResourceIcons.Canonical(producing.itemKey, producing.itemName, producing.icon),
+            producing.produceIntervalSeconds,
+            (float)(producing.remainingSeconds - System.Math.Max(0d, workClock - productionSnapshotWorkClock.Value)),
+            IsPausedStatus(producing.status),
             buildingSortingLayer,
-            GetRuntimeSortingOrder() + resourceBubbleSortingOrderOffset);
+            order);
     }
 
     private ResourceBubbleController EnsureResourceBubble()
@@ -1068,6 +1214,10 @@ public sealed partial class LandSlotController : MonoBehaviour
         remoteResourceName = string.Empty;
         remoteResourceAmount = 0;
         latestProductions.Clear();
+        readyOutputs.Clear();
+        storageFull = false;
+        productionDueRefreshPending = false;
+        if (ResourceCollectFeedback.Instance != null) ResourceCollectFeedback.Instance.Cancel(this);
         HideResourceBubble();
         if (buildingRenderer != null) buildingRenderer.enabled = false;
         if (npcRenderer != null) npcRenderer.enabled = false;

@@ -231,6 +231,7 @@ public sealed class HomePageBookView : MonoBehaviour
         ApplyApprovedEntryIcon(activityButton, "14_activity_candidate");
         ApplyApprovedEntryIcon(battleButton, "19_battle");
         ApplyApprovedEntryIcon(enterMapButton, "06_build");
+        ApplyApprovedEntryIcon(lotteryButton, "21_summon");   // 图放进 ApprovedUi/Icons 前保持场景里原来的图
         ApplyModeEntryTitle(battleButton, "闯关冒险");
         ApplyModeEntryTitle(enterMapButton, "小镇经营");
     }

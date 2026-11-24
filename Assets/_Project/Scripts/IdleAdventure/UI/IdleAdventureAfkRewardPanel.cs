@@ -293,7 +293,7 @@ public sealed class IdleAdventureAfkRewardPanel : MonoBehaviour
         entryIcon.preserveAspect = true;
         iconText = MakeText("Icon Text", entryIcon.transform, "奖", 30f);
         Stretch(iconText.rectTransform);
-        iconText.gameObject.SetActive(Resources.Load<Sprite>("UI/SmallIcons/挂机奖励") == null);
+        iconText.gameObject.SetActive(SmallButtonIconUtility.LoadIcon("挂机奖励") == null);
         TextMeshProUGUI entryLabel = MakeText("Entry Label", entry, "挂机奖励", 24f);
         Place(entryLabel.rectTransform, 0f, 118f, 136f, 38f);
         SmallButtonIconUtility.ApplyOutlinedLabel(entryLabel);

@@ -102,6 +102,8 @@ public sealed partial class BackendGameService : MonoBehaviour
     public IReadOnlyList<LandConfig> RemoteAvailableLands => remoteAvailableLands;
     public event Action<UserResponse> UserSnapshotChanged;
     public event Action<InventoryItemResponse[]> InventorySnapshotChanged;
+    /// <summary>气泡A：收取成功、在套用新产出快照之前发出。参数 2 = 单个收取的 playerBuildingId（一键收取为 0）。</summary>
+    public event Action<ProductionCollectResponse, int> ProductionCollectApplying;
     private bool productionPollPending;
     private bool buildingSyncPending;
     private bool sceneSwitchPending;
@@ -2258,6 +2260,14 @@ public sealed partial class BackendGameService : MonoBehaviour
     private void ApplyProductionCollect(ProductionCollectResponse response, int playerBuildingId = 0)
     {
         if (response == null) return;
+        try
+        {
+            ProductionCollectApplying?.Invoke(response, playerBuildingId);
+        }
+        catch (Exception exception)
+        {
+            Debug.LogException(exception, this);   // 表现层出错不能影响入账
+        }
         ProductionResponse[] productions = response.productions ?? new ProductionResponse[0];
         bool buildingScope = string.Equals(response.collectScope, "BUILDING", StringComparison.OrdinalIgnoreCase);
         bool sceneScope = string.Equals(response.collectScope, "SCENE", StringComparison.OrdinalIgnoreCase);
