@@ -20,6 +20,7 @@ public sealed class PlayerOnboardingGameplayBridge : MonoBehaviour
     private RectTransform _worldTarget;
     private Canvas _canvas;
     private Button _placeButton;
+    private Image _targetImage;
     private bool _sceneRequestPending;
     private float _nextSceneRequestTime;
     private string _focusedStep;
@@ -28,6 +29,13 @@ public sealed class PlayerOnboardingGameplayBridge : MonoBehaviour
     private bool _settlementLookupPending;
     private float _nextSettlementLookupTime;
     private int _settlementLookupVersion;
+    private string _hint;              // 给引导面板的「下一下点哪里」提示
+    private bool _worldTargetClickable;  // 地块高亮是否可点（拖拽阶段只作为落点提示，不拦截拖拽）
+    private static float _nextAutoCompleteAt;
+
+    /// <summary>当前子步骤的操作提示（由导入程序集通过反射读取）。</summary>
+    [Preserve]
+    public static string CurrentHint => _instance != null ? _instance._hint : null;
     private static MethodInfo notifyBusinessSucceeded;
 
     [Preserve]
@@ -62,12 +70,8 @@ public sealed class PlayerOnboardingGameplayBridge : MonoBehaviour
             && string.Equals(PlayerPrefs.GetString("weijun.backend.token", string.Empty), token, StringComparison.Ordinal))
             BackendGameService.EnsureInstance();
         if (!IsSessionCurrent(playerId, token)) return false;
-        if (SceneManager.GetActiveScene().name != sceneName)
-        {
-            if (!Application.CanStreamedLevelBeLoaded(sceneName)) return false;
-            SceneManager.LoadScene(sceneName);
-        }
-        return true;
+        // 不再替玩家切场景：引导会高亮「返回」/「小镇经营」/「闯关冒险」，由玩家自己点进去
+        return SceneManager.GetActiveScene().name == sceneName;
     }
 
     [Preserve]
@@ -185,15 +189,68 @@ public sealed class PlayerOnboardingGameplayBridge : MonoBehaviour
         if (_slot == null) return null;
         PlayerPrefs.SetInt("weijun.onboarding.slotId", _slot.SlotId);
         FocusSlotOnce();
+        _hint = null;
         if (!freeLand)
         {
-            if (_worldTarget != null) _worldTarget.gameObject.SetActive(false);
             LandInfoPanel panel = LandInfoPanel.Instance;
-            return panel == null ? null : panel.ResolveOnboardingTarget(_slot, context.buildingConfigId, complete);
+            if (complete)
+            {
+                // 建造倒计时结束后客户端会自动完成；这里只提示等待，到点时再补一次完成请求
+                if (_worldTarget != null) _worldTarget.gameObject.SetActive(false);
+                _hint = _slot.IsBuildingInProgress && _slot.BuildingRemainingSeconds > 0f
+                    ? "农场建造中，还需 " + Mathf.CeilToInt(_slot.BuildingRemainingSeconds) + " 秒，完成后自动进入下一步"
+                    : "农场即将完成，请稍候";
+                if (_slot.IsBuildingInProgress && _slot.BuildingRemainingSeconds <= 0f && BuildingManager.Instance != null
+                    && Time.unscaledTime >= _nextAutoCompleteAt)
+                {
+                    _nextAutoCompleteAt = Time.unscaledTime + 5f;
+                    BuildingManager.Instance.TryCompleteBuildingAction(_slot, out _);
+                }
+                return null;
+            }
+            if (panel != null && panel.IsShowing(_slot))
+            {
+                if (_worldTarget != null) _worldTarget.gameObject.SetActive(false);
+                RectTransform control = panel.ResolveOnboardingTarget(_slot, context.buildingConfigId, false, out _hint);
+                return control;
+            }
+            // 地块档案还没打开：高亮这块地，玩家点它打开档案
+            _hint = "点击刚放好的地块，打开地块档案";
+            EnsureWorldTarget();
+            _worldTargetClickable = true;
+            _worldTarget.gameObject.SetActive(true);
+            _placeButton.interactable = true;
+            UpdateWorldTarget();
+            return _worldTarget;
+        }
+        if (step.stepCode == "PLACE_FARM_LAND")
+        {
+            BuildPanelController buildPanel = FindFirstObjectByType<BuildPanelController>();
+            if (buildPanel != null && !buildPanel.IsOpen)
+            {
+                // 第一下：点「建造」打开地块栏
+                if (_worldTarget != null) _worldTarget.gameObject.SetActive(false);
+                GameObject build = GameObject.Find("BuildButton");
+                _hint = "点击「建造」，打开地块栏";
+                return build != null ? build.transform as RectTransform : null;
+            }
+            RectTransform item = buildPanel != null && context != null ? buildPanel.FindLandItem(context.landConfigId) : null;
+            if (item != null)
+            {
+                // 第二下：按住颜料罐拖到空地上。空地只做落点提示，不接收点击，以免挡住拖拽
+                EnsureWorldTarget();
+                _worldTargetClickable = false;
+                _worldTarget.gameObject.SetActive(true);
+                _placeButton.interactable = false;
+                UpdateWorldTarget();
+                _hint = "按住「" + (_land != null ? _land.landName : "地块") + "」颜料罐，拖到发光的空地上松开";
+                return item;
+            }
         }
         EnsureWorldTarget();
+        _worldTargetClickable = step.stepCode != "PLACE_FARM_LAND";
         _worldTarget.gameObject.SetActive(true);
-        _placeButton.interactable = step.stepCode == "PLACE_FARM_LAND" && _land != null && BuildManager.Instance != null;
+        _placeButton.interactable = false;
         UpdateWorldTarget();
         return _worldTarget;
     }
@@ -373,6 +430,7 @@ public sealed class PlayerOnboardingGameplayBridge : MonoBehaviour
         _worldTarget.anchorMin = _worldTarget.anchorMax = Vector2.zero;
         Image image = target.GetComponent<Image>();
         image.color = Color.clear;
+        _targetImage = image;
         _placeButton = target.GetComponent<Button>();
         _placeButton.targetGraphic = image;
         _placeButton.transition = Selectable.Transition.None;
@@ -388,9 +446,9 @@ public sealed class PlayerOnboardingGameplayBridge : MonoBehaviour
             _slot.CollectReadyResource();
             return;
         }
-        if (_step == null || _step.stepCode != "PLACE_FARM_LAND" || !IsHomeMapReady()
-            || !MatchesSlot(_slot, _step.businessContext, true) || BuildManager.Instance == null) return;
-        BuildManager.Instance.PlaceOnboardingLand(_slot, _land);
+        // 建农场：点高亮的地块 = 打开这块地的档案（和平时点地块一样），不再替玩家直接放地块
+        if (_step != null && _step.stepCode == "START_FARM_BUILD" && _slot != null && LandInfoPanel.Instance != null)
+            LandInfoPanel.Instance.Show(_slot);
     }
 
     private void LateUpdate()
@@ -398,9 +456,23 @@ public sealed class PlayerOnboardingGameplayBridge : MonoBehaviour
         if (_worldTarget == null) return;
         bool active = _step != null && PlayerPrefs.GetString("weijun.onboarding.stepCode", string.Empty) == _step.stepCode
             && PlayerPrefs.GetString("weijun.onboarding.actionKey", string.Empty) == (_step.actionKey ?? string.Empty)
-            && (_step.stepCode == "PLACE_FARM_LAND" || _step.stepCode == "FOCUS_FREE_LAND" || _step.actionKey == "OPEN_PRODUCTION") && IsHomeMapReady();
+            && (_step.stepCode == "PLACE_FARM_LAND" || _step.stepCode == "FOCUS_FREE_LAND" || _step.actionKey == "OPEN_PRODUCTION"
+                || _step.stepCode == "START_FARM_BUILD" && _worldTargetClickable && (LandInfoPanel.Instance == null || !LandInfoPanel.Instance.IsShowing(_slot)))
+            && IsHomeMapReady();
+        if (_step != null && _step.stepCode == "PLACE_FARM_LAND")
+        {
+            BuildPanelController panel = FindFirstObjectByType<BuildPanelController>();
+            active &= panel != null && panel.IsOpen;   // 地块栏打开后才显示落点
+        }
         _worldTarget.gameObject.SetActive(active);
         if (active) UpdateWorldTarget();
+        if (_targetImage != null)
+        {
+            // 拖拽阶段：淡金色呼吸提示落点，不挡射线；点击阶段：透明的点击区
+            _targetImage.raycastTarget = _worldTargetClickable;
+            _targetImage.color = _worldTargetClickable ? Color.clear
+                : new Color(1f, .85f, .35f, .18f + .12f * Mathf.Sin(Time.unscaledTime * 4f));
+        }
     }
 
     private void UpdateWorldTarget()

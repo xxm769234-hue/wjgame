@@ -250,6 +250,8 @@ public sealed partial class BackendGameService : MonoBehaviour
         RefreshSharedSessionIfNeeded();
         if (!pollProductions || IsConnecting || !IsAuthenticated || productionPollPending) return;
         if (Time.unscaledTime < nextProductionPollAt) return;
+        // 闯关战斗中不轮询产出：结果会同步写多次本地存档，在战斗动画里表现为每 30 秒卡一下；退出战斗后的下一帧照常刷新
+        if (BattleSceneAnimation.IsBattleVisible) return;
 
         productionPollPending = true;
         StartCoroutine(RefreshProductionsRoutine((success, message) =>

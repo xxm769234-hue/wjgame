@@ -21,19 +21,32 @@ public sealed class LandInfoPanel : MonoBehaviour
         return npcListPanel != null && npcListPanel.gameObject.activeInHierarchy ? npcListPanel : null;
     }
 
-    public RectTransform ResolveOnboardingTarget(LandSlotController slot, long buildingConfigId, bool completion)
+    /// <summary>
+    /// 新手引导：按玩家当前实际打开到哪一步，返回下一下要点的控件；返回 null 表示面板还没打开（由引导先高亮地块本身）。
+    /// 不替玩家打开面板或建筑列表。
+    /// </summary>
+    public RectTransform ResolveOnboardingTarget(LandSlotController slot, long buildingConfigId, bool completion, out string hint)
     {
+        hint = null;
         if (slot == null || !slot.HasRemotePlayerLandId || slot.CurrentLand == null || panel == null) return null;
-        if (current != slot || !panel.activeInHierarchy) Show(slot);
+        if (current != slot || !panel.activeInHierarchy) return null;
         if (completion)
         {
-            return completeActionButton == null ? null : completeActionButton.GetComponent<RectTransform>();
+            hint = "建造完成后会自动生效，稍等片刻";
+            return null;
         }
-        if (buildingListPanel == null || !buildingListPanel.gameObject.activeInHierarchy) ShowBuildingList();
+        if (buildingListPanel == null || !buildingListPanel.gameObject.activeInHierarchy)
+        {
+            hint = "点击「建造」，打开可建造的建筑列表";
+            return buildButton != null && buildButton.gameObject.activeInHierarchy ? buildButton.GetComponent<RectTransform>() : null;
+        }
+        hint = "选择「农场」，开始建造";
         return buildingConfigId > 0 && buildingConfigId <= int.MaxValue
             && onboardingBuildingButtons.TryGetValue((int)buildingConfigId, out Button button) && button != null
             ? button.GetComponent<RectTransform>() : null;
     }
+
+    public bool IsShowing(LandSlotController slot) => slot != null && current == slot && panel != null && panel.activeInHierarchy;
 
     [SerializeField] private GameObject panel;
     [SerializeField] private Vector2 panelSize = new Vector2(700f, 400f);

@@ -13,14 +13,34 @@ public sealed class BattleAnimationCatalog : ScriptableObject
         public string[] skillKeys;
         public bool archived;
         [NonSerialized] private BattleAnimationSequence cached;
+        [NonSerialized] private ResourceRequest pending;
 
         public BattleAnimationSequence Load()
         {
+            if (cached == null && pending != null)
+            {
+                cached = pending.asset as BattleAnimationSequence;   // 后台加载还没完成时，这里会等它完成
+                pending = null;
+            }
             if (cached == null && !string.IsNullOrEmpty(resource)) cached = Resources.Load<BattleAnimationSequence>(resource);
             return cached;
         }
 
-        public void Release() { cached = null; }
+        /// <summary>后台异步加载，不占主线程；加载完成前如果就要用，Load() 会直接拿到结果。</summary>
+        public void BeginLoad()
+        {
+            if (cached != null || pending != null || string.IsNullOrEmpty(resource)) return;
+            ResourceRequest request = Resources.LoadAsync<BattleAnimationSequence>(resource);
+            pending = request;
+            request.completed += _ =>
+            {
+                if (pending != request) return;   // 期间被 Release 或已同步取用
+                if (cached == null) cached = request.asset as BattleAnimationSequence;
+                pending = null;
+            };
+        }
+
+        public void Release() { cached = null; pending = null; }
     }
 
     [Serializable]
@@ -43,10 +63,15 @@ public sealed class BattleAnimationCatalog : ScriptableObject
             string normalizedSkill = Normalize(skillKey);
             if (!string.IsNullOrEmpty(normalizedSkill))
             {
-                foreach (Animation animation in animations)
+                BattleAnimationSequence exact = FindBySkill(action, normalizedSkill);
+                if (exact != null) return exact;
+                // 服务端技能名带角色后缀（如「粉碎打击·岑岳」）：全名匹配不到时，去掉「·角色名」再按技能本名匹配一次，
+                // 避免一律退回到按名字哈希随机挑动画（两个技能可能挑到同一段，看起来像只有一个技能）
+                int suffix = normalizedSkill.IndexOf('·');
+                if (suffix > 0)
                 {
-                    if (animation == null || animation.archived || animation.action != action) continue;
-                    if (Normalize(animation.id) == normalizedSkill || Matches(animation.skillKeys, normalizedSkill)) return animation.Load();
+                    BattleAnimationSequence byBaseName = FindBySkill(action, normalizedSkill.Substring(0, suffix));
+                    if (byBaseName != null) return byBaseName;
                 }
             }
             int count = 0;
@@ -86,6 +111,27 @@ public sealed class BattleAnimationCatalog : ScriptableObject
         public bool HasAction(BattleAnimationAction action)
         {
             return animations != null && Array.Exists(animations, animation => animation != null && !animation.archived && animation.action == action);
+        }
+
+        /// <summary>
+        /// 在战斗布置时后台加载这个角色的全部动画，避免第一次放某个技能时在战斗中途同步加载而卡一下。
+        /// 用异步加载：同步一次性加载一个角色约要几百毫秒，放在开战时会变成开场卡住。
+        /// </summary>
+        public void Preload()
+        {
+            if (animations == null) return;
+            foreach (Animation animation in animations)
+                if (animation != null && !animation.archived) animation.BeginLoad();
+        }
+
+        private BattleAnimationSequence FindBySkill(BattleAnimationAction action, string normalizedSkill)
+        {
+            foreach (Animation animation in animations)
+            {
+                if (animation == null || animation.archived || animation.action != action) continue;
+                if (Normalize(animation.id) == normalizedSkill || Matches(animation.skillKeys, normalizedSkill)) return animation.Load();
+            }
+            return null;
         }
     }
 

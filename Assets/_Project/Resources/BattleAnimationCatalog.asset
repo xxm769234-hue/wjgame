@@ -52,6 +52,8 @@ MonoBehaviour:
       - power_strike
       - 战意集中
       - battle_focus
+      - 战意斩击·岑岳
+      - battle_focus_strike_3003
       archived: 0
     - id: Swordsman_Death_01
       action: 6
@@ -84,6 +86,8 @@ MonoBehaviour:
       skillKeys:
       - 粉碎打击
       - crushing_blow
+      - 粉碎打击·岑岳
+      - crushing_blow_3003
       archived: 0
     - id: Swordsman_SkillAttack_02
       action: 3
@@ -155,7 +159,9 @@ MonoBehaviour:
     - id: Warhammer_SkillAttack_01
       action: 3
       resource: BattleAnimations/Characters/Warhammer/Warhammer_SkillAttack_01/Warhammer_SkillAttack_01
-      skillKeys: []
+      skillKeys:
+      - 横排重击·铃珂
+      - row_strike_lingke
       archived: 0
     - id: Warhammer_SkillAttack_JumpRaisedV2
       action: 3
@@ -274,7 +280,11 @@ MonoBehaviour:
     - id: Assassin_SkillAttack_01
       action: 3
       resource: BattleAnimations/Characters/Assassin/Assassin_SkillAttack_01/Assassin_SkillAttack_01
-      skillKeys: [绕身背刺, shuoying_backstab]
+      skillKeys:
+      - 绕身背刺
+      - shuoying_backstab
+      - 背刺·朔影
+      - backstab_shuoying
       archived: 0
   - key: Npc_2
     keys:

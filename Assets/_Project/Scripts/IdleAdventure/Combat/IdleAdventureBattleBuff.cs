@@ -63,6 +63,25 @@ public sealed class IdleAdventureBattleBuff
     public float NormalDamageMultiplier { get; }
     public float AttributeDamageMultiplier { get; }
     public IdleAdventureDamageAttribute AffectedAttribute { get; }
+    /// <summary>规则 2 的效果类型：ATTACK_RATE / DEFENSE_RATE / SPEED_RATE / ALL_DAMAGE / ATTRIBUTE_DAMAGE / RESTRAINT_DAMAGE；旧规则为空。</summary>
+    public string RateEffect { get; private set; }
+    /// <summary>规则 2 的带符号比例，0.15 = +15%。</summary>
+    public float EffectValue { get; private set; }
+    /// <summary>服务端 BUFF 模板的图标键（如 buff_battle_focus），可为空。</summary>
+    public string IconKey { get; private set; }
+    /// <summary>图标右下角显示的数字；-1 表示整关有效（显示 ∞）。旧规则等于剩余回合。</summary>
+    public int DisplayCount => RateEffect == null ? RemainingRounds : displayCount;
+    private int displayCount;
+
+    public void ApplyRule2(string rateEffect, float effectValue, string durationUnit, int remainingActions, string iconKey = null)
+    {
+        IconKey = iconKey;
+        // 规则 2 禁止零比例；旧规则的 BUFF 没有 effect_value（为 0），保持原来的固定数值和按回合计数显示
+        if (string.IsNullOrEmpty(rateEffect) || Mathf.Approximately(effectValue, 0f)) return;
+        RateEffect = rateEffect.Trim().ToUpperInvariant();
+        EffectValue = effectValue;
+        displayCount = string.Equals(durationUnit, "STAGE", StringComparison.OrdinalIgnoreCase) ? -1 : Mathf.Max(0, remainingActions);
+    }
     public string SourceLabel => Source == IdleAdventureBuffSource.CharacterSkill ? "角色技能" : "其他来源";
     public string SourceShortLabel => Source == IdleAdventureBuffSource.CharacterSkill ? "技" : "其";
     public string EffectShortLabel
@@ -98,7 +117,12 @@ public sealed class IdleAdventureBattleBuff
 
     public IdleAdventureBattleBuff FreshCopy()
     {
-        return new IdleAdventureBattleBuff(Id, DisplayName, Category, Source, EffectType, RemainingRounds, AttackModifier, DefenseModifier, SpeedModifier, NormalDamageMultiplier, AttributeDamageMultiplier, AffectedAttribute);
+        IdleAdventureBattleBuff copy = new IdleAdventureBattleBuff(Id, DisplayName, Category, Source, EffectType, RemainingRounds, AttackModifier, DefenseModifier, SpeedModifier, NormalDamageMultiplier, AttributeDamageMultiplier, AffectedAttribute);
+        copy.RateEffect = RateEffect;
+        copy.IconKey = IconKey;
+        copy.EffectValue = EffectValue;
+        copy.displayCount = displayCount;
+        return copy;
     }
 
     public bool CanRefreshFrom(IdleAdventureBattleBuff source)

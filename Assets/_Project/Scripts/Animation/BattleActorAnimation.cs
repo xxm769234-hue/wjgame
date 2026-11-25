@@ -108,6 +108,7 @@ public sealed class BattleActorAnimation : MonoBehaviour
         body = target;
         actorRoot = visualRoot;
         entry = nextEntry;
+        entry.Preload();   // 战斗布置时就加载全部动作，不留到第一次出招时
         identity = runtimeIdentity;
         facingRight = friendly;
         homePosition = actorRoot.anchoredPosition;
@@ -160,7 +161,11 @@ public sealed class BattleActorAnimation : MonoBehaviour
         BattleAnimationSequence selected = entry.Resolve(action, skillKey, variantSeed, action == BattleAnimationAction.Buff ? enemyTargets : null, allyCount);
         if (selected == null && action == BattleAnimationAction.SkillAttack)
             selected = entry.Resolve(BattleAnimationAction.Buff, skillKey, variantSeed, enemyTargets, allyCount);
-        if (selected == null && (action == BattleAnimationAction.SkillAttack || action == BattleAnimationAction.Buff))
+        // 只对自己/友方生效的增益不借用普通攻击：攻击动作的剑气、投射物只会飞向敌方，
+        // 借来播放时既没有特效也没有伤害，看起来像攻击失败（如岩石守卫开场的 battle_focus）。
+        // 返回 null 让调用方用原地的增益表现兜底；对敌方的减益仍可借用攻击动作。
+        bool selfOrAllyBuff = action == BattleAnimationAction.Buff && enemyTargets == false;
+        if (selected == null && (action == BattleAnimationAction.SkillAttack || (action == BattleAnimationAction.Buff && !selfOrAllyBuff)))
             selected = entry.Resolve(BattleAnimationAction.NormalAttack, skillKey, variantSeed);
         return selected != null && selected.IsValid ? selected : null;
     }

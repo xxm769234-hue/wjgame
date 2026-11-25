@@ -149,6 +149,12 @@ public sealed class IdleAdventureModeController : MonoBehaviour
     private bool battlePresentationVisible;
     private bool backendModeActive;
     private bool backendRequestPending;
+    // 正在播放一回合的服务端行动。期间服务端可能已经把这一关结算完（STAGE_COMPLETE / DEFEATED），
+    // 暂停、继续的响应会带回这个最终状态；要等这一回合播完再处理，否则剩下的动画会被直接取消。
+    private bool backendRoundPlaybackActive;
+    // 敌方站位按「这一关开场时」的敌人数决定：打到只剩一个敌人时不要切成单敌居中站位，否则怪物会突然换位置
+    private string enemyLayoutKey;
+    private bool enemyLayoutSolo;
     private bool backendFormationDirty;
     private bool localSimulationBlockedLogged;
     private int backendFormationRevision;
@@ -3550,7 +3556,7 @@ public sealed class IdleAdventureModeController : MonoBehaviour
             IdleAdventureActiveBuffResponse source = backendBuffs[i];
             if (source == null) continue;
 
-            buffs.Add(IdleAdventureBattleBuff.Create(
+            IdleAdventureBattleBuff converted = IdleAdventureBattleBuff.Create(
                 source.buff_key,
                 source.display_name,
                 ParseBuffCategory(source.category),
@@ -3562,7 +3568,9 @@ public sealed class IdleAdventureModeController : MonoBehaviour
                 ToInt(source.speed_modifier),
                 source.normal_damage_multiplier,
                 source.attribute_damage_multiplier,
-                ParseAttribute(source.affected_attribute)));
+                ParseAttribute(source.affected_attribute));
+            converted.ApplyRule2(source.effect_type, source.effect_value, source.duration_unit, source.remaining_actions, source.icon);
+            buffs.Add(converted);
         }
 
         return buffs;
@@ -3863,6 +3871,12 @@ public sealed class IdleAdventureModeController : MonoBehaviour
         }
 
         string status = NormalizeBackendStatus(result.Data.status);
+        if (DeferTerminalStateForPlayback(result.Data))
+        {
+            SetBattleRunningLocally();   // 让这一回合剩下的动画播完，播完后照常显示结算
+            UpdateButtonStates();
+            yield break;
+        }
         if (ApplyTerminalBattleCommand(result.Data)) yield break;
         if (status == "RUNNING")
         {
@@ -3988,6 +4002,11 @@ public sealed class IdleAdventureModeController : MonoBehaviour
 
         string status = NormalizeBackendStatus(sessionResult.Data.status);
         Debug.Log($"服务器在 {commandName} 后的会话：状态={status}，关卡={sessionResult.Data.stage}，回合={sessionResult.Data.round}。", this);
+        if ((commandName == "pause" || commandName == "resume") && DeferTerminalStateForPlayback(sessionResult.Data))
+        {
+            if (commandName == "resume") SetBattleRunningLocally();
+            yield break;
+        }
         if (ApplyTerminalBattleCommand(sessionResult.Data)) yield break;
         if (commandName != "resume" || sessionResult.Data.stage != stage)
             ApplyBackendSessionSnapshot(sessionResult.Data, true);
@@ -5148,7 +5167,15 @@ public sealed class IdleAdventureModeController : MonoBehaviour
             yield break;
         }
 
-        yield return PlayBackendActions(result.Data.actions, result.Data.initiative_order);
+        backendRoundPlaybackActive = true;
+        try
+        {
+            yield return PlayBackendActions(result.Data.actions, result.Data.initiative_order);
+        }
+        finally
+        {
+            backendRoundPlaybackActive = false;
+        }
         while (paused && IsCurrentBackendPlayback(presentationVersion, requestedSessionKey)) yield return null;
         if (!IsCurrentBackendPlayback(presentationVersion, requestedSessionKey)) yield break;
         ApplyBackendSessionSnapshot(result.Data, false);
@@ -5879,7 +5906,7 @@ public sealed class IdleAdventureModeController : MonoBehaviour
 
     private void RefreshPartyViews(List<IdleAdventureCombatant> party, IdleAdventureActorView[] views)
     {
-        bool soloEnemy = views == enemyViews && DeployedCount(party) == 1;
+        bool soloEnemy = views == enemyViews && ResolveSoloEnemyLayout(party);
         for (int i = 0; i < MaxPartySize; i++)
         {
             IdleAdventureCombatant combatant = i < party.Count ? party[i] : null;
@@ -5892,6 +5919,19 @@ public sealed class IdleAdventureModeController : MonoBehaviour
                 views[i].Apply(combatant);
             }
         }
+    }
+
+    private bool ResolveSoloEnemyLayout(List<IdleAdventureCombatant> party)
+    {
+        // 同一场战斗的同一关只决定一次；换关、重打、新会话时重新按开场敌人数决定
+        string key = (backendSessionKey ?? string.Empty) + "|" + stage;
+        int deployed = DeployedCount(party);
+        if (key != enemyLayoutKey && deployed > 0)
+        {
+            enemyLayoutKey = key;
+            enemyLayoutSolo = deployed == 1;
+        }
+        return deployed > 0 && enemyLayoutSolo;
     }
 
     private IdleAdventureActorView GetView(IdleAdventureCombatant combatant)
@@ -6401,7 +6441,7 @@ public sealed class IdleAdventureModeController : MonoBehaviour
             yield return service.PauseIdleAdventureSession(sessionKey, value => result = value);
         if (!IsCurrentBackendPlayback(version, sessionKey)) yield break;
         pauseCommandPending = false;
-        if (result != null && result.Success && ApplyTerminalBattleCommand(result.Data)) yield break;
+        if (result != null && result.Success && !DeferTerminalStateForPlayback(result.Data) && ApplyTerminalBattleCommand(result.Data)) yield break;
         if (result != null && result.Success && result.Data != null &&
             (result.Data.paused || NormalizeBackendStatus(result.Data.status) == "PAUSED"))
         {
@@ -6413,6 +6453,19 @@ public sealed class IdleAdventureModeController : MonoBehaviour
         }
 
         UpdateButtonStates();
+    }
+
+    /// <summary>
+    /// 服务端已结算，但本地还在播这一回合：先不处理结算，返回 true。
+    /// 这一回合的服务端结果本身就带着结算状态，播完后 ResolveBackendRound 会照常应用快照并打开结算面板。
+    /// </summary>
+    private bool DeferTerminalStateForPlayback(IdleAdventureSessionResponse session)
+    {
+        if (!backendRoundPlaybackActive || session == null) return false;
+        string status = NormalizeBackendStatus(session.status);
+        bool terminal = session.stage_choice_pending || status == "STAGE_COMPLETE" || status == "DEFEATED" || status == "FAILED";
+        if (terminal) Debug.Log($"服务器会话已是 {status}，等本回合动画播完再显示结算。", this);
+        return terminal;
     }
 
     private bool ApplyTerminalBattleCommand(IdleAdventureSessionResponse session)

@@ -177,6 +177,15 @@ public sealed class BuildPanelController : MonoBehaviour
         return new Vector2(buildPanel.anchoredPosition.x + alignmentOffset, panelOpenPosition.y);
     }
 
+    /// <summary>新手引导：找到对应地块配置的颜料罐（拖拽条目）。</summary>
+    public RectTransform FindLandItem(long landConfigId)
+    {
+        foreach (LandDragItem item in runtimeLandItems)
+            if (item != null && item.isActiveAndEnabled && item.Config != null && item.Config.landId == landConfigId)
+                return item.transform as RectTransform;
+        return null;
+    }
+
     public void SetRemoteAvailableLands(IReadOnlyList<LandConfig> configs)
     {
         if (buildPanel == null) return;

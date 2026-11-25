@@ -27,7 +27,8 @@ public sealed class ReturnToHomeButton : MonoBehaviour
 
     public void ReturnToHome()
     {
-        if (PlayerOnboardingInputLock.IsGameplayInputBlocked) return;
+        // 「仅允许目标」模式下，遮罩已经挡住了目标以外的点击：能点到这里说明返回按钮就是引导目标
+        if (PlayerOnboardingInputLock.IsLocked) return;
         if (BuildManager.Instance != null) BuildManager.Instance.ExitBuild();
 
         Time.timeScale = 1f;

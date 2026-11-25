@@ -1176,6 +1176,9 @@ public sealed partial class LandSlotController : MonoBehaviour
                 Debug.LogWarning($"Backend building sync failed: {ResultMessage(result)}. {BuildDebugSummary()}", this);
             }
             else if (IsBuildingCompleted) PlayerOnboardingGameplayBridge.NotifyBusinessSucceeded();
+            // 倒计时已到、服务端同步后仍是建造中：直接替玩家确认完成，不用再手动点「完成」
+            else if (IsBuildingInProgress && BuildingRemainingSeconds <= 0f && BuildingManager.Instance != null)
+                BuildingManager.Instance.TryCompleteBuildingAction(this, out _);
             if (LandInfoPanel.Instance != null) LandInfoPanel.Instance.RefreshIfShowing(this);
         });
     }

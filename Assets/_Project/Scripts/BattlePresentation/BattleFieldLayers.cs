@@ -16,6 +16,7 @@ public sealed class BattleFieldLayers : MonoBehaviour
         public int priority;
         public int order;
         public int depth;
+        public bool label;   // 某个单位的血条/BUFF 行：和该单位同一深度，紧跟在它后面画
     }
 
     private readonly List<DepthItem> items = new List<DepthItem>(32);
@@ -58,6 +59,22 @@ public sealed class BattleFieldLayers : MonoBehaviour
         if (view.Root.parent == Figures) return;
         view.Root.SetParent(Figures, false);
         items.Add(new DepthItem { rect = view.Root, view = view, order = nextOrder++ });
+    }
+
+    /// <summary>
+    /// 单位的血条和 BUFF 图标跟单位本身放在同一个按深度排序的层里，紧跟在自己的单位之后：
+    /// 盖在自己身上，但会被站在更前面（离镜头更近）的单位挡住，而不是统一浮在所有角色上方。
+    /// </summary>
+    internal void PlaceLabels(IdleAdventureActorView view, RectTransform labels)
+    {
+        if (labels == null) return;
+        if (labels.parent != Figures) labels.SetParent(Figures, true);
+        foreach (var existing in items)
+            if (existing.rect == labels) return;
+        int ownerOrder = nextOrder++;
+        foreach (var existing in items)
+            if (existing.view == view && !existing.label) { ownerOrder = existing.order; break; }
+        items.Add(new DepthItem { rect = labels, view = view, label = true, order = ownerOrder });
     }
 
     internal DepthItem PlaceEffect(RectTransform visual, BattleActorAnimation recipient, int priority)
@@ -112,6 +129,8 @@ public sealed class BattleFieldLayers : MonoBehaviour
         int order = right.depth.CompareTo(left.depth);
         if (order != 0) return order;
         order = left.priority.CompareTo(right.priority);
-        return order != 0 ? order : left.order.CompareTo(right.order);
+        if (order != 0) return order;
+        order = left.order.CompareTo(right.order);
+        return order != 0 ? order : left.label.CompareTo(right.label);   // 同一单位：先画身体，再画它的血条
     }
 }

@@ -1222,6 +1222,12 @@ public sealed class IdleAdventureActiveBuffResponse
     public float normal_damage_multiplier;
     public float attribute_damage_multiplier;
     public string affected_attribute;
+    // BUFF 规则 2（V158）：百分比效果与按目标行动次数计时
+    public float effect_value;
+    public string icon;
+    public string buff_instance_id;
+    public string duration_unit;
+    public int remaining_actions;
 }
 
 [Serializable]

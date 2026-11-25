@@ -1,0 +1,332 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61db0dde4a4b25a4ebd5856eb0bf90d1, type: 3}
+  m_Name: ProjectSpriteRegistry
+  m_EditorClassIdentifier: 
+  sourceFolders:
+  - "_Project/Art/UI/\u8D44\u6E90\u56FE\u6807"
+  - "_Project/Art/UI/\u88C5\u5907\u56FE\u6807"
+  - "_Project/Art/UI/\u89D2\u8272"
+  - _Imported/weijun-game-project/Assets/Sprites/Arts/png
+  entries:
+  - path: _Imported/weijun-game-project/Assets/Sprites/Arts/png/1
+    sprite: {fileID: 21300000, guid: f954868af3f29704c95b90e2e61eb256, type: 3}
+    texture: {fileID: 0}
+  - path: _Imported/weijun-game-project/Assets/Sprites/Arts/png/2
+    sprite: {fileID: 21300000, guid: bbb3194792937904ba01f968fb16cde5, type: 3}
+    texture: {fileID: 0}
+  - path: _Imported/weijun-game-project/Assets/Sprites/Arts/png/3
+    sprite: {fileID: 21300000, guid: 387d0a1f51729fb489431940dfcf864e, type: 3}
+    texture: {fileID: 0}
+  - path: _Imported/weijun-game-project/Assets/Sprites/Arts/png/4
+    sprite: {fileID: 21300000, guid: 941ff8d9042d25c42a28e99d60509016, type: 3}
+    texture: {fileID: 0}
+  - path: _Imported/weijun-game-project/Assets/Sprites/Arts/png/5
+    sprite: {fileID: 21300000, guid: eec5a9238d92c8e4493086d44b104fa3, type: 3}
+    texture: {fileID: 0}
+  - path: _Imported/weijun-game-project/Assets/Sprites/Arts/png/forest
+    sprite: {fileID: 21300000, guid: 0503a5303c73ce6469113b2d4544e063, type: 3}
+    texture: {fileID: 0}
+  - path: _Imported/weijun-game-project/Assets/Sprites/Arts/png/grass
+    sprite: {fileID: 21300000, guid: 23462dbd452c4c34d8d95c22ce1fd67e, type: 3}
+    texture: {fileID: 0}
+  - path: _Imported/weijun-game-project/Assets/Sprites/Arts/png/sea
+    sprite: {fileID: 21300000, guid: e586dd12987e3dc4baa6b37390bbd4f5, type: 3}
+    texture: {fileID: 0}
+  - path: _Imported/weijun-game-project/Assets/Sprites/Arts/png/snow
+    sprite: {fileID: 21300000, guid: 60271e49f4e8afb48863a90f85601e1f, type: 3}
+    texture: {fileID: 0}
+  - path: _Imported/weijun-game-project/Assets/Sprites/Arts/png/volcano
+    sprite: {fileID: 21300000, guid: 9ddcf687a3224f1408d397b13519793e, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u88C5\u5907\u56FE\u6807/\u4F18\u79C0\u7EA7/\u5934\u76D4"
+    sprite: {fileID: 21300000, guid: 1dd7cbc4bd5ea8c46a68e14895862313, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u88C5\u5907\u56FE\u6807/\u4F18\u79C0\u7EA7/\u624B\u5957"
+    sprite: {fileID: 21300000, guid: f54d4384f54910542ac58e2032b4f8bb, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u88C5\u5907\u56FE\u6807/\u4F18\u79C0\u7EA7/\u62A4\u7532"
+    sprite: {fileID: 21300000, guid: d9c6bf26c299c1d4fb717add216a9ff8, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u88C5\u5907\u56FE\u6807/\u4F18\u79C0\u7EA7/\u6B66\u56681"
+    sprite: {fileID: 21300000, guid: 101cdf4e0c5026a4eb8b6d8a6cc25ca6, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u88C5\u5907\u56FE\u6807/\u4F18\u79C0\u7EA7/\u6B66\u56682"
+    sprite: {fileID: 21300000, guid: c2f1c3cce7558964a9c97e64240d5ced, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u88C5\u5907\u56FE\u6807/\u4F18\u79C0\u7EA7/\u978B\u5B50"
+    sprite: {fileID: 21300000, guid: b73dd56cdef348544bb8dbd14acc05ca, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u88C5\u5907\u56FE\u6807/\u4F20\u8BF4\u7EA7/\u6A59\u91D1/\u5355\u624B\u5251"
+    sprite: {fileID: 21300000, guid: 17a4c6a1b8030c14f94ab6435763de23, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u88C5\u5907\u56FE\u6807/\u4F20\u8BF4\u7EA7/\u6A59\u91D1/\u5934\u76D4"
+    sprite: {fileID: 21300000, guid: 5185ba795c01d77408547c0000c70bd4, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u88C5\u5907\u56FE\u6807/\u4F20\u8BF4\u7EA7/\u6A59\u91D1/\u624B\u5957"
+    sprite: {fileID: 21300000, guid: 12411f7372c6a6840a08e111f60cb838, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u88C5\u5907\u56FE\u6807/\u4F20\u8BF4\u7EA7/\u6A59\u91D1/\u6B66\u56681"
+    sprite: {fileID: 21300000, guid: d34415dbd7d19d94ea9a6b47c916b360, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u88C5\u5907\u56FE\u6807/\u4F20\u8BF4\u7EA7/\u6A59\u91D1/\u6B66\u56682"
+    sprite: {fileID: 21300000, guid: 89004be146eb0194285eaba55b80c19b, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u88C5\u5907\u56FE\u6807/\u4F20\u8BF4\u7EA7/\u6A59\u91D1/\u80F8\u7532"
+    sprite: {fileID: 21300000, guid: d88d1e38a28b97440af550d24c81b611, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u88C5\u5907\u56FE\u6807/\u4F20\u8BF4\u7EA7/\u6A59\u91D1/\u978B\u5B50"
+    sprite: {fileID: 21300000, guid: 936fb374c2a8590408eae91e6d3acb91, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u88C5\u5907\u56FE\u6807/\u4F20\u8BF4\u7EA7/\u9752\u91D1/\u5934\u51A0"
+    sprite: {fileID: 21300000, guid: 6b2e6d3015696e645a3b1ef7d266ad94, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u88C5\u5907\u56FE\u6807/\u4F20\u8BF4\u7EA7/\u9752\u91D1/\u624B\u5957"
+    sprite: {fileID: 21300000, guid: 264a80818effbdb4d87ac555ff0fb13c, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u88C5\u5907\u56FE\u6807/\u4F20\u8BF4\u7EA7/\u9752\u91D1/\u6B66\u5668"
+    sprite: {fileID: 21300000, guid: 029fa0d252714284bb59fd9d29fd735a, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u88C5\u5907\u56FE\u6807/\u4F20\u8BF4\u7EA7/\u9752\u91D1/\u80F8\u7532"
+    sprite: {fileID: 21300000, guid: 6c0ad6a0b1f8fdb4cb21e5501bfcbbaa, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u88C5\u5907\u56FE\u6807/\u4F20\u8BF4\u7EA7/\u9752\u91D1/\u978B\u5B50"
+    sprite: {fileID: 21300000, guid: bcbb01dbfd7e64c4da81575a768913ef, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u88C5\u5907\u56FE\u6807/\u53F2\u8BD7\u7EA7/\u5355\u624B\u5251"
+    sprite: {fileID: 21300000, guid: e8894e08f4b0bcb478309999b3f89530, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u88C5\u5907\u56FE\u6807/\u53F2\u8BD7\u7EA7/\u5934\u76D4"
+    sprite: {fileID: 21300000, guid: 5e0eff5110ca7d44386818ddb5ba64d2, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u88C5\u5907\u56FE\u6807/\u53F2\u8BD7\u7EA7/\u624B\u5957"
+    sprite: {fileID: 21300000, guid: a6758e3ae7b27eb44ad8f6bd7d5c3e50, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u88C5\u5907\u56FE\u6807/\u53F2\u8BD7\u7EA7/\u62A4\u7532"
+    sprite: {fileID: 21300000, guid: b2a07377fcd4fe7419a9c7810aa3541d, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u88C5\u5907\u56FE\u6807/\u53F2\u8BD7\u7EA7/\u6B66\u5668"
+    sprite: {fileID: 21300000, guid: adeef26c277291240a235133b164607e, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u88C5\u5907\u56FE\u6807/\u53F2\u8BD7\u7EA7/\u978B\u5B50"
+    sprite: {fileID: 21300000, guid: 96e8d5b0a3568ba47a9edcecf69a34f0, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u88C5\u5907\u56FE\u6807/\u666E\u901A\u7EA7/\u5934\u76D4"
+    sprite: {fileID: 21300000, guid: 5e0445015706d00439797b1778e655c9, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u88C5\u5907\u56FE\u6807/\u666E\u901A\u7EA7/\u624B\u5957"
+    sprite: {fileID: 21300000, guid: 3afaf6544668cac40bb8c3ea67469a0d, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u88C5\u5907\u56FE\u6807/\u666E\u901A\u7EA7/\u6B66\u5668"
+    sprite: {fileID: 21300000, guid: ed94756983da8e34092ace97862e87d0, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u88C5\u5907\u56FE\u6807/\u666E\u901A\u7EA7/\u80F8\u7532"
+    sprite: {fileID: 21300000, guid: ad25105af7e228b48a7755a0a8b476d5, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u88C5\u5907\u56FE\u6807/\u666E\u901A\u7EA7/\u978B\u5B50"
+    sprite: {fileID: 21300000, guid: 4173f5466f3dc76478e3985832be789f, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u88C5\u5907\u56FE\u6807/\u7A00\u6709\u7EA7/\u5934\u76D4"
+    sprite: {fileID: 21300000, guid: 1b33f5ffa87b7ff4aa1bffb797b21490, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u88C5\u5907\u56FE\u6807/\u7A00\u6709\u7EA7/\u624B\u5957"
+    sprite: {fileID: 21300000, guid: 40da27182503b0443ad9e3168b6b83da, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u88C5\u5907\u56FE\u6807/\u7A00\u6709\u7EA7/\u62A4\u7532"
+    sprite: {fileID: 21300000, guid: 01c00cced27652c40a7b6ebaa938d926, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u88C5\u5907\u56FE\u6807/\u7A00\u6709\u7EA7/\u6B66\u5668"
+    sprite: {fileID: 21300000, guid: 678a33da856d1764da183066a16cac8a, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u88C5\u5907\u56FE\u6807/\u7A00\u6709\u7EA7/\u6B66\u56681"
+    sprite: {fileID: 21300000, guid: 869d6074115ca2241a07b783399d5d94, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u88C5\u5907\u56FE\u6807/\u7A00\u6709\u7EA7/\u978B\u5B50"
+    sprite: {fileID: 21300000, guid: 5dbd8ef215a32d6499fa92edaa98adbc, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u89D2\u8272/Q\u7248/Npc_1"
+    sprite: {fileID: 21300000, guid: 2c9138aef3f30364a97a521fb336d774, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u89D2\u8272/Q\u7248/Npc_2"
+    sprite: {fileID: 21300000, guid: 1fb806106fe8e4c4392ff99012b587ea, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u89D2\u8272/Q\u7248/Npc_3"
+    sprite: {fileID: 21300000, guid: 858a90500f8f754439da160933f0a27f, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u89D2\u8272/Q\u7248/Npc_4"
+    sprite: {fileID: 21300000, guid: d69f4e492fa257342890dae52a714763, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u89D2\u8272/Q\u7248/Npc_5"
+    sprite: {fileID: 21300000, guid: 9d153f11876e69e43b215dd892cce274, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u89D2\u8272/Q\u7248/Npc_6"
+    sprite: {fileID: 21300000, guid: 6dcd75c88a672624fa60ef40c9ce47b8, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u89D2\u8272/Q\u7248/Npc_7"
+    sprite: {fileID: 21300000, guid: 0da48467edc60604b9be6bb92080b147, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u89D2\u8272/Q\u7248/\u4E3B\u89D2\u7537"
+    sprite: {fileID: 21300000, guid: ff7aa8c971e017645a36ce973efb8bcf, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u89D2\u8272/\u5934\u50CF/Npc_1"
+    sprite: {fileID: 21300000, guid: 7f315121457bad34eadd5714af7db94d, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u89D2\u8272/\u5934\u50CF/Npc_2"
+    sprite: {fileID: 21300000, guid: 792e6d6f2f912794382b16d7e0312f93, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u89D2\u8272/\u5934\u50CF/Npc_3"
+    sprite: {fileID: 21300000, guid: 55dbc4176fe63fb4893a566bc89bac55, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u89D2\u8272/\u5934\u50CF/Npc_4"
+    sprite: {fileID: 21300000, guid: f9da449648a7cdd4fb7a28a3f8dc0080, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u89D2\u8272/\u5934\u50CF/Npc_5"
+    sprite: {fileID: 21300000, guid: bd0d8dd149bc1f94d8b009df59e8e921, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u89D2\u8272/\u5934\u50CF/Npc_6"
+    sprite: {fileID: 21300000, guid: 067bf67eafdd60d4e84ac217c1da728c, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u89D2\u8272/\u5934\u50CF/Npc_7"
+    sprite: {fileID: 21300000, guid: e7ede0b0931717040b29d4f6e0bce29a, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u89D2\u8272/\u5934\u50CF/\u7537\u4E3B"
+    sprite: {fileID: 21300000, guid: 9a7e3dda5ab32a74385ad3593c996eb3, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u89D2\u8272/\u89D2\u8272\u7ACB\u7ED8/Npc_2"
+    sprite: {fileID: 21300000, guid: 07c266da941e7d14a86314ce165eb407, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u89D2\u8272/\u89D2\u8272\u7ACB\u7ED8/Npc_3"
+    sprite: {fileID: 21300000, guid: ca337e739e1a69b438399ab10dd27514, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u89D2\u8272/\u89D2\u8272\u7ACB\u7ED8/Npc_4"
+    sprite: {fileID: 21300000, guid: 3a2aae5b10ffb4f4eb31baafdb2e1a23, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u89D2\u8272/\u89D2\u8272\u7ACB\u7ED8/Npc_5"
+    sprite: {fileID: 21300000, guid: 977fd0765079ac2499059a730a800d3a, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u89D2\u8272/\u89D2\u8272\u7ACB\u7ED8/Npc_6"
+    sprite: {fileID: 21300000, guid: 4d6916df394503a4c9f196636267ab62, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u89D2\u8272/\u89D2\u8272\u7ACB\u7ED8/Npc_7"
+    sprite: {fileID: 21300000, guid: c28f18aaa49e1584cbce7d86891976cc, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u8D44\u6E90\u56FE\u6807/\u4E07\u80FD\u5F69\u58A8"
+    sprite: {fileID: 21300000, guid: 514c0178fb2c88d4ca16002dabea2af3, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u8D44\u6E90\u56FE\u6807/\u4F53\u529B"
+    sprite: {fileID: 21300000, guid: a357a43fd9c33184b88199fdfda824a6, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u8D44\u6E90\u56FE\u6807/\u516C\u544A"
+    sprite: {fileID: 21300000, guid: 1f8746d7100fb724a8615adff662a5e9, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u8D44\u6E90\u56FE\u6807/\u51C0\u5316\u5242"
+    sprite: {fileID: 21300000, guid: 21caa76a3de317240bec1bdde87de2d2, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u8D44\u6E90\u56FE\u6807/\u5B9D\u7BB1\uFF08\u6253\u5F00\uFF09"
+    sprite: {fileID: 21300000, guid: 750e9624baaa6e046a010e2f9f7b5793, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u8D44\u6E90\u56FE\u6807/\u5B9D\u7BB1\uFF08\u672A\u6253\u5F00\uFF09"
+    sprite: {fileID: 21300000, guid: 46bf4336a76a82040ae25fd52a4741f1, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u8D44\u6E90\u56FE\u6807/\u5BF9\u6218"
+    sprite: {fileID: 21300000, guid: c6b1e349e9d3dc241a2e7d1456311807, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u8D44\u6E90\u56FE\u6807/\u5C0F\u9EA6"
+    sprite: {fileID: 21300000, guid: 5e8975bf9013d8a46bd4fa86088bd473, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u8D44\u6E90\u56FE\u6807/\u5E7F\u544A"
+    sprite: {fileID: 21300000, guid: 538cfcde9c0b1404f9d9d7897a501d69, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u8D44\u6E90\u56FE\u6807/\u5EFA\u9020"
+    sprite: {fileID: 21300000, guid: ad121b1ddad50ba438e2ea22565e8c0d, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u8D44\u6E90\u56FE\u6807/\u62BD\u5956\u5238"
+    sprite: {fileID: 21300000, guid: 545258d133341394f978bcf6bb419883, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u8D44\u6E90\u56FE\u6807/\u6302\u673A\u6536\u76CA"
+    sprite: {fileID: 21300000, guid: da9638b3c3ee1eb46bb5ada1442e6faf, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u8D44\u6E90\u56FE\u6807/\u6728\u6750"
+    sprite: {fileID: 21300000, guid: f92d460d3cbecc84cad7b1cede20291a, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u8D44\u6E90\u56FE\u6807/\u6728\u677F"
+    sprite: {fileID: 21300000, guid: 48abe36e53222634cacf183bce4cc7c1, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u8D44\u6E90\u56FE\u6807/\u6A59"
+    sprite: {fileID: 21300000, guid: d4600b2c9a0da3a40bc96de98e319f48, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u8D44\u6E90\u56FE\u6807/\u6D3B\u52A8"
+    sprite: {fileID: 21300000, guid: 3af45e86231f0924f8c24182f58683d0, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u8D44\u6E90\u56FE\u6807/\u70E4\u8089"
+    sprite: {fileID: 21300000, guid: 5a5a9b6e67edfb042842928c2f66e265, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u8D44\u6E90\u56FE\u6807/\u70E4\u9C7C"
+    sprite: {fileID: 21300000, guid: 457b08a8fef3c3a4fba0876a76dc122d, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u8D44\u6E90\u56FE\u6807/\u767D"
+    sprite: {fileID: 21300000, guid: c822d7af3dff2e84ea6a8af3d9a2ff1d, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u8D44\u6E90\u56FE\u6807/\u77F3\u6750"
+    sprite: {fileID: 21300000, guid: 756c46821bdd37c40b0f407b1e9f0f43, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u8D44\u6E90\u56FE\u6807/\u77FF\u77F3"
+    sprite: {fileID: 21300000, guid: 2888f8d62952dd543be40ec6c68ed3cb, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u8D44\u6E90\u56FE\u6807/\u7B7E\u5230"
+    sprite: {fileID: 21300000, guid: 56d21afcff043064ab42601a20215a46, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u8D44\u6E90\u56FE\u6807/\u7D2B"
+    sprite: {fileID: 21300000, guid: 4fde02d0a16c30641824c2c978350061, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u8D44\u6E90\u56FE\u6807/\u7EA2"
+    sprite: {fileID: 21300000, guid: 93f996148adc2044eaab5e33c6bcd3a1, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u8D44\u6E90\u56FE\u6807/\u7EFF"
+    sprite: {fileID: 21300000, guid: 9fb51e1dd2242c149babafaf1268c8b1, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u8D44\u6E90\u56FE\u6807/\u7F16\u961F"
+    sprite: {fileID: 21300000, guid: 452c0080b06e3e84395a235d88e42adf, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u8D44\u6E90\u56FE\u6807/\u8089"
+    sprite: {fileID: 21300000, guid: 23e1910629e14324088795c3b19b85dd, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u8D44\u6E90\u56FE\u6807/\u84DD"
+    sprite: {fileID: 21300000, guid: d72897f5eaef4a149bb0e51614f74c3d, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u8D44\u6E90\u56FE\u6807/\u8BBE\u7F6E"
+    sprite: {fileID: 21300000, guid: 5a7d20cda745bd54bb23a0eab4d030dd, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u8D44\u6E90\u56FE\u6807/\u8FD4\u56DE"
+    sprite: {fileID: 21300000, guid: 626559326b8809c409b3f1ae03d85898, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u8D44\u6E90\u56FE\u6807/\u90AE\u7BB1"
+    sprite: {fileID: 21300000, guid: f64e73bf94772a148a23caea16f477b0, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u8D44\u6E90\u56FE\u6807/\u91D1\u5C5E"
+    sprite: {fileID: 21300000, guid: 372f9ff442784b048933d9c3329cc9e4, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u8D44\u6E90\u56FE\u6807/\u91D1\u5E01"
+    sprite: {fileID: 21300000, guid: 78aacc80fa347764ea5173fe7cd8332c, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u8D44\u6E90\u56FE\u6807/\u9752"
+    sprite: {fileID: 21300000, guid: 499679f767b27ab438d5db8dcd66f2f5, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u8D44\u6E90\u56FE\u6807/\u9762\u5305"
+    sprite: {fileID: 21300000, guid: 935b107bb784b2c45820963d4a96f822, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u8D44\u6E90\u56FE\u6807/\u9C7C"
+    sprite: {fileID: 21300000, guid: 586001b9e634b2846b5280ad9000c6e5, type: 3}
+    texture: {fileID: 0}
+  - path: "_Project/Art/UI/\u8D44\u6E90\u56FE\u6807/\u9EC4"
+    sprite: {fileID: 21300000, guid: 7776b7b2a7af4b24ba2755e9f89aeaf7, type: 3}
+    texture: {fileID: 0}

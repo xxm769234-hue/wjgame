@@ -13,6 +13,7 @@ public sealed class BattleAnimationAudio : MonoBehaviour
         public float firstTime;
         public float lastTime;
         public float pitch = 1f;
+        public float span;
         public bool started;
         public bool paused;
         public bool synchronized;
@@ -112,7 +113,7 @@ public sealed class BattleAnimationAudio : MonoBehaviour
             }
             voice.source.pitch = Mathf.Clamp(voice.pitch * Time.timeScale, .01f, 3f);
             float relativeTime = Mathf.Max(0f, PlaybackTime(frame) - voice.firstTime);
-            float progress = relativeTime / Mathf.Max(.001f, voice.lastTime - voice.firstTime);
+            float progress = relativeTime / voice.span;
             float audioTime = voice.synchronized ? progress * voice.clip.length
                 : relativeTime;
             if (voice.looping) audioTime %= Mathf.Max(.001f, voice.clip.length);
@@ -193,7 +194,12 @@ public sealed class BattleAnimationAudio : MonoBehaviour
         voice.synchronized = synchronized;
         voice.looping = looping;
         voice.emphasize = emphasize;
-        voice.pitch = synchronized ? clip.length / Mathf.Max(.001f, voice.lastTime - voice.firstTime) : 1f;
+        voice.span = Mathf.Max(.001f, voice.lastTime - voice.firstTime);
+        // 节奏调整过的动画：音轨按匀速时长对齐（原速、不变调），只有画面按 frameTimes 快慢变化
+        if (synchronized && sequence.audioReferenceDuration > 0f)
+            voice.span = Mathf.Max(.001f, (lastFrame - firstFrame) / Mathf.Max(1, sequence.FrameCount)
+                * sequence.audioReferenceDuration * duration / Mathf.Max(.01f, sequence.Duration));
+        voice.pitch = synchronized ? clip.length / voice.span : 1f;
         BattleAudioSettingsBridge.RegisterAudioSource(voice.source, false, gain);
     }
 

@@ -17,13 +17,132 @@ public partial class HomePageUI
         return FindActiveOnboardingChild(GetRegisteredScenePanel(HomePageScenePanelType.Lottery), "LotteryRewardConfirmPanel");
     }
 
+    /// <summary>引导面板上「下一下点哪里」的提示，随 ResolveOnboardingNavigationTarget 一起更新。</summary>
+    public string OnboardingHint { get; private set; }
+
+    private static readonly HomePageScenePanelType[] OnboardingClosablePanels =
+    {
+        HomePageScenePanelType.Role, HomePageScenePanelType.Lottery, HomePageScenePanelType.Equipment,
+        HomePageScenePanelType.Task, HomePageScenePanelType.DailySign, HomePageScenePanelType.NewbieSign,
+        HomePageScenePanelType.Shop, HomePageScenePanelType.Mail, HomePageScenePanelType.Friends,
+    };
+
+    private static string OnboardingCloseButtonName(HomePageScenePanelType type)
+    {
+        switch (type)
+        {
+            case HomePageScenePanelType.Role: return "RoleCloseButton";
+            case HomePageScenePanelType.Lottery: return "LotteryCloseButton";
+            case HomePageScenePanelType.Equipment: return "EquipmentCloseButton";
+            case HomePageScenePanelType.Task: return "TaskCloseButton";
+            case HomePageScenePanelType.DailySign: return "DailySignCloseButton";
+            case HomePageScenePanelType.NewbieSign: return "NewbieSignCloseButton";
+            case HomePageScenePanelType.Shop: return "ShopCloseButton";
+            case HomePageScenePanelType.Mail: return "SystemMailCloseButton";
+            case HomePageScenePanelType.Friends: return "FriendsCloseButton";
+            default: return null;
+        }
+    }
+
+    private Button OnboardingEntryButton(string actionKey, out string label)
+    {
+        HomePageBookView view = boundBookView;
+        label = null;
+        if (view == null) return null;
+        switch (actionKey)
+        {
+            case "OPEN_CARD_DRAW": label = "抽奖"; return view.LotteryButton;
+            case "OPEN_NPC_UPGRADE": label = "角色"; return view.RoleButton;
+            case "OPEN_EQUIPMENT": label = "装备"; return view.EquipmentButton;
+            case "OPEN_TASKS": label = "任务"; return view.TaskButton;
+            case "OPEN_SIGN_IN": label = "签到"; return view.DailySignButton;
+            case "OPEN_SHOP": label = "商店"; return view.ShopButton;
+            case "OPEN_MAIL": label = "邮件"; return view.MailButton;
+            case "OPEN_FRIENDS": label = "好友"; return view.FriendsButton;
+            default: return null;
+        }
+    }
+
+    private static RectTransform ActiveRect(Component component)
+    {
+        return component != null && component.gameObject.activeInHierarchy ? component.transform as RectTransform : null;
+    }
+
+    /// <summary>召唤动画或召唤结果正在显示：引导不打断，返回 true。</summary>
+    private bool OnboardingSummonBusy(out RectTransform rewardTarget)
+    {
+        rewardTarget = null;
+        if (summonReveal != null && summonReveal.isActiveAndEnabled)
+        {
+            OnboardingHint = "正在召唤，请等待召唤结果";
+            return true;
+        }
+        HomePageScenePanel lottery = GetRegisteredScenePanel(HomePageScenePanelType.Lottery);
+        RectTransform reward = FindActiveOnboardingChild(lottery, "LotteryRewardConfirmPanel");
+        if (reward == null) return false;
+        Button confirm = lottery != null ? lottery.FindButton("LotteryRewardConfirmButton") : null;
+        rewardTarget = ActiveRect(confirm) ?? reward;
+        OnboardingHint = "查看召唤结果，点击确认收下";
+        return true;
+    }
+
+    /// <summary>
+    /// 挡在前面、与这一步无关的窗口：返回它的关闭按钮（角色培养小窗优先），玩家先关掉它。
+    /// keep 为这一步本身要用的面板，不会被要求关闭。
+    /// </summary>
+    public RectTransform ResolveOnboardingBlockingClose(HomePageScenePanelType? keep, bool keepGrowth, out string hint)
+    {
+        hint = null;
+        HomePageScenePanel role = GetRegisteredScenePanel(HomePageScenePanelType.Role);
+        if (!keepGrowth && role != null && role.gameObject.activeInHierarchy)
+        {
+            RectTransform growth = FindActiveOnboardingChild(role, "RoleGrowthOverlay");
+            Button growthClose = growth != null ? role.FindButton("RoleGrowthCloseButton") : null;
+            if (ActiveRect(growthClose) != null)
+            {
+                hint = "先点「×」关闭培养窗口";
+                return ActiveRect(growthClose);
+            }
+        }
+        foreach (HomePageScenePanelType type in OnboardingClosablePanels)
+        {
+            if (keep.HasValue && keep.Value == type) continue;
+            HomePageScenePanel panel = GetRegisteredScenePanel(type);
+            if (panel == null || !panel.gameObject.activeInHierarchy) continue;
+            Button close = panel.FindButton(OnboardingCloseButtonName(type));
+            if (ActiveRect(close) == null || !close.interactable) continue;
+            hint = "先点「×」关闭当前窗口，回到主页";
+            return ActiveRect(close);
+        }
+        return null;
+    }
+
+    /// <summary>主页 → 经营 / 冒险：先关掉挡住的窗口，再高亮对应入口。</summary>
+    public RectTransform ResolveOnboardingSceneEntry(bool adventure, out string hint)
+    {
+        hint = null;
+        if (!HasAuthSession() || !isActiveAndEnabled) return null;
+        if (OnboardingSummonBusy(out RectTransform reward)) { hint = OnboardingHint; return reward; }
+        RectTransform close = ResolveOnboardingBlockingClose(null, false, out hint);
+        if (close != null) return close;
+        HomePageBookView view = boundBookView;
+        Button entry = view == null ? null : adventure ? view.BattleButton : view.EnterMapButton;
+        hint = adventure ? "点击「闯关冒险」进入冒险" : "点击「小镇经营」进入经营地图";
+        return ActiveRect(entry);
+    }
+
+    /// <summary>
+    /// 按玩家当前实际所在的界面，返回下一下要点的控件，并在 OnboardingHint 里给出提示：
+    /// 召唤中先等 → 无关窗口先关 → 主页入口 → 面板里的具体按钮。不替玩家打开任何面板（activate 参数已不再使用）。
+    /// </summary>
     public RectTransform ResolveOnboardingNavigationTarget(string stepJson, bool activate)
     {
+        OnboardingHint = null;
         if (!HasAuthSession() || !isActiveAndEnabled) return null;
         OnboardingNavigationStep step = ParseJson<OnboardingNavigationStep>(stepJson);
         if (step != null && step.actionKey != "OPEN_GENDER_SELECTION") HideStarterSelection();
         if (step == null || !TryGetOnboardingPanel(step.actionKey, out HomePageScenePanelType panelType))
-            return step != null && step.actionKey == "OPEN_GENDER_SELECTION" ? ResolveStarterSelectionTarget(activate) : null;
+            return step != null && step.actionKey == "OPEN_GENDER_SELECTION" ? ResolveStarterSelectionTarget(false) : null;
         string signature = GameSession.PlayerId + ":" + step.stepCode + ":" + step.actionKey;
         if (onboardingNavigationSignature != signature)
         {
@@ -32,36 +151,27 @@ public partial class HomePageUI
             onboardingSignPlanSelected = false;
             onboardingTaskCategorySelected = false;
         }
-        RectTransform rewardDialog = FindActiveOnboardingChild(GetRegisteredScenePanel(HomePageScenePanelType.Lottery), "LotteryRewardConfirmPanel");
-        if (rewardDialog != null)
+
+        if (OnboardingSummonBusy(out RectTransform rewardTarget)) return rewardTarget;
+
+        bool upgradeStep = step.actionKey == "OPEN_NPC_UPGRADE";
+        RectTransform blocking = ResolveOnboardingBlockingClose(panelType, upgradeStep, out string closeHint);
+        if (blocking != null)
         {
-            onboardingWaitingForReward = true;
-            return rewardDialog;
+            OnboardingHint = closeHint;
+            return blocking;
         }
-        if (onboardingWaitingForReward)
-        {
-            activate = true;
-            onboardingWaitingForReward = false;
-        }
+
         HomePageScenePanel panel = GetRegisteredScenePanel(panelType);
         if (step.actionKey == "OPEN_SIGN_IN" && signPanelObject != null && signPanelObject.activeInHierarchy)
             panel = signPanelObject.GetComponent<HomePageScenePanel>();
-        if (activate && (panel == null || !panel.gameObject.activeInHierarchy))
+        if (panel == null || !panel.gameObject.activeInHierarchy)
         {
-            switch (step.actionKey)
-            {
-                case "OPEN_CARD_DRAW": OpenServerLottery(); break;
-                case "OPEN_NPC_UPGRADE": ShowRolePanel(); break;
-                case "OPEN_EQUIPMENT": ShowEquipmentPanel(); break;
-                case "OPEN_TASKS": OpenServerTasks("daily"); break;
-                case "OPEN_SIGN_IN": OpenServerSignIn("MONTHLY"); break;
-                case "OPEN_SHOP": ShowShopContent(); break;
-                case "OPEN_MAIL": ShowMailContent(); break;
-                case "OPEN_FRIENDS": ShowFriendsPanel(); break;
-            }
-            panel = GetRegisteredScenePanel(panelType);
+            Button entry = OnboardingEntryButton(step.actionKey, out string label);
+            OnboardingHint = "点击主页上的「" + label + "」";
+            return ActiveRect(entry);
         }
-        if (panel == null || !panel.gameObject.activeInHierarchy) return null;
+
         RectTransform target = panel.PanelRoot;
         switch (step.actionKey)
         {
@@ -70,23 +180,23 @@ public partial class HomePageUI
                 string drawButton = !string.IsNullOrEmpty(pendingCardDrawKey) && pendingCardDrawOption != "SINGLE"
                     ? "LotteryTenButton" : "LotterySingleButton";
                 target = poolDialog != null ? poolDialog : FindActiveOnboardingChild(panel, drawButton);
+                OnboardingHint = poolDialog != null ? "确认召唤费用后继续" : "点击「召唤1次」";
                 break;
             case "OPEN_NPC_UPGRADE":
-                RoleDisplayEntry role = FindRoleDisplayEntry(roleSelectedNpcId);
-                if (!rolePanelLoading && role != null && role.owned && role.player != null && !onboardingRoleGrowthOpened)
+                RectTransform growthOverlay = FindActiveOnboardingChild(panel, "RoleGrowthOverlay");
+                if (growthOverlay == null)
                 {
-                    OpenRoleActionPanel(panel.PanelRoot, true);
-                    onboardingRoleGrowthOpened = true;
+                    // 先在角色详情里点「升级」打开培养窗口
+                    Button open = panel.FindButton("RoleOpenGrowthButton");
+                    target = ActiveRect(open);
+                    OnboardingHint = "选择要培养的伙伴，点击「升级」";
                 }
-                RectTransform growthPanel = FindActiveOnboardingChild(panel, "RoleGrowthPanel");
-                if (growthPanel == null)
+                else
                 {
-                    RectTransform growthOverlay = FindActiveOnboardingChild(panel, "RoleGrowthOverlay");
-                    Button upgrade = FindSceneComponent<Button>(panel.PanelRoot, "RoleDetailUpgradeButton");
-                    if (growthOverlay != null && upgrade != null && upgrade.gameObject.activeInHierarchy)
-                        growthPanel = upgrade.transform.parent as RectTransform;
+                    Button upgrade = panel.FindButton("RoleDetailUpgradeButton");
+                    target = ActiveRect(upgrade) ?? growthOverlay;
+                    OnboardingHint = "点击「升级」，把伙伴提升到 2 级";
                 }
-                if (growthPanel != null) target = growthPanel;
                 break;
             case "OPEN_TASKS":
                 if (!serverTaskListRunning && !onboardingTaskCategorySelected)

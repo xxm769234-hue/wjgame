@@ -20,7 +20,8 @@ MonoBehaviour:
   sourceFolder: "D:\\unity\u76F8\u5173\\\u52A8\u753B\u5E27\u5E8F\u5217\\\u53D7\u51FB\u8865\\\u523A\u5BA2"
   action: 5
   frameRate: 24
-  playbackDuration: 1.6
+  playbackDuration: 1.454352
+  audioReferenceDuration: 1.600000
   loop: 0
   frames:
   - {fileID: 21300000, guid: e1a6f823a2fc5b5d91ec03de20bf54ac, type: 3}
@@ -62,6 +63,46 @@ MonoBehaviour:
   - {fileID: 21300000, guid: fea84c7faea85751a802cd33f3401b72, type: 3}
   - {fileID: 21300000, guid: d13b43344c305113abe4942b7ba0a2ee, type: 3}
   - {fileID: 21300000, guid: a75bd5c7530c59d7af6a826ba3c8a4ed, type: 3}
+  frameTimes:
+  - 0.000000
+  - 0.041026
+  - 0.082051
+  - 0.123077
+  - 0.164103
+  - 0.205128
+  - 0.246154
+  - 0.287179
+  - 0.328205
+  - 0.369231
+  - 0.410256
+  - 0.451282
+  - 0.492308
+  - 0.533333
+  - 0.574359
+  - 0.615385
+  - 0.656410
+  - 0.697436
+  - 0.738462
+  - 0.775795
+  - 0.809436
+  - 0.839385
+  - 0.865641
+  - 0.888205
+  - 0.910769
+  - 0.933333
+  - 0.956306
+  - 0.982971
+  - 1.013329
+  - 1.047379
+  - 1.085121
+  - 1.126147
+  - 1.167172
+  - 1.208198
+  - 1.249223
+  - 1.290249
+  - 1.331275
+  - 1.372300
+  - 1.413326
   impactFrames: 
   defenseFrame: 8
   releaseFrame: 29

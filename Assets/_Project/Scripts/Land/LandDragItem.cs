@@ -52,6 +52,8 @@ public sealed class LandDragItem : MonoBehaviour, IBeginDragHandler, IDragHandle
         }
     }
 
+    public LandConfig Config => hasBackendConfig ? config : null;
+
     public void SetBackendConfig(LandConfig value)
     {
         config = value;

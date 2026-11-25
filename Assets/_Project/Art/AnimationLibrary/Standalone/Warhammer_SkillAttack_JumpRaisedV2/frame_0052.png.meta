@@ -47,8 +47,8 @@ TextureImporter:
   spriteExtrude: 1
   spriteMeshType: 0
   alignment: 9
-  spritePivot: {x: 0.4162779850746269, y: 0.16940789473684212}
-  spritePixelsToUnits: 156.38297872340428
+  spritePivot: {x: 0.41627797, y: 0.16940789}
+  spritePixelsToUnits: 156.38298
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -69,7 +69,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 3
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 2024
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1

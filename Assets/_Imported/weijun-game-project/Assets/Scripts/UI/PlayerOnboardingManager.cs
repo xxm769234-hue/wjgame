@@ -182,6 +182,7 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
     private MethodInfo gameplayStepReady;
     private MethodInfo gameplayOpenPage;
     private MethodInfo gameplayPresentationSuspended;
+    private PropertyInfo gameplayHint;
     private bool gameplayBridgeResolved;
     private float nextPendingRetryTime;
     private bool returnToUpdateFlow;
@@ -207,6 +208,9 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
     private bool recoveryCanRetry;
     private bool recoveryDismissed;
     private string snoozedStepIdentity;
+    // 当前步骤的目标在别的场景时，给玩家的「先去哪里」提示；为空表示已在正确场景
+    private string routeHint;
+    private string homeHint;   // 主页里的子步骤提示（先关窗口、点入口等）
     private readonly PlayerOnboardingPresentationFx presentationFx = new PlayerOnboardingPresentationFx();
 
     // 主引导步骤数来自接口文档第 56 节；服务端快照不返回总步数，其它教程未知时仍显示「第 N 步」文字
@@ -430,7 +434,8 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         else if (!suspended && presentationSuspended)
         {
             presentationSuspended = false;
-            RenderSnapshot();
+            // 刚选完角色等操作结束：先向服务端要最新步骤，避免先把已经做完的旧步骤弹出来
+            RefreshCurrent();
         }
     }
 
@@ -706,6 +711,13 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         bool blocksAllInput = IsExplanationStep(step) || string.Equals(step.inputMode, "BLOCK_ALL", StringComparison.OrdinalIgnoreCase);
         bool targetOnly = !IsExplanationStep(step) && string.Equals(step.inputMode, "ALLOW_TARGET_ONLY", StringComparison.OrdinalIgnoreCase);
         bool needsMap = NeedsMapNavigation(step);
+        if (step.stepCode == "OPEN_HOME_MAP" && isClientAck && SceneManager.GetActiveScene().name == SimulationSceneName
+            && !mutationRunning && !hasPendingMutation && IsStepReady(step))
+        {
+            HideOverlay();
+            BeginMutation(false);
+            return;
+        }
 
         titleText.text = FrontendTextLocalization.NormalizePlayerMessage(step.title, "新手引导");
         presentationFx.SetProgress(step.sequence, KnownStepCount(currentSnapshot.guideCode));
@@ -1463,7 +1475,8 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
             PlayerOnboardingInputLock.SetState(false, false, string.Empty);
             DisableInputBlockers();
             ApplyTargetPresentation(step, false);
-            stateText.text = "正在寻找操作入口，也可先浏览页面或跳过此教程";
+            string waitingHint = CurrentStepHint();
+            stateText.text = !string.IsNullOrEmpty(waitingHint) ? waitingHint : "正在寻找操作入口，也可先浏览页面或跳过此教程";
             WarnMissingTarget(step);
             return;
         }
@@ -1517,7 +1530,9 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         }
 
         PositionPanelAwayFrom(targetRect);
-        stateText.text = string.Equals(step.completionType, "BUSINESS_EVENT", StringComparison.OrdinalIgnoreCase)
+        string stepHint = CurrentStepHint();
+        stateText.text = !string.IsNullOrEmpty(stepHint) ? stepHint
+            : string.Equals(step.completionType, "BUSINESS_EVENT", StringComparison.OrdinalIgnoreCase)
             ? "完成目标操作后继续" : "准备好后，继续下一步";
         if (targetArrow != null)
         {
@@ -1559,6 +1574,15 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
             return null;
         }
 
+        routeHint = null;
+        homeHint = null;
+        RectTransform route = ResolveSceneRoute(step, out string hint);
+        if (route != null)
+        {
+            routeHint = hint;
+            return route;
+        }
+
         HomePageUI home = FindObjectOfType<HomePageUI>(true);
         RectTransform rewardConfirmation = home != null ? home.ResolveOnboardingRewardConfirmation() : null;
         if (rewardConfirmation != null) return rewardConfirmation;
@@ -1574,6 +1598,7 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         if (home != null && !string.IsNullOrEmpty(step.actionKey))
         {
             RectTransform navigationTarget = home.ResolveOnboardingNavigationTarget(JsonUtility.ToJson(step), activate);
+            homeHint = home.OnboardingHint;
             if (navigationTarget != null)
             {
                 navigationAttempts = 3;
@@ -1674,6 +1699,87 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
             }
         }
 
+        return null;
+    }
+
+    /// <summary>「下一下点哪里」：场景路由提示优先，其次是经营场景桥给出的子步骤提示。</summary>
+    private string CurrentStepHint()
+    {
+        if (!string.IsNullOrEmpty(routeHint)) return routeHint;
+        if (!string.IsNullOrEmpty(homeHint)) return homeHint;
+        if (SceneManager.GetActiveScene().name != SimulationSceneName || gameplayHint == null) return null;
+        try { return gameplayHint.GetValue(null) as string; } catch (Exception) { return null; }
+    }
+
+    private const string HomeSceneName = "HomeScene";
+    private const string SimulationSceneName = "Simulation management mode";
+    private const string AdventureSceneName = "Idle Adventure mode";
+    private static readonly HashSet<string> SimulationActions = new HashSet<string>(StringComparer.Ordinal)
+    {
+        "OPEN_LAND_PLACEMENT", "PLACE_LAND", "FOCUS_FREE_LAND", "OPEN_BUILDING_PANEL", "START_BUILDING", "FOCUS_BUILDING",
+        "OPEN_PRODUCTION", "OPEN_SUPPLY", "OPEN_EXPANSION", "OPEN_NPC_SETTLEMENT"
+    };
+    private static readonly HashSet<string> SimulationSteps = new HashSet<string>(StringComparer.Ordinal)
+    {
+        "FOCUS_FREE_LAND", "PLACE_FARM_LAND", "START_FARM_BUILD", "COMPLETE_FARM_BUILD"
+    };
+    private static readonly HashSet<string> AdventureActions = new HashSet<string>(StringComparer.Ordinal)
+    {
+        "OPEN_FORMATION", "OPEN_ADVENTURE", "OPEN_AFK"
+    };
+
+    /// <summary>这一步的操作在哪个场景里完成；不确定时返回 null（不做路由，按原逻辑处理）。</summary>
+    private static string RequiredSceneFor(OnboardingStepData step)
+    {
+        if (step == null || IsExplanationStep(step)) return null;
+        string action = step.actionKey ?? string.Empty;
+        if (step.stepCode == "OPEN_HOME_MAP" || action == "OPEN_HOME_MAP") return null;   // 本身就是「去经营地图」这一步，由原逻辑高亮入口
+        if (HomePageActions.Contains(action)) return HomeSceneName;
+        if (AdventureActions.Contains(action)) return AdventureSceneName;
+        if (SimulationActions.Contains(action) || SimulationSteps.Contains(step.stepCode ?? string.Empty)) return SimulationSceneName;
+        return null;
+    }
+
+    /// <summary>
+    /// 玩家不在这一步所需的场景时，返回通往那里的入口按钮，并给出一句操作提示：
+    /// 经营 / 冒险场景 → 先点「返回」回主页；主页 → 点「小镇经营」或「闯关冒险」。
+    /// 到了正确场景后返回 null，由原逻辑高亮这一步自己的目标。
+    /// </summary>
+    private RectTransform ResolveSceneRoute(OnboardingStepData step, out string hint)
+    {
+        hint = null;
+        string required = RequiredSceneFor(step);
+        string current = SceneManager.GetActiveScene().name;
+        if (required == null || required == current) return null;
+        if (IsBattlePresentationActive()) return null;   // 战斗进行中不打断
+
+        string destination = required == AdventureSceneName ? "闯关冒险" : required == SimulationSceneName ? "小镇经营" : "主页";
+        if (current == HomeSceneName)
+        {
+            if (required == HomeSceneName) return null;
+            HomePageUI homePage = FindObjectOfType<HomePageUI>();
+            if (homePage == null) return null;
+            return homePage.ResolveOnboardingSceneEntry(required == AdventureSceneName, out hint);
+        }
+
+        // 经营 / 冒险场景：先回主页
+        // 经营场景和冒险开始页的返回按钮都叫 Return Home Button（ReturnToHomeButton 组件在另一个程序集里，这里按名字找）
+        RectTransform back = FindActiveButton("Return Home Button");
+        if (back == null) return null;
+        hint = required == HomeSceneName
+            ? "先点击「返回」回到主页，在主页继续这一步"
+            : "先点击「返回」回到主页，再进入「" + destination + "」";
+        return back;
+    }
+
+    private RectTransform FindActiveButton(string objectName)
+    {
+        foreach (Button button in FindObjectsOfType<Button>())
+        {
+            if (button == null || !button.isActiveAndEnabled || !button.interactable || button.name != objectName) continue;
+            if (overlayObject != null && button.transform.IsChildOf(overlayObject.transform)) continue;
+            return button.GetComponent<RectTransform>();
+        }
         return null;
     }
 
@@ -2237,13 +2343,14 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         gameplayStepReady = bridge.GetMethod("IsStepReady", BindingFlags.Public | BindingFlags.Static);
         gameplayOpenPage = bridge.GetMethod("OpenPage", BindingFlags.Public | BindingFlags.Static);
         gameplayPresentationSuspended = bridge.GetMethod("IsPresentationSuspended", BindingFlags.Public | BindingFlags.Static);
+        gameplayHint = bridge.GetProperty("CurrentHint", BindingFlags.Public | BindingFlags.Static);
     }
 
     private bool IsGameplaySuspended(OnboardingStepData step)
     {
         if (step == null || !IsSupportedStep(step)) return false;
         HomePageUI home = FindObjectOfType<HomePageUI>();
-        if (step.actionKey != "OPEN_GENDER_SELECTION" && home != null && home.HasActiveStarterSelection) return true;
+        if (step.actionKey != "OPEN_GENDER_SELECTION" && !IsExplanationStep(step) && home != null && home.HasActiveStarterSelection) return true;
         ResolveGameplayBridge();
         try
         {
@@ -2783,6 +2890,8 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
 
     private bool ShouldActivateNavigation(OnboardingStepData step)
     {
+        // 引导不再替玩家跳转场景或打开面板，只高亮玩家要点的真实入口（见 ResolveSceneRoute 和主页的 ResolveOnboardingNavigationTarget）
+        if (step != null) return false;
         if (IsExplanationStep(step) || string.IsNullOrEmpty(step.actionKey)) return false;
         string identity = StepIdentity(currentSnapshot);
         if (navigationStepIdentity != identity)

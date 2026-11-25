@@ -56,8 +56,12 @@ public sealed class BattleSceneAnimation : MonoBehaviour
         return player;
     }
 
+    /// <summary>闯关战斗画面是否正在显示。全局的周期性扫描在此期间暂停，避免战斗动画卡顿。</summary>
+    public static bool IsBattleVisible { get; private set; }
+
     public static void SetBattleVisible(bool show, BattleSceneAnimation scenery = null)
     {
+        IsBattleVisible = show;
         foreach (BattleSceneAnimation animation in Instances)
         {
             if (animation == null) continue;

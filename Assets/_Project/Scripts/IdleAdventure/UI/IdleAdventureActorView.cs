@@ -69,11 +69,12 @@ public sealed class IdleAdventureActorView : MonoBehaviour
             if (labelsAnchor == null)
             {
                 labelsAnchor = new GameObject(name + " Labels", typeof(RectTransform)).GetComponent<RectTransform>();
-                labelsAnchor.SetParent(field.Labels, false);
+                labelsAnchor.SetParent(field.Figures, false);
                 labelsAnchor.sizeDelta = Vector2.zero;
                 labelsAnchor.position = actorRoot.position;
                 labelsAnchor.gameObject.SetActive(actorRoot.gameObject.activeInHierarchy);
             }
+            field.PlaceLabels(this, labelsAnchor);
         }
         if (buffIconRow != null)
         {
@@ -493,17 +494,49 @@ public sealed class IdleAdventureActorView : MonoBehaviour
         bodyRect.localScale = new Vector3(scaleX, 1f, 1f);
     }
 
+    private sealed class BuffIconGroup
+    {
+        public IdleAdventureBattleBuff buff;   // 代表这一组的那一层（用于选图标、颜色）
+        public int layers;
+        public int count;                      // 各层剩余次数的最大值；-1 = 整关有效
+    }
+
+    private readonly List<BuffIconGroup> buffGroups = new List<BuffIconGroup>();
+
+    /// <summary>
+    /// 按 buff_key 合并：同一种 BUFF 被几个角色各施放一层时，服务端按施放者分别保留（接口文档 V158 第 4 节），
+    /// 显示上合成一个图标：左上角「×层数」，右下角为各层里剩余次数最长的那个。
+    /// </summary>
+    private List<BuffIconGroup> GroupBuffs(IReadOnlyList<IdleAdventureBattleBuff> buffs)
+    {
+        buffGroups.Clear();
+        foreach (IdleAdventureBattleBuff buff in buffs)
+        {
+            if (buff == null) continue;
+            BuffIconGroup group = buffGroups.Find(g => g.buff.Id == buff.Id && g.buff.Category == buff.Category);
+            if (group == null)
+            {
+                buffGroups.Add(new BuffIconGroup { buff = buff, layers = 1, count = buff.DisplayCount });
+                continue;
+            }
+            group.layers++;
+            group.count = group.count < 0 || buff.DisplayCount < 0 ? -1 : Mathf.Max(group.count, buff.DisplayCount);
+        }
+        return buffGroups;
+    }
+
     private void ApplyBuffIcons(IdleAdventureCombatant combatant)
     {
         ClearBuffIcons();
         if (combatant == null || combatant.ActiveBuffs == null) return;
 
-        int visibleCount = Mathf.Min(MaxVisibleBuffIcons, combatant.ActiveBuffs.Count);
+        List<BuffIconGroup> groups = GroupBuffs(combatant.ActiveBuffs);
+        int visibleCount = Mathf.Min(MaxVisibleBuffIcons, groups.Count);
         ConfigureBuffRow(visibleCount);
         for (int i = 0; i < visibleCount; i++)
         {
-            IdleAdventureBattleBuff buff = combatant.ActiveBuffs[i];
-            if (buff == null) continue;
+            BuffIconGroup group = groups[i];
+            IdleAdventureBattleBuff buff = group.buff;
 
             Image background = buffIconBackgrounds[i];
             TextMeshProUGUI label = buffIconLabels[i];
@@ -512,25 +545,25 @@ public sealed class IdleAdventureActorView : MonoBehaviour
             background.gameObject.SetActive(true);
             background.color = ResolveBuffColor(buff);
             EnsureBuffArtwork(i);
-            string iconKey = ResolveBuffIconKey(buff);
             string direction = ResolveBuffDirection(buff);
-            // 优先用带升降箭头的成套图标（AttackUp / DefenseDown / StatUp …）；没有对应图时退回旧图标 + 文字箭头
-            string directionalKey = ResolveDirectionalBuffIconKey(iconKey, direction);
-            Sprite icon = LoadStatusSprite(directionalKey);
-            bool directionalArt = icon != null;
-            if (!directionalArt) icon = LoadStatusSprite(iconKey);
+            string iconKey = ResolveBuffIconKey(buff, direction);
+            Sprite icon = LoadStatusSprite(iconKey);
             buffArtwork[i].sprite = icon;
             buffArtwork[i].enabled = icon != null;
             // 有图标时底色透明，只显示图标本身；没有图标、只能显示文字时才保留红/绿底色方便辨认
             if (icon != null) background.color = Color.clear;
             buffFallbackLabels[i].text = icon == null ? buff.EffectShortLabel : string.Empty;
-            bool bakedDirection = directionalArt || iconKey == "01_fire_damage_down_candidate" || iconKey == "02_fire_field_up_candidate";
-            buffDirectionLabels[i].text = bakedDirection ? string.Empty : direction;
-            label.text = buff.RemainingRounds.ToString(CultureInfo.InvariantCulture);
+            // 左上角：多层时显示层数；没有图标时显示升降箭头
+            buffDirectionLabels[i].text = group.layers > 1 ? "×" + group.layers.ToString(CultureInfo.InvariantCulture)
+                : icon == null ? direction : string.Empty;
+            label.text = group.count < 0 ? "∞" : group.count.ToString(CultureInfo.InvariantCulture);
             RectTransform badge = (RectTransform)label.transform.parent;
             badge.sizeDelta = new Vector2(Mathf.Max(13f, 5f + label.text.Length * 6f), 14f);
         }
     }
+
+    // 图标 28px，间距 38px：右下角的剩余次数、左上角的层数都放在图标外沿，不盖住图标里的箭头和主体
+    private const float BuffIconStep = 38f;
 
     private void ConfigureBuffRow(int visibleCount = MaxVisibleBuffIcons)
     {
@@ -538,7 +571,7 @@ public sealed class IdleAdventureActorView : MonoBehaviour
         if (LabelParent != null && buffIconRow.parent != LabelParent) buffIconRow.SetParent(LabelParent, false);
         buffIconRow.anchorMin = buffIconRow.anchorMax = new Vector2(.5f, 0f);
         buffIconRow.pivot = new Vector2(.5f, 1f);
-        buffIconRow.sizeDelta = new Vector2(Mathf.Max(1, visibleCount) * 32f - 4f, 32f);
+        buffIconRow.sizeDelta = new Vector2(Mathf.Max(1, visibleCount) * BuffIconStep - (BuffIconStep - 28f), 32f);
         buffIconRow.anchoredPosition = buffRowPosition;
         for (int index = 0; index < Mathf.Min(MaxVisibleBuffIcons, buffIconBackgrounds.Length); index++)
         {
@@ -548,7 +581,7 @@ public sealed class IdleAdventureActorView : MonoBehaviour
             iconRect.anchorMin = iconRect.anchorMax = new Vector2(0f, 1f);
             iconRect.pivot = new Vector2(0f, 1f);
             iconRect.sizeDelta = new Vector2(28f, 28f);
-            iconRect.anchoredPosition = new Vector2(index * 32f, 0f);
+            iconRect.anchoredPosition = new Vector2(index * BuffIconStep, 0f);
             background.raycastTarget = false;
         }
     }
@@ -572,8 +605,14 @@ public sealed class IdleAdventureActorView : MonoBehaviour
         buffFallbackLabels[index] = CreateBuffLabel("StatusCategory", background.transform, rounds, 15f);
         buffDirectionLabels[index] = CreateBuffLabel("StatusDirection", background.transform, rounds, 13f);
         TextMeshProUGUI direction = buffDirectionLabels[index];
-        direction.alignment = TextAlignmentOptions.TopLeft;
+        direction.alignment = TextAlignmentOptions.Center;
         direction.margin = Vector4.zero;
+        direction.fontSize = 11f;
+        RectTransform directionRect = direction.rectTransform;
+        directionRect.anchorMin = directionRect.anchorMax = new Vector2(0f, 1f);
+        directionRect.pivot = new Vector2(.62f, .38f);
+        directionRect.sizeDelta = new Vector2(22f, 14f);
+        directionRect.anchoredPosition = Vector2.zero;
         GameObject badgeObject = new GameObject("RemainingRoundsBadge", typeof(RectTransform), typeof(Image));
         badgeObject.transform.SetParent(background.transform, false);
         Image badge = badgeObject.GetComponent<Image>();
@@ -581,8 +620,8 @@ public sealed class IdleAdventureActorView : MonoBehaviour
         badge.raycastTarget = false;
         RectTransform badgeRect = badge.rectTransform;
         badgeRect.anchorMin = badgeRect.anchorMax = new Vector2(1f, 0f);
-        badgeRect.pivot = new Vector2(1f, 0.65f);
-        badgeRect.anchoredPosition = new Vector2(2f, 0f);
+        badgeRect.pivot = new Vector2(.3f, .62f);
+        badgeRect.anchoredPosition = Vector2.zero;
         rounds.rectTransform.SetParent(badgeRect, false);
         rounds.rectTransform.anchorMin = Vector2.zero;
         rounds.rectTransform.anchorMax = Vector2.one;
@@ -615,8 +654,43 @@ public sealed class IdleAdventureActorView : MonoBehaviour
         return label;
     }
 
-    private static string ResolveBuffIconKey(IdleAdventureBattleBuff buff)
+    // 服务端 BUFF 模板的 icon 键 → 本地图标（升、降）
+    private static readonly Dictionary<string, string[]> ServerBuffIcons = new Dictionary<string, string[]>(StringComparer.OrdinalIgnoreCase)
     {
+        { "buff_battle_focus", new[] { "AttackUp", "AttackDown" } },     // 战意集中：全伤害提升
+        { "buff_armor_break", new[] { "DefenseUp", "DefenseDown" } },    // 破甲：防御降低
+        { "buff_fire_field", new[] { "02_fire_field_up_candidate", "01_fire_damage_down_candidate" } },   // 烈焰场地
+    };
+
+    /// <summary>
+    /// 选出这个 BUFF 的图标（已包含升降方向）。顺序：服务端 icon 键 → 规则 2 效果类型 → 旧规则固定数值。
+    /// 伤害类（全伤害 / 克制伤害）用攻击图标；火属性伤害用火焰图标；找不到时才用通用升降箭头。
+    /// </summary>
+    private static string ResolveBuffIconKey(IdleAdventureBattleBuff buff, string direction)
+    {
+        bool up = direction != "↓";
+        if (!string.IsNullOrEmpty(buff.IconKey) && ServerBuffIcons.TryGetValue(buff.IconKey.Trim(), out string[] mapped))
+            return up ? mapped[0] : mapped[1];
+        string suffix = up ? "Up" : "Down";
+        if (buff.RateEffect != null)
+        {
+            switch (buff.RateEffect)
+            {
+                case "ATTACK_RATE":
+                case "ALL_DAMAGE":
+                case "RESTRAINT_DAMAGE":
+                    return "Attack" + suffix;
+                case "DEFENSE_RATE": return "Defense" + suffix;
+                case "SPEED_RATE": return "Speed" + suffix;
+                case "ATTRIBUTE_DAMAGE":
+                    if (buff.AffectedAttribute == IdleAdventureDamageAttribute.Fire)
+                        return up ? "02_fire_field_up_candidate" : "01_fire_damage_down_candidate";
+                    return "Attack" + suffix;
+                default: return "Stat" + suffix;
+            }
+        }
+
+        // 旧规则：固定数值
         int modifiedStats = (buff.AttackModifier != 0 ? 1 : 0) + (buff.DefenseModifier != 0 ? 1 : 0) + (buff.SpeedModifier != 0 ? 1 : 0);
         if (modifiedStats == 0 && Mathf.Approximately(buff.NormalDamageMultiplier, 0f) && buff.AffectedAttribute == IdleAdventureDamageAttribute.Fire)
         {
@@ -625,33 +699,21 @@ public sealed class IdleAdventureActorView : MonoBehaviour
             if (buff.EffectType == IdleAdventureBuffEffectType.Field && buff.AttributeDamageMultiplier > 0f)
                 return "02_fire_field_up_candidate";
         }
-        if (buff.EffectType == IdleAdventureBuffEffectType.NormalDamage && modifiedStats == 1
-            && Mathf.Approximately(buff.NormalDamageMultiplier, 0f) && Mathf.Approximately(buff.AttributeDamageMultiplier, 0f))
+        if (modifiedStats == 1)
         {
-            if (buff.AttackModifier != 0) return "Attack";
-            if (buff.DefenseModifier != 0) return "Defense";
-            if (buff.SpeedModifier != 0) return "Speed";
+            if (buff.AttackModifier != 0) return "Attack" + suffix;
+            if (buff.DefenseModifier != 0) return "Defense" + suffix;
+            if (buff.SpeedModifier != 0) return "Speed" + suffix;
         }
-        if (modifiedStats == 0 && buff.EffectType == IdleAdventureBuffEffectType.NormalDamage
-            && Mathf.Approximately(buff.AttributeDamageMultiplier, 0f) && !Mathf.Approximately(buff.NormalDamageMultiplier, 0f))
-            return "Attack";
-        return string.Empty;
-    }
-
-    /// <summary>
-    /// 成套的升降图标：单一属性用 Attack/Defense/Speed + Up/Down，其余（多属性、属性伤害、场地等）用通用的 StatUp/StatDown。
-    /// 火属性两张专用图已经自带方向，不替换；升降方向不明确（有增有减）时不用成套图标。
-    /// </summary>
-    private static string ResolveDirectionalBuffIconKey(string iconKey, string direction)
-    {
-        if (string.IsNullOrEmpty(direction)) return string.Empty;
-        string suffix = direction == "↑" ? "Up" : "Down";
-        if (iconKey == "Attack" || iconKey == "Defense" || iconKey == "Speed") return iconKey + suffix;
-        return string.IsNullOrEmpty(iconKey) ? "Stat" + suffix : string.Empty;
+        if (modifiedStats == 0 && !Mathf.Approximately(buff.NormalDamageMultiplier, 0f)) return "Attack" + suffix;
+        return string.IsNullOrEmpty(direction) ? string.Empty : "Stat" + suffix;
     }
 
     private static string ResolveBuffDirection(IdleAdventureBattleBuff buff)
     {
+        if (buff.RateEffect != null)
+            return buff.EffectValue > 0f ? "↑" : buff.EffectValue < 0f ? "↓"
+                : buff.Category == IdleAdventureBuffCategory.Benefit ? "↑" : "↓";
         bool positive = buff.AttackModifier > 0 || buff.DefenseModifier > 0 || buff.SpeedModifier > 0
             || buff.NormalDamageMultiplier > 0f || buff.AttributeDamageMultiplier > 0f;
         bool negative = buff.AttackModifier < 0 || buff.DefenseModifier < 0 || buff.SpeedModifier < 0

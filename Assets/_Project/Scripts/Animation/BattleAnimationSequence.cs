@@ -89,6 +89,8 @@ public sealed class BattleAnimationSequence : ScriptableObject
     public BattleAudioCue[] audioCues;
     [Tooltip("The authored track already contains the sound of each impact.")]
     public bool audioCuesIncludeImpacts;
+    [Tooltip("调整节奏前的原始时长（秒）。大于 0 时音轨按这个匀速时长播放：画面按 frameTimes 快慢变化，音效原速、不变调。")]
+    public float audioReferenceDuration;
     public int[] impactFrames;
     [Tooltip("每个命中帧的飘字权重，仅影响显示。留空时使用默认分配。")]
     public float[] impactDamageWeights;
