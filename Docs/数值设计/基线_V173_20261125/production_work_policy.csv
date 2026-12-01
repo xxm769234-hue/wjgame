@@ -1,0 +1,2 @@
+﻿id,enabled,continuous_production_enabled,renewal_cycle_seconds,renewal_fuel_per_building,initial_work_seconds,max_work_seconds,daily_gain_limit_seconds,max_consume_quantity,config_version,create_time,update_time
+1,1,1,3600,1,86400,86400,86400,1000,1,2026-08-07 16:10:17.924788,2026-08-07 16:10:17.924788

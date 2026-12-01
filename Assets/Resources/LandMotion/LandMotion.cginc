@@ -2,8 +2,33 @@ sampler2D _MotionMask;
 float _LandMotionCaptureEnabled;
 float _LandMotionCapturePhase;
 
+#ifdef LAND_FRAME_ANIMATION
+sampler2D _AnimationAtlas;
+float4 _AnimationAtlas_TexelSize;
+float4 _AnimationLayout;
+float4 _AnimationCell;
+float4 _SceneUVRect;
+
+fixed4 SampleLandFrame(float frame, float2 uv)
+{
+    float2 cell = float2(fmod(frame, _AnimationLayout.x),
+        _AnimationLayout.y - 1.0 - floor(frame / _AnimationLayout.x));
+    float2 padding = (_AnimationCell.xy - _AnimationCell.zw) * .5;
+    float2 pixel = cell * _AnimationCell.xy + padding + .5 + saturate(uv) * (_AnimationCell.zw - 1.0);
+    return tex2D(_AnimationAtlas, pixel * _AnimationAtlas_TexelSize.xy);
+}
+#endif
+
 fixed4 SampleLandMotion(sampler2D art, float2 uv)
 {
+    #ifdef LAND_FRAME_ANIMATION
+    float cycle = _LandMotionCaptureEnabled > .5 ? _LandMotionCapturePhase : _Time.y / _AnimationLayout.w;
+    float frame = frac(cycle) * _AnimationLayout.z;
+    float first = floor(frame);
+    float next = fmod(first + 1.0, _AnimationLayout.z);
+    float2 sceneUV = (uv - _SceneUVRect.xy) / _SceneUVRect.zw;
+    return lerp(SampleLandFrame(first, sceneUV), SampleLandFrame(next, sceneUV), frac(frame));
+    #else
     float4 weights = tex2D(_MotionMask, uv);
     float cycle = _LandMotionCaptureEnabled > .5 ? _LandMotionCapturePhase : _Time.y / 6.0;
     float phase = 6.283185307 * frac(cycle);
@@ -24,5 +49,6 @@ fixed4 SampleLandMotion(sampler2D art, float2 uv)
     float2 travel = weights.r * waterTravel + weights.g * leafTravel
                   + weights.b * cloudTravel + (1.0 - weights.a) * grainTravel;
     return tex2D(art, uv - travel);
+    #endif
 }
 

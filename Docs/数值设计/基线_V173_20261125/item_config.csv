@@ -1,0 +1,21 @@
+﻿item_id,item_key,name,item_type,quality,icon,description,sort_order,enabled,created_by_type,create_time,update_time
+1,gold,金币,CURRENCY,EPIC,gold,通用货币，用于放置地块、建造和升级。,10,1,MANUAL,2026-07-09 16:13:44,2026-09-28 16:43:48
+2,wood,木材,RESOURCE,COMMON,wood,基础建造资源。,20,1,MANUAL,2026-07-09 16:13:44,2026-09-28 15:15:53
+3,stone,石材,RESOURCE,COMMON,stone,基础建造资源。,30,1,MANUAL,2026-07-09 16:13:44,2026-09-28 15:15:53
+4,iron,铁矿,RESOURCE,FINE,iron,高级建造资源。,40,1,MANUAL,2026-07-09 16:13:44,2026-09-28 16:43:17
+6,diamond,万能彩墨,CURRENCY,LEGENDARY,diamond,高级货币，可由签到和活动奖励获得。,15,1,MANUAL,2026-07-20 09:42:41,2026-10-29 17:53:39
+10001,npc_fragment_field_steward,漫画家碎片,NPC_FRAGMENT,LEGENDARY,npc_fragment_field_steward,用于升级漫画家。,1001,1,MANUAL,2026-07-20 11:20:42,2026-11-17 15:17:53
+10002,npc_fragment_workshop_foreman,沧祈碎片,NPC_FRAGMENT,LEGENDARY,npc_fragment_workshop_foreman,用于升级沧祈。,1002,1,MANUAL,2026-07-20 11:20:42,2026-11-17 15:36:22
+10003,npc_fragment_master_manager,岑岳碎片,NPC_FRAGMENT,EPIC,npc_fragment_master_manager,用于升级岑岳。,1003,1,MANUAL,2026-07-20 11:20:42,2026-11-17 15:17:53
+200000,npc_fragment_chief_manager,绮萝碎片,NPC_FRAGMENT,LEGENDARY,npc_fragment_chief_manager,用于大管家突破和重复获得转换。,40,1,SYSTEM,2026-08-05 15:29:50,2026-11-17 15:17:53
+200001,wheat,小麦,RESOURCE,COMMON,wheat,农场产出的基础农作物，可在面包坊加工。,60,1,SYSTEM,2026-08-07 16:10:18,2026-09-28 15:15:53
+200002,meat,肉类,RESOURCE,COMMON,meat,牧场产出的基础肉类，可在烧烤摊加工。,70,1,SYSTEM,2026-08-07 16:10:18,2026-09-28 15:15:53
+200003,fish,鱼类,RESOURCE,COMMON,fish,渔场产出的基础鱼类，可在烧烤摊加工。,80,1,SYSTEM,2026-08-07 16:10:18,2026-09-28 15:15:53
+200004,bread,面包,PRODUCT,FINE,bread,面包坊加工的建筑工作供给，可增加全局生产工作时间。,90,1,SYSTEM,2026-08-07 16:10:18,2026-09-28 15:15:53
+200005,grilled_meat,烤肉,PRODUCT,FINE,grilled_meat,烧烤摊加工的建筑工作供给，可增加全局生产工作时间。,100,1,SYSTEM,2026-08-07 16:10:18,2026-09-28 15:15:53
+200006,grilled_fish,烤鱼,PRODUCT,FINE,grilled_fish,烧烤摊加工的建筑工作供给，可增加全局生产工作时间。,110,1,SYSTEM,2026-08-07 16:10:18,2026-09-28 15:15:53
+200007,metal,金属,PRODUCT,FINE,metal,金属加工厂使用铁矿加工得到的装备成长材料。,120,1,SYSTEM,2026-08-07 16:10:18,2026-09-28 15:15:53
+200008,purification_agent,净化剂,PRODUCT,EPIC,purification_agent,特殊建筑生产的地块净化材料。,130,1,SYSTEM,2026-08-13 10:50:44,2026-09-28 15:15:53
+200009,npc_fragment_yanheng,砚衡碎片,NPC_FRAGMENT,EPIC,npc_fragment_yanheng,用于砚衡突破、重复获得转换和已开启的首次合成。,50,1,SYSTEM,2026-09-30 15:02:05,2026-09-30 15:02:05
+200010,npc_fragment_lingke,铃珂碎片,NPC_FRAGMENT,LEGENDARY,npc_fragment_lingke,用于铃珂突破、重复获得转换和已开启的首次合成。,70,1,SYSTEM,2026-11-17 15:36:22,2026-11-17 15:36:22
+200011,npc_fragment_shuoying,朔影碎片,NPC_FRAGMENT,EPIC,npc_fragment_shuoying,用于朔影突破、重复获得转换和已开启的首次合成。,60,1,SYSTEM,2026-11-17 15:36:22,2026-11-17 15:36:22

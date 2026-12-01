@@ -1,0 +1,3 @@
+﻿scene_id,scene_key,name,sort_order,required_levels_json,paid_slot_gold_cost,background_key,terrain_key,bgm_key,icon,enabled,config_version,minimum_client_version_code,create_time,update_time
+1,HOME,家园,1,"[1, 5, 10, 10, 15, 15, 15, 15]",1000,scene/home/background,scene/home/terrain,scene/home/bgm,scene/home/icon,1,1,0,2026-08-04 13:54:39.360638,2026-08-04 13:54:39.360638
+2,FOREST,森林,2,"[20, 25, 30, 30, 35, 35, 40, 40]",2000,scene/forest/background,scene/forest/terrain,scene/forest/bgm,scene/forest/icon,1,1,0,2026-08-04 13:54:39.361647,2026-08-04 13:54:39.361647

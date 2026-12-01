@@ -134,7 +134,7 @@ public partial class HomePageUI
     private static void ApplyBreakthroughArtwork(Image image, string asset, bool interactive)
     {
         image.overrideSprite = null;
-        image.sprite = asset == null ? null : Resources.Load<Sprite>(BreakthroughArtworkPath + asset);
+        image.sprite = asset == null ? null : GameContent.Load<Sprite>(BreakthroughArtworkPath + asset);
         image.type = Image.Type.Simple;
         image.color = asset == null ? Color.clear : Color.white;
         image.preserveAspect = false;

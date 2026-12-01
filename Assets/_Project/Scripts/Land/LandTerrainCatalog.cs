@@ -31,7 +31,7 @@ public static class LandTerrainCatalog
         if (string.IsNullOrEmpty(normalized) || !ResourceNames.TryGetValue(normalized, out string resourceName)) return null;
         if (LoadedTerrains.TryGetValue(normalized, out Sprite loaded) && loaded != null) return loaded;
 
-        Sprite terrain = Resources.Load<Sprite>(ResourceRoot + resourceName);
+        Sprite terrain = GameContent.Load<Sprite>(ResourceRoot + resourceName);
         if (terrain != null) LoadedTerrains[normalized] = terrain;
         return terrain;
     }

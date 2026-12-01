@@ -33,7 +33,7 @@ public partial class HomePageUI
     [Header("Role sprites")]
     [Tooltip("Role list avatars are assigned in the scene from Assets/_Project/Art/UI/角色/头像.")]
     [SerializeField] private RoleSpriteBinding[] roleIconBindings = new RoleSpriteBinding[0];
-    [Tooltip("Role detail models are assigned in the scene from Assets/_Project/Art/UI/角色/Q版.")]
+    [Tooltip("Fallback artwork for roles without a UI/RoleDetailPortraits presentation sprite.")]
     [SerializeField] private RoleSpriteBinding[] roleModelBindings = new RoleSpriteBinding[0];
     private RoleCatalogEntry[] roleCatalogEntries = new RoleCatalogEntry[0];
     private RolePlayerEntry[] rolePlayerEntries = new RolePlayerEntry[0];
@@ -850,6 +850,7 @@ public partial class HomePageUI
         {
             equipment.gameObject.SetActive(entry != null);
             equipment.interactable = owned;
+            PlayerFeatureButton.Bind(equipment, "EQUIPMENT");
             BindSceneButton(equipment, owned ? (Action)(() => OpenRoleActionPanel(root, false)) : null);
         }
         if (growth != null)
@@ -882,6 +883,7 @@ public partial class HomePageUI
 
     private void OpenRoleActionPanel(Transform root, bool growth)
     {
+        if (!growth && !PlayerFeatureAccess.IsUnlocked("EQUIPMENT")) return;
         RoleDisplayEntry entry = FindRoleDisplayEntry(roleSelectedNpcId);
         if (entry == null || !entry.owned || entry.player == null) return;
         CloseRoleActionPanels(root);
@@ -1177,7 +1179,7 @@ public partial class HomePageUI
         if (slot == null || cost == null) return;
         RoleGrowthItem item = FindRoleGrowthItem(cost.key);
         if (roleGrowthIconSource == null) roleGrowthIconSource = inventoryPanelView != null
-            ? inventoryPanelView : Resources.Load<InventoryPanelView>("UI/InventoryPanel");
+            ? inventoryPanelView : GameContent.Load<InventoryPanelView>("UI/InventoryPanel");
         Image background = slot.GetComponent<Image>();
         if (background != null && roleGrowthIconSource != null)
         {
@@ -2158,7 +2160,7 @@ public partial class HomePageUI
                 guide.routeParams.modeCode = normalizedModeCode;
                 SavePendingRoleAcquisitionRoute("IDLE_ADVENTURE", guide.routeParams, guide.instructionExpiresAt);
                 HideRolePanel();
-                SceneManager.LoadScene(IdleAdventureSceneName);
+                GameContent.LoadScene(IdleAdventureSceneName);
                 break;
             default:
                 roleStatusMessage = string.IsNullOrEmpty(guide.message) ? "暂无可用获取入口" : guide.message;
@@ -2402,7 +2404,17 @@ public partial class HomePageUI
             return;
         }
 
-        Sprite sprite = ResolveRoleSprite(iconKeys, preferFullPortrait);
+        Sprite sprite = preferFullPortrait
+            ? RoleDetailPortraitArt.Resolve(iconKeys, roleName, starterGenderSnapshot?.gender)
+                ?? ResolveRoleSprite(iconKeys, true)
+            : ResolveRoleSprite(iconKeys, false);
+
+        if (preferFullPortrait)
+        {
+            image.type = Image.Type.Simple;
+            image.preserveAspect = true;
+            image.raycastTarget = false;
+        }
 
         if (sprite != null)
         {

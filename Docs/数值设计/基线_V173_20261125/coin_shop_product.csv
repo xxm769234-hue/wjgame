@@ -1,0 +1,10 @@
+﻿id,product_code,display_name,description,icon,reward_type,reward_item_id,reward_item_key_snapshot,reward_equipment_id,reward_equipment_key_snapshot,reward_name_snapshot,reward_icon_snapshot,reward_category_snapshot,reward_quantity_per_lot,gold_price_per_lot,min_lots_per_order,max_lots_per_order,daily_reward_quantity_limit,sort_order,enabled,archived,active_reward_item_id,active_reward_equipment_id,create_time,update_time
+1,1,木材,,,ITEM,2,wood,,,木材,wood,RESOURCE,1,100,1,10,100,10,1,0,2,,2026-07-30 14:32:30.255933,2026-10-09 16:53:37.426255
+2,2,石材,,,ITEM,3,stone,,,石材,stone,RESOURCE,1,100,1,10,50,20,1,0,3,,2026-09-04 14:14:03.229110,2026-10-09 16:53:37.426255
+3,3,鱼肉,,,ITEM,200003,fish,,,鱼类,fish,RESOURCE,1,200,1,10,10,30,1,0,200003,,2026-09-04 14:14:03.229110,2026-10-09 16:53:37.426255
+4,4,短剑,,,EQUIPMENT,,,4001,starter_sword,新手短剑,starter_sword,WEAPON,1,500,1,10,10,40,1,0,,4001,2026-09-04 14:14:03.229110,2026-10-09 16:53:37.426255
+5,COIN_PRODUCT_20261009_280336CA70A49BB3392639F560756DA8,小麦,,,ITEM,200001,wheat,,,小麦,wheat,RESOURCE,1,50,1,10,100,50,1,0,200001,,2026-10-09 16:50:21.057553,2026-10-09 16:53:37.426255
+6,COIN_PRODUCT_20261009_D0769B4177AD99C036DE0F08608DE69A,普通护甲,,,EQUIPMENT,,,4003,starter_armor,新手护甲,starter_armor,ARMOR,1,1000,1,10,100,60,1,0,,4003,2026-10-09 16:53:37.426255,2026-10-09 16:53:37.426255
+7,COIN_PRODUCT_20261009_7F60EA9A5EF4D5D74E71409EED773E35,铁矿,,,ITEM,4,iron,,,铁矿,iron,RESOURCE,2,600,1,10,100,70,1,0,4,,2026-10-09 16:53:37.426255,2026-10-09 16:53:37.426255
+8,COIN_PRODUCT_20261009_0D2D7C85C8E7469A003EE03D6D98CC89,面包,,,ITEM,200004,bread,,,面包,bread,PRODUCT,2,500,1,10,100,80,1,0,200004,,2026-10-09 16:53:37.426255,2026-10-09 16:53:37.426255
+9,COIN_PRODUCT_20261009_892E8A378C88C32DC4462DC28B7CFF86,烤鱼,,,ITEM,200006,grilled_fish,,,烤鱼,grilled_fish,PRODUCT,1,2000,1,10,100,90,1,0,200006,,2026-10-09 16:53:37.426255,2026-10-09 16:53:37.426255

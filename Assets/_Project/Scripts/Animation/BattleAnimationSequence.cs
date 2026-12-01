@@ -10,6 +10,8 @@ public sealed class BattleAudioCue
     public int startFrame;
     public int endFrame;
     public float volume = 0.8f;
+    [Tooltip("Play this one-shot at its original pitch; the cue frames still control when it starts and fades out.")]
+    public bool preservePitch;
     public bool IsValid => clip != null && endFrame > startFrame;
 }
 
@@ -59,6 +61,10 @@ public sealed class BattleAnimationSequence : ScriptableObject
     public Sprite[] frames;
     public float[] frameTimes;
     public float approachDistance;
+    public bool drawInFrontOfTarget;
+    public bool lockGroundContact;
+    public bool alignFeetOnReturn;
+    public BattleEffectSourceKey[] hitContactPoints;
     public bool blinkApproach;
     public bool authoredCrossThrough;
     public Vector2 approachContact;
@@ -107,4 +113,24 @@ public sealed class BattleAnimationSequence : ScriptableObject
     public float NaturalDuration => FrameCount / Mathf.Max(1f, frameRate);
     public float Duration => playbackDuration > 0f ? playbackDuration : NaturalDuration;
     public bool HasAudio => audioCues != null && Array.Exists(audioCues, cue => cue != null && cue.IsValid);
+
+    public bool TryGetHitContact(float frame, out Vector2 point)
+    {
+        point = Vector2.zero;
+        if (hitContactPoints == null || hitContactPoints.Length == 0
+            || frame < hitContactPoints[0].frame || frame > hitContactPoints[hitContactPoints.Length - 1].frame) return false;
+        BattleEffectSourceKey previous = hitContactPoints[0];
+        for (int index = 1; index < hitContactPoints.Length; index++)
+        {
+            BattleEffectSourceKey next = hitContactPoints[index];
+            if (frame <= next.frame)
+            {
+                point = Vector2.Lerp(previous.localPosition, next.localPosition, Mathf.InverseLerp(previous.frame, next.frame, frame));
+                return true;
+            }
+            previous = next;
+        }
+        point = previous.localPosition;
+        return true;
+    }
 }

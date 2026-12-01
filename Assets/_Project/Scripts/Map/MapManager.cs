@@ -925,7 +925,7 @@ public sealed class MapManager : MonoBehaviour
         int loadedCount = 0;
         for (int i = 0; i < sprites.Length; i++)
         {
-            sprites[i] = Resources.Load<Sprite>($"{SimulationShapeResourcesPath}/{i + 1}");
+            sprites[i] = GameContent.Load<Sprite>($"{SimulationShapeResourcesPath}/{i + 1}");
             if (sprites[i] != null) loadedCount++;
         }
 

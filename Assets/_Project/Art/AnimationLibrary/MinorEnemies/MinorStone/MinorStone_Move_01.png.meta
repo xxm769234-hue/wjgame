@@ -1,0 +1,1421 @@
+fileFormatVersion: 2
+guid: ce868ddec5b6534b91f7c9183d2940ba
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 100
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: MinorStone_Move_0000
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1454
+        width: 160
+        height: 324
+      alignment: 9
+      pivot:
+        x: 0.514090909090909
+        y: 0.006975308641975264
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9073851f550d5d3aa8f3fb46f0a95d77
+      internalID: 21300000
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0001
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 1454
+        width: 161
+        height: 324
+      alignment: 9
+      pivot:
+        x: 0.5108977978543195
+        y: 0.006975308641975264
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ccf1e285b915afd813c00f29aeb2c1b
+      internalID: 21300002
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0002
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 1454
+        width: 161
+        height: 324
+      alignment: 9
+      pivot:
+        x: 0.5108977978543195
+        y: 0.006975308641975264
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 231b8189715055be9d5c342852ae887c
+      internalID: 21300004
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0003
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 1454
+        width: 161
+        height: 324
+      alignment: 9
+      pivot:
+        x: 0.5108977978543195
+        y: 0.006975308641975264
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46e250cabc3b5b4ca3c76994e108af55
+      internalID: 21300006
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0004
+      rect:
+        serializedVersion: 2
+        x: 661
+        y: 1454
+        width: 161
+        height: 324
+      alignment: 9
+      pivot:
+        x: 0.5108977978543195
+        y: 0.006975308641975264
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 482862da58de5cb794f1f88cc9c18e6d
+      internalID: 21300008
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0005
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 1454
+        width: 161
+        height: 324
+      alignment: 9
+      pivot:
+        x: 0.5108977978543195
+        y: 0.006975308641975264
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7daf284f66f5ea188d2fedbef5c1c4b
+      internalID: 21300010
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0006
+      rect:
+        serializedVersion: 2
+        x: 991
+        y: 1454
+        width: 161
+        height: 324
+      alignment: 9
+      pivot:
+        x: 0.5108977978543195
+        y: 0.006975308641975264
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8287c424af1656bc8d3b910baa968969
+      internalID: 21300012
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0007
+      rect:
+        serializedVersion: 2
+        x: 1156
+        y: 1454
+        width: 161
+        height: 324
+      alignment: 9
+      pivot:
+        x: 0.5108977978543195
+        y: 0.006975308641975264
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 208cd9975c8a5bbfbcb7a590ab2f41c6
+      internalID: 21300014
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0008
+      rect:
+        serializedVersion: 2
+        x: 1321
+        y: 1454
+        width: 161
+        height: 324
+      alignment: 9
+      pivot:
+        x: 0.5108977978543195
+        y: 0.006975308641975264
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccca42180da2544e828afdfbb14cb772
+      internalID: 21300016
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0009
+      rect:
+        serializedVersion: 2
+        x: 1486
+        y: 1454
+        width: 161
+        height: 324
+      alignment: 9
+      pivot:
+        x: 0.5108977978543195
+        y: 0.006975308641975264
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45f0de923c62590a95c7c845f835649b
+      internalID: 21300018
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0010
+      rect:
+        serializedVersion: 2
+        x: 1651
+        y: 1454
+        width: 161
+        height: 324
+      alignment: 9
+      pivot:
+        x: 0.5108977978543195
+        y: 0.006975308641975264
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5833946b929b5cbda5034ba8bd6bfee2
+      internalID: 21300020
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0011
+      rect:
+        serializedVersion: 2
+        x: 1816
+        y: 1454
+        width: 161
+        height: 324
+      alignment: 9
+      pivot:
+        x: 0.5108977978543195
+        y: 0.006975308641975264
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdeb38b206d159879906927546bd18e1
+      internalID: 21300022
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0012
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1126
+        width: 161
+        height: 324
+      alignment: 9
+      pivot:
+        x: 0.5108977978543195
+        y: 0.006975308641975264
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e13a86f72b7459fc8115094a61f18378
+      internalID: 21300024
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0013
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 1126
+        width: 161
+        height: 324
+      alignment: 9
+      pivot:
+        x: 0.5108977978543195
+        y: 0.006975308641975264
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc7985ce327058caa3bcf419800fe674
+      internalID: 21300026
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0014
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 1126
+        width: 168
+        height: 324
+      alignment: 9
+      pivot:
+        x: 0.5074675324675324
+        y: 0.006975308641975264
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 629e54fc1c5d5f4bb0f3d8a74e36e0b9
+      internalID: 21300028
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0015
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 1130
+        width: 176
+        height: 320
+      alignment: 9
+      pivot:
+        x: 0.5014462809917355
+        y: 0.007062499999999972
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5d6ee76bf3d56a4ab26d525b9ff3b46
+      internalID: 21300030
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0016
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 1141
+        width: 188
+        height: 309
+      alignment: 9
+      pivot:
+        x: 0.5066731141199227
+        y: 0.007313915857605102
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69a3626fbbfb5bee88120afe0f0c1aa5
+      internalID: 21300032
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0017
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 1155
+        width: 198
+        height: 295
+      alignment: 9
+      pivot:
+        x: 0.4911845730027548
+        y: 0.007661016949152555
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ac6e239b523507585b2605f7d592e79
+      internalID: 21300034
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0018
+      rect:
+        serializedVersion: 2
+        x: 1078
+        y: 1159
+        width: 205
+        height: 291
+      alignment: 9
+      pivot:
+        x: 0.4841685144124168
+        y: 0.007766323024055
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ab460410ca059bc9a217541c6101b4d
+      internalID: 21300036
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0019
+      rect:
+        serializedVersion: 2
+        x: 1287
+        y: 1160
+        width: 216
+        height: 290
+      alignment: 9
+      pivot:
+        x: 0.4919191919191919
+        y: 0.007793103448275884
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 942029d90efd5f13b83dd845072d15c4
+      internalID: 21300038
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0020
+      rect:
+        serializedVersion: 2
+        x: 1507
+        y: 1173
+        width: 222
+        height: 277
+      alignment: 9
+      pivot:
+        x: 0.49664209664209663
+        y: 0.011768953068592047
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf23c9d7ad6956e49feb4351a988f934
+      internalID: 21300040
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0021
+      rect:
+        serializedVersion: 2
+        x: 1733
+        y: 1175
+        width: 226
+        height: 275
+      alignment: 9
+      pivot:
+        x: 0.49227674979887365
+        y: 0.008218181818181791
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08fb7b863ec15d3784a163572a4f85e5
+      internalID: 21300042
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0022
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 856
+        width: 246
+        height: 266
+      alignment: 9
+      pivot:
+        x: 0.46038433111603844
+        y: 0.00849624060150378
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17c585a635105c4198fed15baf5db4f7
+      internalID: 21300044
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0023
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 875
+        width: 258
+        height: 247
+      alignment: 9
+      pivot:
+        x: 0.4699788583509514
+        y: -0.007044534412955494
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e0cc1a0f414538d9aabffe6d9aeb649
+      internalID: 21300046
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0024
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 873
+        width: 276
+        height: 249
+      alignment: 9
+      pivot:
+        x: 0.4828063241106719
+        y: -0.01100401606425705
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3dc007245ed596cb064baded85c4819
+      internalID: 21300048
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0025
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 852
+        width: 285
+        height: 270
+      alignment: 9
+      pivot:
+        x: 0.4921212121212121
+        y: -0.013851851851851782
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c98e86b97a75f9f858a7917b7ecd879
+      internalID: 21300050
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0026
+      rect:
+        serializedVersion: 2
+        x: 1083
+        y: 848
+        width: 315
+        height: 274
+      alignment: 9
+      pivot:
+        x: 0.47064935064935065
+        y: -0.010000000000000009
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aaf6bd2cb30e521db5cfeca765959995
+      internalID: 21300052
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0027
+      rect:
+        serializedVersion: 2
+        x: 1402
+        y: 844
+        width: 325
+        height: 278
+      alignment: 9
+      pivot:
+        x: 0.45616783216783213
+        y: -0.009856115107913732
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89f112bd83b55fbf83fa410265900c74
+      internalID: 21300054
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0028
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 569
+        width: 325
+        height: 271
+      alignment: 9
+      pivot:
+        x: 0.4592447552447552
+        y: -0.010110701107011177
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e30023c4d53053c2a14897d7ff360f53
+      internalID: 21300056
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0029
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 567
+        width: 329
+        height: 273
+      alignment: 9
+      pivot:
+        x: 0.4475822050290135
+        y: -0.010036630036630134
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5a2193e9d1e5c05a368db246450d213
+      internalID: 21300058
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0030
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 580
+        width: 320
+        height: 260
+      alignment: 9
+      pivot:
+        x: 0.46642045454545455
+        y: -0.010538461538461608
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3b70033b6a851b281ac1212e2b305b2
+      internalID: 21300060
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0031
+      rect:
+        serializedVersion: 2
+        x: 988
+        y: 581
+        width: 317
+        height: 259
+      alignment: 9
+      pivot:
+        x: 0.46767995411528535
+        y: -0.010579150579150598
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23cc0dfced4e59118c4e739e20b7ef98
+      internalID: 21300062
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0032
+      rect:
+        serializedVersion: 2
+        x: 1309
+        y: 571
+        width: 323
+        height: 269
+      alignment: 9
+      pivot:
+        x: 0.46208837602026454
+        y: -0.010185873605947915
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a769f1516bcd59e7a1d78ab387d82d79
+      internalID: 21300064
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0033
+      rect:
+        serializedVersion: 2
+        x: 1636
+        y: 571
+        width: 327
+        height: 269
+      alignment: 9
+      pivot:
+        x: 0.4503197108701696
+        y: -0.010185873605947915
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b822a1b9237f5fe994c6575cae01619f
+      internalID: 21300066
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0034
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 288
+        width: 338
+        height: 275
+      alignment: 9
+      pivot:
+        x: 0.44158149542764924
+        y: -0.009963636363636397
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e04e89e336d5f18a93c2e1e1187459f
+      internalID: 21300068
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0035
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 284
+        width: 324
+        height: 279
+      alignment: 9
+      pivot:
+        x: 0.45448933782267115
+        y: -0.009820788530465974
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd1fb4b5e32e5f759d120d797c13bf23
+      internalID: 21300070
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0036
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 302
+        width: 321
+        height: 261
+      alignment: 9
+      pivot:
+        x: 0.4649674313225715
+        y: -0.010498084291187704
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccb87c10888b5bb19971db17a51c84c2
+      internalID: 21300072
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0037
+      rect:
+        serializedVersion: 2
+        x: 997
+        y: 294
+        width: 320
+        height: 269
+      alignment: 9
+      pivot:
+        x: 0.4632954545454545
+        y: -0.013903345724907146
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a74b997678425430a2867d7e9ea61bb7
+      internalID: 21300074
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0038
+      rect:
+        serializedVersion: 2
+        x: 1321
+        y: 299
+        width: 320
+        height: 264
+      alignment: 9
+      pivot:
+        x: 0.46642045454545455
+        y: -0.010378787878787987
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6add08970555509688ae23fb15206667
+      internalID: 21300076
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0039
+      rect:
+        serializedVersion: 2
+        x: 1645
+        y: 308
+        width: 323
+        height: 255
+      alignment: 9
+      pivot:
+        x: 0.4558964255558683
+        y: -0.014666666666666606
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 673de10a21ad5489959bd92941f8dfc5
+      internalID: 21300078
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0040
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 3
+        width: 323
+        height: 277
+      alignment: 9
+      pivot:
+        x: 0.46208837602026454
+        y: -0.01350180505415155
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32390f3ef4ad5a86b8f1940e52d7452e
+      internalID: 21300080
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0041
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 21
+        width: 331
+        height: 259
+      alignment: 9
+      pivot:
+        x: 0.4478989288656962
+        y: -0.014440154440154451
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cd67d25183f5522804687fbc648942f
+      internalID: 21300082
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0042
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 10
+        width: 322
+        height: 270
+      alignment: 9
+      pivot:
+        x: 0.46041784302653865
+        y: -0.01014814814814824
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d421f72e8fb5a9e940e7e7864953704
+      internalID: 21300084
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0043
+      rect:
+        serializedVersion: 2
+        x: 990
+        y: 10
+        width: 317
+        height: 270
+      alignment: 9
+      pivot:
+        x: 0.46767995411528535
+        y: -0.013851851851851782
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5673660d1ba5c749a8534c36dae90eb
+      internalID: 21300086
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0044
+      rect:
+        serializedVersion: 2
+        x: 1311
+        y: 16
+        width: 325
+        height: 264
+      alignment: 9
+      pivot:
+        x: 0.4592447552447552
+        y: -0.010378787878787987
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d527daa8917514e887b425aa77872ea
+      internalID: 21300088
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Move_0045
+      rect:
+        serializedVersion: 2
+        x: 1640
+        y: 11
+        width: 328
+        height: 269
+      alignment: 9
+      pivot:
+        x: 0.45199556541019953
+        y: -0.013903345724907146
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24fca37a91995b5ba9563ecbc7f2f463
+      internalID: 21300090
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: aa01f02114175ceabee7f161c3adb35d
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      MinorStone_Move_0000: 21300000
+      MinorStone_Move_0001: 21300002
+      MinorStone_Move_0002: 21300004
+      MinorStone_Move_0003: 21300006
+      MinorStone_Move_0004: 21300008
+      MinorStone_Move_0005: 21300010
+      MinorStone_Move_0006: 21300012
+      MinorStone_Move_0007: 21300014
+      MinorStone_Move_0008: 21300016
+      MinorStone_Move_0009: 21300018
+      MinorStone_Move_0010: 21300020
+      MinorStone_Move_0011: 21300022
+      MinorStone_Move_0012: 21300024
+      MinorStone_Move_0013: 21300026
+      MinorStone_Move_0014: 21300028
+      MinorStone_Move_0015: 21300030
+      MinorStone_Move_0016: 21300032
+      MinorStone_Move_0017: 21300034
+      MinorStone_Move_0018: 21300036
+      MinorStone_Move_0019: 21300038
+      MinorStone_Move_0020: 21300040
+      MinorStone_Move_0021: 21300042
+      MinorStone_Move_0022: 21300044
+      MinorStone_Move_0023: 21300046
+      MinorStone_Move_0024: 21300048
+      MinorStone_Move_0025: 21300050
+      MinorStone_Move_0026: 21300052
+      MinorStone_Move_0027: 21300054
+      MinorStone_Move_0028: 21300056
+      MinorStone_Move_0029: 21300058
+      MinorStone_Move_0030: 21300060
+      MinorStone_Move_0031: 21300062
+      MinorStone_Move_0032: 21300064
+      MinorStone_Move_0033: 21300066
+      MinorStone_Move_0034: 21300068
+      MinorStone_Move_0035: 21300070
+      MinorStone_Move_0036: 21300072
+      MinorStone_Move_0037: 21300074
+      MinorStone_Move_0038: 21300076
+      MinorStone_Move_0039: 21300078
+      MinorStone_Move_0040: 21300080
+      MinorStone_Move_0041: 21300082
+      MinorStone_Move_0042: 21300084
+      MinorStone_Move_0043: 21300086
+      MinorStone_Move_0044: 21300088
+      MinorStone_Move_0045: 21300090
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

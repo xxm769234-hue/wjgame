@@ -1,0 +1,525 @@
+fileFormatVersion: 2
+guid: 4dc41ce0cc135b5babcc0aa057436803
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 100
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: MinorMoth_Effect_0000
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1455
+        width: 313
+        height: 235
+      alignment: 9
+      pivot:
+        x: 1.1721581290830194
+        y: -0.30078387458006706
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4e785a29dcf5b9ea9dfe768ec085c74
+      internalID: 21300000
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_Effect_0001
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 1398
+        width: 389
+        height: 292
+      alignment: 9
+      pivot:
+        x: 1.0614022992364653
+        y: -0.14617880317231435
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c50c12c96128515099b88a5b4f6c6b17
+      internalID: 21300002
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_Effect_0002
+      rect:
+        serializedVersion: 2
+        x: 712
+        y: 1395
+        width: 394
+        height: 295
+      alignment: 9
+      pivot:
+        x: 1.055546940109099
+        y: -0.1413024085637824
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a86db41986a50a2bb6ad06e4a333403
+      internalID: 21300004
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_Effect_0003
+      rect:
+        serializedVersion: 2
+        x: 1110
+        y: 1393
+        width: 396
+        height: 297
+      alignment: 9
+      pivot:
+        x: 1.055266400007538
+        y: -0.14035087719298245
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d7b4fe35357569ca04fd21ead6c9e8d
+      internalID: 21300006
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_Effect_0004
+      rect:
+        serializedVersion: 2
+        x: 1510
+        y: 1326
+        width: 502
+        height: 364
+      alignment: 9
+      pivot:
+        x: 0.9380189131533566
+        y: 0.003614806246385216
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54a9d36bb8e15a92a53b51ec26371d88
+      internalID: 21300008
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_Effect_0005
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 958
+        width: 504
+        height: 364
+      alignment: 9
+      pivot:
+        x: 0.9382648698471926
+        y: 0.003614806246385216
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e9b7fd94f2155faa4435751b111ac36
+      internalID: 21300010
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_Effect_0006
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 929
+        width: 555
+        height: 393
+      alignment: 9
+      pivot:
+        x: 0.8916855755008739
+        y: 0.03897147448774607
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0be5f9fad3225aa9837b15faf57c9da6
+      internalID: 21300012
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_Effect_0007
+      rect:
+        serializedVersion: 2
+        x: 1069
+        y: 908
+        width: 568
+        height: 414
+      alignment: 9
+      pivot:
+        x: 0.881840659160185
+        y: 0.04907195525044494
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c233c91067bf516c97d3786a72059f1c
+      internalID: 21300014
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_Effect_0008
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 466
+        width: 573
+        height: 438
+      alignment: 9
+      pivot:
+        x: 0.8811265172826964
+        y: 0.08291276135544345
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f2c92b2c53151d1b0ba9027bdcfc739
+      internalID: 21300016
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_Effect_0009
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 465
+        width: 572
+        height: 439
+      alignment: 9
+      pivot:
+        x: 0.8809186965087151
+        y: 0.08500179834552213
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e92e4ef9799d593d90909ff035f96f5b
+      internalID: 21300018
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_Effect_0010
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 456
+        width: 558
+        height: 448
+      alignment: 9
+      pivot:
+        x: 0.8779309935537366
+        y: 0.08329417293233088
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc060dbb7ad953d7a651b747a6c3db45
+      internalID: 21300020
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_Effect_0011
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 4
+        width: 557
+        height: 448
+      alignment: 9
+      pivot:
+        x: 0.8777118391435997
+        y: 0.08329417293233088
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45655fc9305d581ab4d5b33a36686f90
+      internalID: 21300022
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_Effect_0012
+      rect:
+        serializedVersion: 2
+        x: 563
+        y: 4
+        width: 558
+        height: 448
+      alignment: 9
+      pivot:
+        x: 0.8779309935537366
+        y: 0.08329417293233088
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85251c1a9cff5c3f9e3a4fffa7088085
+      internalID: 21300024
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_Effect_0013
+      rect:
+        serializedVersion: 2
+        x: 1125
+        y: 10
+        width: 480
+        height: 442
+      alignment: 9
+      pivot:
+        x: 0.8580947800062189
+        y: 0.08216241962371995
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31006f730ecd53789e7cbc916f49b7fb
+      internalID: 21300026
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: fcf36b156a085ba197c3ff859b6a3af8
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      MinorMoth_Effect_0000: 21300000
+      MinorMoth_Effect_0001: 21300002
+      MinorMoth_Effect_0002: 21300004
+      MinorMoth_Effect_0003: 21300006
+      MinorMoth_Effect_0004: 21300008
+      MinorMoth_Effect_0005: 21300010
+      MinorMoth_Effect_0006: 21300012
+      MinorMoth_Effect_0007: 21300014
+      MinorMoth_Effect_0008: 21300016
+      MinorMoth_Effect_0009: 21300018
+      MinorMoth_Effect_0010: 21300020
+      MinorMoth_Effect_0011: 21300022
+      MinorMoth_Effect_0012: 21300024
+      MinorMoth_Effect_0013: 21300026
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

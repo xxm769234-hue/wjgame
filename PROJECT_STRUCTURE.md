@@ -44,4 +44,5 @@ Assets/_Project/
 - 不要把自己的业务脚本放进 `TextMesh Pro` 等第三方目录。
 - 在文件管理器中移动 Unity 资源时，要连同同名 `.meta` 一起移动。
 - 场景放到 `Assets/_Project/Scenes` 后，如果加入 Build Settings，确认路径指向新位置。
+- 所有启动必须先进入 `Launch` 登录页；编辑器 Play 入口和构建首场景由 `Assets/Editor/ProjectStartupPolicy.cs` 约束，详见 [项目启动规范](Docs/项目启动规范.md)。
 - 配置类资源建议使用 `Configs`，运行时代码建议放到对应功能的 `Scripts` 子目录。

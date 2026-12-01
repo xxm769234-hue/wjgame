@@ -99,7 +99,7 @@ MonoBehaviour:
   action: 3
   frameRate: 24
   playbackDuration: 2.295567
-  audioReferenceDuration: 2.500000
+  audioReferenceDuration: 0
   loop: 0
   blinkApproach: 0
   authoredCrossThrough: 1
@@ -316,8 +316,8 @@ MonoBehaviour:
   releaseFrame: 0
   deathBlendDuration: 0.08
   audioCues:
-  - clip: {fileID: 8300000, guid: 0ea2233ac6015b80bec1105b500179b8, type: 3}
+  - clip: {fileID: 8300000, guid: 724e656d54ec7e157ee7c08bb93c124c, type: 3}
     startFrame: 0
     endFrame: 90
-    volume: 0.78
+    volume: 0.8
   audioCuesIncludeImpacts: 1

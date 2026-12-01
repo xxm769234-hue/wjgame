@@ -1,0 +1,6 @@
+﻿id,config_code,version,buff_rules_version,status,active_marker,max_party_size,starting_party_size,max_rounds_per_stage,restraint_multiplier,turn_interval_millis,attack_animation_millis,hit_animation_millis,stamina_enabled,max_stamina,recovery_interval_seconds,afk_item_id,afk_base_quantity,afk_quantity_per_stage,afk_interval_seconds,afk_max_seconds,afk_acceleration_enabled,afk_acceleration_stamina_cost,enabled,create_time,update_time
+1,IDLE_ADVENTURE,1,1,INACTIVE,,6,3,1000,0.2000,750,280,180,1,100,300,1,10,2,60,43200,0,1,1,2026-07-23 09:34:22.858442,2026-09-02 10:03:46.489504
+2,IDLE_ADVENTURE,2,1,INACTIVE,,6,3,1000,0.2000,750,280,180,1,100,300,1,10,2,60,43200,1,1,1,2026-09-02 10:03:46.489504,2026-10-14 15:08:03.350373
+3,IDLE_ADVENTURE,3,1,INACTIVE,,6,3,1000,0.2000,750,280,180,1,100,300,1,10,2,60,43200,1,1,1,2026-10-14 15:08:03.350373,2026-11-24 17:44:46.950199
+4,IDLE_ADVENTURE,4,2,INACTIVE,,6,3,1000,0.2000,750,280,180,1,100,300,1,10,2,60,43200,1,1,1,2026-11-24 17:44:46.950199,2026-11-24 18:04:05.966520
+5,IDLE_ADVENTURE,5,2,ACTIVE,1,6,3,1000,0.2000,750,280,180,1,100,300,1,10,2,60,43200,1,1,1,2026-11-24 18:04:05.966520,2026-11-24 18:04:05.966520

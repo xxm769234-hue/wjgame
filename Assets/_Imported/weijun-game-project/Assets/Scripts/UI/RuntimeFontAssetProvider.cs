@@ -18,7 +18,7 @@ public static class RuntimeFontAssetProvider
             return cachedFontAsset;
         }
 
-        GameObject providerPrefab = Resources.Load<GameObject>("UI/SourceHanSansSC-Normal SDF");
+        GameObject providerPrefab = GameContent.Load<GameObject>("UI/SourceHanSansSC-Normal SDF");
         if (providerPrefab != null)
         {
             Component provider = providerPrefab.GetComponent("RuntimeFontAssetProvider");
@@ -41,7 +41,7 @@ public static class RuntimeFontAssetProvider
             return cachedLegacyFont;
         }
 
-        GameObject providerPrefab = Resources.Load<GameObject>("UI/SourceHanSansSC-Normal SDF");
+        GameObject providerPrefab = GameContent.Load<GameObject>("UI/SourceHanSansSC-Normal SDF");
         if (providerPrefab != null)
         {
             Component provider = providerPrefab.GetComponent("RuntimeFontAssetProvider");

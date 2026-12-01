@@ -32,7 +32,7 @@ public sealed class ReturnToHomeButton : MonoBehaviour
         if (BuildManager.Instance != null) BuildManager.Instance.ExitBuild();
 
         Time.timeScale = 1f;
-        SceneManager.LoadScene(homeSceneName);
+        GameContent.LoadScene(homeSceneName);
     }
 
     private void ConfigureAppearance()
@@ -90,7 +90,7 @@ public static class SmallButtonIconUtility
         if (image == null) return false;
 
         Sprite sprite = LoadApprovedIcon(resourceName);
-        if (sprite == null) sprite = Resources.Load<Sprite>(ResourcePath + resourceName);
+        if (sprite == null) sprite = GameContent.Load<Sprite>(ResourcePath + resourceName);
         if (sprite == null)
         {
             Debug.LogWarning($"Small button icon was not found: {ResourcePath}{resourceName}", image);
@@ -106,7 +106,7 @@ public static class SmallButtonIconUtility
     /// <summary>按功能名取图标：优先纸本水彩风格的 ApprovedUi/Icons，没有对应图才退回旧的 SmallIcons。</summary>
     public static Sprite LoadIcon(string resourceName)
     {
-        return LoadApprovedIcon(resourceName) ?? Resources.Load<Sprite>(ResourcePath + resourceName);
+        return LoadApprovedIcon(resourceName) ?? GameContent.Load<Sprite>(ResourcePath + resourceName);
     }
 
     private static Sprite LoadApprovedIcon(string resourceName)
@@ -122,14 +122,14 @@ public static class SmallButtonIconUtility
             case "挂机奖励": approvedName = "17_afk"; break;
             // 自动编队 / 清空编队：新图（22/23）放进 ApprovedUi/Icons 前，先退回现有的编队图
             case "自动编队":
-                return Resources.Load<Sprite>("UI/ApprovedUi/Icons/22_auto_formation")
-                    ?? Resources.Load<Sprite>("UI/ApprovedUi/Icons/13_formation");
+                return GameContent.Load<Sprite>("UI/ApprovedUi/Icons/22_auto_formation")
+                    ?? GameContent.Load<Sprite>("UI/ApprovedUi/Icons/13_formation");
             case "一键清除":
-                return Resources.Load<Sprite>("UI/ApprovedUi/Icons/23_clear_formation")
-                    ?? Resources.Load<Sprite>("UI/ApprovedUi/Icons/20_formation_clear");
+                return GameContent.Load<Sprite>("UI/ApprovedUi/Icons/23_clear_formation")
+                    ?? GameContent.Load<Sprite>("UI/ApprovedUi/Icons/20_formation_clear");
             default: return null;
         }
-        return Resources.Load<Sprite>("UI/ApprovedUi/Icons/" + approvedName);
+        return GameContent.Load<Sprite>("UI/ApprovedUi/Icons/" + approvedName);
     }
 
     public static Image ApplyToButton(

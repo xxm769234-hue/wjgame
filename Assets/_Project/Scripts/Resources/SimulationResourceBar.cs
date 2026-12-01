@@ -436,6 +436,6 @@ public sealed class SimulationResourceBar : MonoBehaviour
         PlayerPrefs.Save();
         if (BuildManager.Instance != null) BuildManager.Instance.ExitBuild();
         Time.timeScale = 1f;
-        SceneManager.LoadScene("HomeScene");
+        GameContent.LoadScene("HomeScene");
     }
 }

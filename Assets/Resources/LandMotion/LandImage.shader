@@ -4,6 +4,10 @@ Shader "Shuyu/Land Archive Image"
     {
         [PerRendererData] _MainTex ("Scene", 2D) = "white" {}
         _MotionMask ("Water, foliage, vapor, fire", 2D) = "black" {}
+        _AnimationAtlas ("Scene frames", 2D) = "white" {}
+        _AnimationLayout ("Columns, rows, count, seconds", Vector) = (1,1,1,1)
+        _AnimationCell ("Cell and frame pixels", Vector) = (1,1,1,1)
+        _SceneUVRect ("Source sprite UV rectangle", Vector) = (0,0,1,1)
         _StencilComp ("Stencil Comparison", Float) = 8
         _Stencil ("Stencil ID", Float) = 0
         _StencilOp ("Stencil Operation", Float) = 0
@@ -24,6 +28,7 @@ Shader "Shuyu/Land Archive Image"
             #pragma vertex vert
             #pragma fragment frag
             #pragma multi_compile_local _ UNITY_UI_CLIP_RECT
+            #pragma multi_compile_local _ LAND_FRAME_ANIMATION
             #include "UnityCG.cginc"
             #include "UnityUI.cginc"
             #include "LandMotion.cginc"

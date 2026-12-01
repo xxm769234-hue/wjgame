@@ -1,0 +1,1225 @@
+fileFormatVersion: 2
+guid: d3252fbcb8cf515bb8aa5e24e7a101d5
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 100
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: MinorStone_Death_0056
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 634
+        width: 341
+        height: 260
+      alignment: 9
+      pivot:
+        x: 0.573407278017723
+        y: 0.12859615384615386
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0392fa282675038a66f0cf055e20a49
+      internalID: 21300112
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Death_0057
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 633
+        width: 351
+        height: 261
+      alignment: 9
+      pivot:
+        x: 0.5570708883306084
+        y: 0.12810344827586206
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30c83cf45507572290f78e4e1e779dea
+      internalID: 21300114
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Death_0058
+      rect:
+        serializedVersion: 2
+        x: 702
+        y: 632
+        width: 362
+        height: 262
+      alignment: 9
+      pivot:
+        x: 0.5401433199006728
+        y: 0.12761450381679396
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38aad456aa345868bc8f9cfa2088875c
+      internalID: 21300116
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Death_0059
+      rect:
+        serializedVersion: 2
+        x: 1068
+        y: 632
+        width: 372
+        height: 262
+      alignment: 9
+      pivot:
+        x: 0.5256233381829127
+        y: 0.12761450381679396
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0c950f54b405151b0f5dfd34135ae99
+      internalID: 21300118
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Death_0060
+      rect:
+        serializedVersion: 2
+        x: 1444
+        y: 636
+        width: 383
+        height: 258
+      alignment: 9
+      pivot:
+        x: 0.5105271065379727
+        y: 0.129593023255814
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3b95c27bc5d5f0bb5f9d0046d000eb0
+      internalID: 21300120
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Death_0061
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 372
+        width: 387
+        height: 256
+      alignment: 9
+      pivot:
+        x: 0.5052503405789238
+        y: 0.13060546875
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32b80616d6d852ccb048e0262fd194e1
+      internalID: 21300122
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Death_0062
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 376
+        width: 371
+        height: 252
+      alignment: 9
+      pivot:
+        x: 0.5270401126793627
+        y: 0.13267857142857142
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 934e15038b1e52e7a0ef1cc78d2d53e7
+      internalID: 21300124
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Death_0063
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 381
+        width: 385
+        height: 247
+      alignment: 9
+      pivot:
+        x: 0.5078750176728404
+        y: 0.13536437246963562
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e5cbe8fe2ba598d96b93c28e2eef9f9
+      internalID: 21300126
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Death_0064
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 388
+        width: 387
+        height: 240
+      alignment: 9
+      pivot:
+        x: 0.5052503405789238
+        y: 0.13931250000000006
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 687b2f93b0f65ad0a04071fbe4c27597
+      internalID: 21300128
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Death_0065
+      rect:
+        serializedVersion: 2
+        x: 1548
+        y: 396
+        width: 371
+        height: 232
+      alignment: 9
+      pivot:
+        x: 0.5270401126793627
+        y: 0.14411637931034482
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 756457ec6806536e90644506b562ea87
+      internalID: 21300130
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Death_0066
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 148
+        width: 370
+        height: 220
+      alignment: 9
+      pivot:
+        x: 0.5284645454163339
+        y: 0.15197727272727268
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a373fd2112095c8d873d4e0f3f8a5bb4
+      internalID: 21300132
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Death_0067
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 157
+        width: 370
+        height: 211
+      alignment: 9
+      pivot:
+        x: 0.5284645454163339
+        y: 0.15845971563981043
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44bdc6ac9ad55f13a0ccf7f8b67aac43
+      internalID: 21300134
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Death_0068
+      rect:
+        serializedVersion: 2
+        x: 750
+        y: 174
+        width: 363
+        height: 194
+      alignment: 9
+      pivot:
+        x: 0.5386553217742246
+        y: 0.17234536082474228
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 720b4efa864255269fa99bee6374a33d
+      internalID: 21300136
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Death_0069
+      rect:
+        serializedVersion: 2
+        x: 1117
+        y: 185
+        width: 357
+        height: 183
+      alignment: 9
+      pivot:
+        x: 0.5477083523922788
+        y: 0.18270491803278688
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 806a554559a052d88187198927001d37
+      internalID: 21300138
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Death_0070
+      rect:
+        serializedVersion: 2
+        x: 1478
+        y: 198
+        width: 338
+        height: 170
+      alignment: 9
+      pivot:
+        x: 0.5784966917279395
+        y: 0.19667647058823534
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58e253908a0e5be9bd83b632e89498f9
+      internalID: 21300140
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Death_0071
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 4
+        width: 328
+        height: 140
+      alignment: 9
+      pivot:
+        x: 0.5717435420854986
+        y: 0.23882142857142863
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7f1e155637d5b2490b274a312d1f638
+      internalID: 21300142
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Death_0072
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 143
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 219.53188180404354
+        y: -341.565
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b53ca3861d775ac28c3827bf541ab3d7
+      internalID: 21300144
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Death_0073
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 143
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 219.53188180404354
+        y: -341.565
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb320f74f8ac5799aa50f2660ef2f9e7
+      internalID: 21300146
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Death_0074
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 143
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 219.53188180404354
+        y: -341.565
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0866a7d1c2f050ac98b5af83cc428e1a
+      internalID: 21300148
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Death_0075
+      rect:
+        serializedVersion: 2
+        x: 349
+        y: 143
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 219.53188180404354
+        y: -341.565
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc8c0462e1f354b7bb48199c4c7c7a68
+      internalID: 21300150
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Death_0076
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 143
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 219.53188180404354
+        y: -341.565
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74e1705324a95a1c988c42fd59d4ec17
+      internalID: 21300152
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Death_0077
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 143
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 219.53188180404354
+        y: -341.565
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e6ee2d7f91d557fb2a21ae5b4bbca04
+      internalID: 21300154
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Death_0078
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 143
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 219.53188180404354
+        y: -341.565
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23a3c0d0a76c5fde943d102f73988a9c
+      internalID: 21300156
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Death_0079
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 143
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 219.53188180404354
+        y: -341.565
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cabde9d2f5dc521cb5ba7b7dd0c5ed38
+      internalID: 21300158
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Death_0080
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 143
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 219.53188180404354
+        y: -341.565
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db94324215965ac0b000422a65d6a6a8
+      internalID: 21300160
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Death_0081
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 143
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 219.53188180404354
+        y: -341.565
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 901f02dc74a8534f88c3ad7556ef6479
+      internalID: 21300162
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Death_0082
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 143
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 219.53188180404354
+        y: -341.565
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba9ee7960f3e5141bc787e47e2aed51e
+      internalID: 21300164
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Death_0083
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 143
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 219.53188180404354
+        y: -341.565
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67361960a35f53a3a5d280f7c102212d
+      internalID: 21300166
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Death_0084
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 143
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 219.53188180404354
+        y: -341.565
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51157ce32b5351ebbaf7592107623f40
+      internalID: 21300168
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Death_0085
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 143
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 219.53188180404354
+        y: -341.565
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e32431b1c6fa50c5bd40bf4ed7e31fb6
+      internalID: 21300170
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Death_0086
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 143
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 219.53188180404354
+        y: -341.565
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a9fcf5eaf32513299e36f13e0c6dadc
+      internalID: 21300172
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Death_0087
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 143
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 219.53188180404354
+        y: -341.565
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e84ce235cd655abebe3688e164119593
+      internalID: 21300174
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Death_0088
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 143
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 219.53188180404354
+        y: -341.565
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b072c6cf59c1537487d40b2692d45770
+      internalID: 21300176
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Death_0089
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 143
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 219.53188180404354
+        y: -341.565
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fe3ac2771fc545e92bfd9bb7b424f04
+      internalID: 21300178
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Death_0090
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 143
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 219.53188180404354
+        y: -341.565
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33408e8cf9eb5cf2838ddaceb3cbfb78
+      internalID: 21300180
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Death_0091
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 143
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 219.53188180404354
+        y: -341.565
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 394e0175bdb15541b113536a10374795
+      internalID: 21300182
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Death_0092
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 143
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 219.53188180404354
+        y: -341.565
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09b328cf564d57719fc8f70592ec0f44
+      internalID: 21300184
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Death_0093
+      rect:
+        serializedVersion: 2
+        x: 439
+        y: 143
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 219.53188180404354
+        y: -341.565
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12b033dc695d54378ffef0ef21018a9b
+      internalID: 21300186
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Death_0094
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 143
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 219.53188180404354
+        y: -341.565
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de1e6c1cd840577e8ee9c0bb7c35de77
+      internalID: 21300188
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 8b18521654475b558bda0f9cd1bb70bc
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      MinorStone_Death_0056: 21300112
+      MinorStone_Death_0057: 21300114
+      MinorStone_Death_0058: 21300116
+      MinorStone_Death_0059: 21300118
+      MinorStone_Death_0060: 21300120
+      MinorStone_Death_0061: 21300122
+      MinorStone_Death_0062: 21300124
+      MinorStone_Death_0063: 21300126
+      MinorStone_Death_0064: 21300128
+      MinorStone_Death_0065: 21300130
+      MinorStone_Death_0066: 21300132
+      MinorStone_Death_0067: 21300134
+      MinorStone_Death_0068: 21300136
+      MinorStone_Death_0069: 21300138
+      MinorStone_Death_0070: 21300140
+      MinorStone_Death_0071: 21300142
+      MinorStone_Death_0072: 21300144
+      MinorStone_Death_0073: 21300146
+      MinorStone_Death_0074: 21300148
+      MinorStone_Death_0075: 21300150
+      MinorStone_Death_0076: 21300152
+      MinorStone_Death_0077: 21300154
+      MinorStone_Death_0078: 21300156
+      MinorStone_Death_0079: 21300158
+      MinorStone_Death_0080: 21300160
+      MinorStone_Death_0081: 21300162
+      MinorStone_Death_0082: 21300164
+      MinorStone_Death_0083: 21300166
+      MinorStone_Death_0084: 21300168
+      MinorStone_Death_0085: 21300170
+      MinorStone_Death_0086: 21300172
+      MinorStone_Death_0087: 21300174
+      MinorStone_Death_0088: 21300176
+      MinorStone_Death_0089: 21300178
+      MinorStone_Death_0090: 21300180
+      MinorStone_Death_0091: 21300182
+      MinorStone_Death_0092: 21300184
+      MinorStone_Death_0093: 21300186
+      MinorStone_Death_0094: 21300188
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

@@ -242,6 +242,7 @@ public sealed class IdleAdventureAfkRewardSource : MonoBehaviour
 
     public void Collect()
     {
+        if (!PlayerFeatureBridge.IsUnlocked("AFK")) return;
         if (TryCollectFromBackend()) return;
 
         SetFeedback("请先登录账号后领取奖励");

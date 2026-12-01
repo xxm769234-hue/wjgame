@@ -2671,10 +2671,10 @@ RectTransform:
   - {fileID: 1274071533}
   m_Father: {fileID: 1286583752}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 92, y: 104}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &57247395
 MonoBehaviour:
@@ -10901,7 +10901,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7742827268825575325, guid: 585d33d045e7fd14b98c5e00520aae11, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -0.7996216
+      value: -0.7996826
       objectReference: {fileID: 0}
     - target: {fileID: 7742827268825575325, guid: 585d33d045e7fd14b98c5e00520aae11, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -68811,18 +68811,22 @@ MonoBehaviour:
   - key: 7
     sprite: {fileID: 21300000, guid: e7ede0b0931717040b29d4f6e0bce29a, type: 3}
   roleModelBindings:
+  - key: 1
+    sprite: {fileID: 21300000, guid: e274e2e89a2e5db6b0228bf90d5c3a97, type: 3}
+  - key: field_steward_male
+    sprite: {fileID: 21300000, guid: efedf4623ebb5869a24f6473157f04ab, type: 3}
   - key: 2
-    sprite: {fileID: 21300000, guid: 1fb806106fe8e4c4392ff99012b587ea, type: 3}
+    sprite: {fileID: 21300000, guid: d67b86802fba5db2967dcd96af2399bc, type: 3}
   - key: 3
-    sprite: {fileID: 21300000, guid: 858a90500f8f754439da160933f0a27f, type: 3}
+    sprite: {fileID: 21300000, guid: 0997ea443f9c5ea395691c0a888e7599, type: 3}
   - key: 4
-    sprite: {fileID: 21300000, guid: d69f4e492fa257342890dae52a714763, type: 3}
+    sprite: {fileID: 21300000, guid: c128efc14a845541aa9cb821db5eb353, type: 3}
   - key: 5
-    sprite: {fileID: 21300000, guid: 9d153f11876e69e43b215dd892cce274, type: 3}
+    sprite: {fileID: 21300000, guid: 82b9064a227e523fb500388304ae1d47, type: 3}
   - key: 6
-    sprite: {fileID: 21300000, guid: 6dcd75c88a672624fa60ef40c9ce47b8, type: 3}
+    sprite: {fileID: 21300000, guid: 5f965aebe15a505db42c32686f9e5a87, type: 3}
   - key: 7
-    sprite: {fileID: 21300000, guid: 0da48467edc60604b9be6bb92080b147, type: 3}
+    sprite: {fileID: 21300000, guid: 7edf882eac425fed9fed8e9b4d77265c, type: 3}
   taskRowSpacing: 17.182
 --- !u!114 &1314041505
 MonoBehaviour:
@@ -86659,7 +86663,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 1fb806106fe8e4c4392ff99012b587ea, type: 3}
+  m_Sprite: {fileID: 21300000, guid: d67b86802fba5db2967dcd96af2399bc, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -96892,7 +96896,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 63.72}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &1932154772
 MonoBehaviour:

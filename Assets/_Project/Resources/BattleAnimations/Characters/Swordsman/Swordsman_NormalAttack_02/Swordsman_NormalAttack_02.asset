@@ -40,8 +40,9 @@ MonoBehaviour:
   sequenceId: Swordsman_NormalAttack_02
   sourceFolder: "D:\\\u89D2\u8272\u52A8\u753B\\\u5251\u58EB\\\u666E\u901A\u653B\u51FB\\\u5251\u5149\u7279\u6548_V2_\u52A0\u5927\u5EF6\u957F_20261111"
   action: 2
+  alignFeetOnReturn: 1
   frameRate: 30
-  playbackDuration: 2.4333334
+  playbackDuration: 2.2000000
   loop: 0
   targetsEnemy: 0
   targetsAllEnemies: 0
@@ -178,21 +179,21 @@ MonoBehaviour:
   - 1.8333334
   - 1.8666667
   - 1.9
-  - 1.9333333
-  - 1.9666667
-  - 2
-  - 2.0333333
-  - 2.0666666
-  - 2.1
-  - 2.1333334
-  - 2.1666667
-  - 2.2
-  - 2.2333333
-  - 2.2666667
-  - 2.3
-  - 2.3333333
-  - 2.3666666
-  - 2.4
+  - 1.932241504
+  - 1.959341071
+  - 1.980030644
+  - 1.997183076
+  - 2.014084466
+  - 2.030985905
+  - 2.047887345
+  - 2.064788735
+  - 2.081690124
+  - 2.098591513
+  - 2.115492953
+  - 2.132394342
+  - 2.149295731
+  - 2.166197120
+  - 2.183098560
   approachDistance: 0
   blinkApproach: 0
   approachContact: {x: 3.8, y: 1.12}
@@ -206,14 +207,10 @@ MonoBehaviour:
   movementTravelLastFrame: 0
   effects: []
   audioCues:
-  - clip: {fileID: 8300000, guid: cd0af157cb1a5d0a8fc280d39a3c62eb, type: 3}
-    startFrame: 15
-    endFrame: 26
-    volume: 0.82
-  - clip: {fileID: 8300000, guid: cd0af157cb1a5d0a8fc280d39a3c62eb, type: 3}
-    startFrame: 44
-    endFrame: 55
-    volume: 0.92
+  - clip: {fileID: 8300000, guid: aa00f96ef02662955cef6bb24c729067, type: 3}
+    startFrame: 0
+    endFrame: 73
+    volume: 0.8
   impactFrames: 0f0000002c000000
   impactFeedback:
   - {fileID: 11400000, guid: 4ca690a3749d511c85307105ac5c4389, type: 2}

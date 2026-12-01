@@ -41,8 +41,8 @@ public sealed class SummonRevealPlayer : MonoBehaviour
     private IEnumerator Play(string clipName, Action showRewards)
     {
         string path = "UI/SummonBook/Reveal/" + clipName;
-        ResourceRequest framesRequest = Resources.LoadAsync<TextAsset>(path);
-        ResourceRequest soundRequest = Resources.LoadAsync<AudioClip>(path + "Sound");
+        ContentRequest framesRequest = GameContent.LoadAsync<TextAsset>(path);
+        ContentRequest soundRequest = GameContent.LoadAsync<AudioClip>(path + "Sound");
         yield return Fade(0f, .45f, .18f);
         yield return framesRequest;
         yield return soundRequest;

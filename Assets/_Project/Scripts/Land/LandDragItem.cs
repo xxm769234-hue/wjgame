@@ -292,7 +292,7 @@ public sealed class LandDragItem : MonoBehaviour, IBeginDragHandler, IDragHandle
 
     private static Sprite GetTrayFrontSprite()
     {
-        if (trayFrontSprite == null) trayFrontSprite = Resources.Load<Sprite>(TrayFrontResourcePath);
+        if (trayFrontSprite == null) trayFrontSprite = GameContent.Load<Sprite>(TrayFrontResourcePath);
         return trayFrontSprite;
     }
 

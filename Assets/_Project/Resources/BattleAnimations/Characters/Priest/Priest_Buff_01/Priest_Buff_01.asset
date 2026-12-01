@@ -118,11 +118,8 @@ MonoBehaviour:
     arcHeight: 0
     flipX: 0
   audioCues:
-  - clip: {fileID: 8300000, guid: b34430fba27a5db5bab351f5422e6b42, type: 3}
-    startFrame: 10
-    endFrame: 35
-    volume: 0.34
-  - clip: {fileID: 8300000, guid: d6a8858fec105868970b5e755ea58727, type: 3}
-    startFrame: 28
-    endFrame: 50
-    volume: 0.59
+  - clip: {fileID: 8300000, guid: 504975e355429102f9eeaab185f345b9, type: 3}
+    startFrame: 0
+    endFrame: 56
+    volume: 0.55
+  audioCuesIncludeImpacts: 1

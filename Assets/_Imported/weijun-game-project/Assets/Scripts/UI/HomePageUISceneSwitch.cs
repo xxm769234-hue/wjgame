@@ -5,15 +5,22 @@ using UnityEngine.Networking;
 
 public partial class HomePageUI
 {
+    private void SetMapEntryStatus(string message)
+    {
+        string localized = FrontendTextLocalization.NormalizePlayerMessage(message);
+        SetStatus(localized);
+        if (boundBookView != null) boundBookView.SetManagementEntryStatus(localized);
+    }
+
     private IEnumerator LoadLandSceneAndEnter(string landType)
     {
         mapEntryRunning = true;
-        SetStatus("正在加载区域...");
+        SetMapEntryStatus("正在进入小镇经营，请稍候...");
 
         if (!HasAuthSession() || GameSession.PlayerId <= 0)
         {
             mapEntryRunning = false;
-            SetStatus("请先登录账号");
+            SetMapEntryStatus("请先登录账号");
             yield break;
         }
 
@@ -22,7 +29,7 @@ public partial class HomePageUI
         if (listRequest == null)
         {
             mapEntryRunning = false;
-            SetStatus("区域列表读取失败：" + requestCreationError);
+            SetMapEntryStatus("区域列表读取失败：" + requestCreationError);
             yield break;
         }
 
@@ -39,7 +46,7 @@ public partial class HomePageUI
             if (listRequest.result != UnityWebRequest.Result.Success)
             {
                 mapEntryRunning = false;
-                SetStatus("区域列表读取失败：" + ApiRequestUtility.GetErrorMessage(listRequest, "请求失败"));
+                SetLandEntryRequestError(listRequest, "区域列表读取失败");
                 yield break;
             }
 
@@ -49,7 +56,12 @@ public partial class HomePageUI
         if (scenesResponse == null || scenesResponse.code != 200 || scenesResponse.data == null)
         {
             mapEntryRunning = false;
-            SetStatus("区域列表读取失败：" + (scenesResponse == null
+            if (scenesResponse != null && scenesResponse.code == 7603)
+            {
+                SetMapEntryStatus("此场景需要更新游戏版本，请更新后重新进入。");
+                yield break;
+            }
+            SetMapEntryStatus("区域列表读取失败：" + (scenesResponse == null
                 ? "返回数据格式错误"
                 : GetApiError(scenesResponse)));
             yield break;
@@ -59,7 +71,7 @@ public partial class HomePageUI
         if (target == null || target.ResolvedSceneId <= 0L)
         {
             mapEntryRunning = false;
-            SetStatus("该区域暂未开放");
+            SetMapEntryStatus("该区域暂未开放");
             yield break;
         }
 
@@ -67,7 +79,14 @@ public partial class HomePageUI
         {
             mapEntryRunning = false;
             string sceneName = string.IsNullOrEmpty(target.ResolvedSceneName) ? landType : target.ResolvedSceneName;
-            SetStatus(sceneName + "尚未解锁或当前不可进入");
+            SetMapEntryStatus(sceneName + "尚未解锁或当前不可进入");
+            yield break;
+        }
+
+        if (target.minimumClientVersionCode > ApiRuntimeConfig.GetClientVersionCode())
+        {
+            mapEntryRunning = false;
+            SetMapEntryStatus("此场景需要更新游戏版本，请更新后重新进入。");
             yield break;
         }
 
@@ -83,7 +102,7 @@ public partial class HomePageUI
                 out string switchRequestError))
         {
             mapEntryRunning = false;
-            SetStatus("区域切换失败：" + switchRequestError);
+            SetMapEntryStatus("区域切换失败：" + switchRequestError);
             yield break;
         }
 
@@ -100,7 +119,7 @@ public partial class HomePageUI
             if (switchRequest.result != UnityWebRequest.Result.Success)
             {
                 mapEntryRunning = false;
-                SetStatus("区域切换失败：" + ApiRequestUtility.GetErrorMessage(switchRequest, "请求失败"));
+                SetLandEntryRequestError(switchRequest, "区域切换失败");
                 yield break;
             }
 
@@ -110,7 +129,12 @@ public partial class HomePageUI
         if (switchResponse == null || switchResponse.code != 200 || switchResponse.data == null)
         {
             mapEntryRunning = false;
-            SetStatus("区域切换失败：" + (switchResponse == null
+            if (switchResponse != null && switchResponse.code == 7603)
+            {
+                SetMapEntryStatus("此场景需要更新游戏版本，请更新后重新进入。");
+                yield break;
+            }
+            SetMapEntryStatus("区域切换失败：" + (switchResponse == null
                 ? "返回数据格式错误"
                 : GetApiError(switchResponse)));
             yield break;
@@ -122,7 +146,7 @@ public partial class HomePageUI
         if (switchedSceneId > int.MaxValue)
         {
             mapEntryRunning = false;
-            SetStatus("当前版本暂时无法前往该区域，请更新游戏");
+            SetMapEntryStatus("当前版本暂时无法前往该区域，请更新游戏");
             yield break;
         }
 
@@ -157,8 +181,7 @@ public partial class HomePageUI
 
             string key = NormalizeSceneToken(scene.ResolvedSceneKey);
             string name = NormalizeSceneToken(scene.ResolvedSceneName);
-            if ((scene.current || scene.IsEnterable)
-                && (MatchesSceneToken(key, requested, alias) || MatchesSceneToken(name, requested, alias)))
+            if (MatchesSceneToken(key, requested, alias) || MatchesSceneToken(name, requested, alias))
             {
                 return scene;
             }
@@ -181,6 +204,14 @@ public partial class HomePageUI
         if (key == "VOLCANO") return "volcano";
         if (key == "SNOW") return "snow";
         return string.IsNullOrEmpty(fallbackLandType) ? "grass" : fallbackLandType;
+    }
+
+    private void SetLandEntryRequestError(UnityWebRequest request, string context)
+    {
+        BasicApiResponse response = ParseJson<BasicApiResponse>(request.downloadHandler.text);
+        SetMapEntryStatus(request.responseCode == 426 || response != null && response.code == 7603
+            ? "此场景需要更新游戏版本，请更新后重新进入。"
+            : context + "：" + ApiRequestUtility.GetErrorMessage(request, "请求失败") + "。请点击重试。");
     }
 
     private static string GetSceneAlias(string token)
@@ -267,6 +298,7 @@ public partial class HomePageUI
     [Serializable]
     private sealed class SceneEntry
     {
+        public long minimumClientVersionCode;
         public long sceneId;
         public long scene_id;
         public string sceneKey;

@@ -1,0 +1,2149 @@
+fileFormatVersion: 2
+guid: 055dc5bd61a6550b928fe55ee8b5c4b1
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 100
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: MinorStone_Idle_0000
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1652
+        width: 161
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5079533404029692
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97ea49f5cbda5b099eeb0ea7451871be
+      internalID: 21300000
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0001
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 1652
+        width: 161
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5079533404029692
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02c1a6a554675c519bd15c111028eb4b
+      internalID: 21300002
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0002
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 1652
+        width: 161
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5079533404029692
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d15af306fda5890899aa0021ee1b2fa
+      internalID: 21300004
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0003
+      rect:
+        serializedVersion: 2
+        x: 497
+        y: 1652
+        width: 161
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5079533404029692
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2459505689f354199682f91843d15e0d
+      internalID: 21300006
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0004
+      rect:
+        serializedVersion: 2
+        x: 662
+        y: 1652
+        width: 161
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5079533404029692
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a95b81ad7b35fdb875a3ba4afeab93d
+      internalID: 21300008
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0005
+      rect:
+        serializedVersion: 2
+        x: 827
+        y: 1652
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 661c95b05259538d9f1db2c759ad78c9
+      internalID: 21300010
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0006
+      rect:
+        serializedVersion: 2
+        x: 991
+        y: 1652
+        width: 161
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5079533404029692
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70350104a95e5140bb4fc10e64cf0979
+      internalID: 21300012
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0007
+      rect:
+        serializedVersion: 2
+        x: 1156
+        y: 1652
+        width: 161
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5079533404029692
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c645e2ad32dd500481fc2147971133d7
+      internalID: 21300014
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0008
+      rect:
+        serializedVersion: 2
+        x: 1321
+        y: 1652
+        width: 161
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5079533404029692
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7ab9682397c549cb7d885107a6b7030
+      internalID: 21300016
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0009
+      rect:
+        serializedVersion: 2
+        x: 1486
+        y: 1652
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12276629c37359cca321e0d38b9ebcc1
+      internalID: 21300018
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0010
+      rect:
+        serializedVersion: 2
+        x: 1650
+        y: 1652
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 559e7b424b8b5be3aa6e95d7b7c794a1
+      internalID: 21300020
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0011
+      rect:
+        serializedVersion: 2
+        x: 1814
+        y: 1652
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c514a0496f95b7b98a311fc55a48313
+      internalID: 21300022
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0012
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1322
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c885973112b1575bbcabfc239c669bcb
+      internalID: 21300024
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0013
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 1322
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cdb77c7906a58f2ae22adb29afedb3e
+      internalID: 21300026
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0014
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 1322
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75ed1ec1b6d95b2e99702170a86f52d5
+      internalID: 21300028
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0015
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 1322
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7829ae31e04958daa76f3bfe28abc986
+      internalID: 21300030
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0016
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 1322
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb1e1d75990754098ba8f82f00cc252a
+      internalID: 21300032
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0017
+      rect:
+        serializedVersion: 2
+        x: 822
+        y: 1322
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90190f3589e458aa96367af97cd5b512
+      internalID: 21300034
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0018
+      rect:
+        serializedVersion: 2
+        x: 986
+        y: 1322
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 042f5b6e7c865d0d85b02fd7823b0fb5
+      internalID: 21300036
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0019
+      rect:
+        serializedVersion: 2
+        x: 1150
+        y: 1322
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b93b1b0ba5b5f628b73d3fd0d781c9c
+      internalID: 21300038
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0020
+      rect:
+        serializedVersion: 2
+        x: 1314
+        y: 1322
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36414d3dc4775004a9234584bd566ea3
+      internalID: 21300040
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0021
+      rect:
+        serializedVersion: 2
+        x: 1478
+        y: 1322
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3beeacb5609951b0957ec4dc84c121a4
+      internalID: 21300042
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0022
+      rect:
+        serializedVersion: 2
+        x: 1642
+        y: 1322
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89ba045869dc58f0ad76d69dca19b858
+      internalID: 21300044
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0023
+      rect:
+        serializedVersion: 2
+        x: 1806
+        y: 1322
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f841dfec87e5009af407b187916bf01
+      internalID: 21300046
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0024
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 992
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 775cccde5106538c8b84822d89ff2bd7
+      internalID: 21300048
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0025
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 992
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a5e574f51505866b76e21c72d66ca55
+      internalID: 21300050
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0026
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 992
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88a5e043e0c75aa6bf9a20d02af9e985
+      internalID: 21300052
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0027
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 992
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfeca3a42f0957338477d3c827cccdef
+      internalID: 21300054
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0028
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 992
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e81cc1d73406557b958316da492ae573
+      internalID: 21300056
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0029
+      rect:
+        serializedVersion: 2
+        x: 822
+        y: 992
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d7da6fc02685a83918b82a1e5491144
+      internalID: 21300058
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0030
+      rect:
+        serializedVersion: 2
+        x: 986
+        y: 992
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70ecd8235b5c51f4a82f652fe16fbecf
+      internalID: 21300060
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0031
+      rect:
+        serializedVersion: 2
+        x: 1150
+        y: 993
+        width: 161
+        height: 325
+      alignment: 9
+      pivot:
+        x: 0.5079533404029692
+        y: 0.008738461538461473
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d20c7bc119f75551803d30a00819b16f
+      internalID: 21300062
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0032
+      rect:
+        serializedVersion: 2
+        x: 1315
+        y: 994
+        width: 161
+        height: 324
+      alignment: 9
+      pivot:
+        x: 0.5079533404029692
+        y: 0.008765432098765347
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ed3ca131487540fb5e21b6d3688cda1
+      internalID: 21300064
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0033
+      rect:
+        serializedVersion: 2
+        x: 1480
+        y: 992
+        width: 161
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5079533404029692
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66226b97a8785d8fb90453915dc1ab37
+      internalID: 21300066
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0034
+      rect:
+        serializedVersion: 2
+        x: 1645
+        y: 992
+        width: 161
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5079533404029692
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c61bb757019b5af9ad06461ccb8e5504
+      internalID: 21300068
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0035
+      rect:
+        serializedVersion: 2
+        x: 1810
+        y: 992
+        width: 161
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5079533404029692
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f38dea8471d5afeb6c0c46a6092a791
+      internalID: 21300070
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0036
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 662
+        width: 161
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5079533404029692
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f442574611d5bf98b4665448148c3b6
+      internalID: 21300072
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0037
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 662
+        width: 161
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5079533404029692
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52f14de974005159bd41cd04229cfbf0
+      internalID: 21300074
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0038
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 662
+        width: 161
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5079533404029692
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7b7041d05825ac8ad126df3c9a77570
+      internalID: 21300076
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0039
+      rect:
+        serializedVersion: 2
+        x: 497
+        y: 663
+        width: 161
+        height: 325
+      alignment: 9
+      pivot:
+        x: 0.5079533404029692
+        y: 0.008738461538461473
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39bd060182195b479865f383783883e8
+      internalID: 21300078
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0040
+      rect:
+        serializedVersion: 2
+        x: 662
+        y: 663
+        width: 161
+        height: 325
+      alignment: 9
+      pivot:
+        x: 0.5079533404029692
+        y: 0.008738461538461473
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d911180cd31c52c2adaee8aba51a9c25
+      internalID: 21300080
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0041
+      rect:
+        serializedVersion: 2
+        x: 827
+        y: 662
+        width: 161
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5079533404029692
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e0e63c53b8959548ac5da535778746b
+      internalID: 21300082
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0042
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 662
+        width: 161
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5079533404029692
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1922d879f235f5b8d7a88715a449327
+      internalID: 21300084
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0043
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 662
+        width: 161
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5079533404029692
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23fa15995ca25067bcd49aede9e3d67e
+      internalID: 21300086
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0044
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 662
+        width: 161
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5079533404029692
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11eee00540ad5adcb7b4ff6c035fc1e7
+      internalID: 21300088
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0045
+      rect:
+        serializedVersion: 2
+        x: 1487
+        y: 662
+        width: 161
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5079533404029692
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c557faef5eb05debb6186c9e05c11eae
+      internalID: 21300090
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0046
+      rect:
+        serializedVersion: 2
+        x: 1652
+        y: 662
+        width: 161
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5079533404029692
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7578b81dea4453d9add4135599bdf9f7
+      internalID: 21300092
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0047
+      rect:
+        serializedVersion: 2
+        x: 1817
+        y: 662
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 676a8cf5122c5307b804550e3c0af540
+      internalID: 21300094
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0048
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 332
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64045df7b72e56e8a6c563358805f0e9
+      internalID: 21300096
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0049
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 332
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45d64410a7ae5b729a3ebdcf4029fb09
+      internalID: 21300098
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0050
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 332
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfb77c1eb1795d48ac6843b6bafdf681
+      internalID: 21300100
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0051
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 332
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 567af7618bb555eba3ab60325c79b58a
+      internalID: 21300102
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0052
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 332
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb683bb74e76584c8720c2a42f24dd14
+      internalID: 21300104
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0053
+      rect:
+        serializedVersion: 2
+        x: 822
+        y: 332
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cce6f00d203f56b5a6ef2807c49fa390
+      internalID: 21300106
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0054
+      rect:
+        serializedVersion: 2
+        x: 986
+        y: 332
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b15af249c2e658f2bc05890541232260
+      internalID: 21300108
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0055
+      rect:
+        serializedVersion: 2
+        x: 1150
+        y: 332
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e96f163477d5f65811e3c545d57f789
+      internalID: 21300110
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0056
+      rect:
+        serializedVersion: 2
+        x: 1314
+        y: 332
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 257addcd55ab594caeba7ca6db9e709d
+      internalID: 21300112
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0057
+      rect:
+        serializedVersion: 2
+        x: 1478
+        y: 332
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e6791780ef151608682cf6849d86ea0
+      internalID: 21300114
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0058
+      rect:
+        serializedVersion: 2
+        x: 1642
+        y: 332
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2000ebb19a752c9b6487e41b7f0e645
+      internalID: 21300116
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0059
+      rect:
+        serializedVersion: 2
+        x: 1806
+        y: 332
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 276f317100a55a0da7544161b5f979d8
+      internalID: 21300118
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0060
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5124c2d2c87c5c448b844e902104c37e
+      internalID: 21300120
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0061
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 2
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9eedc4fa316559d816ba40f1efb8d52
+      internalID: 21300122
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0062
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 2
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f330dd3831705ddd9a5246a461ca5d94
+      internalID: 21300124
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0063
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 2
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 189f34aa2eb55fc5b8946cd319550d14
+      internalID: 21300126
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0064
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 2
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9b81968d2a5561688b6ed0b92921699
+      internalID: 21300128
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0065
+      rect:
+        serializedVersion: 2
+        x: 822
+        y: 2
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: faaebd1bd634583184c67179348a84ef
+      internalID: 21300130
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0066
+      rect:
+        serializedVersion: 2
+        x: 986
+        y: 2
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9322162a78e0599caf7e603bfc727444
+      internalID: 21300132
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0067
+      rect:
+        serializedVersion: 2
+        x: 1150
+        y: 2
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16ae41f337a852a7b40e8bdfebdf2d92
+      internalID: 21300134
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0068
+      rect:
+        serializedVersion: 2
+        x: 1314
+        y: 2
+        width: 160
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5111280487804878
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fd6eb86d9125e30a64941bb7f5a70b5
+      internalID: 21300136
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0069
+      rect:
+        serializedVersion: 2
+        x: 1478
+        y: 3
+        width: 161
+        height: 325
+      alignment: 9
+      pivot:
+        x: 0.5079533404029692
+        y: 0.008738461538461473
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09a1002acbd2504aafbcdd0a71933b34
+      internalID: 21300138
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0070
+      rect:
+        serializedVersion: 2
+        x: 1643
+        y: 2
+        width: 161
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5079533404029692
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7135b1040c657d5931a6686e0a6a637
+      internalID: 21300140
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_Idle_0071
+      rect:
+        serializedVersion: 2
+        x: 1808
+        y: 2
+        width: 161
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5079533404029692
+        y: 0.008711656441717675
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be6d745cdb775f4face3c9fadf662d0a
+      internalID: 21300142
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 78797fabd7ce5073a5813261e644c407
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      MinorStone_Idle_0000: 21300000
+      MinorStone_Idle_0001: 21300002
+      MinorStone_Idle_0002: 21300004
+      MinorStone_Idle_0003: 21300006
+      MinorStone_Idle_0004: 21300008
+      MinorStone_Idle_0005: 21300010
+      MinorStone_Idle_0006: 21300012
+      MinorStone_Idle_0007: 21300014
+      MinorStone_Idle_0008: 21300016
+      MinorStone_Idle_0009: 21300018
+      MinorStone_Idle_0010: 21300020
+      MinorStone_Idle_0011: 21300022
+      MinorStone_Idle_0012: 21300024
+      MinorStone_Idle_0013: 21300026
+      MinorStone_Idle_0014: 21300028
+      MinorStone_Idle_0015: 21300030
+      MinorStone_Idle_0016: 21300032
+      MinorStone_Idle_0017: 21300034
+      MinorStone_Idle_0018: 21300036
+      MinorStone_Idle_0019: 21300038
+      MinorStone_Idle_0020: 21300040
+      MinorStone_Idle_0021: 21300042
+      MinorStone_Idle_0022: 21300044
+      MinorStone_Idle_0023: 21300046
+      MinorStone_Idle_0024: 21300048
+      MinorStone_Idle_0025: 21300050
+      MinorStone_Idle_0026: 21300052
+      MinorStone_Idle_0027: 21300054
+      MinorStone_Idle_0028: 21300056
+      MinorStone_Idle_0029: 21300058
+      MinorStone_Idle_0030: 21300060
+      MinorStone_Idle_0031: 21300062
+      MinorStone_Idle_0032: 21300064
+      MinorStone_Idle_0033: 21300066
+      MinorStone_Idle_0034: 21300068
+      MinorStone_Idle_0035: 21300070
+      MinorStone_Idle_0036: 21300072
+      MinorStone_Idle_0037: 21300074
+      MinorStone_Idle_0038: 21300076
+      MinorStone_Idle_0039: 21300078
+      MinorStone_Idle_0040: 21300080
+      MinorStone_Idle_0041: 21300082
+      MinorStone_Idle_0042: 21300084
+      MinorStone_Idle_0043: 21300086
+      MinorStone_Idle_0044: 21300088
+      MinorStone_Idle_0045: 21300090
+      MinorStone_Idle_0046: 21300092
+      MinorStone_Idle_0047: 21300094
+      MinorStone_Idle_0048: 21300096
+      MinorStone_Idle_0049: 21300098
+      MinorStone_Idle_0050: 21300100
+      MinorStone_Idle_0051: 21300102
+      MinorStone_Idle_0052: 21300104
+      MinorStone_Idle_0053: 21300106
+      MinorStone_Idle_0054: 21300108
+      MinorStone_Idle_0055: 21300110
+      MinorStone_Idle_0056: 21300112
+      MinorStone_Idle_0057: 21300114
+      MinorStone_Idle_0058: 21300116
+      MinorStone_Idle_0059: 21300118
+      MinorStone_Idle_0060: 21300120
+      MinorStone_Idle_0061: 21300122
+      MinorStone_Idle_0062: 21300124
+      MinorStone_Idle_0063: 21300126
+      MinorStone_Idle_0064: 21300128
+      MinorStone_Idle_0065: 21300130
+      MinorStone_Idle_0066: 21300132
+      MinorStone_Idle_0067: 21300134
+      MinorStone_Idle_0068: 21300136
+      MinorStone_Idle_0069: 21300138
+      MinorStone_Idle_0070: 21300140
+      MinorStone_Idle_0071: 21300142
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

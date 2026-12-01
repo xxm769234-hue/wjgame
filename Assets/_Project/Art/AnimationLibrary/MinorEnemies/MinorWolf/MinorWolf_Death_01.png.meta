@@ -1,0 +1,945 @@
+fileFormatVersion: 2
+guid: 94394fec20715d3d96fd153b1b0906fe
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 100
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: MinorWolf_Death_0000
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1428
+        width: 327
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5283013164457476
+        y: 0.009238241308793471
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8efb9a25e48750fdbff08a0c287ae1a8
+      internalID: 21300000
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Death_0001
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 1427
+        width: 326
+        height: 327
+      alignment: 9
+      pivot:
+        x: 0.529921872631164
+        y: 0.00920998980632004
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcc8e8c79c295cea9dee0fbeb3b3fb4b
+      internalID: 21300002
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Death_0002
+      rect:
+        serializedVersion: 2
+        x: 663
+        y: 1426
+        width: 323
+        height: 328
+      alignment: 9
+      pivot:
+        x: 0.5317477723769642
+        y: 0.009181910569105667
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f2eceddefe553c18f83b689fb330f42
+      internalID: 21300004
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Death_0003
+      rect:
+        serializedVersion: 2
+        x: 990
+        y: 1425
+        width: 322
+        height: 329
+      alignment: 9
+      pivot:
+        x: 0.53650475303652
+        y: 0.009154002026342423
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7bcda113f6e55c6905f272131b38e51
+      internalID: 21300006
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Death_0004
+      rect:
+        serializedVersion: 2
+        x: 1316
+        y: 1426
+        width: 326
+        height: 328
+      alignment: 9
+      pivot:
+        x: 0.529921872631164
+        y: 0.009181910569105667
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 559df576d3f85d23b3385f279685ed8d
+      internalID: 21300008
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Death_0005
+      rect:
+        serializedVersion: 2
+        x: 1646
+        y: 1428
+        width: 330
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5234985772053317
+        y: 0.009238241308793471
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76e7358eee55572caf2e642a534885f9
+      internalID: 21300010
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Death_0006
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1102
+        width: 333
+        height: 319
+      alignment: 9
+      pivot:
+        x: 0.5157793708040824
+        y: 0.009440961337513043
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b91cdf8c95ff5069b04776ee68b63b33
+      internalID: 21300012
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Death_0007
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 1105
+        width: 336
+        height: 316
+      alignment: 9
+      pivot:
+        x: 0.5111741978504746
+        y: 0.009530590717299559
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69f23a7255795ed2b7942f713890e04c
+      internalID: 21300014
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Death_0008
+      rect:
+        serializedVersion: 2
+        x: 679
+        y: 1099
+        width: 336
+        height: 322
+      alignment: 9
+      pivot:
+        x: 0.5081980073742841
+        y: 0.009353002070393357
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf71972a55ac511aa09bd3cfc2c15407
+      internalID: 21300016
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Death_0009
+      rect:
+        serializedVersion: 2
+        x: 1019
+        y: 1096
+        width: 335
+        height: 325
+      alignment: 9
+      pivot:
+        x: 0.5067299417246551
+        y: 0.009266666666666645
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c494bb342be652e1bbcdb33c71b74696
+      internalID: 21300018
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Death_0010
+      rect:
+        serializedVersion: 2
+        x: 1358
+        y: 1093
+        width: 291
+        height: 328
+      alignment: 9
+      pivot:
+        x: 0.44932828342872666
+        y: 0.009181910569105667
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f44e3f3386b25287b472b1d2b5407c0d
+      internalID: 21300020
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Death_0011
+      rect:
+        serializedVersion: 2
+        x: 1653
+        y: 1091
+        width: 290
+        height: 330
+      alignment: 9
+      pivot:
+        x: 0.4439811395784809
+        y: 0.009126262626262593
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcf5adaf4f7c51d0b329408e04d53570
+      internalID: 21300022
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Death_0012
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 761
+        width: 294
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.4379405798563247
+        y: 0.009238241308793471
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45a0c45c28cf5cbd8ba8267bf7b6043a
+      internalID: 21300024
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Death_0013
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 758
+        width: 296
+        height: 329
+      alignment: 9
+      pivot:
+        x: 0.4349815218843225
+        y: 0.009154002026342423
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43a16b9bd9dc56c3b88fd63043a330a2
+      internalID: 21300026
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Death_0014
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 745
+        width: 304
+        height: 342
+      alignment: 9
+      pivot:
+        x: 0.43011358709789294
+        y: 0.008806042884990206
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1a89c43850f53d79c5ad0e58fe81d4b
+      internalID: 21300028
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Death_0015
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 739
+        width: 308
+        height: 348
+      alignment: 9
+      pivot:
+        x: 0.4342679560966216
+        y: 0.008654214559386975
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d63e061832435ecda02fbdedd3c63703
+      internalID: 21300030
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Death_0016
+      rect:
+        serializedVersion: 2
+        x: 1220
+        y: 738
+        width: 315
+        height: 349
+      alignment: 9
+      pivot:
+        x: 0.4341413665960618
+        y: 0.00862941738299905
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87f06844f23f584fb0182d6589eead42
+      internalID: 21300032
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Death_0017
+      rect:
+        serializedVersion: 2
+        x: 1539
+        y: 734
+        width: 324
+        height: 353
+      alignment: 9
+      pivot:
+        x: 0.4313411434498749
+        y: 0.00853163361661946
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02d7bd1a8c935fd6a1ec013e189774af
+      internalID: 21300034
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Death_0018
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 372
+        width: 326
+        height: 358
+      alignment: 9
+      pivot:
+        x: 0.44096481741644006
+        y: 0.008412476722532536
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 199142e455b052e18719766ea4361e23
+      internalID: 21300036
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Death_0019
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 372
+        width: 330
+        height: 358
+      alignment: 9
+      pivot:
+        x: 0.4386500923568468
+        y: 0.008412476722532536
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e881fadb9605c50b8beb2bd617aa02b
+      internalID: 21300038
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Death_0020
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 373
+        width: 333
+        height: 357
+      alignment: 9
+      pivot:
+        x: 0.44370729873201037
+        y: 0.008436041083099921
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0e97a39ce2256a3aee8513b39bd0aee
+      internalID: 21300040
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Death_0021
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 373
+        width: 333
+        height: 357
+      alignment: 9
+      pivot:
+        x: 0.44370729873201037
+        y: 0.008436041083099921
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3c37bf30d225849b9f1c16774274e02
+      internalID: 21300042
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Death_0022
+      rect:
+        serializedVersion: 2
+        x: 1340
+        y: 372
+        width: 333
+        height: 358
+      alignment: 9
+      pivot:
+        x: 0.44370729873201037
+        y: 0.011205772811918036
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8463acfa69e5762970d5a4135227bd1
+      internalID: 21300044
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Death_0023
+      rect:
+        serializedVersion: 2
+        x: 1677
+        y: 372
+        width: 334
+        height: 358
+      alignment: 9
+      pivot:
+        x: 0.4453728457417948
+        y: 0.011205772811918036
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46be4ab783b158ab8f5d089fab2be903
+      internalID: 21300046
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Death_0024
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 8
+        width: 332
+        height: 360
+      alignment: 9
+      pivot:
+        x: 0.4420317183065044
+        y: 0.016699074074074005
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eef4b2a425c854009a2ddfa68cf98100
+      internalID: 21300048
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Death_0025
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 7
+        width: 323
+        height: 361
+      alignment: 9
+      pivot:
+        x: 0.4264846144822274
+        y: 0.01942289935364727
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a08b122de94508098bb9682fe46f5d9
+      internalID: 21300050
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Death_0026
+      rect:
+        serializedVersion: 2
+        x: 665
+        y: 4
+        width: 329
+        height: 364
+      alignment: 9
+      pivot:
+        x: 0.43694386163452725
+        y: 0.019262820512820467
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bef7f12bfc5655feba7d7e21d009ab4e
+      internalID: 21300052
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Death_0027
+      rect:
+        serializedVersion: 2
+        x: 998
+        y: 5
+        width: 333
+        height: 363
+      alignment: 9
+      pivot:
+        x: 0.44370729873201037
+        y: 0.02207070707070702
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6da03764f08656b58f5848ccfea53494
+      internalID: 21300054
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Death_0028
+      rect:
+        serializedVersion: 2
+        x: 1335
+        y: 7
+        width: 343
+        height: 361
+      alignment: 9
+      pivot:
+        x: 0.4628411967281617
+        y: 0.01942289935364727
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dabf6543238659e2b1d57296d5ab28f9
+      internalID: 21300056
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 583c56b3ec355e5489a2fc538993e93d
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      MinorWolf_Death_0000: 21300000
+      MinorWolf_Death_0001: 21300002
+      MinorWolf_Death_0002: 21300004
+      MinorWolf_Death_0003: 21300006
+      MinorWolf_Death_0004: 21300008
+      MinorWolf_Death_0005: 21300010
+      MinorWolf_Death_0006: 21300012
+      MinorWolf_Death_0007: 21300014
+      MinorWolf_Death_0008: 21300016
+      MinorWolf_Death_0009: 21300018
+      MinorWolf_Death_0010: 21300020
+      MinorWolf_Death_0011: 21300022
+      MinorWolf_Death_0012: 21300024
+      MinorWolf_Death_0013: 21300026
+      MinorWolf_Death_0014: 21300028
+      MinorWolf_Death_0015: 21300030
+      MinorWolf_Death_0016: 21300032
+      MinorWolf_Death_0017: 21300034
+      MinorWolf_Death_0018: 21300036
+      MinorWolf_Death_0019: 21300038
+      MinorWolf_Death_0020: 21300040
+      MinorWolf_Death_0021: 21300042
+      MinorWolf_Death_0022: 21300044
+      MinorWolf_Death_0023: 21300046
+      MinorWolf_Death_0024: 21300048
+      MinorWolf_Death_0025: 21300050
+      MinorWolf_Death_0026: 21300052
+      MinorWolf_Death_0027: 21300054
+      MinorWolf_Death_0028: 21300056
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

@@ -65,6 +65,8 @@ public sealed class IdleAdventureModeController : MonoBehaviour
     [SerializeField, Min(0.1f)] private float turnInterval = 0.75f;
     [SerializeField, Min(0.05f)] private float attackAnimationDuration = 0.28f;
     [SerializeField, Min(0.05f)] private float hitFlashDuration = 0.18f;
+    [SerializeField, Min(0f)] private float maxActionPause = 0.08f;
+    [SerializeField, Min(0f)] private float maxRoundPause = 0.22f;
 
     [Header("Combatant Prefabs")]
     [SerializeField] private IdleAdventureCombatant friendlyCombatantPrefab;
@@ -298,6 +300,8 @@ public sealed class IdleAdventureModeController : MonoBehaviour
     private void OnEnable()
     {
         if (!Application.isPlaying) return;
+        PlayerFeatureBridge.Changed += UpdateButtonStates;
+        PlayerFeatureBridge.Refresh();
 
         ApplyModeConfig();
         ConfigureCamera();
@@ -339,6 +343,7 @@ public sealed class IdleAdventureModeController : MonoBehaviour
     private void OnDisable()
     {
         if (!Application.isPlaying) return;
+        PlayerFeatureBridge.Changed -= UpdateButtonStates;
 
         CancelBattleAnimations();
         BattleSceneAnimation.SetBattleVisible(false);
@@ -1097,6 +1102,7 @@ public sealed class IdleAdventureModeController : MonoBehaviour
 
     public void AutoFillFormation()
     {
+        if (!PlayerFeatureBridge.IsUnlocked("ADVENTURE")) return;
         if (!ShouldUseBackendApi())
         {
             AddLog("请先登录再自动编队。");
@@ -1110,6 +1116,7 @@ public sealed class IdleAdventureModeController : MonoBehaviour
 
     public void ClearFormation()
     {
+        if (!PlayerFeatureBridge.IsUnlocked("ADVENTURE")) return;
         if (!ShouldUseBackendApi())
         {
             AddLog("请先登录再清空编队。");
@@ -1123,6 +1130,7 @@ public sealed class IdleAdventureModeController : MonoBehaviour
 
     public void OpenFormationPanel()
     {
+        if (!PlayerFeatureBridge.IsUnlocked("ADVENTURE")) return;
         if (formationPanelView == null) return;
 
         formationPanelView.ShowFormationWindow();
@@ -1149,6 +1157,7 @@ public sealed class IdleAdventureModeController : MonoBehaviour
 
     public void AssignFormationSlot(int slotIndex, int definitionIndex)
     {
+        if (!PlayerFeatureBridge.IsUnlocked("ADVENTURE")) return;
         if (backendRequestPending || battleStarted) return;
         if (slotIndex < 0 || slotIndex >= MaxPartySize) return;
         if (definitionIndex < 0 || definitionIndex >= AvailableFriendlyDefinitionCount()) return;
@@ -1190,6 +1199,7 @@ public sealed class IdleAdventureModeController : MonoBehaviour
 
     public void ClearFormationSlot(int slotIndex)
     {
+        if (!PlayerFeatureBridge.IsUnlocked("ADVENTURE")) return;
         if (slotIndex < 0 || slotIndex >= MaxPartySize) return;
         if (!ShouldUseBackendApi())
         {
@@ -1936,7 +1946,7 @@ public sealed class IdleAdventureModeController : MonoBehaviour
         if (pauseButton.targetGraphic is Image image)
         {
             image.raycastTarget = true;
-            Sprite sprite = Resources.Load<Sprite>("UI/BattleBookHud/Pause");
+            Sprite sprite = GameContent.Load<Sprite>("UI/BattleBookHud/Pause");
             if (sprite != null)
             {
                 image.sprite = sprite;
@@ -1952,7 +1962,7 @@ public sealed class IdleAdventureModeController : MonoBehaviour
         colors.disabledColor = new Color(.7f, .68f, .64f, 1f);
         colors.colorMultiplier = 1f;
         pauseButton.colors = colors;
-        Sprite pressed = Resources.Load<Sprite>("UI/BattleBookHud/PauseActive");
+        Sprite pressed = GameContent.Load<Sprite>("UI/BattleBookHud/PauseActive");
         pauseButton.spriteState = new SpriteState { highlightedSprite = pressed, pressedSprite = pressed, selectedSprite = pressed };
         pauseButton.transition = Selectable.Transition.SpriteSwap;
         if (pauseButtonText != null)
@@ -1964,7 +1974,7 @@ public sealed class IdleAdventureModeController : MonoBehaviour
         }
         SetChildImageColor(root, "Header", Color.clear, false);
         Image titlePlate = EnsureImage("Stage Plate", header, Color.white);
-        titlePlate.sprite = Resources.Load<Sprite>("UI/BattleBookHud/Title");
+        titlePlate.sprite = GameContent.Load<Sprite>("UI/BattleBookHud/Title");
         titlePlate.transform.SetAsFirstSibling();
         Anchor(titlePlate.rectTransform, new Vector2(0f,.5f), new Vector2(0f,.5f), new Vector2(16f,-32f), new Vector2(294f,32f));
         if (stageText != null)
@@ -1974,10 +1984,10 @@ public sealed class IdleAdventureModeController : MonoBehaviour
             stageText.alignment = TextAlignmentOptions.Center;
         }
         Image wallet = EnsureImage("Battle Wallet", header, Color.white);
-        wallet.sprite = Resources.Load<Sprite>("UI/BattleBookHud/Wallet");
+        wallet.sprite = GameContent.Load<Sprite>("UI/BattleBookHud/Wallet");
         Anchor(wallet.rectTransform, new Vector2(1f,.5f), new Vector2(1f,.5f), new Vector2(-276f,-25f), new Vector2(-104f,25f));
         Image coin = EnsureImage("Coin", wallet.transform, Color.white);
-        coin.sprite = Resources.Load<Sprite>("IdleAdventureUI/FormationBook/GoldIcon");
+        coin.sprite = GameContent.Load<Sprite>("IdleAdventureUI/FormationBook/GoldIcon");
         coin.preserveAspect = true;
         Anchor(coin.rectTransform, new Vector2(0f,0f), new Vector2(.29f,1f), new Vector2(8f,8f), new Vector2(0f,-8f));
         battleWalletText = wallet.GetComponentInChildren<TextMeshProUGUI>(true);
@@ -1988,7 +1998,7 @@ public sealed class IdleAdventureModeController : MonoBehaviour
         if (turnText != null)
         {
             Image roundPlate = EnsureImage("Round Backdrop", header, new Color32(32,29,40,180));
-            roundPlate.sprite = Resources.Load<Sprite>("IdleAdventureUI/RoundedPanel");
+            roundPlate.sprite = GameContent.Load<Sprite>("IdleAdventureUI/RoundedPanel");
             roundPlate.type = Image.Type.Sliced;
             Anchor(roundPlate.rectTransform, new Vector2(1f,.5f), new Vector2(1f,.5f), new Vector2(-618f,-19f), new Vector2(-288f,19f));
             roundPlate.transform.SetAsFirstSibling();
@@ -2123,6 +2133,8 @@ public sealed class IdleAdventureModeController : MonoBehaviour
 
         EnsureReturnHomeButton(startRoot);
         EnsureStartPreviewLayout(startPanelView != null ? startPanelView.transform as RectTransform : null);
+        if (startPanelView != null) PlayerFeatureBridge.BindButton(startPanelView.StartButton, "ADVENTURE");
+        if (stageEndPanelView != null) PlayerFeatureBridge.BindButton(stageEndPanelView.ContinueButton, "ADVENTURE");
         RefreshStartStageSelectionView();
         RefreshFormationView();
 
@@ -2462,7 +2474,7 @@ public sealed class IdleAdventureModeController : MonoBehaviour
         Image startPanelImage = startPanelTransform.GetComponent<Image>();
         if (startPanelImage == null) return;
 
-        Sprite backgroundSprite = Resources.Load<Sprite>(IdleAdventureBackgroundResourceName);
+        Sprite backgroundSprite = GameContent.Load<Sprite>(IdleAdventureBackgroundResourceName);
         if (backgroundSprite == null) return;
 
         startPanelImage.sprite = backgroundSprite;
@@ -3016,6 +3028,7 @@ public sealed class IdleAdventureModeController : MonoBehaviour
 
     private void StartAdventure()
     {
+        if (!PlayerFeatureBridge.IsUnlocked("ADVENTURE")) return;
         if (battleStarted) return;
         if (FormationDeployedCount() <= 0)
         {
@@ -3700,6 +3713,7 @@ public sealed class IdleAdventureModeController : MonoBehaviour
 
     private void ContinueNextStage()
     {
+        if (!PlayerFeatureBridge.IsUnlocked("ADVENTURE")) return;
         if (!battleStarted) return;
         if (backendModeActive)
         {
@@ -3737,6 +3751,7 @@ public sealed class IdleAdventureModeController : MonoBehaviour
 
     private void RestartCurrentStage()
     {
+        if (!PlayerFeatureBridge.IsUnlocked("ADVENTURE")) return;
         if (!battleStarted || !stageFailedPending) return;
         if (backendModeActive)
         {
@@ -4297,6 +4312,7 @@ public sealed class IdleAdventureModeController : MonoBehaviour
 
     private void AccelerateAfkReward()
     {
+        if (!PlayerFeatureBridge.IsUnlocked("AFK")) return;
         if (staminaRequestPending) return;
 
         BackendGameService service = ResolveBackendService();
@@ -4470,6 +4486,7 @@ public sealed class IdleAdventureModeController : MonoBehaviour
 
         if (startPanelView != null)
         {
+            PlayerFeatureBridge.BindButton(startPanelView.StartButton, "ADVENTURE");
             string runningText = hasRunningSession && !string.IsNullOrEmpty(resolvedSessionKey)
                 ? "可继续尚未结束的战斗"
                 : acquisitionRouteApplied && acquisitionRouteStage > 0
@@ -4965,10 +4982,12 @@ public sealed class IdleAdventureModeController : MonoBehaviour
         }
         if (startPreviewView != null)
         {
-            startPreviewView.SetFormationActionsInteractable(!backendRequestPending && !battleStarted);
+            startPreviewView.SetFormationActionsInteractable(
+                PlayerFeatureBridge.IsUnlocked("ADVENTURE") && !backendRequestPending && !battleStarted);
         }
         if (stageEndPanelView != null)
         {
+            PlayerFeatureBridge.BindButton(stageEndPanelView.ContinueButton, "ADVENTURE");
             stageEndPanelView.SetContinueInteractable(!backendRequestPending && battleStarted && !modePausedByChoice && ((stageChoicePending && pendingNextStage > 0) || stageFailedPending));
             stageEndPanelView.SetEndModeInteractable(!backendRequestPending && battleStarted && !modePausedByChoice && (stageChoicePending || stageFailedPending));
         }
@@ -5069,11 +5088,13 @@ public sealed class IdleAdventureModeController : MonoBehaviour
         while (enabled)
         {
             while (!battleStarted || paused || stageChoicePending || stageFailedPending || modePausedByChoice) yield return null;
+            int presentationVersion = battlePresentationVersion;
 
             if (backendModeActive)
             {
                 yield return ResolveBackendRound();
-                yield return new WaitForSeconds(turnInterval);
+                if (presentationVersion != battlePresentationVersion) continue;
+                yield return WaitForPresentationPause(Mathf.Min(turnInterval, maxRoundPause));
                 continue;
             }
 
@@ -5094,6 +5115,7 @@ public sealed class IdleAdventureModeController : MonoBehaviour
             }
 
             yield return ResolveInitiativeRound();
+            if (presentationVersion != battlePresentationVersion || !battleStarted) continue;
             if (AllDefeated(enemies))
             {
                 AddLog($"敌方队伍已击败，第 {stage} 关通关。");
@@ -5110,7 +5132,19 @@ public sealed class IdleAdventureModeController : MonoBehaviour
 
             round++;
             RefreshBattleView();
-            yield return new WaitForSeconds(turnInterval);
+            yield return WaitForPresentationPause(Mathf.Min(turnInterval, maxRoundPause));
+        }
+    }
+
+    private IEnumerator WaitForPresentationPause(float seconds)
+    {
+        int presentationVersion = battlePresentationVersion;
+        float remaining = Mathf.Max(0f, seconds);
+        while (remaining > 0f && presentationVersion == battlePresentationVersion
+            && battleStarted && !stageChoicePending && !stageFailedPending && !modePausedByChoice)
+        {
+            yield return null;
+            if (!paused) remaining -= Time.deltaTime;
         }
     }
 
@@ -5348,7 +5382,8 @@ public sealed class IdleAdventureModeController : MonoBehaviour
             if (!IsCurrentBackendPlayback(presentationVersion, playbackSessionKey)) yield break;
             RefreshBattleView();
 
-            yield return new WaitForSeconds(turnInterval * 0.35f);
+            if (i + 1 < actions.Length)
+                yield return WaitForPresentationPause(Mathf.Min(turnInterval * 0.35f, maxActionPause));
             if (!IsCurrentBackendPlayback(presentationVersion, playbackSessionKey)) yield break;
         }
     }
@@ -5614,12 +5649,14 @@ public sealed class IdleAdventureModeController : MonoBehaviour
 
     private IEnumerator ResolveInitiativeRound()
     {
+        int presentationVersion = battlePresentationVersion;
         List<IdleAdventureCombatant> turnOrder = BuildInitiativeOrder();
         AddLog($"第 {round} 回合行动顺序：{FormatInitiativeOrder(turnOrder)}");
 
         for (int i = 0; i < turnOrder.Count; i++)
         {
-            while (paused) yield return null;
+            while (paused && presentationVersion == battlePresentationVersion) yield return null;
+            if (presentationVersion != battlePresentationVersion || !battleStarted) yield break;
 
             IdleAdventureCombatant attacker = turnOrder[i];
             if (attacker == null || attacker.IsDefeated) continue;
@@ -5644,6 +5681,7 @@ public sealed class IdleAdventureModeController : MonoBehaviour
                 ApplySkillBuffs(attacker, target, skill);
                 if (skill != null) skill.TriggerCooldown();
             }, localRecipients.ToArray(), damage > 0 ? new[] { target } : Array.Empty<IdleAdventureCombatant>());
+            if (presentationVersion != battlePresentationVersion || !battleStarted) yield break;
             RefreshBattleView();
 
             if (target.IsDefeated)
@@ -5653,9 +5691,11 @@ public sealed class IdleAdventureModeController : MonoBehaviour
             }
 
             if (AllDefeated(defenders)) yield break;
-            yield return new WaitForSeconds(turnInterval * 0.35f);
+            if (i + 1 < turnOrder.Count)
+                yield return WaitForPresentationPause(Mathf.Min(turnInterval * 0.35f, maxActionPause));
         }
 
+        if (presentationVersion != battlePresentationVersion || !battleStarted) yield break;
         TickBuffs(friendlies);
         TickBuffs(enemies);
         TickSkillCooldowns(friendlies);
@@ -6194,7 +6234,7 @@ public sealed class IdleAdventureModeController : MonoBehaviour
             BattleHitFeedbackProfile feedback = selected != null ? player.FeedbackAt(impactIndex) : null;
             if (feedback == null)
             {
-                if (defaultImpact == null) defaultImpact = Resources.Load<BattleHitFeedbackProfile>("BattleAnimations/Feedback/Medium");
+                if (defaultImpact == null) defaultImpact = GameContent.Load<BattleHitFeedbackProfile>("BattleAnimations/Feedback/Medium");
                 feedback = defaultImpact;
             }
             float stop = targetOnly ? 0f : stopWindow.Take(Time.time, feedback);

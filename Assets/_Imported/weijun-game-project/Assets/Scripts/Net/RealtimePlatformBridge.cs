@@ -34,7 +34,8 @@ public static class RealtimePlatformBridge
         }
 
 #if UNITY_WEBGL && !UNITY_EDITOR
-        WJ_RealtimeConnect(receiver.gameObject.name, url, authorization);
+        WJ_RealtimeConnect(receiver.gameObject.name, url, authorization,
+            ApiRuntimeConfig.GetClientChannel(), ApiRuntimeConfig.GetClientVersionCode().ToString(System.Globalization.CultureInfo.InvariantCulture));
 #elif UNITY_EDITOR || UNITY_STANDALONE
         ConnectDesktop(receiver, url, authorization);
 #endif
@@ -60,7 +61,7 @@ public static class RealtimePlatformBridge
 
 #if UNITY_WEBGL && !UNITY_EDITOR
     [DllImport("__Internal")]
-    private static extern void WJ_RealtimeConnect(string receiverName, string url, string authorization);
+    private static extern void WJ_RealtimeConnect(string receiverName, string url, string authorization, string clientChannel, string clientVersionCode);
 
     [DllImport("__Internal")]
     private static extern void WJ_RealtimeSend(string message);
@@ -100,6 +101,8 @@ public static class RealtimePlatformBridge
         }
 
         socket.Options.SetRequestHeader("Authorization", authorization);
+        socket.Options.SetRequestHeader("X-Client-Channel", ApiRuntimeConfig.GetClientChannel());
+        socket.Options.SetRequestHeader("X-Client-Version-Code", ApiRuntimeConfig.GetClientVersionCode().ToString(System.Globalization.CultureInfo.InvariantCulture));
         _ = RunDesktopSocketAsync(receiver, context, socket, cancellation, generation, url);
     }
 

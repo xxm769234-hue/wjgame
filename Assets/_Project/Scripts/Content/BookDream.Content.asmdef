@@ -1,0 +1,5 @@
+{
+  "name": "BookDream.Content",
+  "references": ["Unity.TextMeshPro", "Unity.ugui"],
+  "autoReferenced": true
+}

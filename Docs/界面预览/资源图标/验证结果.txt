@@ -1,0 +1,28 @@
+Play mode starts
+Building option text fits: Building Item 1
+Building option text fits: Building Item 2
+Building costs, output and input all show resource icons
+Disabled building retains muted icons and cannot be clicked
+Repeated formatting reuses cached resource assets
+Production status shows output and per-cycle input icons
+Primary production details and cost fit the visible panel
+All 15 existing resource icons render through TMP
+Unknown resources keep readable name and quantity
+Uses existing resource texture: 金币
+Uses existing resource texture: 万能彩墨
+Uses existing resource texture: 体力
+Uses existing resource texture: 净化剂
+Uses existing resource texture: 小麦
+Uses existing resource texture: 木材
+Uses existing resource texture: 木板
+Uses existing resource texture: 烤肉
+Uses existing resource texture: 烤鱼
+Uses existing resource texture: 石材
+Uses existing resource texture: 矿石
+Uses existing resource texture: 肉
+Uses existing resource texture: 金属
+Uses existing resource texture: 面包
+Uses existing resource texture: 鱼
+Default TMP sprite asset remains unchanged
+Instant finish quote shows the ink icon
+Land purchase and purification labels render icons

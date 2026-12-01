@@ -37,6 +37,7 @@ public sealed class BattleEffectBinding
     public Vector2 projectileDirection;
     public float projectileDistance;
     public Vector2 formationOffset;
+    public Vector2 formationCoverage;
 }
 
 public sealed class BattleEffectDefinition : ScriptableObject

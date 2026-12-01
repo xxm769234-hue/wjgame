@@ -27,7 +27,7 @@ public partial class HomePageUI
     private const string PlayerAvatarStateKeyPrefix = "PlayerAvatarState.";
     [SerializeField] private AvatarSpriteBinding[] avatarSpriteBindings = new AvatarSpriteBinding[0];
     private readonly Dictionary<string, Sprite> avatarSpriteCache = new Dictionary<string, Sprite>();
-    private readonly Dictionary<long, object> avatarByPlayerId = new Dictionary<long, object>();
+    private readonly Dictionary<long, AvatarResponse> avatarByPlayerId = new Dictionary<long, AvatarResponse>();
     private readonly Dictionary<Image, AvatarImageState> avatarImageStates = new Dictionary<Image, AvatarImageState>();
     private readonly List<AvatarPresetOption> presetAvatarOptions = new List<AvatarPresetOption>();
     private readonly HashSet<string> enabledPresetAvatarCodes = new HashSet<string>(StringComparer.Ordinal);
@@ -101,15 +101,7 @@ public partial class HomePageUI
         BuildPresetAvatarOptions(avatarPresetPickerObject.transform);
         avatarPresetPickerObject.SetActive(true);
         avatarPresetPickerObject.transform.SetAsLastSibling();
-        if (!avatarPresetCatalogLoaded && !avatarPresetCatalogLoading)
-        {
-            StartCoroutine(RefreshPresetAvatarCatalog(true));
-        }
-        else
-        {
-            RefreshPresetAvatarPickerTitle();
-        }
-        SetStatus(avatarPresetCatalogLoading ? "正在读取固定头像目录..." : "请选择固定头像或微信头像");
+        StartCoroutine(RefreshAvatarChoices());
     }
 
     private GameObject EnsurePresetAvatarPicker(Transform profileRoot)
@@ -137,16 +129,16 @@ public partial class HomePageUI
         BindSceneButton(overlayButton, HidePresetAvatarPicker);
 
         Image card = CreateImage("ProfileAvatarPickerCard", overlay.transform, Color.white);
-        card.sprite = Resources.Load<Sprite>("UI/ApprovedUi/Panels/PaperPanel");
+        card.sprite = GameContent.Load<Sprite>("UI/ApprovedUi/Panels/PaperPanel");
         card.raycastTarget = true;
-        SetRect(card.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(740f, 450f));
+        SetRect(card.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(740f, 650f));
 
         TMP_Text title = CreatePresetAvatarText("ProfileAvatarPickerTitle", card.transform, "选择预置头像", 26f, new Color(0.30f, 0.16f, 0.08f, 1f), TextAlignmentOptions.Center);
         SetRect(title.rectTransform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -58f), new Vector2(-160f, 44f));
 
         Image closeImage = CreateImage("ProfileAvatarPickerCloseButton", card.transform, new Color(0.78f, 0.30f, 0.22f, 1f));
         closeImage.raycastTarget = true;
-        closeImage.sprite = Resources.Load<Sprite>("UI/ApprovedUi/Panels/CloseButton");
+        closeImage.sprite = GameContent.Load<Sprite>("UI/ApprovedUi/Panels/CloseButton");
         closeImage.color = Color.white;
         closeImage.preserveAspect = true;
         SetRect(closeImage.rectTransform, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-36f, -48f), new Vector2(52f, 52f));
@@ -169,9 +161,10 @@ public partial class HomePageUI
         grid.childAlignment = TextAnchor.UpperCenter;
 
         Button weChatButton = CreateButton(card.transform, "ProfileWechatAvatarButton", "选择微信头像", new Color(0.25f, 0.58f, 0.42f, 1f), Color.white);
-        SetRect(weChatButton.GetComponent<RectTransform>(), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 48f), new Vector2(224f, 52f));
+        SetRect(weChatButton.GetComponent<RectTransform>(), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(-110f, 48f), new Vector2(200f, 52f));
         ApplyPresentationButton(weChatButton, false, 23f);
         BindSceneButton(weChatButton, BeginWeChatAvatarSelection);
+        ConfigureCloudAvatarPicker(card.transform, gridObject.GetComponent<RectTransform>());
 
         return overlay;
     }
@@ -184,34 +177,35 @@ public partial class HomePageUI
             Debug.LogWarning("[Avatar] Preset avatar grid is missing.", pickerRoot);
             return;
         }
-        RectTransform card = FindSceneComponent<RectTransform>(pickerRoot, "ProfileAvatarPickerCard");
-        if (card != null)
-            card.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, Mathf.Clamp(300f + Mathf.Ceil(presetAvatarOptions.Count / 4f) * 150f, 450f, 900f));
-
         for (int i = grid.childCount - 1; i >= 0; i--)
         {
+            grid.GetChild(i).gameObject.SetActive(false);
             Destroy(grid.GetChild(i).gameObject);
         }
 
-        for (int i = 0; i < presetAvatarOptions.Count; i++)
+        var options = new List<AvatarPresetOption>(systemAvatarOptions);
+        options.AddRange(presetAvatarOptions);
+        for (int i = 0; i < options.Count; i++)
         {
-            AvatarPresetOption preset = presetAvatarOptions[i];
-            if (preset == null || preset.sprite == null)
+            AvatarPresetOption preset = options[i];
+            if (preset == null || !preset.isSystem && preset.sprite == null)
             {
                 continue;
             }
 
             Image option = CreateImage("ProfileAvatarPreset_" + preset.avatarCode, grid, new Color(1f, .96f, .85f, 1f));
-            option.sprite = Resources.Load<Sprite>("IdleAdventureUI/RoundedPanel");
+            option.sprite = GameContent.Load<Sprite>("IdleAdventureUI/RoundedPanel");
             option.type = Image.Type.Sliced;
             option.raycastTarget = true;
             Image portrait = CreateImage("Portrait", option.transform, Color.white);
             portrait.sprite = preset.sprite;
+            if (preset.isSystem) ApplyAvatarImage(portrait, null, 0, preset.avatarUrl, preset.avatarCode, 0, false, "SYSTEM");
             portrait.preserveAspect = true;
             portrait.raycastTarget = false;
             SetRect(portrait.rectTransform, new Vector2(.5f, 1f), new Vector2(.5f, 1f), new Vector2(.5f, 1f), new Vector2(0f, -8f), new Vector2(104f, 104f));
             Button optionButton = option.gameObject.AddComponent<Button>();
             optionButton.targetGraphic = option;
+            optionButton.interactable = CanChangeAvatar && preset.enabled;
             AvatarPresetOption selectedPreset = preset;
             BindSceneButton(optionButton, () => SelectPresetAvatar(selectedPreset));
 
@@ -255,7 +249,7 @@ public partial class HomePageUI
 
     private void SelectPresetAvatar(AvatarPresetOption preset)
     {
-        if (avatarMutationRunning || preset == null || preset.sprite == null || !preset.enabled)
+        if (!CanChangeAvatar || preset == null || !preset.isSystem && preset.sprite == null || !preset.enabled)
         {
             return;
         }
@@ -270,17 +264,19 @@ public partial class HomePageUI
         avatarMutationRunning = true;
         HidePresetAvatarPicker();
         RefreshProfileAvatarPanel("正在选择固定头像...");
-        StartCoroutine(SelectServerPresetAvatar(preset.avatarCode));
+        StartCoroutine(SelectServerPresetAvatar(preset.avatarCode, preset.isSystem));
     }
 
     private void BeginWeChatAvatarSelection()
     {
-        if (avatarMutationRunning || !HasAuthSession())
+        if (!CanChangeAvatar || !avatarOptions.wechatEnabled || !WeChatPlatformBridge.SupportsAvatarSelection)
         {
             return;
         }
 
         avatarMutationRunning = true;
+        avatarSelectionPlayerId = GameSession.PlayerId;
+        avatarSelectionToken = GameSession.Token;
         HidePresetAvatarPicker();
         RefreshProfileAvatarPanel("正在打开微信头像选择...");
         WeChatPlatformBridge.RequestAvatarSelection(this);
@@ -412,12 +408,13 @@ public partial class HomePageUI
         SetSceneText(avatarPresetPickerObject.transform, "ProfileAvatarPickerTitle", title);
     }
 
-    private IEnumerator SelectServerPresetAvatar(string avatarCode)
+    private IEnumerator SelectServerPresetAvatar(string avatarCode, bool system = false)
     {
         int requestedPlayerId = GameSession.PlayerId;
-        AvatarPresetSelectionRequest payload = new AvatarPresetSelectionRequest { avatarCode = avatarCode };
+        string requestedToken = GameSession.Token;
+        AvatarPresetSelectionRequest payload = new AvatarPresetSelectionRequest { avatarCode = avatarCode, expectedVersion = GetCurrentAvatarVersion() };
         if (!ApiRequestUtility.TryCreateJsonRequest(
-                "/user/avatar/preset",
+                system ? "/user/avatar/system" : "/user/avatar/preset",
                 UnityWebRequest.kHttpVerbPUT,
                 JsonUtility.ToJson(payload),
                 true,
@@ -432,7 +429,7 @@ public partial class HomePageUI
         using (request)
         {
             yield return request.SendWebRequest();
-            if (requestedPlayerId != GameSession.PlayerId)
+            if (!IsAvatarSessionCurrent(requestedPlayerId, requestedToken))
             {
                 avatarMutationRunning = false;
                 yield break;
@@ -446,10 +443,7 @@ public partial class HomePageUI
             AvatarApiResponse response = ParseJson<AvatarApiResponse>(request.downloadHandler.text);
             if (request.result != UnityWebRequest.Result.Success || response == null || response.code != 200 || response.data == null)
             {
-                avatarMutationRunning = false;
-                RefreshProfileAvatarPanel(response == null
-                    ? ApiRequestUtility.GetErrorMessage(request, "固定头像选择失败")
-                    : GetApiError(response));
+                yield return HandleAvatarMutationFailure(request, response);
                 yield break;
             }
 
@@ -526,7 +520,7 @@ public partial class HomePageUI
         }
 
         string resourcePath = GetPresetAvatarResourcePath(avatarCode);
-        return string.IsNullOrEmpty(resourcePath) ? null : Resources.Load<Sprite>(resourcePath);
+        return string.IsNullOrEmpty(resourcePath) ? null : GameContent.Load<Sprite>(resourcePath);
     }
 
     private string ResolvePresetAvatarResourcePathForDisplay(string avatarCode)
@@ -538,7 +532,7 @@ public partial class HomePageUI
             return string.Empty;
         }
 
-        return Resources.Load<Sprite>(resourcePath) == null ? string.Empty : resourcePath;
+        return GameContent.Load<Sprite>(resourcePath) == null ? string.Empty : resourcePath;
     }
 
     private static bool TryEncodePresetAvatar(Sprite preset, out byte[] imageBytes, out string error)
@@ -595,6 +589,7 @@ public partial class HomePageUI
     [Preserve]
     public void OnAvatarSelected(string payloadJson)
     {
+        if (!avatarMutationRunning || !IsAvatarSessionCurrent(avatarSelectionPlayerId, avatarSelectionToken)) return;
         AvatarSelectionPayload payload = null;
         try
         {
@@ -624,7 +619,17 @@ public partial class HomePageUI
 
         Debug.Log("[Avatar] Prepared upload bytes: " + uploadBytes.Length + ", mimeType=" + mimeType + ".");
         RefreshProfileAvatarPanel(uploadBytes.Length == imageBytes.Length ? "正在上传头像..." : "图片已自动压缩，正在上传头像...");
-        StartCoroutine(UploadCurrentAvatar(uploadBytes, fileName, mimeType));
+        pendingAvatarUpload = new PendingAvatarUpload
+        {
+            playerId = avatarSelectionPlayerId,
+            token = avatarSelectionToken,
+            requestId = Guid.NewGuid().ToString("D"),
+            expectedVersion = GetCurrentAvatarVersion(),
+            bytes = uploadBytes,
+            fileName = fileName,
+            mimeType = mimeType
+        };
+        StartCoroutine(UploadPendingAvatar());
     }
 
     [Preserve]
@@ -865,65 +870,6 @@ public partial class HomePageUI
         }
     }
 
-    private IEnumerator UploadCurrentAvatar(byte[] imageBytes, string fileName, string mimeType)
-    {
-        if (!ApiRuntimeConfig.TryBuildUrl("/user/avatar", out string url, out string error))
-        {
-            avatarMutationRunning = false;
-            RefreshProfileAvatarPanel(error);
-            yield break;
-        }
-
-        Debug.Log("[Avatar] Uploading " + imageBytes.Length + " bytes to " + url + ".");
-
-        List<IMultipartFormSection> sections = new List<IMultipartFormSection>
-        {
-            new MultipartFormFileSection("file", imageBytes, fileName, mimeType)
-        };
-        byte[] boundary = UnityWebRequest.GenerateBoundary();
-        byte[] body = UnityWebRequest.SerializeFormSections(sections, boundary);
-        using (UnityWebRequest request = new UnityWebRequest(url, UnityWebRequest.kHttpVerbPUT))
-        {
-            request.uploadHandler = new UploadHandlerRaw(body);
-            request.downloadHandler = new DownloadHandlerBuffer();
-            request.timeout = 20;
-            request.SetRequestHeader("Authorization", "Bearer " + GameSession.Token);
-            request.SetRequestHeader("X-Client-Channel", ApiRuntimeConfig.GetClientChannel());
-            request.SetRequestHeader("X-Client-Version-Code", ApiRuntimeConfig.GetClientVersionCode().ToString(CultureInfo.InvariantCulture));
-            request.SetRequestHeader("Content-Type", "multipart/form-data; boundary=" + Encoding.UTF8.GetString(boundary));
-            yield return request.SendWebRequest();
-
-            Debug.Log("[Avatar] Upload response: " + GetAvatarRequestDiagnostics(request));
-            if (ApiRequestUtility.IsUnauthorized(request))
-            {
-                avatarMutationRunning = false;
-                HandleUnauthorizedResponse(request);
-                yield break;
-            }
-
-            AvatarApiResponse response = ParseJson<AvatarApiResponse>(request.downloadHandler.text);
-            if (request.result != UnityWebRequest.Result.Success || response == null || response.code != 200 || response.data == null)
-            {
-                avatarMutationRunning = false;
-                RefreshProfileAvatarPanel(response != null && !string.IsNullOrWhiteSpace(response.message)
-                    ? response.message
-                    : ApiRequestUtility.GetErrorMessage(request, "头像上传失败"));
-                yield break;
-            }
-
-            SaveCurrentAvatarState(
-                response.data.avatarUrl,
-                response.data.avatarSource,
-                response.data.avatarCode,
-                response.data.avatarVersion,
-                response.data.avatarUpdatedTime);
-            Debug.Log("[Avatar] Upload succeeded. avatarVersion=" + response.data.avatarVersion + ".");
-        }
-
-        avatarMutationRunning = false;
-        RefreshCurrentAvatarVisuals();
-        RefreshProfileAvatarPanel("头像更新成功");
-    }
 
     private IEnumerator ResetCurrentAvatar()
     {
@@ -932,7 +878,10 @@ public partial class HomePageUI
             yield break;
         }
 
+        int playerId = GameSession.PlayerId;
+        string token = GameSession.Token;
         avatarMutationRunning = true;
+        HidePresetAvatarPicker();
         RefreshProfileAvatarPanel("正在恢复默认头像...");
         if (!ApiRequestUtility.TryCreateJsonRequest(
                 "/user/avatar",
@@ -950,19 +899,15 @@ public partial class HomePageUI
         using (request)
         {
             yield return request.SendWebRequest();
-            if (ApiRequestUtility.IsUnauthorized(request))
+            if (!IsAvatarSessionCurrent(playerId, token))
             {
                 avatarMutationRunning = false;
-                HandleUnauthorizedResponse(request);
                 yield break;
             }
             AvatarApiResponse response = ParseJson<AvatarApiResponse>(request.downloadHandler.text);
             if (request.result != UnityWebRequest.Result.Success || response == null || response.code != 200 || response.data == null)
             {
-                avatarMutationRunning = false;
-                RefreshProfileAvatarPanel(response != null && !string.IsNullOrWhiteSpace(response.message)
-                    ? response.message
-                    : ApiRequestUtility.GetErrorMessage(request, "恢复默认头像失败"));
+                yield return HandleAvatarMutationFailure(request, response);
                 yield break;
             }
 
@@ -974,7 +919,6 @@ public partial class HomePageUI
                 response.data.avatarUpdatedTime);
         }
 
-        ClearLocalPresetAvatar();
         avatarMutationRunning = false;
         RefreshCurrentAvatarVisuals();
         RefreshProfileAvatarPanel("已恢复默认头像");
@@ -1008,7 +952,7 @@ public partial class HomePageUI
         }
 
         string resolvedSource = string.IsNullOrWhiteSpace(avatarSource) ? "DEFAULT" : avatarSource.Trim();
-        string resolvedCode = string.Equals(resolvedSource, "PRESET", StringComparison.Ordinal)
+        string resolvedCode = string.Equals(resolvedSource, "PRESET", StringComparison.Ordinal) || string.Equals(resolvedSource, "SYSTEM", StringComparison.Ordinal)
             ? (avatarCode ?? string.Empty).Trim()
             : string.Empty;
         PlayerPrefs.SetInt(AvatarOwnerPlayerIdKey, playerId);
@@ -1195,7 +1139,8 @@ public partial class HomePageUI
         string avatarUrl,
         string avatarCode,
         long avatarVersion,
-        bool preserveSceneStyle = false)
+        bool preserveSceneStyle = false,
+        string avatarSource = null)
     {
         if (image == null)
         {
@@ -1204,12 +1149,30 @@ public partial class HomePageUI
 
         AvatarImageState state = GetAvatarImageState(image);
         state.preserveSceneStyle = preserveSceneStyle;
-        if (!string.IsNullOrWhiteSpace(avatarCode))
+        if (playerId > 0)
+        {
+            if (avatarByPlayerId.TryGetValue(playerId, out AvatarResponse latest) && latest.avatarVersion > avatarVersion)
+            {
+                avatarUrl = latest.avatarUrl;
+                avatarCode = latest.avatarCode;
+                avatarVersion = latest.avatarVersion;
+                avatarSource = latest.avatarSource;
+            }
+            else avatarByPlayerId[playerId] = new AvatarResponse
+            {
+                avatarUrl = avatarUrl, avatarCode = avatarCode, avatarVersion = avatarVersion, avatarSource = avatarSource
+            };
+        }
+        if (state.playerId == playerId && avatarVersion < state.avatarVersion) return;
+        state.playerId = playerId;
+        state.avatarVersion = avatarVersion;
+        bool cloud = avatarSource == "SYSTEM" || avatarSource == "WECHAT_SELECTED"
+            || !string.IsNullOrWhiteSpace(avatarCode) && avatarCode.StartsWith("CLOUD_", StringComparison.Ordinal)
+            || string.IsNullOrWhiteSpace(avatarSource) && string.IsNullOrWhiteSpace(avatarCode) && !string.IsNullOrWhiteSpace(avatarUrl);
+        if (!cloud && !string.IsNullOrWhiteSpace(avatarCode))
         {
             string resolvedCode = avatarCode.Trim();
-            Sprite presetSprite = !avatarPresetCatalogLoaded || enabledPresetAvatarCodes.Contains(resolvedCode)
-                ? GetPresetAvatarSprite(resolvedCode)
-                : null;
+            Sprite presetSprite = GetPresetAvatarSprite(resolvedCode);
             if (presetSprite != null)
             {
                 state.requestKey = "preset:" + resolvedCode;
@@ -1221,12 +1184,12 @@ public partial class HomePageUI
             return;
         }
 
-        string localResourcePath = playerId == GameSession.PlayerId
+        string localResourcePath = !cloud && playerId == GameSession.PlayerId
             ? GetCurrentAvatarResourcePath()
             : string.Empty;
         if (!string.IsNullOrEmpty(localResourcePath))
         {
-            Sprite localSprite = Resources.Load<Sprite>(localResourcePath);
+            Sprite localSprite = GameContent.Load<Sprite>(localResourcePath);
             if (localSprite != null)
             {
                 state.requestKey = "local:" + localResourcePath;
@@ -1245,6 +1208,7 @@ public partial class HomePageUI
         }
 
         string key = playerId + ":" + avatarVersion.ToString(CultureInfo.InvariantCulture) + ":" + resolvedUrl;
+        ApplyBundledDefaultAvatar(image, fallbackText, state);
         state.requestKey = key;
         if (avatarSpriteCache.TryGetValue(key, out Sprite cachedSprite) && cachedSprite != null)
         {
@@ -1287,6 +1251,8 @@ public partial class HomePageUI
             if (request.result != UnityWebRequest.Result.Success)
             {
                 Debug.LogWarning("[Avatar] Avatar image download failed: " + GetAvatarRequestDiagnostics(request));
+                if (image != null && avatarImageStates.TryGetValue(image, out AvatarImageState failed) && failed.requestKey == requestKey)
+                    ApplyBundledDefaultAvatar(image, fallbackText, failed);
                 yield break;
             }
 
@@ -1316,6 +1282,13 @@ public partial class HomePageUI
                 && avatarImageStates.TryGetValue(image, out AvatarImageState state)
                 && state.requestKey == requestKey)
             {
+                if (state.playerId > 0 && avatarByPlayerId.TryGetValue(state.playerId, out AvatarResponse latest)
+                    && (latest.avatarVersion > state.avatarVersion || ResolveAvatarUrl(latest.avatarUrl) != url))
+                {
+                    ApplyAvatarImage(image, fallbackText, state.playerId, latest.avatarUrl, latest.avatarCode,
+                        latest.avatarVersion, state.preserveSceneStyle, latest.avatarSource);
+                    yield break;
+                }
                 SetLoadedAvatar(image, fallbackText, sprite, state);
             }
         }
@@ -1426,6 +1399,7 @@ public partial class HomePageUI
     private class AvatarPresetSelectionRequest
     {
         public string avatarCode;
+        public long expectedVersion;
     }
 
     [Serializable]
@@ -1441,6 +1415,8 @@ public partial class HomePageUI
         public string displayName;
         public bool enabled;
         public Sprite sprite;
+        public string avatarUrl;
+        public bool isSystem;
     }
 
     [Serializable]
@@ -1492,6 +1468,8 @@ public partial class HomePageUI
 
     private sealed class AvatarImageState
     {
+        public int playerId;
+        public long avatarVersion;
         public Sprite defaultSprite;
         public Color defaultColor;
         public bool defaultPreserveAspect;

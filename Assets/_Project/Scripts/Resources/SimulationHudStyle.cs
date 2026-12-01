@@ -24,7 +24,7 @@ public sealed class SimulationHudStyle : ScriptableObject
         {
             if (!loaded)
             {
-                instance = Resources.Load<SimulationHudStyle>("UI/SimulationHudStyle");
+                instance = GameContent.Load<SimulationHudStyle>("UI/SimulationHudStyle");
                 loaded = true;
                 if (instance == null) Debug.LogWarning("Resources/UI/SimulationHudStyle.asset 缺失：资源栏会退回纯色底、常规字体。");
             }

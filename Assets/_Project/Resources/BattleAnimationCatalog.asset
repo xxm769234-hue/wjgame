@@ -501,18 +501,13 @@ MonoBehaviour:
       archived: 1
   - key: Elite01
     keys:
+    - '16226'
+    - fire_raider
+    - enemy_fire_raider
+    - enemy_raider
+    - 烈焰掠夺者
     - 精英1
     - 精英怪1
-    - 16102
-    - flame_raider
-    - fire_raider
-    - enemy_raider
-    - enemy_fire_raider
-    - 烈焰掠夺者
-    - Monster6_Moth
-    - 怪物6_四翼飞蛾
-    - 四翼飞蛾
-    - enemy_moth
     sourceFacingRight: 0
     referenceBodyHeight: 3
     visualScale: 2.10
@@ -531,7 +526,9 @@ MonoBehaviour:
     - id: Elite01_Skill
       action: 3
       resource: BattleAnimations/Enemies/EliteEnemies/Elite01/Elite01_Skill
-      skillKeys: []
+      skillKeys:
+      - raider_column_strike
+      - 焰矛横扫
       archived: 0
     - id: Elite01_Hit
       action: 5
@@ -545,13 +542,12 @@ MonoBehaviour:
       archived: 0
   - key: Elite02
     keys:
+    - '16228'
+    - sword_guard
+    - enemy_sword_guard
+    - 持剑守卫
     - 精英2
     - 精英怪2
-    - 16103
-    - stone_guard
-    - enemy_guard
-    - enemy_stone_guard
-    - 岩石守卫
     sourceFacingRight: 0
     referenceBodyHeight: 3
     visualScale: 2.08
@@ -565,7 +561,9 @@ MonoBehaviour:
     - id: Elite02_Normal
       action: 3
       resource: BattleAnimations/Enemies/EliteEnemies/Elite02/Elite02_Normal
-      skillKeys: []
+      skillKeys:
+      - guard_blade_storm
+      - 剑刃风暴
       archived: 0
     - id: Elite02_Skill
       action: 2
@@ -584,20 +582,12 @@ MonoBehaviour:
       archived: 0
   - key: Elite03
     keys:
+    - '16229'
+    - twin_hound
+    - enemy_twin_hound
+    - 双头魔犬
     - 精英3
     - 精英怪3
-    - 16101
-    - forest_slime
-    - enemy_slime
-    - enemy_forest_slime
-    - 森林史莱姆
-    - Monster4_Spider
-    - 怪物4_蜘蛛
-    - 怪物4
-    - 蜘蛛
-    - 紫黑蜘蛛
-    - enemy_spider
-    - monster_spider
     sourceFacingRight: 0
     referenceBodyHeight: 3
     visualScale: 2.04
@@ -616,7 +606,9 @@ MonoBehaviour:
     - id: Elite03_Skill
       action: 3
       resource: BattleAnimations/Enemies/EliteEnemies/Elite03/Elite03_Skill
-      skillKeys: []
+      skillKeys:
+      - hound_twin_fang
+      - 双牙撕咬
       archived: 0
     - id: Elite03_Hit
       action: 5
@@ -630,6 +622,10 @@ MonoBehaviour:
       archived: 0
   - key: Elite04
     keys:
+    - '16227'
+    - purple_mage
+    - enemy_purple_mage
+    - 紫袍法师
     - 精英4
     - 精英怪4
     - Whale
@@ -656,7 +652,16 @@ MonoBehaviour:
     - id: Elite04_Skill
       action: 3
       resource: BattleAnimations/Enemies/EliteEnemies/Elite04/Elite04_Skill
-      skillKeys: []
+      skillKeys:
+      - mage_armor_mist
+      - 蚀甲迷雾
+      archived: 0
+    - id: Elite04_ArmorMist
+      action: 4
+      resource: BattleAnimations/Enemies/EliteEnemies/Elite04/Elite04_Skill
+      skillKeys:
+      - mage_armor_mist
+      - 蚀甲迷雾
       archived: 0
     - id: Elite04_Hit
       action: 5
@@ -666,5 +671,241 @@ MonoBehaviour:
     - id: Elite04_Death
       action: 6
       resource: BattleAnimations/Enemies/EliteEnemies/Elite04/Elite04_Death
+      skillKeys: []
+      archived: 0
+  - key: MinorStone
+    keys:
+    - '16225'
+    - 石人
+    - 16103
+    - stone_guard
+    - enemy_guard
+    - enemy_stone_guard
+    - 岩石守卫
+    - 石头人
+    - 岩石小怪
+    - minor_stone
+    - monster_stone
+    - stone_golem
+    - rock_golem
+    - enemy_stone_golem
+    - 小怪1
+    sourceFacingRight: 0
+    referenceBodyHeight: 3.2
+    visualScale: 1.0
+    groundShadowSize:
+      x: 0.68
+      y: 0.14
+    groundShadowOffset:
+      x: 0
+      y: 0
+    groundShadowOpacity: 0.38
+    offset:
+      x: 0
+      y: 0
+    animations:
+    - id: MinorStone_Idle
+      action: 0
+      resource: BattleAnimations/Enemies/MinorEnemies/MinorStone/MinorStone_Idle
+      skillKeys: []
+      archived: 0
+    - id: MinorStone_Walk
+      action: 1
+      resource: BattleAnimations/Enemies/MinorEnemies/MinorStone/MinorStone_Walk
+      skillKeys: []
+      archived: 1
+    - id: MinorStone_Move
+      action: 1
+      resource: BattleAnimations/Enemies/MinorEnemies/MinorStone/MinorStone_Move
+      skillKeys: []
+      archived: 1
+    - id: MinorStone_NormalAttack
+      action: 2
+      resource: BattleAnimations/Enemies/MinorEnemies/MinorStone/MinorStone_NormalAttack
+      skillKeys: []
+      archived: 0
+    - id: MinorStone_Hit
+      action: 5
+      resource: BattleAnimations/Enemies/MinorEnemies/MinorStone/MinorStone_Hit
+      skillKeys: []
+      archived: 0
+    - id: MinorStone_Death
+      action: 6
+      resource: BattleAnimations/Enemies/MinorEnemies/MinorStone/MinorStone_Death
+      skillKeys: []
+      archived: 0
+  - key: MinorSpider
+    keys:
+    - '16224'
+    - forest_spider
+    - enemy_forest_spider
+    - 16101
+    - forest_slime
+    - enemy_slime
+    - enemy_forest_slime
+    - 森林史莱姆
+    - 紫黑蜘蛛
+    - 蜘蛛
+    - Monster4_Spider
+    - 怪物4_蜘蛛
+    - 怪物4
+    - enemy_spider
+    - monster_spider
+    - minor_spider
+    - 小怪2
+    sourceFacingRight: 0
+    referenceBodyHeight: 3.2
+    visualScale: 1.12
+    groundShadowSize:
+      x: 0.68
+      y: 0.14
+    groundShadowOffset:
+      x: 0
+      y: 0
+    groundShadowOpacity: 0.38
+    offset:
+      x: 0
+      y: 0
+    animations:
+    - id: MinorSpider_Idle
+      action: 0
+      resource: BattleAnimations/Enemies/MinorEnemies/MinorSpider/MinorSpider_Idle
+      skillKeys: []
+      archived: 0
+    - id: MinorSpider_Walk
+      action: 1
+      resource: BattleAnimations/Enemies/MinorEnemies/MinorSpider/MinorSpider_Walk
+      skillKeys: []
+      archived: 1
+    - id: MinorSpider_Move
+      action: 1
+      resource: BattleAnimations/Enemies/MinorEnemies/MinorSpider/MinorSpider_Move
+      skillKeys: []
+      archived: 1
+    - id: MinorSpider_NormalAttack
+      action: 2
+      resource: BattleAnimations/Enemies/MinorEnemies/MinorSpider/MinorSpider_NormalAttack
+      skillKeys: []
+      archived: 0
+    - id: MinorSpider_Hit
+      action: 5
+      resource: BattleAnimations/Enemies/MinorEnemies/MinorSpider/MinorSpider_Hit
+      skillKeys: []
+      archived: 0
+    - id: MinorSpider_Death
+      action: 6
+      resource: BattleAnimations/Enemies/MinorEnemies/MinorSpider/MinorSpider_Death
+      skillKeys: []
+      archived: 0
+  - key: MinorWolf
+    keys:
+    - '16223'
+    - fire_fox
+    - enemy_fire_fox
+    - 火狐
+    - 16102
+    - flame_raider
+    - 熔岩狼
+    - 狼
+    - lava_wolf
+    - flame_wolf
+    - enemy_wolf
+    - monster_wolf
+    - minor_wolf
+    - 小怪3
+    sourceFacingRight: 0
+    referenceBodyHeight: 3.2
+    visualScale: 1.16
+    groundShadowSize:
+      x: 0.68
+      y: 0.14
+    groundShadowOffset:
+      x: 0
+      y: 0
+    groundShadowOpacity: 0.38
+    offset:
+      x: 0
+      y: 0
+    animations:
+    - id: MinorWolf_Idle
+      action: 0
+      resource: BattleAnimations/Enemies/MinorEnemies/MinorWolf/MinorWolf_Idle
+      skillKeys: []
+      archived: 0
+    - id: MinorWolf_Walk
+      action: 1
+      resource: BattleAnimations/Enemies/MinorEnemies/MinorWolf/MinorWolf_Walk
+      skillKeys: []
+      archived: 1
+    - id: MinorWolf_Move
+      action: 1
+      resource: BattleAnimations/Enemies/MinorEnemies/MinorWolf/MinorWolf_Move
+      skillKeys: []
+      archived: 1
+    - id: MinorWolf_NormalAttack
+      action: 2
+      resource: BattleAnimations/Enemies/MinorEnemies/MinorWolf/MinorWolf_NormalAttack
+      skillKeys: []
+      archived: 0
+    - id: MinorWolf_Hit
+      action: 5
+      resource: BattleAnimations/Enemies/MinorEnemies/MinorWolf/MinorWolf_Hit
+      skillKeys: []
+      archived: 0
+    - id: MinorWolf_Death
+      action: 6
+      resource: BattleAnimations/Enemies/MinorEnemies/MinorWolf/MinorWolf_Death
+      skillKeys: []
+      archived: 0
+  - key: MinorMoth
+    keys:
+    - '16222'
+    - forest_moth
+    - enemy_forest_moth
+    - 飞蛾
+    - 四翼飞蛾
+    - Monster6_Moth
+    - 怪物6_四翼飞蛾
+    - 怪物6
+    - enemy_moth
+    - monster_moth
+    - minor_moth
+    sourceFacingRight: 0
+    referenceBodyHeight: 3.2
+    visualScale: 1.08
+    groundShadowSize:
+      x: 0.68
+      y: 0.14
+    groundShadowOffset:
+      x: 0
+      y: 0
+    groundShadowOpacity: 0.38
+    offset:
+      x: 0
+      y: 0
+    animations:
+    - id: MinorMoth_Idle
+      action: 0
+      resource: BattleAnimations/Enemies/MinorEnemies/MinorMoth/MinorMoth_Idle
+      skillKeys: []
+      archived: 0
+    - id: MinorMoth_NormalAttack
+      action: 2
+      resource: BattleAnimations/Enemies/MinorEnemies/MinorMoth/MinorMoth_NormalAttack
+      skillKeys: []
+      archived: 0
+    - id: MinorMoth_Hit
+      action: 5
+      resource: BattleAnimations/Enemies/MinorEnemies/MinorMoth/MinorMoth_Hit
+      skillKeys: []
+      archived: 0
+    - id: MinorMoth_Death
+      action: 6
+      resource: BattleAnimations/Enemies/MinorEnemies/MinorMoth/MinorMoth_Death
+      skillKeys: []
+      archived: 0
+    - id: MinorMoth_Effect
+      action: 7
+      resource: BattleAnimations/Enemies/MinorEnemies/MinorMoth/MinorMoth_Effect
       skillKeys: []
       archived: 0

@@ -1,0 +1,4 @@
+﻿id,source_item_id,source_item_key_snapshot,source_item_name_snapshot,source_item_icon_snapshot,source_item_type_snapshot,target_item_id,target_item_key_snapshot,target_item_name_snapshot,target_item_icon_snapshot,target_item_type_snapshot,source_quantity_per_lot,target_quantity_per_lot,min_lots_per_order,max_lots_per_order,daily_source_quantity_limit,sort_order,enabled,create_time,update_time
+1,2,wood,木材,wood,RESOURCE,1,gold,金币,gold,CURRENCY,10,1,1,100,1000,10,1,2026-07-28 17:06:44.853472,2026-07-30 17:50:54.519625
+2,3,stone,石材,stone,RESOURCE,1,gold,金币,gold,CURRENCY,10,2,1,100,1000,20,1,2026-07-28 17:06:44.853472,2026-07-30 17:50:54.519625
+3,4,iron,铁矿,iron,RESOURCE,1,gold,金币,gold,CURRENCY,10,3,1,100,1000,30,1,2026-07-28 17:06:44.853472,2026-07-30 17:50:54.519625

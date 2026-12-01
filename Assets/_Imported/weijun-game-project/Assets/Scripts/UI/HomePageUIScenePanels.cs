@@ -222,6 +222,14 @@ public partial class HomePageUI
         ScrollRect taskScroll = FindSceneComponent<ScrollRect>(root, "TaskRowsViewport");
         if (taskScroll != null)
         {
+            Graphic dragSurface = taskScroll.GetComponent<Graphic>();
+            if (dragSurface == null)
+            {
+                Image background = taskScroll.gameObject.AddComponent<Image>();
+                background.color = Color.clear;
+                dragSurface = background;
+            }
+            dragSurface.raycastTarget = true;
             taskScroll.StopMovement();
             taskScroll.verticalNormalizedPosition = 1f;
         }
@@ -1388,7 +1396,7 @@ public partial class HomePageUI
         Sprite sprite = sceneView != null ? sceneView.ResolveIcon(null, null, iconKey) : null;
         if (sprite != null) return sprite;
 
-        InventoryPanelView prefab = Resources.Load<InventoryPanelView>("UI/InventoryPanel");
+        InventoryPanelView prefab = GameContent.Load<InventoryPanelView>("UI/InventoryPanel");
         return prefab != null ? prefab.ResolveIcon(null, null, iconKey) : null;
     }
 
@@ -1462,7 +1470,7 @@ public partial class HomePageUI
             }
         }
 
-        return string.IsNullOrEmpty(resourcePath) ? null : Resources.Load<Sprite>(resourcePath);
+        return string.IsNullOrEmpty(resourcePath) ? null : GameContent.Load<Sprite>(resourcePath);
     }
 
     private static int CompareSceneMailRewardSlotPosition(Transform left, Transform right)

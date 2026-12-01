@@ -1,0 +1,4 @@
+﻿id,item_id,item_key_snapshot,work_seconds_per_item,enabled,config_version,create_time,update_time
+1,200004,bread,3600,1,1,2026-08-07 16:10:17.936585,2026-08-07 16:10:17.936585
+2,200005,grilled_meat,5400,1,1,2026-08-07 16:10:17.936585,2026-08-07 16:10:17.936585
+3,200006,grilled_fish,7200,1,1,2026-08-07 16:10:17.936585,2026-08-07 16:10:17.936585

@@ -21,8 +21,8 @@ public sealed class SettingsAudioToggleIcon : MonoBehaviour
         if (!approvedSpritesLoaded)
         {
             bool music = name.IndexOf("Music", System.StringComparison.OrdinalIgnoreCase) >= 0;
-            approvedAudibleSprite = Resources.Load<Sprite>("UI/ApprovedUi/Controls/" + (music ? "01_music_on" : "03_sound_on"));
-            approvedMutedSprite = Resources.Load<Sprite>("UI/ApprovedUi/Controls/" + (music ? "02_music_off" : "04_sound_off"));
+            approvedAudibleSprite = GameContent.Load<Sprite>("UI/ApprovedUi/Controls/" + (music ? "01_music_on" : "03_sound_on"));
+            approvedMutedSprite = GameContent.Load<Sprite>("UI/ApprovedUi/Controls/" + (music ? "02_music_off" : "04_sound_off"));
             approvedSpritesLoaded = true;
         }
         Sprite approved = audible ? approvedAudibleSprite : approvedMutedSprite;

@@ -83,7 +83,7 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         new Dictionary<string, RectTransform>(StringComparer.OrdinalIgnoreCase);
     private static readonly string[] GuideCodes =
     {
-        "MAIN_FLOW", "PRODUCTION_FLOW", "NPC_SETTLEMENT_FLOW", "EQUIPMENT_FLOW", "SUPPLY_FLOW",
+        "MAIN_FLOW", "ADVENTURE_FLOW", "PRODUCTION_FLOW", "NPC_SETTLEMENT_FLOW", "EQUIPMENT_FLOW", "SUPPLY_FLOW",
         "EXPANSION_FLOW", "TASK_FLOW", "SIGN_IN_FLOW", "AFK_FLOW", "SHOP_FLOW", "MAIL_FLOW", "SOCIAL_FLOW"
     };
     private static readonly HashSet<string> SupportedActions = new HashSet<string>(StringComparer.Ordinal)
@@ -202,7 +202,7 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
     private float nextNavigationTime;
     private int navigationAttempts;
     private bool accessCheckPending;
-    private AsyncOperation homeNavigation;
+    private ContentRequest homeNavigation;
     private string homeNavigationIdentity;
     private bool recoveryMessageMode;
     private bool recoveryCanRetry;
@@ -578,6 +578,9 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
             Debug.LogWarning("丢弃较旧的引导快照：" + snapshot.guideCode, this);
             return false;
         }
+        if (snapshot.guideCode == "MAIN_FLOW" && IsTerminalStatus(snapshot.status)
+            && (!guideSnapshots.TryGetValue(snapshot.guideCode, out OnboardingCurrentData oldMain) || !IsTerminalStatus(oldMain.status)))
+            PlayerFeatureAccess.Refresh();
         guideSnapshots[snapshot.guideCode] = snapshot;
         return true;
     }
@@ -794,8 +797,8 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         }
 
         // 场景里没有配置引导面板素材时（例如启动页），退回项目里现成的纸张面板和主按钮
-        if (panelBackground == null) panelBackground = Resources.Load<Sprite>(PlayerOnboardingPresentationFx.PaperPanelPath);
-        if (actionButtonBackground == null) actionButtonBackground = Resources.Load<Sprite>(PlayerOnboardingPresentationFx.PrimaryButtonPath);
+        if (panelBackground == null) panelBackground = GameContent.Load<Sprite>(PlayerOnboardingPresentationFx.PaperPanelPath);
+        if (actionButtonBackground == null) actionButtonBackground = GameContent.Load<Sprite>(PlayerOnboardingPresentationFx.PrimaryButtonPath);
 
         GameObject canvasObject = new GameObject(
             "PlayerOnboardingCanvas",
@@ -1299,7 +1302,7 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
     private void ApplySecondaryButtonStyle()
     {
         if (skipButton == null || !(skipButton.targetGraphic is Image image)) return;
-        Sprite sprite = Resources.Load<Sprite>("UI/ApprovedUi/Controls/SecondaryButton");
+        Sprite sprite = GameContent.Load<Sprite>("UI/ApprovedUi/Controls/SecondaryButton");
         if (sprite == null) return;
         image.sprite = sprite;
         image.overrideSprite = null;
@@ -1589,10 +1592,10 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         bool activate = ShouldActivateNavigation(step);
         if (home == null && activate && HomePageActions.Contains(step.actionKey) && !IsBattlePresentationActive()
             && (homeNavigation == null || homeNavigation.isDone) && homeNavigationIdentity != StepIdentity(currentSnapshot)
-            && SceneManager.GetActiveScene().name != "HomeScene" && Application.CanStreamedLevelBeLoaded("HomeScene"))
+            && SceneManager.GetActiveScene().name != "HomeScene" && GameContent.CanLoadScene("HomeScene"))
         {
             homeNavigationIdentity = StepIdentity(currentSnapshot);
-            homeNavigation = SceneManager.LoadSceneAsync("HomeScene");
+            homeNavigation = GameContent.LoadSceneAsync("HomeScene");
             return null;
         }
         if (home != null && !string.IsNullOrEmpty(step.actionKey))
@@ -2148,7 +2151,7 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
             returnToUpdateFlow = false;
             ClearSnapshot();
             GameSession.Clear();
-            SceneManager.LoadScene(LaunchSceneName);
+            GameContent.LoadScene(LaunchSceneName);
             return;
         }
         if (mutationRunning || pendingRetryBlocked || messageMode) return;
@@ -2825,7 +2828,7 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         GameSession.Clear();
         if (SceneManager.GetActiveScene().name != LaunchSceneName)
         {
-            SceneManager.LoadScene(LaunchSceneName);
+            GameContent.LoadScene(LaunchSceneName);
         }
     }
 
@@ -2958,7 +2961,7 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         accessCheckPending = true;
         snapshotPlayerId = GameSession.PlayerId;
         snapshotToken = GameSession.Token;
-        if (SceneManager.GetActiveScene().name != LaunchSceneName) SceneManager.LoadScene(LaunchSceneName);
+        if (SceneManager.GetActiveScene().name != LaunchSceneName) GameContent.LoadScene(LaunchSceneName);
     }
 
     [Serializable]

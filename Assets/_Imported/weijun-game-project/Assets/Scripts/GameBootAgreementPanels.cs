@@ -17,7 +17,7 @@ public partial class GameBoot
         if (root.Find("AgeRatingButton") != null) return;
         Button button = CreateComplianceButton(root, "AgeRatingButton", "16+  适龄提示", Vector2.zero,
             new Vector2(200f, 54f), new Color(0.75f, 0.40f, 0.18f, 0.95f), new Color(1f, 0.97f, 0.86f), 22);
-        button.image.sprite = Resources.Load<Sprite>("UI/LoginAgreement/Button");
+        button.image.sprite = GameContent.Load<Sprite>("UI/LoginAgreement/Button");
         button.image.color = Color.white;
         SetRect(button.GetComponent<RectTransform>(), new Vector2(0f, 1f), new Vector2(0f, 1f),
             new Vector2(0f, 1f), new Vector2(34f, -30f), new Vector2(230f, 75f));
@@ -62,7 +62,7 @@ public partial class GameBoot
 
     private static string ReadAgreementText(string name)
     {
-        TextAsset asset = Resources.Load<TextAsset>("UI/LoginAgreement/" + name);
+        TextAsset asset = GameContent.Load<TextAsset>("UI/LoginAgreement/" + name);
         return asset != null ? asset.text.Trim() : "提示内容暂不可用，请稍后重试。";
     }
 

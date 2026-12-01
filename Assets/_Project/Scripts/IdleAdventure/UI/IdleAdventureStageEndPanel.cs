@@ -132,7 +132,7 @@ public sealed class IdleAdventureStageEndPanel : MonoBehaviour
 
     private void EnsureRewardContent()
     {
-        if (rewardIcons == null) rewardIcons = Resources.Load<IdleAdventurePreviewIconCatalog>("IdleAdventureUI/PreviewIcons");
+        if (rewardIcons == null) rewardIcons = GameContent.Load<IdleAdventurePreviewIconCatalog>("IdleAdventureUI/PreviewIcons");
         if (rewardContent == null)
         {
             rewardContent = new GameObject("Settlement Reward Content", typeof(RectTransform)).GetComponent<RectTransform>();

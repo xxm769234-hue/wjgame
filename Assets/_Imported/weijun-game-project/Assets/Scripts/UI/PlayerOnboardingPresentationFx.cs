@@ -104,7 +104,7 @@ internal sealed class PlayerOnboardingPresentationFx
             arrowRect.offsetMin = Vector2.zero;
             arrowRect.offsetMax = Vector2.zero;
             arrowImage = arrowObject.GetComponent<Image>();
-            Sprite arrowArt = Resources.Load<Sprite>(ArrowUpPath);   // 现有的箭头图标，自带描边
+            Sprite arrowArt = GameContent.Load<Sprite>(ArrowUpPath);   // 现有的箭头图标，自带描边
             arrowImage.sprite = arrowArt != null ? arrowArt : ArrowSprite();
             arrowImage.color = arrowArt != null ? Color.white : Gold;
             arrowImage.preserveAspect = true;
@@ -369,7 +369,7 @@ internal sealed class PlayerOnboardingPresentationFx
         rect.anchoredPosition = position;
         rect.sizeDelta = size;
         Image image = buttonObject.GetComponent<Image>();
-        Sprite primary = fill.a > 0.5f ? Resources.Load<Sprite>(PrimaryButtonPath) : null;   // 实心按钮用现有的主按钮图
+        Sprite primary = fill.a > 0.5f ? GameContent.Load<Sprite>(PrimaryButtonPath) : null;   // 实心按钮用现有的主按钮图
         image.sprite = primary != null ? primary : PillSprite();
         image.type = primary != null ? Image.Type.Simple : Image.Type.Sliced;
         image.color = primary != null ? Color.white : fill;
@@ -556,7 +556,7 @@ internal sealed class PlayerOnboardingPresentationFx
     private static Sprite SlicedFromResource(string path, Vector4 border)
     {
         if (SlicedSprites.TryGetValue(path, out Sprite cached) && cached != null) return cached;
-        Sprite source = Resources.Load<Sprite>(path);
+        Sprite source = GameContent.Load<Sprite>(path);
         if (source == null || source.texture == null) return null;
         try
         {

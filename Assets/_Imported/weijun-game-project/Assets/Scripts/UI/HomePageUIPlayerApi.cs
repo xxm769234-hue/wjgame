@@ -1707,7 +1707,7 @@ public partial class HomePageUI
         {
             Image image = CreateImage("SignAvailableBadge", button.transform, new Color(0.85f, 0.12f, 0.12f, 1f));
             image.raycastTarget = false;
-            Sprite badgeSprite = Resources.Load<Sprite>("UI/ApprovedUi/Controls/18_alert_dot");
+            Sprite badgeSprite = GameContent.Load<Sprite>("UI/ApprovedUi/Controls/18_alert_dot");
             if (badgeSprite != null)
             {
                 image.sprite = badgeSprite;
@@ -2089,7 +2089,7 @@ public partial class HomePageUI
             return;
         }
 
-        InventoryPanelView inventoryView = Resources.Load<InventoryPanelView>("UI/InventoryPanel");
+        InventoryPanelView inventoryView = GameContent.Load<InventoryPanelView>("UI/InventoryPanel");
         Sprite sprite = inventoryView == null ? null : inventoryView.ResolveQualityBackground(quality);
         if (sprite == null)
         {
@@ -2165,7 +2165,7 @@ public partial class HomePageUI
             return sprite;
         }
 
-        InventoryPanelView prefab = Resources.Load<InventoryPanelView>("UI/InventoryPanel");
+        InventoryPanelView prefab = GameContent.Load<InventoryPanelView>("UI/InventoryPanel");
         return prefab != null ? prefab.ResolveIcon(iconName, null, null) : null;
     }
 

@@ -450,7 +450,7 @@ public partial class HomePageUI
             case "RESOURCE_READY":
                 QueueNotificationSceneTarget(payload);
                 HideNotificationCenter();
-                SceneManager.LoadScene("Simulation management mode");
+                GameContent.LoadScene("Simulation management mode");
                 break;
             case "BUILDING_COMPLETED":
                 HomePageUINotificationDeepLink.QueueBuilding(
@@ -458,7 +458,7 @@ public partial class HomePageUI
                     payload.ResolvedPlayerBuildingId,
                     payload.ResolvedPlayerLandId);
                 HideNotificationCenter();
-                SceneManager.LoadScene("Simulation management mode");
+                GameContent.LoadScene("Simulation management mode");
                 break;
             case "AD_REWARD_CLAIMED":
                 HideNotificationCenter();
@@ -974,7 +974,7 @@ public partial class HomePageUI
         {
             if (input.targetGraphic is Image inputImage)
             {
-                inputImage.sprite = Resources.Load<Sprite>("IdleAdventureUI/RoundedPanel");
+                inputImage.sprite = GameContent.Load<Sprite>("IdleAdventureUI/RoundedPanel");
                 inputImage.type = Image.Type.Sliced;
                 inputImage.color = new Color(1f, 0.98f, 0.91f, 1f);
             }

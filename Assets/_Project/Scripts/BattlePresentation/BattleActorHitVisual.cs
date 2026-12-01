@@ -117,6 +117,7 @@ public sealed class BattleActorHitVisual : MonoBehaviour
 
     private Vector3 ContactPoint(float height, Vector2 direction, bool staticSprite)
     {
+        if (!staticSprite && recipient != null && recipient.TryGetHitContact(out Vector3 shieldPoint)) return shieldPoint;
         RectTransform sprite = body.rectTransform;
         Vector3 torso = staticSprite ? sprite.TransformPoint(sprite.rect.center)
             : sprite.position + actorRoot.TransformVector(Vector2.up * (height * .52f));
@@ -128,7 +129,7 @@ public sealed class BattleActorHitVisual : MonoBehaviour
         if (paintedTarget == null || profile.sparkDuration <= 0f || profile.sparkPixels <= 0f) return;
         if (paintedContact == null)
         {
-            if (contactSheet == null) contactSheet = Resources.Load<Texture2D>("BattleAnimations/InkContact");
+            if (contactSheet == null) contactSheet = GameContent.Load<Texture2D>("BattleAnimations/InkContact");
             if (contactSheet == null) return;
             var visual = new GameObject("Battle Painted Contact", typeof(RectTransform), typeof(CanvasRenderer), typeof(RawImage));
             paintedContact = visual.GetComponent<RawImage>();
@@ -218,7 +219,7 @@ public sealed class BattleActorHitVisual : MonoBehaviour
     private bool EnsureMaterial()
     {
         if (flashMaterial != null) return true;
-        Shader shader = Resources.Load<Shader>("BattleAnimations/BattleHitFlash");
+        Shader shader = GameContent.Load<Shader>("BattleAnimations/BattleHitFlash");
         if (shader == null || !shader.isSupported) return false;
         flashMaterial = new Material(shader) { name = "Battle local hit flash", hideFlags = HideFlags.DontSave };
         return true;

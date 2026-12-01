@@ -18,6 +18,7 @@ public sealed class IdleAdventureFormationSlotDropTarget : MonoBehaviour, IDropH
 
     public void OnDrop(PointerEventData eventData)
     {
+        if (!PlayerFeatureBridge.IsUnlocked("ADVENTURE")) return;
         IdleAdventureFormationDragItem dragItem = null;
         if (eventData.pointerDrag != null)
         {
@@ -38,6 +39,7 @@ public sealed class IdleAdventureFormationSlotDropTarget : MonoBehaviour, IDropH
 
     public void OnPointerClick(PointerEventData eventData)
     {
+        if (!PlayerFeatureBridge.IsUnlocked("ADVENTURE")) return;
         if (eventData.button != PointerEventData.InputButton.Right) return;
         onClicked?.Invoke(slotIndex);
     }

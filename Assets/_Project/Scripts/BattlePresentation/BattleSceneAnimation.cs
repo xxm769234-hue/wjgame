@@ -108,9 +108,9 @@ public sealed class BattleSceneAnimation : MonoBehaviour
     private BattleAnimationSequence LoadSequence()
     {
         string path = environmentKey.Contains("/") ? environmentKey : "BattleAnimations/Environment/" + environmentKey;
-        var clip = Resources.Load<BattleAnimationSequence>(path);
+        var clip = GameContent.Load<BattleAnimationSequence>(path);
         if (clip != null && clip.IsValid) return clip;
-        return path == DefaultEnvironment ? null : Resources.Load<BattleAnimationSequence>(DefaultEnvironment);
+        return path == DefaultEnvironment ? null : GameContent.Load<BattleAnimationSequence>(DefaultEnvironment);
     }
 
     public void SetEnvironment(string key)

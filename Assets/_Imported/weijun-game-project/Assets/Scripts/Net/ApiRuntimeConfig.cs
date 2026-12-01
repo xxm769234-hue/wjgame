@@ -6,7 +6,7 @@ public static class ApiRuntimeConfig
     private const string ResourceName = "ApiConfig";
     private const string OverrideKey = "ApiBaseUrlOverride";
     private const string EnvironmentVariableName = "WEIJUN_API_BASE_URL";
-    private const string DefaultDevelopmentUrl = "http://localhost:8080/api";
+    private const string DefaultDevelopmentUrl = "http://192.168.1.186:8080/api";
     private const string DefaultClientChannel = "DEFAULT";
     private const long DefaultClientVersionCode = 10005L;
 
@@ -130,7 +130,7 @@ public static class ApiRuntimeConfig
             clientVersionCode = DefaultClientVersionCode
         };
 
-        TextAsset configAsset = Resources.Load<TextAsset>(ResourceName);
+        TextAsset configAsset = GameContent.Load<TextAsset>(ResourceName);
         if (configAsset == null || string.IsNullOrWhiteSpace(configAsset.text))
         {
             return cachedConfig;

@@ -128,9 +128,13 @@ public sealed partial class IdleAdventureStartPreviewLayout : MonoBehaviour
 
     public void BindFormationActions(Action onOpenFormation, Action onAutoFill, Action onClear)
     {
-        BindButton(FindButton(transform, "Open Formation Button"), onOpenFormation);
+        Button formationButton = FindButton(transform, "Open Formation Button");
+        BindButton(formationButton, onOpenFormation);
+        PlayerFeatureBridge.BindButton(formationButton, "ADVENTURE");
         BindButton(quickAutoFillButton, onAutoFill);
+        PlayerFeatureBridge.BindButton(quickAutoFillButton, "ADVENTURE");
         BindButton(quickClearButton, onClear);
+        PlayerFeatureBridge.BindButton(quickClearButton, "ADVENTURE");
     }
 
     public void SetFormation(string[] names, int deployedCount, string[] iconKeys = null)
@@ -713,7 +717,7 @@ public sealed partial class IdleAdventureStartPreviewLayout : MonoBehaviour
         }
         Sprite sprite = LoadSprite(reward.IconKey) ?? LoadSprite(reward.ItemKey);
         if (sprite != null) return sprite;
-        if (previewIcons == null) previewIcons = Resources.Load<IdleAdventurePreviewIconCatalog>("IdleAdventureUI/PreviewIcons");
+        if (previewIcons == null) previewIcons = GameContent.Load<IdleAdventurePreviewIconCatalog>("IdleAdventureUI/PreviewIcons");
         return previewIcons != null ? previewIcons.Find(reward.IconKey) ?? previewIcons.Find(reward.ItemKey) ?? previewIcons.Find(reward.Name) : null;
     }
 
@@ -728,7 +732,7 @@ public sealed partial class IdleAdventureStartPreviewLayout : MonoBehaviour
     private static void StyleCard(Image card)
     {
         if (card == null) return;
-        card.sprite = Resources.Load<Sprite>("IdleAdventureUI/RoundedPanel");
+        card.sprite = GameContent.Load<Sprite>("IdleAdventureUI/RoundedPanel");
         card.type = Image.Type.Sliced;
         card.pixelsPerUnitMultiplier = 1f;
     }
@@ -963,14 +967,14 @@ public sealed partial class IdleAdventureStartPreviewLayout : MonoBehaviour
         if (resourcePath.EndsWith(".png", StringComparison.OrdinalIgnoreCase)) resourcePath = resourcePath.Substring(0, resourcePath.Length - 4);
         if (spriteCache.TryGetValue(resourcePath, out Sprite cachedSprite) && cachedSprite != null) return cachedSprite;
 
-        Sprite sprite = Resources.Load<Sprite>(resourcePath);
+        Sprite sprite = GameContent.Load<Sprite>(resourcePath);
         if (sprite != null)
         {
             spriteCache[resourcePath] = sprite;
             return sprite;
         }
 
-        Texture2D texture = Resources.Load<Texture2D>(resourcePath);
+        Texture2D texture = GameContent.Load<Texture2D>(resourcePath);
         if (texture == null) return null;
         Sprite runtimeSprite = Sprite.Create(texture, new Rect(0f, 0f, texture.width, texture.height), new Vector2(0.5f, 0.5f), 100f);
         runtimeSprite.name = texture.name + " Runtime Sprite";

@@ -1,0 +1,146 @@
+{
+  "sourceDirectory": "D:\\unity相关\\角色后期正面图",
+  "canvas": [
+    1080,
+    1536
+  ],
+  "footBaseline": 1408,
+  "entries": [
+    {
+      "source": "2.png",
+      "sourceSha256": "2f7eae871fd556c35e3c86e9a023a6aeeeb5d073f18298b43bc9d5b5b1e05b8e",
+      "key": "Npc_2",
+      "name": "澄言",
+      "sourceBounds": [
+        30,
+        10,
+        1086,
+        1338
+      ],
+      "sourceFootCenter": 547,
+      "sourceFeetY": 1338,
+      "scale": 0.963855,
+      "normalizedFootBaseline": 1408,
+      "output": "Assets/_Project/Resources/UI/RoleDetailPortraits/Npc_2.png"
+    },
+    {
+      "source": "主角女1.png",
+      "sourceSha256": "75e465f33d2e9dddbb5494d0fdbf602d01897d71c55577081fb7bb5652f75b94",
+      "key": "Npc_1_Female",
+      "name": "女主角",
+      "sourceBounds": [
+        152,
+        0,
+        804,
+        1510
+      ],
+      "sourceFootCenter": 549,
+      "sourceFeetY": 1510,
+      "scale": 0.847682,
+      "normalizedFootBaseline": 1408,
+      "output": "Assets/_Project/Resources/UI/RoleDetailPortraits/Npc_1_Female.png"
+    },
+    {
+      "source": "主角男1.png",
+      "sourceSha256": "cfcf89e6777ada741241b18981712f50b871a7aa3b4c7acad318463c1213815b",
+      "key": "Npc_1_Male",
+      "name": "男主角",
+      "sourceBounds": [
+        85,
+        0,
+        900,
+        1484
+      ],
+      "sourceFootCenter": 543,
+      "sourceFeetY": 1484,
+      "scale": 0.86545,
+      "normalizedFootBaseline": 1408,
+      "output": "Assets/_Project/Resources/UI/RoleDetailPortraits/Npc_1_Male.png"
+    },
+    {
+      "source": "3.png",
+      "sourceSha256": "f921c7513c1d45d79f4e0ac4d6594f84e519ff5f4f0466883756d18f1c8673be",
+      "key": "Npc_3",
+      "name": "岑岳",
+      "sourceBounds": [
+        35,
+        9,
+        1067,
+        1357
+      ],
+      "sourceFootCenter": 547,
+      "sourceFeetY": 1357,
+      "scale": 0.949555,
+      "normalizedFootBaseline": 1408,
+      "output": "Assets/_Project/Resources/UI/RoleDetailPortraits/Npc_3.png"
+    },
+    {
+      "source": "5.png",
+      "sourceSha256": "7bfbc29d1a77ae035238ec216adbc4061a5454d07c81476b8924938936ec16c5",
+      "key": "Npc_5",
+      "name": "砚衡",
+      "sourceBounds": [
+        122,
+        24,
+        937,
+        1396
+      ],
+      "sourceFootCenter": 575,
+      "sourceFeetY": 1395,
+      "scale": 0.933625,
+      "normalizedFootBaseline": 1408,
+      "output": "Assets/_Project/Resources/UI/RoleDetailPortraits/Npc_5.png"
+    },
+    {
+      "source": "7.png",
+      "sourceSha256": "2dae50e0d8fb352899bf30dee872a0d7445a524651c1c22069d2f12162807046",
+      "key": "Npc_7",
+      "name": "铃珂",
+      "sourceBounds": [
+        190,
+        1,
+        1022,
+        1398
+      ],
+      "sourceFootCenter": 548,
+      "sourceFeetY": 1398,
+      "scale": 0.917563,
+      "normalizedFootBaseline": 1408,
+      "output": "Assets/_Project/Resources/UI/RoleDetailPortraits/Npc_7.png"
+    },
+    {
+      "source": "4.png",
+      "sourceSha256": "125c4a5b9cc4031dd69f39009d953d45324e59189f0f8afd08998c043dae8fe9",
+      "key": "Npc_4",
+      "name": "绮萝",
+      "sourceBounds": [
+        137,
+        10,
+        903,
+        1400
+      ],
+      "sourceFootCenter": 550,
+      "sourceFeetY": 1400,
+      "scale": 0.969697,
+      "normalizedFootBaseline": 1408,
+      "output": "Assets/_Project/Resources/UI/RoleDetailPortraits/Npc_4.png"
+    },
+    {
+      "source": "6.png",
+      "sourceSha256": "8b48d2f3fcad8a60d24159ba1f713b696d920617cb0bcbd1f92d884fff2d410a",
+      "key": "Npc_6",
+      "name": "朔影",
+      "sourceBounds": [
+        97,
+        1,
+        993,
+        1437
+      ],
+      "sourceFootCenter": 575,
+      "sourceFeetY": 1437,
+      "scale": 0.893231,
+      "normalizedFootBaseline": 1408,
+      "output": "Assets/_Project/Resources/UI/RoleDetailPortraits/Npc_6.png"
+    }
+  ]
+}

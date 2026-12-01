@@ -1,6 +1,6 @@
 {
   "developmentBaseUrl": "http://192.168.1.186:8080/api",
-  "productionBaseUrl": "",
+  "productionBaseUrl": "http://192.168.1.186:8080/api",
   "clientChannel": "DEFAULT",
-  "clientVersionCode": 10001
+  "clientVersionCode": 10005
 }

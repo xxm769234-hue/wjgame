@@ -1,0 +1,7 @@
+﻿id,item_id,item_key_snapshot,item_name_snapshot,item_icon_snapshot,item_type_snapshot,quantity,sort_order,enabled,create_time,update_time
+1,1,gold,金币,gold,CURRENCY,1000,10,1,2026-08-10 16:43:57.092562,2026-08-10 16:43:57.092562
+2,4,iron,铁矿,iron,RESOURCE,300,40,1,2026-08-10 16:43:57.092562,2026-08-10 16:43:57.092562
+3,3,stone,石材,stone,RESOURCE,500,30,1,2026-08-10 16:43:57.092562,2026-08-10 16:43:57.092562
+4,2,wood,木材,wood,RESOURCE,500,20,1,2026-08-10 16:43:57.092562,2026-08-10 16:43:57.092562
+5,6,diamond,万能彩墨,diamond,CURRENCY,100,50,1,2026-11-16 12:07:05.757822,2026-11-16 12:07:05.757822
+6,200004,bread,面包,bread,PRODUCT,3,60,1,2026-11-16 12:07:05.759116,2026-11-16 12:07:05.759116

@@ -69,7 +69,7 @@ public sealed class BuildSceneHomeNavigation : MonoBehaviour
         }
         else
         {
-            AsyncOperation loadOperation = SceneManager.LoadSceneAsync(HomeSceneName, LoadSceneMode.Additive);
+            ContentRequest loadOperation = GameContent.LoadSceneAsync(HomeSceneName, LoadSceneMode.Additive);
             if (loadOperation == null)
             {
                 Debug.LogWarning("Build scene shortcuts could not load HomeScene.", this);
@@ -333,7 +333,7 @@ public sealed class BuildSceneHomeNavigation : MonoBehaviour
             case "设置": approvedName = "09_settings"; break;
             default: return;
         }
-        Sprite sprite = Resources.Load<Sprite>(SimulationShortcutResourcesPath + approvedName);
+        Sprite sprite = GameContent.Load<Sprite>(SimulationShortcutResourcesPath + approvedName);
         if (sprite == null)
         {
             Debug.LogWarning("Simulation shortcut icon is missing: " + approvedName, this);

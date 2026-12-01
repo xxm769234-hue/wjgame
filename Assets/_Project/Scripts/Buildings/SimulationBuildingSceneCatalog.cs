@@ -57,8 +57,8 @@ public static class SimulationBuildingSceneCatalog
             : "Workshop";
         if (!Scenes.TryGetValue(scene, out Sprite sprite) || sprite == null)
         {
-            sprite = Resources.Load<Sprite>("SimulationBuildingScenes/" + scene);
-            if (sprite == null) sprite = Resources.Load<Sprite>("SimulationBuildingScenes/Placeholder");
+            sprite = GameContent.Load<Sprite>("SimulationBuildingScenes/" + scene);
+            if (sprite == null) sprite = GameContent.Load<Sprite>("SimulationBuildingScenes/Placeholder");
             if (sprite != null) Scenes[scene] = sprite;
         }
         return sprite;
@@ -68,7 +68,7 @@ public static class SimulationBuildingSceneCatalog
     {
         string key = "Buildings/" + code;
         if (!Scenes.TryGetValue(key, out Sprite scene))
-            Scenes[key] = scene = Resources.Load<Sprite>("SimulationBuildingScenes/" + key);
+            Scenes[key] = scene = GameContent.Load<Sprite>("SimulationBuildingScenes/" + key);
         return scene;
     }
 

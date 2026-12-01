@@ -49,7 +49,7 @@ public sealed partial class LandSlotController
         {
             if (cloudFramesLoaded) return cloudFrames;
             cloudFramesLoaded = true;
-            Texture2D sheet = Resources.Load<Texture2D>(CloudSheetResource);
+            Texture2D sheet = GameContent.Load<Texture2D>(CloudSheetResource);
             if (sheet == null)
             {
                 Debug.LogWarning("Land cloud sheet missing: " + CloudSheetResource);

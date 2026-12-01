@@ -20,7 +20,7 @@ MonoBehaviour:
   action: 3
   frameRate: 64.84848
   playbackDuration: 1.560666
-  audioReferenceDuration: 1.650000
+  audioReferenceDuration: 0
   loop: 0
   targetsEnemy: 1
   frames:
@@ -277,12 +277,8 @@ MonoBehaviour:
     width: 2.65
     opacity: 0.93
   audioCues:
-  - clip: {fileID: 8300000, guid: 969ecd7edac853c095b83fccbbb58b05, type: 3}
+  - clip: {fileID: 8300000, guid: 5974d74081be10e2a52038ddc117d4dd, type: 3}
     startFrame: 0
     endFrame: 107
-    volume: 0.42
-  - clip: {fileID: 8300000, guid: d6855b5aa6505d6fb63297037524e853, type: 3}
-    startFrame: 16
-    endFrame: 107
-    volume: 0.77
-  audioCuesIncludeImpacts: 1
+    volume: 0.8
+  audioCuesIncludeImpacts: 0

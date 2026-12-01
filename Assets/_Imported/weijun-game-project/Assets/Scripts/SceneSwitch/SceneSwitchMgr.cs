@@ -76,7 +76,7 @@ public class SceneSwitchMgr : MonoBehaviour
         PlayerPrefs.SetString("OpenAreaLandType", landType);
         PlayerPrefs.SetString("CurrentAreaLandType", landType);
         PlayerPrefs.Save();
-        SceneManager.LoadScene(SimulationSceneName);
+        GameContent.LoadScene(SimulationSceneName);
     }
 
     private void BindButton(Button button, MapAreaConfig area)

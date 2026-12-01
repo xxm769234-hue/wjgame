@@ -1,0 +1,2 @@
+﻿id,map_width,map_height,unit_side_length,free_slot_count,paid_slot_count,paid_slot_gold_cost,purification_item_id,purification_item_key_snapshot,purification_item_amount,config_version,create_time,update_time
+1,8,4,2,8,24,1000,200008,purification_agent,1,1,2026-08-04 11:46:31.932779,2026-08-13 10:50:43.831691

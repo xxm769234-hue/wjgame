@@ -208,14 +208,14 @@ public partial class HomePageUI
     private IEnumerator GetMapDataAndEnter(string landType)
     {
         mapEntryRunning = true;
-        SetStatus("正在加载地图...");
+        SetMapEntryStatus("正在加载小镇地图，请稍候...");
 
         int playerId = GameSession.PlayerId;
         UnityWebRequest request = CreateAuthorizedGet(AppendSceneIdQuery($"/land/map/{playerId}"));
         if (request == null)
         {
             mapEntryRunning = false;
-            SetStatus(requestCreationError);
+            SetMapEntryStatus(requestCreationError);
             yield break;
         }
 
@@ -231,7 +231,7 @@ public partial class HomePageUI
             if (request.result != UnityWebRequest.Result.Success)
             {
                 mapEntryRunning = false;
-                SetStatus("地图暂时无法打开：" + ApiRequestUtility.GetErrorMessage(request, "请求失败"));
+                SetLandEntryRequestError(request, "地图暂时无法打开");
                 yield break;
             }
 
@@ -239,10 +239,21 @@ public partial class HomePageUI
             if (response == null || response.code != 200 || response.data == null)
             {
                 mapEntryRunning = false;
-                SetStatus("地图暂时无法打开：" + (response == null ? "返回数据格式错误" : GetApiError(response)));
+                if (response != null && response.code == 7603)
+                {
+                    SetMapEntryStatus("此场景需要更新游戏版本，请更新后重新进入。");
+                    yield break;
+                }
+                SetMapEntryStatus("地图暂时无法打开：" + (response == null ? "返回数据格式错误" : GetApiError(response)));
                 yield break;
             }
 
+            if (response.data.minimumClientVersionCode > ApiRuntimeConfig.GetClientVersionCode())
+            {
+                mapEntryRunning = false;
+                SetMapEntryStatus("此场景需要更新游戏版本，请更新后重新进入。");
+                yield break;
+            }
             PlayerPrefs.SetInt("ServerMapWidth", response.data.width);
             PlayerPrefs.SetInt("ServerMapHeight", response.data.height);
             PlayerPrefs.SetInt("ServerLandCount", response.data.lands == null ? 0 : response.data.lands.Length);
@@ -269,7 +280,7 @@ public partial class HomePageUI
         }
 
         PlayerPrefs.Save();
-        SceneManager.LoadScene(SimulationSceneName);
+        GameContent.LoadScene(SimulationSceneName);
     }
 
     private IEnumerator LogoutAndReturnToLogin()
@@ -300,7 +311,7 @@ public partial class HomePageUI
 
         GameSession.Clear();
         logoutRunning = false;
-        SceneManager.LoadScene(LaunchSceneName);
+        GameContent.LoadScene(LaunchSceneName);
     }
 
     private void BeginPaymentOrder(PaymentProductResponse product, string productName)
@@ -956,7 +967,7 @@ public partial class HomePageUI
 
         ClearRareBroadcastState();
         GameSession.Clear();
-        SceneManager.LoadScene(LaunchSceneName);
+        GameContent.LoadScene(LaunchSceneName);
         return true;
     }
 
@@ -987,6 +998,7 @@ public partial class HomePageUI
     [Serializable]
     private class MapDataResponse
     {
+        public long minimumClientVersionCode;
         public int playerId;
         public int sceneId;
         public int scene_id;

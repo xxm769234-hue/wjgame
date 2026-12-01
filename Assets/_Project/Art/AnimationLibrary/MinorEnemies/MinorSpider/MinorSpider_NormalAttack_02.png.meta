@@ -1,0 +1,777 @@
+fileFormatVersion: 2
+guid: 16dd7e72ce8754b7aaca7dca76dd8cfc
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 100
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: MinorSpider_NormalAttack_0023
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1468
+        width: 431
+        height: 362
+      alignment: 9
+      pivot:
+        x: 0.5548574967078448
+        y: -0.041952117863720106
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ad314d69b8859d984d75760a0b4b5ab
+      internalID: 21300046
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_NormalAttack_0024
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 1435
+        width: 420
+        height: 395
+      alignment: 9
+      pivot:
+        x: 0.5693894787644788
+        y: 0.02737552742616034
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ba8cb2bc2ba529cb7cc559193d5be06
+      internalID: 21300048
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_NormalAttack_0025
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 1420
+        width: 420
+        height: 410
+      alignment: 9
+      pivot:
+        x: 0.5693894787644788
+        y: 0.0556422764227642
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00a9f9b315505fa7816d08fc90c31e7e
+      internalID: 21300050
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_NormalAttack_0026
+      rect:
+        serializedVersion: 2
+        x: 1285
+        y: 1419
+        width: 417
+        height: 411
+      alignment: 9
+      pivot:
+        x: 0.563893479810746
+        y: 0.048207623682076206
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09470665f55c5cef852d434455510404
+      internalID: 21300052
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_NormalAttack_0027
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 998
+        width: 416
+        height: 417
+      alignment: 9
+      pivot:
+        x: 0.5580374545218295
+        y: 0.06190247801758597
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd282d0f736752f0adcc4a1c93c0144f
+      internalID: 21300054
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_NormalAttack_0028
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 1010
+        width: 411
+        height: 405
+      alignment: 9
+      pivot:
+        x: 0.5526607812191754
+        y: 0.03410699588477362
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d07fe40da3a54b0912004d0f98b5396
+      internalID: 21300056
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_NormalAttack_0029
+      rect:
+        serializedVersion: 2
+        x: 837
+        y: 1014
+        width: 419
+        height: 401
+      alignment: 9
+      pivot:
+        x: 0.5540419596207186
+        y: 0.02447215295095595
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1041391ee6d5e91af3c432c39d94d8f
+      internalID: 21300058
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_NormalAttack_0030
+      rect:
+        serializedVersion: 2
+        x: 1260
+        y: 1039
+        width: 403
+        height: 376
+      alignment: 9
+      pivot:
+        x: 0.5859642210448662
+        y: 0.06865248226950349
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e95db41835b586482b6668f6e8078f8
+      internalID: 21300060
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_NormalAttack_0031
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 637
+        width: 397
+        height: 357
+      alignment: 9
+      pivot:
+        x: 0.5797067533528492
+        y: 0.0218860877684407
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbca15942a9259989b2d473ce23c156f
+      internalID: 21300062
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_NormalAttack_0032
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 627
+        width: 352
+        height: 367
+      alignment: 9
+      pivot:
+        x: 0.6481351735257985
+        y: 0.04853769300635791
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98a73eabf2de5c9caa0d170eda2c7088
+      internalID: 21300064
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_NormalAttack_0033
+      rect:
+        serializedVersion: 2
+        x: 759
+        y: 689
+        width: 378
+        height: 305
+      alignment: 9
+      pivot:
+        x: 0.6194274631774632
+        y: 0.08463387978142078
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40add6a966c45772bb535351b4b21b15
+      internalID: 21300066
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_NormalAttack_0034
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 695
+        width: 358
+        height: 299
+      alignment: 9
+      pivot:
+        x: 0.6456524611203383
+        y: 0.03616499442586396
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3019722725356a4bf8503f0acb5f7ab
+      internalID: 21300068
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_NormalAttack_0035
+      rect:
+        serializedVersion: 2
+        x: 1503
+        y: 721
+        width: 375
+        height: 273
+      alignment: 9
+      pivot:
+        x: 0.6083828828828829
+        y: -0.004346764346764287
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00641e896f33544c885fb01828e9e0a1
+      internalID: 21300070
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_NormalAttack_0036
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 316
+        width: 335
+        height: 307
+      alignment: 9
+      pivot:
+        x: 0.6989360629286003
+        y: 0.08408251900108576
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b131b4d936958ceb629244786193813
+      internalID: 21300072
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_NormalAttack_0037
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 329
+        width: 360
+        height: 294
+      alignment: 9
+      pivot:
+        x: 0.6476210585585586
+        y: 0.0163718820861678
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 321c7d69f6245ca1b4e90de9a6a6eaa4
+      internalID: 21300074
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_NormalAttack_0038
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 317
+        width: 386
+        height: 306
+      alignment: 9
+      pivot:
+        x: 0.6091802618680857
+        y: 0.051677559912854054
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef9a7957be5b5c328af33969eeb17936
+      internalID: 21300076
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_NormalAttack_0039
+      rect:
+        serializedVersion: 2
+        x: 1095
+        y: 336
+        width: 377
+        height: 287
+      alignment: 9
+      pivot:
+        x: 0.6263755466341674
+        y: 0.05509872241579561
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a191694694153d783f11664325470c5
+      internalID: 21300078
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_NormalAttack_0040
+      rect:
+        serializedVersion: 2
+        x: 1476
+        y: 325
+        width: 360
+        height: 298
+      alignment: 9
+      pivot:
+        x: 0.642065503003003
+        y: 0.032930648769574966
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7445b2eb0842514c901cb234fb04f8b2
+      internalID: 21300080
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_NormalAttack_0041
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 11
+        width: 379
+        height: 301
+      alignment: 9
+      pivot:
+        x: 0.6125160450688155
+        y: 0.019313399778516094
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73d22a0216ff59d591dfff63823bb7d4
+      internalID: 21300082
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_NormalAttack_0042
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 23
+        width: 375
+        height: 289
+      alignment: 9
+      pivot:
+        x: 0.6137162162162163
+        y: 0.05817762399077275
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1586f8fc76bf5c3da304396ec6e5474d
+      internalID: 21300084
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_NormalAttack_0043
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 20
+        width: 339
+        height: 292
+      alignment: 9
+      pivot:
+        x: 0.6847893247229531
+        y: 0.04045662100456626
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26b1a671c571534b904c8974d1cd9153
+      internalID: 21300086
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_NormalAttack_0044
+      rect:
+        serializedVersion: 2
+        x: 1107
+        y: 2
+        width: 373
+        height: 310
+      alignment: 9
+      pivot:
+        x: 0.6062830591986088
+        y: 0.057462365591397835
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f28e882305a57fb958b4db49296e2c4
+      internalID: 21300088
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_NormalAttack_0045
+      rect:
+        serializedVersion: 2
+        x: 1484
+        y: 18
+        width: 381
+        height: 294
+      alignment: 9
+      pivot:
+        x: 0.6066760658296092
+        y: 0.036780045351473944
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1ae7397950e594aab29d49a2dccfcba
+      internalID: 21300090
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 02d31481fc0a5c81b0d9b791b89fc150
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      MinorSpider_NormalAttack_0023: 21300046
+      MinorSpider_NormalAttack_0024: 21300048
+      MinorSpider_NormalAttack_0025: 21300050
+      MinorSpider_NormalAttack_0026: 21300052
+      MinorSpider_NormalAttack_0027: 21300054
+      MinorSpider_NormalAttack_0028: 21300056
+      MinorSpider_NormalAttack_0029: 21300058
+      MinorSpider_NormalAttack_0030: 21300060
+      MinorSpider_NormalAttack_0031: 21300062
+      MinorSpider_NormalAttack_0032: 21300064
+      MinorSpider_NormalAttack_0033: 21300066
+      MinorSpider_NormalAttack_0034: 21300068
+      MinorSpider_NormalAttack_0035: 21300070
+      MinorSpider_NormalAttack_0036: 21300072
+      MinorSpider_NormalAttack_0037: 21300074
+      MinorSpider_NormalAttack_0038: 21300076
+      MinorSpider_NormalAttack_0039: 21300078
+      MinorSpider_NormalAttack_0040: 21300080
+      MinorSpider_NormalAttack_0041: 21300082
+      MinorSpider_NormalAttack_0042: 21300084
+      MinorSpider_NormalAttack_0043: 21300086
+      MinorSpider_NormalAttack_0044: 21300088
+      MinorSpider_NormalAttack_0045: 21300090
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

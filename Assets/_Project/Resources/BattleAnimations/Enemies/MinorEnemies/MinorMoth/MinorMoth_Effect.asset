@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2f55ee33e8e3374b901744e6748bcf7, type: 3}
+  m_Name: MinorMoth_Effect
+  m_EditorClassIdentifier: ''
+  sequenceId: MinorMoth_Effect
+  sourceFolder: D:\怪物动画\怪物6_四翼飞蛾\MiniMax_H3_CombatV2_FL2V_00345_.mp4
+  action: 7
+  frameRate: 30.0
+  playbackDuration: 0.733333333
+  loop: 0
+  targetsEnemy: 0
+  frames:
+  - {fileID: 21300000, guid: 4dc41ce0cc135b5babcc0aa057436803, type: 3}
+  - {fileID: 21300002, guid: 4dc41ce0cc135b5babcc0aa057436803, type: 3}
+  - {fileID: 21300004, guid: 4dc41ce0cc135b5babcc0aa057436803, type: 3}
+  - {fileID: 21300006, guid: 4dc41ce0cc135b5babcc0aa057436803, type: 3}
+  - {fileID: 21300008, guid: 4dc41ce0cc135b5babcc0aa057436803, type: 3}
+  - {fileID: 21300010, guid: 4dc41ce0cc135b5babcc0aa057436803, type: 3}
+  - {fileID: 21300012, guid: 4dc41ce0cc135b5babcc0aa057436803, type: 3}
+  - {fileID: 21300014, guid: 4dc41ce0cc135b5babcc0aa057436803, type: 3}
+  - {fileID: 21300016, guid: 4dc41ce0cc135b5babcc0aa057436803, type: 3}
+  - {fileID: 21300018, guid: 4dc41ce0cc135b5babcc0aa057436803, type: 3}
+  - {fileID: 21300020, guid: 4dc41ce0cc135b5babcc0aa057436803, type: 3}
+  - {fileID: 21300022, guid: 4dc41ce0cc135b5babcc0aa057436803, type: 3}
+  - {fileID: 21300024, guid: 4dc41ce0cc135b5babcc0aa057436803, type: 3}
+  - {fileID: 21300026, guid: 4dc41ce0cc135b5babcc0aa057436803, type: 3}
+  - {fileID: 21300028, guid: c3f13165235451b089543d35f446f4ea, type: 3}
+  - {fileID: 21300030, guid: c3f13165235451b089543d35f446f4ea, type: 3}
+  - {fileID: 21300032, guid: c3f13165235451b089543d35f446f4ea, type: 3}
+  - {fileID: 21300034, guid: c3f13165235451b089543d35f446f4ea, type: 3}
+  - {fileID: 21300036, guid: c3f13165235451b089543d35f446f4ea, type: 3}
+  - {fileID: 21300038, guid: c3f13165235451b089543d35f446f4ea, type: 3}
+  - {fileID: 21300040, guid: c3f13165235451b089543d35f446f4ea, type: 3}
+  - {fileID: 21300042, guid: c3f13165235451b089543d35f446f4ea, type: 3}
+  footContacts: []

@@ -1,0 +1,8 @@
+﻿id,task_code,task_name,description,task_category,period_type,activity_bonus_code,objective_type,target_scene_id,target_scene_key_snapshot,target_scene_name_snapshot,target_item_id,target_item_key_snapshot,target_item_name_snapshot,target_item_icon_snapshot,target_item_type_snapshot,target_amount,experience_reward,random_npc_pool_name,random_npc_draw_count,sort_order,enabled,config_version,create_time,update_time,achievement_identity
+1,DAILY_BUILDING_UPGRADE,每日升级,每日完成1次建筑升级,ROUTINE,DAILY,,BUILDING_UPGRADE,,,,,,,,,1,100,,0,100,1,1,2026-07-27 13:21:23.677492,2026-07-27 13:21:23.677492,
+2,WEEKLY_BUILDING_UPGRADE,每周升级,每周完成3次建筑升级,ROUTINE,WEEKLY,,BUILDING_UPGRADE,,,,,,,,,3,500,,0,200,1,1,2026-07-27 13:21:23.677492,2026-07-27 13:21:23.677492,
+3,NEW_TASK_1785911479443,新周期任务,完成场景任务有NPC奖励,ACHIEVEMENT,LIFETIME,,SCENE_FULLY_BUILT,1,HOME,家园,,,,,,32,0,新周期任务 NPC池,1,300,1,2,2026-08-05 14:34:03.846219,2026-10-21 15:56:46.789587,SCENE_FULLY_BUILT:SCENE:1:32
+4,NEW_TASK_1786677791547,新周期任务,每日完成2次建筑升级,ROUTINE,DAILY,,BUILDING_UPGRADE,,,,,,,,,2,200,,0,400,1,1,2026-08-14 11:24:41.132912,2026-08-14 11:24:41.132912,
+5,NEW_TASK_1786677833387,新周期任务,每日完成3次建筑升级,ROUTINE,DAILY,,BUILDING_UPGRADE,,,,,,,,,3,300,,0,500,1,1,2026-08-14 11:24:41.132912,2026-08-14 11:24:41.132912,
+6,SCENE_CHEST_1786677905971,新周期任务,每周完成2次建筑建造,ROUTINE,WEEKLY,,BUILDING_COMPLETION,,,,,,,,,2,200,,0,600,1,2,2026-08-14 11:27:03.792882,2026-10-21 15:56:46.789587,
+7,ACHIEVEMENT_1792569271783,新永久成就,完成场景任务有奖励,ACHIEVEMENT,LIFETIME,,BUILDING_COMPLETION,2,FOREST,森林,,,,,,32,0,新永久成就 NPC池,1,700,1,1,2026-10-21 15:56:46.789587,2026-10-21 15:56:46.789587,BUILDING_COMPLETION:SCENE:2:32

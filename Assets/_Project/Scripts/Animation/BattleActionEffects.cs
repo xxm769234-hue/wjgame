@@ -87,18 +87,22 @@ public sealed class BattleActionEffects : MonoBehaviour
                 if (opponents.Length > 0)
                 {
                     var field = AddInstance(binding, opponents[0]);
+                    bool fitCoverage = binding.formationCoverage.x > 0f && binding.formationCoverage.y > 0f;
                     Bounds occupied = new Bounds(Local(opponents[0].GroundShadowCenter()), Vector3.zero);
                     foreach (var member in opponents)
                     {
                         Vector2 feet = Local(member.GroundShadowCenter());
                         float height = member.BodyHeight;
-                        occupied.Encapsulate(feet + new Vector2(-height * .30f, 0f));
-                        occupied.Encapsulate(feet + new Vector2(height * .30f, height * .70f));
+                        occupied.Encapsulate(feet + new Vector2(-height * (fitCoverage ? .5f : .30f), fitCoverage ? -height * .08f : 0f));
+                        occupied.Encapsulate(feet + new Vector2(height * (fitCoverage ? .5f : .30f), height * (fitCoverage ? 1.08f : .70f)));
                     }
                     field.formationPosition = occupied.center;
                     float reach = Mathf.Max(occupied.size.x * 1.60f, occupied.size.y * 1.45f);
                     field.formationScale = Mathf.Clamp(reach, actor.BodyHeight * 4f, binding.width * actor.UnitsToPixels)
                         / Mathf.Max(.01f, binding.effect.referenceWidth);
+                    if (fitCoverage)
+                        field.formationScale = new Vector2(occupied.size.x / binding.formationCoverage.x,
+                            occupied.size.y / binding.formationCoverage.y).magnitude;
                 }
             }
             else AddInstance(binding, source);
@@ -282,15 +286,13 @@ public sealed class BattleActionEffects : MonoBehaviour
                 if (!instance.launched)
                 {
                     instance.launchPosition = ProjectileOrigin(binding, destination, binding.startFrame);
-                    Vector2 end = Local(instance.recipient.BodyCenter);
-                    end.x += actor.FacingSign * instance.recipient.BodyHeight * .30f;
-                    float forward = (end.x - instance.launchPosition.x) * actor.FacingSign;
-                    end.x = instance.launchPosition.x + actor.FacingSign * Mathf.Max(actor.BodyHeight, forward);
-                    instance.formationPosition = end;
+                    instance.formationPosition = Local(instance.recipient.BodyCenter);
                     instance.launched = true;
                 }
-                float progress = Mathf.InverseLerp(binding.launchFrame, binding.endFrame - 1f, sourceFrame);
+                float progress = Mathf.InverseLerp(binding.launchFrame, binding.contactFrame, sourceFrame);
                 anchor = Vector2.Lerp(instance.launchPosition, instance.formationPosition.Value, progress);
+                float followThrough = Mathf.InverseLerp(binding.contactFrame, binding.endFrame - 1f, sourceFrame);
+                anchor += Vector2.right * (actor.FacingSign * instance.recipient.BodyHeight * .30f * followThrough);
                 if (instance.depthItem != null) instance.depthItem.travel = progress;
             }
             if (binding.placement == BattleEffectPlacement.Projectile)
@@ -396,7 +398,8 @@ public sealed class BattleActionEffects : MonoBehaviour
                 position = instance.formationPosition.Value;
                 break;
             default:
-                position = Local(instance.recipient.BodyCenter);
+                position = Local(binding.placement == BattleEffectPlacement.Enemy || binding.placement == BattleEffectPlacement.Projectile
+                    ? instance.recipient.DefenseContactPosition : instance.recipient.BodyCenter);
                 break;
         }
         Vector2 offset = binding.targetOffset * actor.UnitsToPixels;

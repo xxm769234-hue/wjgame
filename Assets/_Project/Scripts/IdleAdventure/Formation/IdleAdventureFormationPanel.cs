@@ -79,6 +79,10 @@ public sealed class IdleAdventureFormationPanel : MonoBehaviour
             if (slotDropTargets[i] != null) slotDropTargets[i].Initialize(i, onDropNpc, onClearSlot);
         }
 
+        PlayerFeatureBridge.BindButton(openButton, "ADVENTURE");
+        PlayerFeatureBridge.BindButton(autoFillButton, "ADVENTURE");
+        PlayerFeatureBridge.BindButton(clearButton, "ADVENTURE");
+
         for (int i = 0; i < npcDragItems.Length; i++)
         {
             if (npcDragItems[i] != null) npcDragItems[i].Initialize(i, ownerCanvas);

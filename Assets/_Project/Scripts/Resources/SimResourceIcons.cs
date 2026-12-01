@@ -69,12 +69,12 @@ public static class SimResourceIcons
         if (string.IsNullOrEmpty(canonical)) return null;
         if (Cache.TryGetValue(canonical, out Sprite cached)) return cached;
 
-        Sprite sprite = Resources.Load<Sprite>(IconPath + canonical);
+        Sprite sprite = GameContent.Load<Sprite>(IconPath + canonical);
         if (sprite == null)
         {
             if (!fallbackCatalogLoaded)
             {
-                fallbackCatalog = Resources.Load<ProductionWorkTimeIconCatalog>("UI/ProductionWorkTimeIcons");
+                fallbackCatalog = GameContent.Load<ProductionWorkTimeIconCatalog>("UI/ProductionWorkTimeIcons");
                 fallbackCatalogLoaded = true;
             }
             if (fallbackCatalog != null) sprite = fallbackCatalog.Find(canonical);
@@ -132,7 +132,7 @@ public static class SimHudArt
     public static Sprite Get(string name)
     {
         if (Cache.TryGetValue(name, out Sprite sprite) && sprite != null) return sprite;
-        sprite = Resources.Load<Sprite>("UI/SimHud/" + name);
+        sprite = GameContent.Load<Sprite>("UI/SimHud/" + name);
         if (sprite == null) Debug.LogWarning("SimHud sprite missing: UI/SimHud/" + name);
         Cache[name] = sprite;
         return sprite;

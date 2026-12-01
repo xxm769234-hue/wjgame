@@ -210,10 +210,10 @@ MonoBehaviour:
     width: 3.5
     opacity: 0.83
   audioCues:
-  - clip: {fileID: 8300000, guid: d4905c50309f56558919ca12e4adf5e7, type: 3}
+  - clip: {fileID: 8300000, guid: 716b5a1656d8d5cc374a967d19c7c13e, type: 3}
     startFrame: 0
-    endFrame: 97
-    volume: 0.86
+    endFrame: 107
+    volume: 0.8
   impactFrames: 3800000040000000460000004c0000005200000058000000
   impactFeedback:
   - {fileID: 11400000, guid: 4ca690a3749d511c85307105ac5c4389, type: 2}

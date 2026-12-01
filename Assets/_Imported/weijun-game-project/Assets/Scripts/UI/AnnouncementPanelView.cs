@@ -185,7 +185,7 @@ public sealed class AnnouncementPanelView : MonoBehaviour
     {
         Transform paper = transform.Find("AnnouncementPaper");
         if (paper == null || announcementContentRoot != null) return;
-        Sprite paperSprite = Resources.Load<Sprite>("UI/ApprovedUi/Panels/AnnouncementPaper");
+        Sprite paperSprite = GameContent.Load<Sprite>("UI/ApprovedUi/Panels/AnnouncementPaper");
         if (paperSprite == null) return;
         paperImage = paper.GetComponent<Image>();
         if (paperImage != null)
@@ -244,7 +244,7 @@ public sealed class AnnouncementPanelView : MonoBehaviour
     {
         if (button == null) return;
         Image image = button.GetComponent<Image>();
-        Sprite sprite = Resources.Load<Sprite>(resourcePath);
+        Sprite sprite = GameContent.Load<Sprite>(resourcePath);
         if (image == null || sprite == null) return;
         image.sprite = sprite;
         image.overrideSprite = null;

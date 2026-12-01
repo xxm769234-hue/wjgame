@@ -85,7 +85,7 @@ public sealed class ProjectSpriteRegistry : ScriptableObject
         if (!instanceLoaded || instance == null)
         {
             instanceLoaded = true;
-            instance = Resources.Load<ProjectSpriteRegistry>(ResourcePath);
+            instance = GameContent.Load<ProjectSpriteRegistry>(ResourcePath);
         }
 
         return instance;

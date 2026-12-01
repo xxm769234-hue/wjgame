@@ -25,6 +25,7 @@ MonoBehaviour:
   sequenceId: Swordsman_Hit_01
   sourceFolder: "D:\\unity\u76F8\u5173\\\u52A8\u753B\u5E27\u5E8F\u5217\\\u53D7\u51FB\\\u5251\u58EB"
   action: 5
+  lockGroundContact: 1
   frameRate: 24
   playbackDuration: 1.6
   loop: 0

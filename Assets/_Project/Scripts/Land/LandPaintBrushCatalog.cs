@@ -25,7 +25,7 @@ public static class LandPaintBrushCatalog
         string key = config.LandTypeKey.Trim().Replace("_", string.Empty).ToUpperInvariant();
         if (!ResourceNames.TryGetValue(key, out string resourceName)) return null;
         if (LoadedBrushes.TryGetValue(resourceName, out Sprite brush) && brush != null) return brush;
-        brush = Resources.Load<Sprite>(ResourceRoot + resourceName);
+        brush = GameContent.Load<Sprite>(ResourceRoot + resourceName);
         if (brush != null) LoadedBrushes[resourceName] = brush;
         return brush;
     }

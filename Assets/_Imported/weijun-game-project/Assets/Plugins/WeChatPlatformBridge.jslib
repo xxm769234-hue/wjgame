@@ -1,4 +1,47 @@
 mergeInto(LibraryManager.library, {
+  WJ_GetHomeSafeArea: function (bounds) {
+    if (typeof wx === 'undefined') return 0;
+    try {
+      var info = typeof wx.getWindowInfo === 'function' ? wx.getWindowInfo()
+        : (typeof wx.getSystemInfoSync === 'function' ? wx.getSystemInfoSync() : null);
+      if (!info) return 0;
+      var width = info.windowWidth, height = info.windowHeight;
+      if (!(width > 0 && height > 0 && isFinite(width) && isFinite(height))) return 0;
+      var left = 0, top = 0, right = width, bottom = height;
+      var safe = info.safeArea;
+      if (safe && isFinite(safe.left) && isFinite(safe.top) && isFinite(safe.right) && isFinite(safe.bottom)
+          && safe.right > safe.left && safe.bottom > safe.top) {
+        left = Math.max(0, safe.left); top = Math.max(0, safe.top);
+        right = Math.min(width, safe.right); bottom = Math.min(height, safe.bottom);
+      }
+      if (!(right > left && bottom > top)) return 0;
+      var index = bounds >> 2;
+      HEAPF32[index] = left / width;
+      HEAPF32[index + 1] = (height - bottom) / height;
+      HEAPF32[index + 2] = (right - left) / width;
+      HEAPF32[index + 3] = (bottom - top) / height;
+      return 1;
+    } catch (ignored) { return 0; }
+  },
+
+  WJ_GetHomeCapsule: function (bounds) {
+    if (typeof wx === 'undefined' || typeof wx.getMenuButtonBoundingClientRect !== 'function') return 0;
+    try {
+      var info = typeof wx.getWindowInfo === 'function' ? wx.getWindowInfo() : wx.getSystemInfoSync();
+      var capsule = wx.getMenuButtonBoundingClientRect();
+      var width = info.windowWidth, height = info.windowHeight;
+      if (!(width > 0 && height > 0 && isFinite(width) && isFinite(height)) || !capsule
+          || !(capsule.width > 0 && capsule.right > capsule.left && capsule.bottom > capsule.top)
+          || capsule.left < 0 || capsule.right > width || capsule.top < 0 || capsule.bottom > height * 0.5) return 0;
+      var index = bounds >> 2;
+      HEAPF32[index] = Math.max(0, capsule.left - 8) / width;
+      HEAPF32[index + 1] = Math.max(0, height - capsule.bottom - 8) / height;
+      HEAPF32[index + 2] = (Math.min(width, capsule.right + 8) - Math.max(0, capsule.left - 8)) / width;
+      HEAPF32[index + 3] = (Math.min(height, capsule.bottom + 8) - Math.max(0, capsule.top - 8)) / height;
+      return 1;
+    } catch (ignored) { return 0; }
+  },
+
   $WJRealtimeState: {
     socket: null,
     receiverName: '',
@@ -123,7 +166,12 @@ mergeInto(LibraryManager.library, {
 
   WJ_WeChatLogin: function (receiverNamePtr) {
     var receiverName = UTF8ToString(receiverNamePtr);
+    var finished = false;
+    var timeoutId = null;
     var send = function (method, value) {
+      if (finished) return;
+      finished = true;
+      if (timeoutId !== null) clearTimeout(timeoutId);
       if (typeof SendMessage === 'function') {
         SendMessage(receiverName, method, value || '');
       } else if (typeof GameGlobal !== 'undefined' && GameGlobal.Module && GameGlobal.Module.SendMessage) {
@@ -136,18 +184,28 @@ mergeInto(LibraryManager.library, {
       return;
     }
 
-    wx.login({
-      success: function (result) {
-        if (result && result.code) {
-          send('OnWeChatLoginCodeReceived', result.code);
-        } else {
-          send('OnWeChatLoginFailed', 'wx.login 未返回 code');
+    // Some adapters fail to deliver a callback. Finish once and ignore a late
+    // result, so a timeout cannot submit an old code during the next attempt.
+    timeoutId = setTimeout(function () {
+      send('OnWeChatLoginFailed', '微信登录超时，请检查网络后重试');
+    }, 15000);
+    try {
+      wx.login({
+        timeout: 15000,
+        success: function (result) {
+          if (result && result.code) {
+            send('OnWeChatLoginCodeReceived', result.code);
+          } else {
+            send('OnWeChatLoginFailed', 'wx.login 未返回 code');
+          }
+        },
+        fail: function (error) {
+          send('OnWeChatLoginFailed', error && error.errMsg ? error.errMsg : 'wx.login 调用失败');
         }
-      },
-      fail: function (error) {
-        send('OnWeChatLoginFailed', error && error.errMsg ? error.errMsg : 'wx.login 调用失败');
-      }
-    });
+      });
+    } catch (error) {
+      send('OnWeChatLoginFailed', error && error.message ? error.message : 'wx.login 调用失败');
+    }
   },
 
   WJ_WeChatRequestPrivacyAuthorization: function (receiverNamePtr) {
@@ -340,6 +398,11 @@ mergeInto(LibraryManager.library, {
     });
   },
 
+  WJ_WeChatSupportsAvatarSelection: function () {
+    return typeof wx !== 'undefined' && typeof wx.chooseMedia === 'function'
+      && typeof wx.getFileSystemManager === 'function' ? 1 : 0;
+  },
+
   WJ_WeChatChooseAvatar: function (receiverNamePtr) {
     var receiverName = UTF8ToString(receiverNamePtr);
     var send = function (method, value) {
@@ -388,82 +451,9 @@ mergeInto(LibraryManager.library, {
       return;
     }
 
-    if (typeof document === 'undefined' || typeof FileReader === 'undefined') {
-      send('OnAvatarSelectionFailed', '当前运行环境不支持系统图片选择');
-      return;
-    }
-
-    var input = document.createElement('input');
-    input.type = 'file';
-    input.accept = '.jpg,.jpeg,.png,image/jpeg,image/png';
-    input.style.position = 'fixed';
-    input.style.left = '-10000px';
-    input.style.top = '-10000px';
-    document.body.appendChild(input);
-
-    var finished = false;
-    var selectionStarted = false;
-    var focusTimer = 0;
-    var handleWindowFocus = function () {
-      clearTimeout(focusTimer);
-      focusTimer = setTimeout(function () {
-        if (!finished && !selectionStarted && (!input.files || !input.files.length)) {
-          finish('OnAvatarSelectionFailed', '头像选择已取消');
-        }
-      }, 300);
-    };
-    var cleanup = function () {
-      clearTimeout(focusTimer);
-      input.onchange = null;
-      input.oncancel = null;
-      window.removeEventListener('focus', handleWindowFocus);
-      if (input.parentNode) {
-        input.parentNode.removeChild(input);
-      }
-    };
-    var finish = function (method, value) {
-      if (finished) {
-        return;
-      }
-      finished = true;
-      cleanup();
-      send(method, value);
-    };
-
-    input.onchange = function () {
-      var file = input.files && input.files.length ? input.files[0] : null;
-      if (!file) {
-        finish('OnAvatarSelectionFailed', '头像选择已取消');
-        return;
-      }
-      selectionStarted = true;
-      if (file.size > 16 * 1024 * 1024) {
-        finish('OnAvatarSelectionFailed', '头像源文件超过 16 MB，请重新选择较小图片');
-        return;
-      }
-
-      var reader = new FileReader();
-      reader.onload = function () {
-        var dataUrl = String(reader.result || '');
-        var separator = dataUrl.indexOf(',');
-        var base64Data = separator >= 0 ? dataUrl.substring(separator + 1) : '';
-        finish('OnAvatarSelected', JSON.stringify({
-          fileName: file.name || 'avatar.jpg',
-          mimeType: file.type || 'image/jpeg',
-          base64Data: base64Data
-        }));
-      };
-      reader.onerror = function () {
-        finish('OnAvatarSelectionFailed', '读取头像文件失败');
-      };
-      reader.readAsDataURL(file);
-    };
-    input.oncancel = function () {
-      finish('OnAvatarSelectionFailed', '头像选择已取消');
-    };
-    window.addEventListener('focus', handleWindowFocus);
-    input.click();
+    send('OnAvatarSelectionFailed', '当前平台不支持微信主动图片选择');
   },
+
 
   WJ_WeChatSyncFriendLevel: function (level) {
     if (typeof wx === 'undefined' || typeof wx.setUserCloudStorage !== 'function') {
@@ -898,10 +888,12 @@ mergeInto(LibraryManager.library, {
   },
 
   WJ_RealtimeConnect__deps: ['$WJRealtimeState', '$WJRealtimeNotify'],
-  WJ_RealtimeConnect: function (receiverNamePtr, urlPtr, authorizationPtr) {
+  WJ_RealtimeConnect: function (receiverNamePtr, urlPtr, authorizationPtr, channelPtr, versionPtr) {
     var receiverName = UTF8ToString(receiverNamePtr);
     var url = UTF8ToString(urlPtr);
     var authorization = UTF8ToString(authorizationPtr);
+    var channel = UTF8ToString(channelPtr);
+    var version = UTF8ToString(versionPtr);
     WJRealtimeState.receiverName = receiverName;
     var generation = ++WJRealtimeState.generation;
     var notifyCurrent = function (method, value) {
@@ -911,21 +903,36 @@ mergeInto(LibraryManager.library, {
     };
 
     if (WJRealtimeState.socket) {
-      try {
-        WJRealtimeState.socket.close();
-      } catch (ignored) {}
+      var previousSocket = WJRealtimeState.socket;
       WJRealtimeState.socket = null;
+      try {
+        previousSocket.close({ reason: 'reconnect', fail: function () {} });
+      } catch (ignored) {}
     }
 
     if (typeof wx !== 'undefined' && typeof wx.connectSocket === 'function') {
-      var task = wx.connectSocket({
-        url: url,
-        header: { Authorization: authorization }
-      });
+      var task;
+      try {
+        task = wx.connectSocket({
+          url: url,
+          header: { Authorization: authorization, 'X-Client-Channel': channel, 'X-Client-Version-Code': version },
+          fail: function (error) { notifyCurrent('OnRealtimeError', error && error.errMsg ? error.errMsg : 'WebSocket error'); }
+        });
+      } catch (error) {
+        notifyCurrent('OnRealtimeError', error && error.message ? error.message : 'WebSocket error');
+        return;
+      }
+      if (!task || typeof task.onOpen !== 'function') {
+        notifyCurrent('OnRealtimeError', 'WebSocket task unavailable');
+        return;
+      }
       WJRealtimeState.socket = task;
       task.onOpen(function () { notifyCurrent('OnRealtimeOpened', 'connected'); });
       task.onMessage(function (event) { notifyCurrent('OnRealtimeMessage', event && event.data ? event.data : ''); });
-      task.onClose(function (event) { notifyCurrent('OnRealtimeClosed', event && event.reason ? event.reason : 'closed'); });
+      task.onClose(function (event) {
+        if (WJRealtimeState.generation === generation && WJRealtimeState.socket === task) WJRealtimeState.socket = null;
+        notifyCurrent('OnRealtimeClosed', event && event.reason ? event.reason : 'closed');
+      });
       task.onError(function (error) { notifyCurrent('OnRealtimeError', error && error.errMsg ? error.errMsg : 'WebSocket error'); });
       return;
     }
@@ -963,7 +970,7 @@ mergeInto(LibraryManager.library, {
     WJRealtimeState.socket = null;
     try {
       if (typeof wx !== 'undefined' && typeof socket.onOpen === 'function') {
-        socket.close({ reason: 'client close' });
+        socket.close({ reason: 'client close', fail: function () {} });
       } else {
         socket.close(1000, 'client close');
       }

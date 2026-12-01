@@ -38,6 +38,7 @@ public partial class HomePageUI
     private string realtimeLandRefreshStatus = string.Empty;
     private bool resumeRealtimeAfterPause;
     private int realtimeHeartbeatSequence;
+    private int realtimeReconnectAttempts;
     private readonly Queue<RareCardDrawBroadcastMessage> rareCardDrawBroadcastQueue = new Queue<RareCardDrawBroadcastMessage>();
     private Coroutine rareCardDrawBroadcastCoroutine;
     private GameObject rareCardDrawBroadcastObject;
@@ -85,6 +86,7 @@ public partial class HomePageUI
 
     public void OnRealtimeOpened(string message)
     {
+        PlayerFeatureAccess.Refresh();
         realtimeTransportOpen = true;
         if (!realtimeConnected && realtimeHandshakeTimeoutCoroutine == null)
         {
@@ -574,6 +576,7 @@ public partial class HomePageUI
         }
 
         realtimeConnected = true;
+        realtimeReconnectAttempts = 0;
         realtimeTransportOpen = true;
         realtimeHeartbeatSequence = 0;
         StopRealtimeHandshakeTimeout();
@@ -1245,7 +1248,9 @@ public partial class HomePageUI
 
     private IEnumerator ReconnectRealtime()
     {
-        yield return new WaitForSecondsRealtime(5f);
+        float delay = Mathf.Min(60f, 5f * (1 << Mathf.Min(realtimeReconnectAttempts, 4)));
+        realtimeReconnectAttempts = Mathf.Min(realtimeReconnectAttempts + 1, 4);
+        yield return new WaitForSecondsRealtime(delay);
         realtimeReconnectCoroutine = null;
         if (!realtimeClosing && HasAuthSession() && isActiveAndEnabled)
         {
@@ -1268,6 +1273,7 @@ public partial class HomePageUI
 
     private void StopRealtimeConnection()
     {
+        realtimeReconnectAttempts = 0;
         realtimeClosing = true;
         realtimeConnected = false;
         realtimeTransportOpen = false;

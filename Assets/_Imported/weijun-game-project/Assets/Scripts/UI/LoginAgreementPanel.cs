@@ -197,7 +197,7 @@ public sealed class LoginAgreementPanel : MonoBehaviour
         Image image = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image)).GetComponent<Image>();
         image.transform.SetParent(parent, false);
         image.color = color;
-        if (resource != null) image.sprite = Resources.Load<Sprite>("UI/LoginAgreement/" + resource);
+        if (resource != null) image.sprite = GameContent.Load<Sprite>("UI/LoginAgreement/" + resource);
         return image;
     }
 

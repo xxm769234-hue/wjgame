@@ -86,6 +86,14 @@ public sealed partial class BackendGameService
             return null;
         }
 
+        if (LandScenes != null)
+            foreach (LandSceneResponse scene in LandScenes)
+                if (scene != null && scene.ResolvedSceneId == sceneId && scene.RequiresClientUpdate)
+                {
+                    onComplete?.Invoke(new BackendResult<SceneSwitchResponse>(false, 426, 7603, "此场景需要更新游戏版本。", null));
+                    return null;
+                }
+
         sceneSwitchPending = true;
         int requestSceneGeneration = AdvanceSceneRequestGeneration();
         return StartCoroutine(SwitchLandSceneRoutine(sceneId, requestSceneGeneration, onComplete));
@@ -175,6 +183,59 @@ public sealed partial class BackendGameService
         }
 
         return StartCoroutine(LoadProductionWorkStateRoutine(onComplete));
+    }
+
+    public Coroutine LoadProductionContinuousPolicy(Action<BackendResult<ProductionContinuousPolicyResponse>> onComplete)
+    {
+        if (!IsAuthenticated)
+        {
+            onComplete?.Invoke(Failed<ProductionContinuousPolicyResponse>("请先登录账号"));
+            return null;
+        }
+        return StartCoroutine(ProductionContinuousPolicyRoutine(null, onComplete));
+    }
+
+    public Coroutine UpdateProductionContinuousPolicy(bool enabled, long fuelItemId, long expectedVersion,
+        Action<BackendResult<ProductionContinuousPolicyResponse>> onComplete)
+    {
+        if (!IsAuthenticated || expectedVersion < 0 || enabled && fuelItemId <= 0)
+        {
+            onComplete?.Invoke(Failed<ProductionContinuousPolicyResponse>("请刷新持续生产设置后重试"));
+            return null;
+        }
+        string payload = "{\"enabled\":" + (enabled ? "true" : "false")
+            + ",\"fuelItemId\":" + (enabled ? fuelItemId.ToString(System.Globalization.CultureInfo.InvariantCulture) : "null")
+            + ",\"expectedVersion\":" + expectedVersion.ToString(System.Globalization.CultureInfo.InvariantCulture) + "}";
+        return StartCoroutine(ProductionContinuousPolicyRoutine(payload, onComplete));
+    }
+
+    private IEnumerator ProductionContinuousPolicyRoutine(string payload,
+        Action<BackendResult<ProductionContinuousPolicyResponse>> onComplete)
+    {
+        SessionRequestSnapshot session = CaptureSessionRequest();
+        BackendResult<ProductionContinuousPolicyResponse> result = null;
+        if (payload == null)
+            yield return BackendApiClient.Get<ProductionContinuousPolicyResponse>(baseUrl, session.Token,
+                "production/continuous-policy", value => result = value);
+        else
+            yield return BackendApiClient.Put<ProductionContinuousPolicyResponse>(baseUrl, session.Token,
+                "production/continuous-policy", payload, string.Empty, value => result = value);
+        if (!IsSessionRequestCurrent(session))
+        {
+            onComplete?.Invoke(Failed<ProductionContinuousPolicyResponse>("登录状态已变化，请重新打开面板"));
+            yield break;
+        }
+        if (result != null && result.Success)
+        {
+            yield return LoadProductionWorkStateRoutine(null);
+            if (IsSessionRequestCurrent(session)) yield return RefreshUserAndInventoryAfterMutation();
+        }
+        if (!IsSessionRequestCurrent(session))
+        {
+            onComplete?.Invoke(Failed<ProductionContinuousPolicyResponse>("登录状态已变化，请重新打开面板"));
+            yield break;
+        }
+        onComplete?.Invoke(result);
     }
 
     public Coroutine PreviewProductionWorkTime(

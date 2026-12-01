@@ -1,0 +1,784 @@
+{
+  "mappings": [
+    {
+      "sequence": "Cangqi_NormalAttack_01",
+      "source": "MagicMissile_Source.wav",
+      "launchSeconds": 0.665151,
+      "impactSeconds": 1.117206
+    },
+    {
+      "sequence": "Priest_NormalAttack_01",
+      "source": "MagicMissile_Source.wav",
+      "launchSeconds": 0.574231,
+      "impactSeconds": 1.048888
+    },
+    {
+      "sequence": "Elite04_Normal",
+      "source": "MagicMissile_Source.wav",
+      "launchSeconds": 0.19232876712328767,
+      "impactSeconds": 0.6953424657534247
+    },
+    {
+      "sequence": "Swordsman_SkillAttack_01",
+      "source": "Swordsman_SkillAttack_01.wav [0.70, 1.50]",
+      "cueFrames": [
+        [
+          75,
+          148
+        ],
+        [
+          133,
+          202
+        ],
+        [
+          230,
+          302
+        ]
+      ],
+      "impactSeconds": [
+        0.7525,
+        1.449167,
+        2.556746
+      ]
+    }
+  ],
+  "sounds": [
+    {
+      "path": "Assets/_Project/Resources/BattleAnimations/Audio/Generated/Heavy/windup.wav",
+      "samples": 6615,
+      "sampleRate": 44100,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.449981689453125,
+      "sha256": "abe2015a0bd0c14ecc75759034e6aad6e125fe871098dc102e6723f9e4661fe5"
+    },
+    {
+      "path": "Assets/_Project/Art/AnimationLibrary/BattleCueCuts/Elite01_Death_Action.wav",
+      "samples": 28665,
+      "sampleRate": 44100,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.699859619140625,
+      "sha256": "20d0b7ea841013c9b42a110522771a19916a1e634913cbd451c7208fb79ed43a"
+    },
+    {
+      "path": "Assets/_Project/Art/AnimationLibrary/BattleCueCuts/Elite03_Hit_Action.wav",
+      "samples": 17199,
+      "sampleRate": 44100,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.51934814453125,
+      "sha256": "5484e83a30b29591692c3fa2d3ca874d679f1658571ab8a104e46c8e8e226d29"
+    },
+    {
+      "path": "Assets/_Project/Art/AnimationLibrary/BattleSfxUser/Elite03_Skill.wav",
+      "samples": 79200,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.47808837890625,
+      "sha256": "c9ec6185850e7826ece1a68759368b99d80204d973f4c8d9f0b62454ebaf0033"
+    },
+    {
+      "path": "Assets/_Project/Resources/BattleAnimations/Audio/Generated/Medium/windup.wav",
+      "samples": 6615,
+      "sampleRate": 44100,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.449981689453125,
+      "sha256": "b2b974fc135d6f8f31b00487227bb63e6791adb0bac1c4b486f6a7703dc177b7"
+    },
+    {
+      "path": "Assets/_Project/Resources/BattleAnimations/Audio/Generated/Sustained/sustain.wav",
+      "samples": 44100,
+      "sampleRate": 44100,
+      "channels": 1,
+      "loop": true,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.399993896484375,
+      "sha256": "82589214b50dbaf3dca86895ff37f9a8cdee98eff07b7e94ef28a18e2fe8df3b"
+    },
+    {
+      "path": "Assets/_Project/Resources/BattleAnimations/Audio/Approved20261103/Runtime/Assassin_Death_01_03.wav",
+      "samples": 22344,
+      "sampleRate": 44100,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.289891141142691,
+      "sha256": "2294568007bc656a472110e370bb7b88fee6ea22665c6deb888750c41720173b"
+    },
+    {
+      "path": "Assets/_Project/Resources/BattleAnimations/Audio/Approved20261103/Runtime/F09_08.wav",
+      "samples": 196612,
+      "sampleRate": 44100,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.45318603515625,
+      "sha256": "f535cf09d85b19686c18eb69d1ab560b75017d66c1bd27c1b8ecf881fc49b1f9"
+    },
+    {
+      "path": "Assets/_Project/Resources/BattleAnimations/Audio/Approved20261103/Runtime/Assassin_Death_02_03.wav",
+      "samples": 23275,
+      "sampleRate": 44100,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.28316789541277937,
+      "sha256": "91aced0ebd3583111c42dc484425e932ce286dd376e7870263a7d11b8e300443"
+    },
+    {
+      "path": "Assets/_Project/Resources/BattleAnimations/Audio/Generated/Heavy/contact_3.wav",
+      "samples": 13230,
+      "sampleRate": 44100,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.3607997397829356,
+      "sha256": "fbf27e7b4b5cea5ad75a4fcb61a2c553a86d652eaf36d26534e6d30059d569a3"
+    },
+    {
+      "path": "Assets/_Project/Art/AnimationLibrary/BattleSfxUser/Alchemist_NormalAttack_01.wav",
+      "samples": 79200,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.678802490234375,
+      "sha256": "01c42370edb92211a31fb36730faaef5289fcd9c8668bf571bf7a106005b3998"
+    },
+    {
+      "path": "Assets/_Project/Resources/BattleAnimations/Audio/Generated/Sustained/contact_1.wav",
+      "samples": 14994,
+      "sampleRate": 44100,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.399658203125,
+      "sha256": "f329410eb2f6f2b8526ca216f8674f7dfbc8df42ce6e95779ced0fb7c8ad0c17"
+    },
+    {
+      "path": "Assets/_Project/Resources/BattleAnimations/Audio/WarhammerVideo20261113/Warhammer_NormalAttack_01_SourceAudio.wav",
+      "samples": 177135,
+      "sampleRate": 44100,
+      "channels": 2,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.876251220703125,
+      "sha256": "5d4bda5efc9cd6baf95efdcbd383e95e07c9d86f85651cbd387c75368229d93d"
+    },
+    {
+      "path": "Assets/_Project/Resources/BattleAnimations/Audio/Approved20261103/Runtime/F11_06.wav",
+      "samples": 227850,
+      "sampleRate": 44100,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.471343994140625,
+      "sha256": "5c9dce650151b3262c6a234b8472b14fc2215a4c3786a3fd4ad1b0dd5dcc2853"
+    },
+    {
+      "path": "Assets/_Project/Art/AnimationLibrary/BattleSfxUser/Assassin_Buff_01.wav",
+      "samples": 108864,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.7812408962876936,
+      "sha256": "5001fb4ac6e2b6e4bc2b963699db4f920d2c33a7dbe7d5914345974f423a5587"
+    },
+    {
+      "path": "Assets/_Project/Resources/BattleAnimations/Audio/Generated/Light/contact_1.wav",
+      "samples": 6174,
+      "sampleRate": 44100,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.3552592053248098,
+      "sha256": "5cc12c82e1b36484ff4d3756288d7d832310b2475fd0ba174de5cd35dd342784"
+    },
+    {
+      "path": "Assets/_Project/Resources/BattleAnimations/Audio/Approved20261103/Runtime/F10_09.wav",
+      "samples": 196612,
+      "sampleRate": 44100,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.52471923828125,
+      "sha256": "704d7ce4d82dbc401d277daa82f505312cfed723cc1f26c3717ceb0b385580cb"
+    },
+    {
+      "path": "Assets/_Project/Resources/BattleAnimations/Audio/Generated/Light/windup.wav",
+      "samples": 6615,
+      "sampleRate": 44100,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.449981689453125,
+      "sha256": "c99e3cbf5d256d2102a5502b38ff0f8ef1909980fea5461faeea8451d468fbcc"
+    },
+    {
+      "path": "Assets/_Project/Resources/BattleAnimations/Audio/Generated/Medium/contact_1.wav",
+      "samples": 8820,
+      "sampleRate": 44100,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.30665865877216303,
+      "sha256": "a4ec8f6a8168c2c4e6f82c9ae6628855eaf4dceb61a84ca5ad68324115b1dfac"
+    },
+    {
+      "path": "Assets/_Project/Art/AnimationLibrary/BattleSfxUser/Elite02_Normal.wav",
+      "samples": 47686,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.56304931640625,
+      "sha256": "0ac485c59ccb2410ccee1b91f69847e20ef211b93f858c580a7b919b947d87c9"
+    },
+    {
+      "path": "Assets/_Project/Resources/BattleAnimations/Audio/Generated/Heavy/contact_1.wav",
+      "samples": 13230,
+      "sampleRate": 44100,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.4333050383657515,
+      "sha256": "25f106804e178dc06dd754a82e49214cda3b5b07b8961294024801340f51e3b2"
+    },
+    {
+      "path": "Assets/_Project/Art/AnimationLibrary/BattleSfxUser/Priest_Buff_01.wav",
+      "samples": 100800,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.629486083984375,
+      "sha256": "419f03922695a90daac491684f2466a7fd6b516c03a20e97c492b495cc933cd1"
+    },
+    {
+      "path": "Assets/_Project/Art/AnimationLibrary/BattleSfxFoley/Swordsman_SkillAttack_03.wav",
+      "samples": 136800,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.634552001953125,
+      "sha256": "0966f661e758297fdd2313e84d3c125afea7b0c8762301951faf3dc16b239294"
+    },
+    {
+      "path": "Assets/_Project/Resources/BattleAnimations/Audio/Approved20261103/Runtime/F06_05.wav",
+      "samples": 134138,
+      "sampleRate": 44100,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.666168212890625,
+      "sha256": "9868aac4f9ef495305c9cf2dd77f780b06d2ab5a4f9c7c4b7ca1619ae747ee5f"
+    },
+    {
+      "path": "Assets/_Project/Resources/BattleAnimations/Audio/Generated/Sustained/windup.wav",
+      "samples": 24255,
+      "sampleRate": 44100,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.449981689453125,
+      "sha256": "000c1ece458297d9837cb4b9a3b2c01d30c7a8da02da21e73434e087ad602d03"
+    },
+    {
+      "path": "Assets/_Project/Art/AnimationLibrary/BattleSfxUser/MinorWolf_NormalAttack.wav",
+      "samples": 53760,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.62933349609375,
+      "sha256": "b68b16e31c11d06e9c06fbb463f2178633d3b43447b977e3898ebbe529d79f47"
+    },
+    {
+      "path": "Assets/_Project/Art/AnimationLibrary/BattleSfxFoley/Elite01_Skill.wav",
+      "samples": 74912,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.375732421875,
+      "sha256": "1091094550232098e79b5b491082b4b9004fb45ceddc914105e045fdad14a983"
+    },
+    {
+      "path": "Assets/_Project/Art/AnimationLibrary/BattleCueCuts/Elite01_Hit_Action.wav",
+      "samples": 17199,
+      "sampleRate": 44100,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.542510986328125,
+      "sha256": "b54b75e3c4428018b9b7e4f4f5a686690c738cd3a2f13355c57ef5a53fa8aeb7"
+    },
+    {
+      "path": "Assets/_Project/Resources/BattleAnimations/Audio/Generated/Sustained/contact_3.wav",
+      "samples": 14994,
+      "sampleRate": 44100,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.34685767048639393,
+      "sha256": "1953480b8e6827f00a85e94b4b6801636f42651be9d7e17b8b7e3cdc872493a3"
+    },
+    {
+      "path": "Assets/_Project/Resources/BattleAnimations/Audio/Generated/Light/contact_2.wav",
+      "samples": 6174,
+      "sampleRate": 44100,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.29174903132732444,
+      "sha256": "19651333483b531aced431baf5e7d60a4ab623b85e8001b97d1c9eb06d6de3da"
+    },
+    {
+      "path": "Assets/_Project/Art/AnimationLibrary/BattleCueCuts/Elite02_Hit_Action.wav",
+      "samples": 17199,
+      "sampleRate": 44100,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.641204833984375,
+      "sha256": "65114662f0f7632a16394ce985b75e2ad28ed64b556667c6d9985c09127beeab"
+    },
+    {
+      "path": "Assets/_Project/Resources/BattleAnimations/Audio/Generated/Medium/contact_3.wav",
+      "samples": 8820,
+      "sampleRate": 44100,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.3282406005700255,
+      "sha256": "929f0e21fe2f293239336163f3621e493d3a744ee727e84b25d247e5f9d5bc7d"
+    },
+    {
+      "path": "Assets/_Project/Art/AnimationLibrary/BattleSfxUser/Cangqi_SkillAttack_02.wav",
+      "samples": 158400,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.806304931640625,
+      "sha256": "38f974c982fae22e66c0515581f171d82fa809ac1412ae48e8625c6e2103c69e"
+    },
+    {
+      "path": "Assets/_Project/Art/AnimationLibrary/BattleSfxUser/Assassin_SkillAttack_01.wav",
+      "samples": 110187,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.69732666015625,
+      "sha256": "dcfce9dba8a13f56a19e2f3478ddc66623cb012ed1cf932d462d3c34dd219840"
+    },
+    {
+      "path": "Assets/_Project/Art/AnimationLibrary/BattleCueCuts/Elite04_Hit_Action.wav",
+      "samples": 17199,
+      "sampleRate": 44100,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.04937744140625,
+      "sha256": "6c8aa2e80f163deceac563b5d375f107d1722d7fa447cc3d9ac95c996736204e"
+    },
+    {
+      "path": "Assets/_Project/Art/AnimationLibrary/BattleSfxUser/Elite02_Skill.wav",
+      "samples": 80752,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.626068115234375,
+      "sha256": "0eb0447198d8f0a098cfca3a61859c4f8d676dc54a062767ada5774a4f2169f3"
+    },
+    {
+      "path": "Assets/_Project/Resources/BattleAnimations/Audio/Generated/Light/tail.wav",
+      "samples": 10143,
+      "sampleRate": 44100,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.2793204246844979,
+      "sha256": "2b6d2a639b578eeccccb14d937e89c5a8374d9f69ca62d9b00fc4c80bb339790"
+    },
+    {
+      "path": "Assets/_Project/Resources/BattleAnimations/Audio/Generated/Medium/contact_2.wav",
+      "samples": 8820,
+      "sampleRate": 44100,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.333465576171875,
+      "sha256": "d37fb76a94ec22ae06b7e4f4fa712ab9b36c83818608cc442ce2ad3a9941c93a"
+    },
+    {
+      "path": "Assets/_Project/Art/AnimationLibrary/BattleCueCuts/Elite03_Death_Action.wav",
+      "samples": 41895,
+      "sampleRate": 44100,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.68878173828125,
+      "sha256": "f76e79a96e051c78eeaf7978e0c5261af6ca0ad8b7d6924d8dad0450f31c4e29"
+    },
+    {
+      "path": "Assets/_Project/Art/AnimationLibrary/BattleSfxUser/Elite04_Skill.wav",
+      "samples": 79200,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.408203125,
+      "sha256": "d51822fb2b43c6843485e32137956418079f13550b219985e4ab8e8f5a32cdec"
+    },
+    {
+      "path": "Assets/_Project/Resources/BattleAnimations/Audio/Generated/Sustained/tail.wav",
+      "samples": 19845,
+      "sampleRate": 44100,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.35912328896570894,
+      "sha256": "378dc321bd36973e31e94f12848b79afcca48ca254048bb3ee86b76f5106e165"
+    },
+    {
+      "path": "Assets/_Project/Art/AnimationLibrary/BattleSfxUser/Alchemist_Buff_01.wav",
+      "samples": 100800,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.59979248046875,
+      "sha256": "fe05f220b9cb365105d3577e2cc485bffb8b84f82d881b27ab56ec00318d4e2f"
+    },
+    {
+      "path": "Assets/_Project/Art/AnimationLibrary/BattleSfxUser/Swordsman_Wave.wav",
+      "samples": 38400,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.6741943359375,
+      "sha256": "2811ce305fd0700c65dc34c249965025c1f776404360c0267c75d587dedd8ff8"
+    },
+    {
+      "path": "Assets/_Project/Art/AnimationLibrary/BattleSfxUser/Cangqi_NormalAttack_01.wav",
+      "samples": 85534,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.674000642716392,
+      "sha256": "e72f501d056a14315a9c9f41804f1effcd376d245a0012f3c3f4e09052ef45c2"
+    },
+    {
+      "path": "Assets/_Project/Art/AnimationLibrary/BattleSfxUser/Priest_NormalAttack_01.wav",
+      "samples": 83454,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.6751979600900726,
+      "sha256": "f4b9248b756f583e9e496097809590f12b3c97c5b6c2051dd6a8454a994d3c98"
+    },
+    {
+      "path": "Assets/_Project/Art/AnimationLibrary/BattleSfxUser/MinorMoth_NormalAttack.wav",
+      "samples": 52800,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.6983642578125,
+      "sha256": "0ce85fdb4c734c8c0e3b08030b5a6605ef16e3490c6835b8cf4b6b0c81017aaf"
+    },
+    {
+      "path": "Assets/_Project/Art/AnimationLibrary/BattleSfxUser/Assassin_NormalAttack_01.wav",
+      "samples": 74913,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.662994384765625,
+      "sha256": "fb3200deb93e94ec02226a29bca1f645cddfc9784afc43a36bb969b215cfac68"
+    },
+    {
+      "path": "Assets/_Project/Resources/BattleAnimations/Audio/WarhammerVideo20261113/Warhammer_SkillAttack_01_SourceAudio.wav",
+      "samples": 177135,
+      "sampleRate": 44100,
+      "channels": 2,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.6368408203125,
+      "sha256": "0bccdbb1d4878cd5e0d8647e90058dcbab4aa6c5ead0c5da212820eb3e3f2f4a"
+    },
+    {
+      "path": "Assets/_Project/Art/AnimationLibrary/BattleCueCuts/Elite02_Death_Action.wav",
+      "samples": 41895,
+      "sampleRate": 44100,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.351318359375,
+      "sha256": "73022a631f79fbec99819962214293fe929301ffa21352791b34b92de8cc2bdb"
+    },
+    {
+      "path": "Assets/_Project/Art/AnimationLibrary/BattleSfxFoley/Swordsman_NormalAttack_02.wav",
+      "samples": 105600,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.72271728515625,
+      "sha256": "77a88001680350d5e827093af7831d44044b78e2c4ddcec70ef0e5c6e8a3dae4"
+    },
+    {
+      "path": "Assets/_Project/Art/AnimationLibrary/BattleSfxUser/Elite03_Normal.wav",
+      "samples": 51840,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.621337890625,
+      "sha256": "b6ba85cbf4e74f2503daa47a23dd631e5221094d28d650c46cd29178e13f8cb0"
+    },
+    {
+      "path": "Assets/_Project/Art/AnimationLibrary/BattleSfxUser/Alchemist_Buff_02.wav",
+      "samples": 100800,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.5487080598887847,
+      "sha256": "a03332c7fc626ae5ec5bb325339b3c30a6b47f82ff8312e3914a5003de7764dc"
+    },
+    {
+      "path": "Assets/_Project/Resources/BattleAnimations/Audio/Generated/Light/contact_3.wav",
+      "samples": 6174,
+      "sampleRate": 44100,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.299046759405283,
+      "sha256": "9feae21a6cc7bbfddefac932aa832e2afa47e4be08afa55c02b74afc16d2702d"
+    },
+    {
+      "path": "Assets/_Project/Resources/BattleAnimations/Audio/Generated/Medium/tail.wav",
+      "samples": 10143,
+      "sampleRate": 44100,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.307891845703125,
+      "sha256": "6548a7547ca849f9a015568fe18524bac19ed3d31d839524f230ad5468c9053c"
+    },
+    {
+      "path": "Assets/_Project/Resources/BattleAnimations/Audio/Approved20261103/Runtime/F07_07.wav",
+      "samples": 134138,
+      "sampleRate": 44100,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.627655029296875,
+      "sha256": "12f6576f112de29fa373fec6fc812bba04ec6ff8b957f5ba345e4e7f854e55e7"
+    },
+    {
+      "path": "Assets/_Project/Art/AnimationLibrary/BattleCueCuts/Elite04_Death_Action.wav",
+      "samples": 41895,
+      "sampleRate": 44100,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.10516357421875,
+      "sha256": "532a86368ad30cfe91dae7e5b0224645de5cd8d0052d362c05eaab4e9deb22e9"
+    },
+    {
+      "path": "Assets/_Project/Resources/BattleAnimations/Audio/Generated/Heavy/contact_2.wav",
+      "samples": 13230,
+      "sampleRate": 44100,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.3237937164559206,
+      "sha256": "cbeeb5e781a64ef8719b52f64db60d79af19bf0198810a82332dd14e34674311"
+    },
+    {
+      "path": "Assets/_Project/Resources/BattleAnimations/Audio/Generated/Heavy/tail.wav",
+      "samples": 19845,
+      "sampleRate": 44100,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.25290854585016176,
+      "sha256": "4be3ca4c86a726877ea194d178a582c217fb5dcb8810f7fd2af1e9fda2c6c062"
+    },
+    {
+      "path": "Assets/_Project/Resources/BattleAnimations/Audio/Approved20261103/Runtime/Swordsman_NormalAttack_01_04.wav",
+      "samples": 23923,
+      "sampleRate": 44100,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.40423583984375,
+      "sha256": "bf0346eab3af36c6e552b0b7b34ef194eca63d67285f3ac31700728fc30fdf32"
+    },
+    {
+      "path": "Assets/_Project/Art/AnimationLibrary/BattleSfxUser/Elite04_Normal.wav",
+      "samples": 51840,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.6444543324300693,
+      "sha256": "47f90aca6ec909a7b11e192967e68eb0d6da57d1c8027b58168c9c73dde2ef00"
+    },
+    {
+      "path": "Assets/_Project/Art/AnimationLibrary/BattleSfxFoley/Elite01_Normal.wav",
+      "samples": 51840,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.265869140625,
+      "sha256": "e280b7c319aa232c2478fdb4f497f50990bbac6fc94efbe99f3e592f3e130597"
+    },
+    {
+      "path": "Assets/_Project/Art/AnimationLibrary/BattleSfxUser/Priest_Buff_02.wav",
+      "samples": 100800,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.707977294921875,
+      "sha256": "f315c28180490c9810f14d741e27c6e79c57c54d6c7a28795112dcb5ce859224"
+    },
+    {
+      "path": "Assets/_Project/Resources/BattleAnimations/Audio/Approved20261103/Runtime/F02_04.wav",
+      "samples": 165375,
+      "sampleRate": 44100,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.52447509765625,
+      "sha256": "98033b50d72f384d11b0a55e163e4f7a37e192cdde8ab40b96a0ff4b27041a90"
+    },
+    {
+      "path": "Assets/_Project/Art/AnimationLibrary/BattleSfxUser/MinorSpider_NormalAttack.wav",
+      "samples": 53760,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.733245849609375,
+      "sha256": "3118e860f7289acec7b23b78e681a5b9775867b55b6243428d33ccaba93c8d61"
+    },
+    {
+      "path": "Assets/_Project/Art/AnimationLibrary/BattleSfxUser/Cangqi_SkillAttack_01.wav",
+      "samples": 123747,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.790863037109375,
+      "sha256": "cf4bf3cdb25fb251dc2cf69608444ebaaeca2ef44b20efe47ff47638078b8d40"
+    },
+    {
+      "path": "Assets/_Project/Resources/BattleAnimations/Audio/Generated/Sustained/contact_2.wav",
+      "samples": 14994,
+      "sampleRate": 44100,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.359893798828125,
+      "sha256": "b62e76985d786672c7ae95223e9f29776433ca5097aae389c550e10bd8c84187"
+    },
+    {
+      "path": "Assets/_Project/Art/AnimationLibrary/BattleSfxUser/MinorStone_NormalAttack.wav",
+      "samples": 53760,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "first": 0.0,
+      "last": 0.0,
+      "peak": 0.6473388671875,
+      "sha256": "12e281645235081019f7b253c820968053bae181f4f4da03ec9858a5a750d10c"
+    }
+  ]
+}

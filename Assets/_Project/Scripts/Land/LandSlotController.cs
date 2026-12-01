@@ -87,6 +87,7 @@ public sealed partial class LandSlotController : MonoBehaviour
     private bool runtimePurchaseAvailable;
     private bool runtimePlacementUnlocked = true;
     private long runtimePurchaseGoldCost;
+    private LandPurchaseQuote runtimePurchaseQuote;
     private long runtimePurificationItemId;
     private string runtimePurificationItemKey = string.Empty;
     private long runtimePurificationItemAmount;
@@ -130,9 +131,9 @@ public sealed partial class LandSlotController : MonoBehaviour
     public int RequiredPlayerLevel => runtimeRequiredPlayerLevel;
     public bool RequiresPurification => runtimeRequiresPurification;
     public bool IsPurified => !runtimeRequiresPurification || runtimePurified;
-    public bool IsPurificationAvailable => runtimePurificationAvailable
-        || runtimeUnlocked && runtimeRequiresPurification && !runtimePurified;
-    public bool RequiresGoldPurchase => runtimeRequiresGoldPurchase;
+    public bool IsPurificationAvailable => hasRemoteUnlockState ? runtimePurificationAvailable
+        : runtimePurificationAvailable || runtimeUnlocked && runtimeRequiresPurification && !runtimePurified;
+    public bool RequiresGoldPurchase => runtimeRequiresGoldPurchase && runtimePurchaseQuote?.UnlockMode != "DIAMOND";
     public bool IsPurchased => !runtimeRequiresGoldPurchase || runtimePurchased;
     public bool IsPurchaseAvailable => runtimePurchaseAvailable;
     public bool IsPlacementUnlocked => runtimePlacementUnlocked;
@@ -140,6 +141,11 @@ public sealed partial class LandSlotController : MonoBehaviour
     public long PurificationItemId => runtimePurificationItemId;
     public string PurificationItemKey => runtimePurificationItemKey;
     public long PurificationItemAmount => runtimePurificationItemAmount;
+
+    public LandPurchaseQuote CreatePurchaseQuote(int playerId)
+    {
+        return runtimePurchaseQuote?.ForPlayer(playerId);
+    }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetSortingOrderAllocator()
@@ -379,6 +385,11 @@ public sealed partial class LandSlotController : MonoBehaviour
 
     public void SetRuntimeUnlockState(int unitIndex, int requiredPlayerLevel, bool unlocked, bool requiresGoldPurchase)
     {
+        if (hasRemoteUnlockState)
+        {
+            RefreshPurchaseIndicator();
+            return;
+        }
         int normalizedUnitIndex = Mathf.Max(0, unitIndex);
         bool unitChanged = runtimeUnlockUnitIndex != normalizedUnitIndex;
         if (unitChanged) hasRemoteUnlockState = false;
@@ -387,22 +398,6 @@ public sealed partial class LandSlotController : MonoBehaviour
         runtimeRequiredPlayerLevel = Mathf.Max(1, requiredPlayerLevel);
         runtimeUnlocked = unlocked;
         runtimeRequiresGoldPurchase = requiresGoldPurchase;
-
-        // User data refresh runs after map sync, so keep server-owned state for the same unit.
-        if (hasRemoteUnlockState)
-        {
-            runtimePurificationAvailable = runtimeUnlocked
-                && runtimeRequiresPurification
-                && !runtimePurified;
-            if (!runtimeUnlocked || !IsPurified || IsPurchased)
-            {
-                runtimePurchaseAvailable = false;
-            }
-
-            runtimePlacementUnlocked = runtimeUnlocked && IsPurified && IsPurchased;
-            RefreshPurchaseIndicator();
-            return;
-        }
 
         runtimeRequiresPurification = false;
         runtimePurified = true;
@@ -439,9 +434,10 @@ public sealed partial class LandSlotController : MonoBehaviour
         runtimePurificationItemId = System.Math.Max(0L, response.purificationItemId);
         runtimePurificationItemKey = response.purificationItemKey ?? string.Empty;
         runtimePurificationItemAmount = System.Math.Max(0L, response.purificationItemAmount);
-        runtimeRequiresGoldPurchase = response.requiresPurchase;
-        runtimePurchased = !response.requiresPurchase || response.purchased;
-        runtimePurchaseAvailable = response.purchaseAvailable;
+        runtimeRequiresGoldPurchase = response.unlockMode != "FREE" && response.requiresPurchase;
+        runtimePurchased = !runtimeRequiresGoldPurchase || response.purchased;
+        runtimePurchaseQuote = LandPurchaseQuote.FromState(response);
+        runtimePurchaseAvailable = response.purchaseAvailable && runtimePurchaseQuote != null && runtimeRequiresGoldPurchase;
         runtimePlacementUnlocked = response.placementUnlocked;
         runtimePurchaseGoldCost = System.Math.Max(0L, response.goldCost);
         hasRemoteUnlockState = true;
@@ -450,6 +446,7 @@ public sealed partial class LandSlotController : MonoBehaviour
 
     public void ApplyPurchasedState(bool purchased)
     {
+        if (hasRemoteUnlockState) return;
         runtimePurchased = !runtimeRequiresGoldPurchase || purchased;
         if (runtimePurchased) runtimePurchaseAvailable = false;
         runtimePlacementUnlocked = runtimeUnlocked && IsPurified && IsPurchased;
@@ -459,6 +456,7 @@ public sealed partial class LandSlotController : MonoBehaviour
     public void ResetRemotePurchaseState()
     {
         hasRemoteUnlockState = false;
+        runtimePurchaseQuote = null;
         runtimeRequiresPurification = false;
         runtimePurified = true;
         runtimePurificationAvailable = false;
@@ -765,7 +763,8 @@ public sealed partial class LandSlotController : MonoBehaviour
         purchaseIndicator.color = showPurificationAction
             ? new Color(0.42f, 1f, 0.86f, 1f)
             : new Color(1f, 0.78f, 0.2f, 1f);
-        purchaseIndicator.text = showPurificationAction ? "净化" : $"{runtimePurchaseGoldCost:N0} 金币";
+        purchaseIndicator.text = showPurificationAction ? "净化" : runtimePurchaseQuote != null
+            ? $"{runtimePurchaseQuote.Amount:N0} {runtimePurchaseQuote.CurrencyName}" : "报价待刷新";
         purchaseIndicator.gameObject.SetActive(true);
     }
 

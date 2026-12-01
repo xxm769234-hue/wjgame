@@ -20,7 +20,7 @@ MonoBehaviour:
   action: 2
   frameRate: 64.84848
   playbackDuration: 1.682336
-  audioReferenceDuration: 1.650000
+  audioReferenceDuration: 0
   loop: 0
   targetsEnemy: 1
   frames:
@@ -271,8 +271,8 @@ MonoBehaviour:
     opacity: 1
     sourceOffset: {x: -0.24, y: 0.64}
   audioCues:
-  - clip: {fileID: 8300000, guid: ae9f308a967f5e5aadbef9deb272bac4, type: 3}
+  - clip: {fileID: 8300000, guid: 7a87ae60b6029521583855b73c4a02c4, type: 3}
     startFrame: 0
     endFrame: 107
-    volume: 0.69
+    volume: 0.8
   audioCuesIncludeImpacts: 1

@@ -16,6 +16,11 @@ public sealed class LandSlotPurchasePanel : MonoBehaviour
     private Button purchaseButton;
     private TMP_Text purchaseButtonText;
     private LandSlotController currentSlot;
+    private LandPurchaseQuote displayedQuote;
+    private int dialogRevision;
+    private int displayedPlayerId;
+    private int displayedSceneId;
+    private string displayedToken;
     private bool purchasePending;
     private bool purificationMode;
     private bool backgroundDismissEnabled;
@@ -87,12 +92,25 @@ public sealed class LandSlotPurchasePanel : MonoBehaviour
 
     private void OnDisable()
     {
+        dialogRevision++;
+        purchasePending = false;
+        currentSlot = null;
+        displayedQuote = null;
+        displayedToken = null;
         backgroundDismissEnabled = false;
         dismissArmRoutine = null;
     }
 
     private void Update()
     {
+        BackendGameService service = BackendGameService.Instance;
+        if (currentSlot != null && (service == null || !service.IsAuthenticated
+            || service.PlayerId != displayedPlayerId || service.CurrentSceneId != displayedSceneId || service.Token != displayedToken))
+        {
+            purchasePending = false;
+            Hide();
+            return;
+        }
         if (gameObject.activeSelf && Input.GetKeyDown(KeyCode.Escape) && !purchasePending && !PlayerOnboardingInputLock.IsGameplayInputBlocked) Hide();
         if (window != null && canvasRect != null)
         {
@@ -103,10 +121,13 @@ public sealed class LandSlotPurchasePanel : MonoBehaviour
 
     public void Show(LandSlotController slot)
     {
+        if (purchasePending) return;
         if (slot == null || (!slot.IsPurificationAvailable && !slot.IsPurchaseAvailable)) return;
         if (window == null) BuildUi();
 
         currentSlot = slot;
+        dialogRevision++;
+        CaptureDisplayedQuote(slot);
         purchasePending = false;
         purificationMode = slot.IsPurificationAvailable;
         titleText.text = purificationMode ? "净化地块" : "解锁地块";
@@ -115,10 +136,10 @@ public sealed class LandSlotPurchasePanel : MonoBehaviour
         balanceText.gameObject.SetActive(!purificationMode);
         costText.text = purificationMode
             ? BuildPurificationCostText(slot)
-            : $"{slot.PurchaseGoldCost:N0} 金币";
+            : BuildPurchaseCostText();
         statusText.text = string.Empty;
         if (!purificationMode) RefreshBalance();
-        purchaseButton.interactable = true;
+        purchaseButton.interactable = purificationMode || displayedQuote != null;
         gameObject.SetActive(true);
         transform.SetAsLastSibling();
         backgroundDismissEnabled = false;
@@ -144,18 +165,26 @@ public sealed class LandSlotPurchasePanel : MonoBehaviour
             return;
         }
 
+        if (service.PlayerId != displayedPlayerId || service.CurrentSceneId != displayedSceneId || service.Token != displayedToken)
+        {
+            purchaseButton.interactable = false;
+            statusText.text = "账号或场景已变化，请重新打开确认框。";
+            return;
+        }
+
         purchasePending = true;
         purchaseButton.interactable = false;
         bool requestedPurification = purificationMode;
         statusText.text = requestedPurification ? "正在净化……" : "正在购买……";
         LandSlotController requestedSlot = currentSlot;
+        int requestedRevision = dialogRevision;
         System.Action<BackendResult<LandSlotStateResponse>> onComplete = result =>
         {
+            if (!IsCurrentDialog(service, requestedSlot, requestedRevision)) return;
             purchasePending = false;
             bool success = result != null && result.Success && result.Data != null;
             if (success)
             {
-                requestedSlot.ApplyRemoteUnlockState(result.Data);
                 currentSlot = null;
                 gameObject.SetActive(false);
                 PlayerOnboardingGameplayBridge.NotifyBusinessSucceeded();
@@ -163,14 +192,20 @@ public sealed class LandSlotPurchasePanel : MonoBehaviour
             }
 
             string message = result == null ? string.Empty : result.Message;
+            if (result != null && (result.Code == 7603 || result.HttpStatus == 426))
+            {
+                purchaseButton.interactable = false;
+                statusText.text = "此场景需要更新游戏版本，请更新后重新进入。";
+                return;
+            }
             if (!requestedPurification && result != null && result.Code == 7601)
             {
                 purchasePending = true;
                 statusText.text = "消耗已变化，正在更新……";
                 service.SyncMap((refreshSuccess, refreshMessage) =>
                 {
+                    if (!IsCurrentDialog(service, requestedSlot, requestedRevision)) return;
                     purchasePending = false;
-                    if (currentSlot != requestedSlot) return;
                     RefreshFromAuthoritativeSlot(
                         requestedSlot,
                         refreshSuccess
@@ -184,7 +219,7 @@ public sealed class LandSlotPurchasePanel : MonoBehaviour
             {
                 purchaseButton.interactable = false;
                 statusText.text = "暂时无法解锁，正在重新查看……";
-                StartCoroutine(RefreshPurchasePolicyAfterDelay(service, requestedSlot));
+                StartCoroutine(RefreshPurchasePolicyAfterDelay(service, requestedSlot, requestedRevision));
                 return;
             }
 
@@ -197,19 +232,19 @@ public sealed class LandSlotPurchasePanel : MonoBehaviour
         };
 
         if (requestedPurification) service.PurifyLandSlot(requestedSlot, onComplete);
-        else service.PurchaseLandSlot(requestedSlot, onComplete);
+        else service.PurchaseLandSlot(requestedSlot, displayedQuote, onComplete);
     }
 
-    private IEnumerator RefreshPurchasePolicyAfterDelay(BackendGameService service, LandSlotController slot)
+    private IEnumerator RefreshPurchasePolicyAfterDelay(BackendGameService service, LandSlotController slot, int revision)
     {
         yield return new WaitForSecondsRealtime(5f);
-        if (service == null || !service.IsAuthenticated || currentSlot != slot) yield break;
+        if (!IsCurrentDialog(service, slot, revision)) yield break;
 
         purchasePending = true;
         service.SyncMap((success, message) =>
         {
+            if (!IsCurrentDialog(service, slot, revision)) return;
             purchasePending = false;
-            if (currentSlot != slot) return;
             RefreshFromAuthoritativeSlot(
                 slot,
                 success
@@ -223,24 +258,53 @@ public sealed class LandSlotPurchasePanel : MonoBehaviour
     {
         if (slot == null || currentSlot != slot) return;
 
+        CaptureDisplayedQuote(slot);
         purificationMode = slot.IsPurificationAvailable;
         titleText.text = purificationMode ? "净化地块" : "解锁地块";
         purchaseButtonText.text = purificationMode ? "净化" : "购买";
         costText.text = purificationMode
             ? BuildPurificationCostText(slot)
-            : $"{slot.PurchaseGoldCost:N0} 金币";
+            : BuildPurchaseCostText();
         balanceText.gameObject.SetActive(!purificationMode);
         if (!purificationMode) RefreshBalance();
         purchaseButton.interactable = allowInteraction
-            && (purificationMode ? slot.IsPurificationAvailable : slot.IsPurchaseAvailable);
+            && (purificationMode ? slot.IsPurificationAvailable : slot.IsPurchaseAvailable && displayedQuote != null);
         statusText.text = FrontendTextLocalization.NormalizePlayerMessage(message);
     }
 
     private void RefreshBalance()
     {
         BackendGameService service = BackendGameService.Instance;
-        long gold = service != null && service.CurrentUser != null ? service.CurrentUser.gold : 0L;
-        balanceText.text = $"余额：{gold:N0} 金币";
+        if (displayedQuote == null)
+        {
+            balanceText.text = string.Empty;
+            return;
+        }
+        long balance = service == null || service.CurrentUser == null ? 0L
+            : displayedQuote.UnlockMode == "DIAMOND" ? service.CurrentUser.diamond : service.CurrentUser.gold;
+        balanceText.text = "余额：" + SimResourceText.Format(displayedQuote.CurrencyItemKey, displayedQuote.CurrencyName, balance.ToString("N0"));
+    }
+
+    private void CaptureDisplayedQuote(LandSlotController slot)
+    {
+        BackendGameService service = BackendGameService.Instance;
+        displayedPlayerId = service != null ? service.PlayerId : 0;
+        displayedSceneId = service != null ? service.CurrentSceneId : 0;
+        displayedToken = service != null ? service.Token : null;
+        displayedQuote = slot.CreatePurchaseQuote(displayedPlayerId);
+    }
+
+    private string BuildPurchaseCostText()
+    {
+        return displayedQuote == null ? "报价未就绪，请刷新地图。"
+            : SimResourceText.Format(displayedQuote.CurrencyItemKey, displayedQuote.CurrencyName, $"×{displayedQuote.Amount:N0}");
+    }
+
+    private bool IsCurrentDialog(BackendGameService service, LandSlotController slot, int revision)
+    {
+        return this != null && service != null && gameObject.activeInHierarchy && dialogRevision == revision
+            && currentSlot == slot && slot != null && service.IsAuthenticated
+            && service.PlayerId == displayedPlayerId && service.CurrentSceneId == displayedSceneId && service.Token == displayedToken;
     }
 
     private static string BuildPurificationCostText(LandSlotController slot)
@@ -253,7 +317,7 @@ public sealed class LandSlotPurchasePanel : MonoBehaviour
         string itemName = string.IsNullOrEmpty(slot.PurificationItemKey)
             ? "净化材料"
             : FrontendTextLocalization.NormalizePlayerMessage(FrontendTextLocalization.Normalize(slot.PurificationItemKey), "净化材料");
-        return $"{itemName} ×{slot.PurificationItemAmount}";
+        return SimResourceText.Format(slot.PurificationItemKey, itemName, $"×{slot.PurificationItemAmount:N0}");
     }
 
     private IEnumerator ArmBackgroundDismissal()
@@ -306,7 +370,7 @@ public sealed class LandSlotPurchasePanel : MonoBehaviour
         canvasRect = parentCanvas != null ? parentCanvas.transform as RectTransform : null;
 
         Image windowImage = window.GetComponent<Image>();
-        Texture2D popupAtlas = Resources.Load<Texture2D>("UI/LandInfoPanelPopups");
+        Texture2D popupAtlas = GameContent.Load<Texture2D>("UI/LandInfoPanelPopups");
         if (windowImage != null && popupAtlas != null)
         {
             float scaleX = popupAtlas.width / 2048f;
@@ -330,6 +394,7 @@ public sealed class LandSlotPurchasePanel : MonoBehaviour
         SetRect(titleText.rectTransform, new Vector2(0f, 164f), new Vector2(390f, 48f));
 
         costText = CreateText("Cost", window.transform, string.Empty, 30f, FontStyles.Bold);
+        SimResourceText.Attach(costText);
         costText.color = new Color(0.43f, 0.24f, 0.08f, 1f);
         costText.enableAutoSizing = true;
         costText.fontSizeMin = 18f;
@@ -339,6 +404,7 @@ public sealed class LandSlotPurchasePanel : MonoBehaviour
         SetRect(costText.rectTransform, new Vector2(0f, 76f), new Vector2(460f, 52f));
 
         balanceText = CreateText("Balance", window.transform, string.Empty, 20f, FontStyles.Normal);
+        SimResourceText.Attach(balanceText);
         balanceText.color = new Color(0.42f, 0.27f, 0.18f, 1f);
         balanceText.enableAutoSizing = true;
         balanceText.fontSizeMin = 16f;

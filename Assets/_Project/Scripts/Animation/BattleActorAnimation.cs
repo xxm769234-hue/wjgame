@@ -50,8 +50,10 @@ public sealed class BattleActorAnimation : MonoBehaviour
     private RectTransform presentationCanvas;
     private float renderedPresentationScale = 1f;
     private bool externalSampling;
-    private float travelPoseOffsetX;
+    private Vector2 travelPoseOffset;
     private BattleActorAnimation meleeTarget;
+    private Vector3 meleeGroundAnchor;
+    private bool hasMeleeGroundAnchor;
     private Vector2 crossThroughSoleRange;
     private float crossThroughStride;
     private bool fallbackDeath;
@@ -81,8 +83,27 @@ public sealed class BattleActorAnimation : MonoBehaviour
     public int DisplayedPoseFrame { get; private set; }
     public RectTransform ActorRoot => actorRoot;
     internal bool InMeleeContact => meleeTarget != null && !dying && IsPlayingAction;
+    internal BattleActorAnimation ForegroundTarget => InMeleeContact && sequence.drawInFrontOfTarget ? meleeTarget : null;
     public Vector3 FootPosition => body != null ? body.rectTransform.position : transform.position;
     public Vector3 BodyCenter => FootPosition + transform.TransformVector(Vector3.up * BodyHeight * 0.5f);
+    public Vector3 DefenseContactPosition
+    {
+        get
+        {
+            BattleAnimationSequence hit = Resolve(BattleAnimationAction.Hit, null, friendlyHitIndex);
+            return hit != null && hit.TryGetHitContact(hit.DefenseFrame, out Vector2 point) && body != null
+                ? body.rectTransform.TransformPoint(point * UnitsToPixels) : BodyCenter;
+        }
+    }
+
+    internal bool TryGetHitContact(out Vector3 point)
+    {
+        point = BodyCenter;
+        if (body == null || DisplayedPoseSequence == null
+            || !DisplayedPoseSequence.TryGetHitContact(DisplayedPoseFrame, out Vector2 localPoint)) return false;
+        point = body.rectTransform.TransformPoint(localPoint * UnitsToPixels);
+        return true;
+    }
 
     public bool Bind(Image target, RectTransform visualRoot, string runtimeIdentity, bool friendly, Func<bool> pauseQuery, params string[] keys)
     {
@@ -134,14 +155,14 @@ public sealed class BattleActorAnimation : MonoBehaviour
         {
             if (string.IsNullOrWhiteSpace(key)) continue;
             BattleAnimationCatalog.Entry candidate = BattleAnimationCatalog.Find(key);
-            if (candidate != null && candidate.key.StartsWith("Elite", StringComparison.Ordinal)) return candidate;
+            if (candidate != null && candidate.IsEnemy) return candidate;
             if (identity == 0)
                 foreach (char character in key.Trim()) identity = unchecked(identity * 31u + character);
         }
         if (definitionId > 0)
         {
             var byId = BattleAnimationCatalog.Find(definitionId.ToString());
-            if (byId != null && byId.key.StartsWith("Elite", StringComparison.Ordinal)) return byId;
+            if (byId != null && byId.IsEnemy) return byId;
         }
         return BattleAnimationCatalog.Find("Elite0" + (1u + identity % 4u));
     }
@@ -188,10 +209,11 @@ public sealed class BattleActorAnimation : MonoBehaviour
                 contactOffset.x *= attackMirror;
                 Vector2 targetOffset = selected.attackTargetBodyOffset * target.BodyHeight;
                 targetOffset.x *= attackMirror;
-                contact = target.BodyCenter + target.transform.TransformVector(targetOffset) - transform.TransformVector(contactOffset);
+                contact = target.DefenseContactPosition + target.transform.TransformVector(targetOffset) - transform.TransformVector(contactOffset);
             }
             else
-                contact = target.FootPosition - transform.TransformVector(Vector3.right * FacingSign * selected.approachDistance * UnitsToPixels);
+                contact = target.FootPosition + target.DefenseContactPosition - target.BodyCenter
+                    - transform.TransformVector(Vector3.right * FacingSign * selected.approachDistance * UnitsToPixels);
             Vector3 ground = target.GroundShadowCenter();
             Vector3 restingGround = GroundShadowCenter();
             if (selected.authoredCrossThrough && selected.impactFrames != null && selected.impactFrames.Length > 0 &&
@@ -259,13 +281,21 @@ public sealed class BattleActorAnimation : MonoBehaviour
             ? Mathf.Clamp(Vector2.Distance(origin, destination) / Mathf.Max(1f, 1300f * PresentationScale),
                 returning ? .38f : .46f, returning ? .52f : .64f) : .18f;
         bool originalFacing = facingRight;
+        bool alignFeet = returning && sequence != null && sequence.alignFeetOnReturn && movement != null;
+        Vector2 departingGround = alignFeet ? actorRoot.InverseTransformPoint(GroundFootPosition()) : Vector3.zero;
         bool matchRecovery = returning && sequence != null && sequence.recoveryFootX != 0f && movement != null;
         float landingX = matchRecovery ? sequence.recoveryFootX * SourceMirror : 0f;
         if (Mathf.Abs(destination.x - origin.x) > 0.01f) facingRight = destination.x > origin.x;
-        float departureOffset = matchRecovery ? landingX - movement.departureFootX * SourceMirror : 0f;
+        Vector2 departureOffset = Vector2.right * (matchRecovery ? landingX - movement.departureFootX * SourceMirror : 0f);
+        if (alignFeet && movement.TryGetFootContacts(Mathf.FloorToInt(MovementFrame(movement, 0f)), out Vector2 startLeft, out Vector2 startRight))
+        {
+            Vector2 startingGround = new Vector2((startLeft.x + startRight.x) * .5f * SourceMirror,
+                Mathf.Min(startLeft.y, startRight.y) - GroundLift(startLeft, startRight)) * BodyHeight;
+            departureOffset = (departingGround - BaseBodyPosition - startingGround) / UnitsToPixels;
+        }
         try
         {
-            travelPoseOffsetX = departureOffset;
+            travelPoseOffset = departureOffset;
             if (movement != null) Begin(movement, false, null);
             externalSampling = true;
             float travelElapsed = 0f;
@@ -280,7 +310,7 @@ public sealed class BattleActorAnimation : MonoBehaviour
                     {
                         bool staged = HasMovementStages(movement);
                         progress = staged ? Mathf.InverseLerp(.2f, .76f, phase) : phase;
-                        travelPoseOffsetX = departureOffset * (1f - Mathf.SmoothStep(0f, 1f, progress));
+                        travelPoseOffset = departureOffset * (1f - Mathf.SmoothStep(0f, 1f, progress));
                         float frame = MovementFrame(movement, phase);
                         elapsed = SourceTime(movement, frame);
                         Sample(elapsed);
@@ -297,7 +327,7 @@ public sealed class BattleActorAnimation : MonoBehaviour
             if (operation == generation)
             {
                 facingRight = originalFacing;
-                travelPoseOffsetX = 0f;
+                travelPoseOffset = Vector2.zero;
                 externalSampling = false;
                 completed = true;
                 audioPlayer.Clear();
@@ -487,6 +517,7 @@ public sealed class BattleActorAnimation : MonoBehaviour
 
     private void Begin(BattleAnimationSequence next, bool repeat, Action<int> impact, float startTime = 0f)
     {
+        hasMeleeGroundAnchor = false;
         hasPreparedHit = false;
         hitPreparationSpeed = 1f;
         sequence = next;
@@ -617,21 +648,31 @@ public sealed class BattleActorAnimation : MonoBehaviour
         if (effects != null) effects.Sample(CurrentSourceFrame);
     }
 
-    internal Vector3 GroundShadowCenter()
+    internal Vector3 GroundShadowCenter() => GroundPosition(false);
+    internal Vector3 GroundFootPosition() => GroundPosition(true);
+
+    private Vector3 GroundPosition(bool lowestSole)
     {
         RectTransform visual = body.rectTransform;
         if (!IsBound && TryGetComponent<IdleAdventureActorView>(out var view))
         {
             view.GetStaticSoles(out Vector2 left, out Vector2 right);
-            return visual.TransformPoint((left + right) * .5f);
+            Vector2 middle = (left + right) * .5f;
+            if (lowestSole) middle.y = Mathf.Min(left.y, right.y);
+            return visual.TransformPoint(middle);
         }
         Vector2 center = entry != null ? entry.groundShadowOffset : Vector2.zero;
         var pose = DisplayedPoseSequence;
         if (pose != null && pose.TryGetFootContacts(DisplayedPoseFrame, out Vector2 leftSole, out Vector2 rightSole))
         {
             center = (leftSole + rightSole) * .5f;
+            if (lowestSole) center.y = Mathf.Min(leftSole.y, rightSole.y);
             if (pose.action != BattleAnimationAction.Idle)
-                center.y -= GroundLift(leftSole, rightSole);
+            {
+                Vector2 landing = pose == sequence && pose.action != BattleAnimationAction.Move
+                    ? Vector2.up * (TailFootCorrection(Mathf.Min(elapsed, duration)).y / BodyHeight) : Vector2.zero;
+                center.y -= GroundLift(leftSole + landing, rightSole + landing);
+            }
         }
         return visual.TransformPoint(center * BodyHeight);
     }
@@ -647,7 +688,12 @@ public sealed class BattleActorAnimation : MonoBehaviour
         if (meleeTarget == null || dying || meleeTarget.body == null) return;
         RectTransform visual = body.rectTransform;
         Vector3 own = GroundShadowCenter();
-        Vector3 targetGround = meleeTarget.GroundShadowCenter();
+        if (!hasMeleeGroundAnchor)
+        {
+            meleeGroundAnchor = actorRoot.parent.InverseTransformPoint(meleeTarget.GroundShadowCenter());
+            hasMeleeGroundAnchor = true;
+        }
+        Vector3 targetGround = actorRoot.parent.TransformPoint(meleeGroundAnchor);
         Vector3 separation = visual.parent.InverseTransformVector(own - targetGround);
         float minGap = (BodyHeight + meleeTarget.BodyHeight) * .16f;
         if (sequence.authoredCrossThrough)
@@ -692,8 +738,15 @@ public sealed class BattleActorAnimation : MonoBehaviour
     private Vector2 TailFootCorrection(float time)
     {
         if (sequence == null) return Vector2.zero;
-        if (sequence.action == BattleAnimationAction.Move) return Vector2.right * (travelPoseOffsetX * UnitsToPixels);
+        if (sequence.action == BattleAnimationAction.Move) return travelPoseOffset * UnitsToPixels;
         if (externalSampling) return Vector2.zero;
+        if (sequence.lockGroundContact && sequence.TryGetFootContacts(FrameIndex(sequence, time), out Vector2 left, out Vector2 right))
+        {
+            BattleAnimationSequence idle = entry.Resolve(BattleAnimationAction.Idle);
+            if (idle != null && idle.TryGetFootContacts(0, out Vector2 restLeft, out Vector2 restRight))
+                return new Vector2(((restLeft.x + restRight.x) - (left.x + right.x)) * .5f * SourceMirror,
+                    Mathf.Min(restLeft.y, restRight.y) - Mathf.Min(left.y, right.y)) * BodyHeight;
+        }
         // Measurements from the imported poses, in source world units. This affects
         // only the landing / final recovery; jumping attacks retain their full arc.
         float offset = sequence.sequenceId == "Swordsman_Hit_01" ? .51f
@@ -811,7 +864,7 @@ public sealed class BattleActorAnimation : MonoBehaviour
         hitPreparationSpeed = 1f;
         DisplayedPoseSequence = null;
         DisplayedPoseFrame = 0;
-        travelPoseOffsetX = 0f;
+        travelPoseOffset = Vector2.zero;
         identity = null;
         meleeTarget = null;
         onImpact = null;

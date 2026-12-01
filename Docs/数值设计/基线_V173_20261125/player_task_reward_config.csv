@@ -1,0 +1,4 @@
+﻿id,task_config_id,reward_seq,reward_type,asset_id,item_id,equipment_id,asset_key_snapshot,asset_name_snapshot,asset_icon_snapshot,asset_category_snapshot,asset_quality_snapshot,quantity,create_time,update_time
+3,3,1,ITEM,1,1,,gold,金币,gold,CURRENCY,EPIC,1,2026-10-21 15:56:46.789587,2026-10-21 15:56:46.789587
+4,6,1,ITEM,1,1,,gold,金币,gold,CURRENCY,EPIC,1,2026-10-21 15:56:46.789587,2026-10-21 15:56:46.789587
+5,7,1,ITEM,1,1,,gold,金币,gold,CURRENCY,EPIC,888,2026-10-21 15:56:46.789587,2026-10-21 15:56:46.789587

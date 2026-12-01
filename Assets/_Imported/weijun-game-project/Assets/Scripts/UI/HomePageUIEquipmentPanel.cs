@@ -81,6 +81,7 @@ public partial class HomePageUI
 
     private void ShowEquipmentPanel()
     {
+        if (!PlayerFeatureAccess.IsUnlocked("EQUIPMENT")) { SetStatus(PlayerFeatureAccess.LockedReason("EQUIPMENT")); return; }
         LoadPendingEquipmentGrowthRequests();
         HideEquipmentPanel();
         HideSystemMailPanel();

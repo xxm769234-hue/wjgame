@@ -31,7 +31,7 @@ public static class LandTypeIconCatalog
         if (string.IsNullOrEmpty(normalized) || !ResourceNames.TryGetValue(normalized, out string resourceName)) return null;
         if (LoadedIcons.TryGetValue(normalized, out Sprite loaded) && loaded != null) return loaded;
 
-        Sprite icon = Resources.Load<Sprite>(ResourceRoot + resourceName);
+        Sprite icon = GameContent.Load<Sprite>(ResourceRoot + resourceName);
         if (icon != null) LoadedIcons[normalized] = icon;
         return icon;
     }

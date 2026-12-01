@@ -75,6 +75,21 @@ public sealed class PurchaseLandSlotRequest
     public int positionX;
     public int positionY;
     public long expectedSceneVersion;
+    public string expectedUnlockMode;
+    public long expectedCurrencyItemId;
+    public string expectedCurrencyItemKey;
+    public long expectedCostAmount;
+    public string expectedRuleFingerprint;
+}
+
+[Serializable]
+public sealed class PurifyLandSlotRequest
+{
+    public int playerId;
+    public int sceneId;
+    public int positionX;
+    public int positionY;
+    public long expectedSceneVersion;
     public long expectedPolicyRevision;
 }
 
@@ -129,6 +144,7 @@ public sealed class UserResponse
     public bool nicknameChangeRequired;
     public string avatarUrl;
     public string avatarSource;
+    public string avatarCode;
     public long avatarVersion;
     public string avatarUpdatedTime;
     public int level;
@@ -163,6 +179,7 @@ public sealed class InventoryItemResponse
 [Serializable]
 public sealed class MapDataResponse
 {
+    public long minimumClientVersionCode;
     public int playerId;
     public int sceneId;
     public string sceneKey;
@@ -202,6 +219,23 @@ public sealed class LandSlotStateResponse
     public bool purchaseAvailable;
     public bool placementUnlocked;
     public long goldCost;
+    public string unlockMode;
+    public string tierCode;
+    public string tierName;
+    public long costAmount;
+    public LandPurchaseCostResponse purchaseCost;
+    public string ruleFingerprint;
+    public long sceneConfigVersion;
+}
+
+[Serializable]
+public sealed class LandPurchaseCostResponse
+{
+    public long itemId;
+    public string itemKey;
+    public string itemName;
+    public string icon;
+    public long amount;
 }
 
 [Serializable]
@@ -1451,6 +1485,7 @@ public sealed class IdleAdventureBuffAppliedResponse
 [Serializable]
 public sealed class LandSceneResponse
 {
+    public long minimumClientVersionCode;
     public int sceneId;
     public int scene_id;
     public string sceneKey;
@@ -1496,6 +1531,7 @@ public sealed class LandSceneResponse
     public string ResolvedSceneKey => string.IsNullOrEmpty(sceneKey) ? scene_key : sceneKey;
     public string ResolvedSceneName => string.IsNullOrEmpty(sceneName) ? scene_name : sceneName;
     public bool IsEnterable => canEnter || can_enter;
+    public bool RequiresClientUpdate => minimumClientVersionCode > BackendClientMetadata.GetClientVersionCode();
     public long ResolvedConfigVersion => configVersion > 0L ? configVersion : config_version;
     public long ResolvedPolicyRevision => landPolicyRevision > 0L ? landPolicyRevision : land_policy_revision;
 }
@@ -1730,6 +1766,32 @@ public sealed class ProductionWorkStateResponse
     public bool productionRunning;
     public long configVersion;
     public ProductionFuelResponse[] fuels;
+}
+
+[Serializable]
+public sealed class ProductionContinuousPolicyResponse
+{
+    public bool featureAvailable;
+    public bool enabled;
+    public long fuelItemId;
+    public string fuelItemKey;
+    public string fuelItemName;
+    public string status;
+    public int activeBuildingCount;
+    public long renewalCycleSeconds;
+    public long fuelPerBuilding;
+    public long nextRenewalCost;
+    public long ownedFuelQuantity;
+    public string nextAttemptAt;
+    public string lastRenewAt;
+    public string lastFailureReason;
+    public long version;
+    public long configVersion;
+    public string serverTime;
+    public long remainingWorkSeconds;
+    public string workUntil;
+    public string renewalTimeMode;
+    public long fuelWorkSecondsPerItem;
 }
 
 [Serializable]
@@ -1970,4 +2032,55 @@ public sealed class OnboardingMutationResponse
     public string status;
     public OnboardingStepResponse currentStep;
     public string serverTime;
+}
+
+/// <summary>4.13.2.1 立即完成报价（GET /api/building/{playerBuildingId}/instant-finish/quote）。</summary>
+[Serializable]
+public sealed class BuildingInstantFinishQuoteResponse
+{
+    public long playerBuildingId;
+    public long taskId;
+    public string taskType;
+    public int targetLevel;
+    public bool enabled;
+    public string currencyKey;
+    public string currencyName;
+    public int unitMinutes;
+    public long unitCost;
+    public long configVersion;
+    public long remainingSeconds;
+    public long cost;
+    public long balance;
+    public bool affordable;
+    public string serverTime;
+    public string scheduledEndTime;
+}
+
+/// <summary>4.13.2.2 立即完成确认请求体；四个字段都必须是 JSON 整数。</summary>
+[Serializable]
+public sealed class BuildingInstantFinishRequest
+{
+    public long playerBuildingId;
+    public long expectedTaskId;
+    public long expectedConfigVersion;
+    public long maxCost;
+}
+
+/// <summary>4.13.2.2 立即完成结果。resultCode：PAID / NATURAL / ALREADY_COMPLETED。</summary>
+[Serializable]
+public sealed class BuildingInstantFinishResponse
+{
+    public string idempotencyKey;
+    public long playerBuildingId;
+    public long taskId;
+    public string taskType;
+    public int targetLevel;
+    public string resultCode;
+    public string currencyKey;
+    public long chargedAmount;
+    public long balanceAfter;
+    public long skippedSeconds;
+    public string scheduledEndTime;
+    public string completedAt;
+    public BuildingResponse building;
 }

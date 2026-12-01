@@ -19,11 +19,20 @@ public sealed class BattleAnimationAudio : MonoBehaviour
         public bool synchronized;
         public bool looping;
         public bool emphasize;
+        public bool emphasized;
+        public bool active;
+        public bool retiring;
+        public float gain;
+        public float envelope;
+        public float fadeElapsed;
+        public float fadeStart;
     }
 
     private readonly List<Voice> voices = new List<Voice>();
     private BattleAnimationSequence sequence;
-    private int voiceCount;
+    private const float AttackFadeSeconds = .025f;
+    private const float ReleaseFadeSeconds = .14f;
+    private const float InterruptedFadeSeconds = .12f;
     private float duration;
     private float previousFrame = -1f;
     private bool samplePaused;
@@ -47,7 +56,7 @@ public sealed class BattleAnimationAudio : MonoBehaviour
             foreach (BattleAudioCue cue in sequence.audioCues)
             {
                 if (cue == null || !cue.IsValid) continue;
-                AddVoice(cue.clip, cue.startFrame, Mathf.Min(sequence.FrameCount, cue.endFrame), cue.volume, true, false, attack);
+                AddVoice(cue.clip, cue.startFrame, Mathf.Min(sequence.FrameCount, cue.endFrame), cue.volume, !cue.preservePitch, false, attack);
             }
             if (!attack || sequence.audioCuesIncludeImpacts) return;
         }
@@ -60,7 +69,7 @@ public sealed class BattleAnimationAudio : MonoBehaviour
                 ? sequence.impactFeedback[index] : null;
             if (attack && profile == null)
             {
-                if (defaultImpact == null) defaultImpact = Resources.Load<BattleHitFeedbackProfile>("BattleAnimations/Feedback/Medium");
+                if (defaultImpact == null) defaultImpact = GameContent.Load<BattleHitFeedbackProfile>("BattleAnimations/Feedback/Medium");
                 profile = defaultImpact;
             }
             if (profile == null) continue;
@@ -94,36 +103,38 @@ public sealed class BattleAnimationAudio : MonoBehaviour
         float frame = Mathf.Clamp(sourceFrame, 0f, sequence.FrameCount);
         if (frame + .001f < previousFrame)
         {
-            for (int index = 0; index < voiceCount; index++)
-            {
-                voices[index].source.Stop();
-                voices[index].started = false;
-                voices[index].paused = false;
-            }
+            // Replay every cue after a rewind, including voices already released.
+            Begin(sequence, duration);
         }
         previousFrame = frame;
-        for (int index = 0; index < voiceCount; index++)
+        foreach (Voice voice in voices)
         {
-            Voice voice = voices[index];
-            if (frame < voice.firstFrame || frame >= voice.lastFrame)
+            if (!voice.active || frame < voice.firstFrame) continue;
+            if (frame >= voice.lastFrame)
             {
-                voice.source.Stop();
-                voice.paused = false;
+                Retire(voice);
                 continue;
             }
-            voice.source.pitch = Mathf.Clamp(voice.pitch * Time.timeScale, .01f, 3f);
             float relativeTime = Mathf.Max(0f, PlaybackTime(frame) - voice.firstTime);
             float progress = relativeTime / voice.span;
             float audioTime = voice.synchronized ? progress * voice.clip.length
                 : relativeTime;
             if (voice.looping) audioTime %= Mathf.Max(.001f, voice.clip.length);
             audioTime = Mathf.Clamp(audioTime, 0f, Mathf.Max(0f, voice.clip.length - 1f / voice.clip.frequency));
+            float correction = voice.synchronized && voice.started && voice.source.isPlaying
+                ? Mathf.Clamp((audioTime - voice.source.time) * .5f, -.08f, .08f) : 0f;
+            voice.source.pitch = Mathf.Clamp(voice.pitch * Time.timeScale * (1f + correction), .01f, 3f);
+            float audibleSpan = voice.looping ? voice.lastTime - voice.firstTime
+                : Mathf.Min(voice.lastTime - voice.firstTime, voice.clip.length / Mathf.Max(.01f, voice.pitch));
+            float fadeIn = Mathf.Min(AttackFadeSeconds, audibleSpan * .2f);
+            float fadeOut = Mathf.Min(ReleaseFadeSeconds, audibleSpan * .3f);
+            float envelope = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(relativeTime / Mathf.Max(.001f, fadeIn)))
+                * Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((audibleSpan - relativeTime) / Mathf.Max(.001f, fadeOut)));
+            SetEnvelope(voice, voice.started ? envelope : 0f);
             if (!voice.started)
             {
                 voice.source.time = audioTime;
                 voice.source.Play();
-                if (voice.emphasize && !voice.source.mute && voice.source.volume > 0f)
-                    SceneBackgroundMusic.EmphasizeBattleSound();
                 voice.started = true;
                 StartedCount++;
             }
@@ -132,8 +143,11 @@ public sealed class BattleAnimationAudio : MonoBehaviour
                 voice.source.UnPause();
             }
             voice.paused = false;
-            if (voice.synchronized && voice.source.isPlaying && Mathf.Abs(voice.source.time - audioTime) > .09f)
-                voice.source.time = audioTime;
+            if (voice.emphasize && !voice.emphasized && !voice.source.mute && voice.source.volume > 0f)
+            {
+                SceneBackgroundMusic.EmphasizeBattleSound();
+                voice.emphasized = true;
+            }
         }
     }
 
@@ -147,15 +161,9 @@ public sealed class BattleAnimationAudio : MonoBehaviour
     {
         foreach (Voice voice in voices)
         {
-            if (voice.source == null) continue;
-            voice.source.Stop();
-            voice.source.clip = null;
-            voice.clip = null;
-            voice.started = false;
-            voice.paused = false;
+            if (voice.active) Retire(voice);
         }
         sequence = null;
-        voiceCount = 0;
         previousFrame = -1f;
         samplePaused = false;
     }
@@ -173,17 +181,24 @@ public sealed class BattleAnimationAudio : MonoBehaviour
     {
         firstFrame = Mathf.Max(0f, firstFrame);
         if (clip == null || lastFrame <= firstFrame) return;
-        if (voiceCount == voices.Count)
+        Voice voice = voices.Find(candidate => !candidate.active && !candidate.retiring);
+        if (voice == null)
         {
-            GameObject sound = new GameObject("Battle Animation Sound " + voiceCount);
+            GameObject sound = new GameObject("Battle Animation Sound " + voices.Count);
             sound.transform.SetParent(transform, false);
             AudioSource source = sound.AddComponent<AudioSource>();
             source.playOnAwake = false;
             source.spatialBlend = 0f;
             source.dopplerLevel = 0f;
-            voices.Add(new Voice { source = source });
+            voice = new Voice { source = source };
+            voices.Add(voice);
         }
-        Voice voice = voices[voiceCount++];
+        voice.active = true;
+        voice.retiring = false;
+        voice.started = false;
+        voice.emphasized = false;
+        voice.paused = false;
+        voice.gain = gain;
         voice.clip = clip;
         voice.source.clip = clip;
         voice.source.loop = looping;
@@ -200,7 +215,39 @@ public sealed class BattleAnimationAudio : MonoBehaviour
             voice.span = Mathf.Max(.001f, (lastFrame - firstFrame) / Mathf.Max(1, sequence.FrameCount)
                 * sequence.audioReferenceDuration * duration / Mathf.Max(.01f, sequence.Duration));
         voice.pitch = synchronized ? clip.length / voice.span : 1f;
-        BattleAudioSettingsBridge.RegisterAudioSource(voice.source, false, gain);
+        SetEnvelope(voice, 0f);
+    }
+
+    private static void SetEnvelope(Voice voice, float envelope)
+    {
+        voice.envelope = Mathf.Clamp01(envelope);
+        BattleAudioSettingsBridge.RegisterAudioSource(voice.source, false, voice.gain * voice.envelope);
+    }
+
+    private static void StopVoice(Voice voice)
+    {
+        SetEnvelope(voice, 0f);
+        if (voice.source != null)
+        {
+            voice.source.Stop();
+            voice.source.clip = null;
+        }
+        voice.clip = null;
+        voice.active = voice.retiring = voice.started = voice.paused = false;
+    }
+
+    private static void Retire(Voice voice)
+    {
+        voice.active = false;
+        if (voice.source == null || !voice.started || (!voice.source.isPlaying && !voice.paused) || voice.envelope <= 0f)
+        {
+            StopVoice(voice);
+            return;
+        }
+        // A new action can start while this source finishes its short release.
+        voice.retiring = true;
+        voice.fadeElapsed = 0f;
+        voice.fadeStart = voice.envelope;
     }
 
     private float PlaybackTime(float frame) => BattleActorAnimation.SourceTime(sequence, frame)
@@ -211,9 +258,8 @@ public sealed class BattleAnimationAudio : MonoBehaviour
 
     private void ApplyPause(bool paused)
     {
-        for (int index = 0; index < voiceCount; index++)
+        foreach (Voice voice in voices)
         {
-            Voice voice = voices[index];
             if (!voice.started) continue;
             if (paused && !voice.paused && voice.source.isPlaying)
             {
@@ -228,13 +274,34 @@ public sealed class BattleAnimationAudio : MonoBehaviour
         }
     }
 
-    private void Update() => ApplyPause(samplePaused || applicationPaused || Time.timeScale <= 0f);
+    private void Update()
+    {
+        bool paused = samplePaused || applicationPaused || Time.timeScale <= 0f;
+        ApplyPause(paused);
+        if (!paused) AdvanceReleases(Time.deltaTime);
+    }
+
+    private void AdvanceReleases(float deltaTime)
+    {
+        foreach (Voice voice in voices)
+        {
+            if (!voice.retiring) continue;
+            voice.fadeElapsed += Mathf.Max(0f, deltaTime);
+            voice.source.pitch = Mathf.Clamp(voice.pitch * Time.timeScale, .01f, 3f);
+            SetEnvelope(voice, voice.fadeStart * (1f - Mathf.SmoothStep(0f, 1f, voice.fadeElapsed / InterruptedFadeSeconds)));
+            if (voice.fadeElapsed >= InterruptedFadeSeconds || !voice.source.isPlaying) StopVoice(voice);
+        }
+    }
     private void OnApplicationPause(bool paused)
     {
         applicationPaused = paused;
         ApplyPause(paused || samplePaused || Time.timeScale <= 0f);
     }
-    private void OnDisable() => Clear();
+    private void OnDisable()
+    {
+        Clear();
+        foreach (Voice voice in voices) StopVoice(voice);
+    }
     private void OnDestroy()
     {
         Clear();

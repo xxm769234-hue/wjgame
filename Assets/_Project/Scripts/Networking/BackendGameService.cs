@@ -80,7 +80,7 @@ public sealed partial class BackendGameService : MonoBehaviour
     public static BackendGameService Instance { get; private set; }
 
     [Header("Connection")]
-    [SerializeField] private string baseUrl = "http://localhost:8080/api";
+    [SerializeField] private string baseUrl = "http://192.168.1.186:8080/api";
     [SerializeField] private bool connectOnStart = true;
     [SerializeField] private bool autoLoginWhenMissingToken = false;
     [SerializeField] private string defaultUsername = "player1";
@@ -177,7 +177,7 @@ public sealed partial class BackendGameService : MonoBehaviour
             return true;
         }
 
-        TextAsset configAsset = Resources.Load<TextAsset>("ApiConfig");
+        TextAsset configAsset = GameContent.Load<TextAsset>("ApiConfig");
         BackendApiConfigData config = null;
         if (configAsset != null && !string.IsNullOrWhiteSpace(configAsset.text))
         {
@@ -315,14 +315,16 @@ public sealed partial class BackendGameService : MonoBehaviour
 
     public Coroutine PurchaseLandSlot(
         LandSlotController slot,
+        LandPurchaseQuote quote,
         Action<BackendResult<LandSlotStateResponse>> onComplete)
     {
-        if (!IsAuthenticated || slot == null)
+        if (!IsAuthenticated || slot == null || quote == null || quote.PlayerId != PlayerId
+            || quote.SceneId != CurrentSceneId || quote.PositionX != slot.GridPosition.x || quote.PositionY != slot.GridPosition.y)
         {
-            onComplete?.Invoke(new BackendResult<LandSlotStateResponse>(false, 0, "Backend session or slot is missing.", null));
+            onComplete?.Invoke(new BackendResult<LandSlotStateResponse>(false, 0, "账号、场景或报价已变化，请重新打开确认框。", null));
             return null;
         }
-        return StartCoroutine(PurchaseLandSlotRoutine(slot, onComplete));
+        return StartCoroutine(PurchaseLandSlotRoutine(slot, quote, onComplete));
     }
 
     public Coroutine PurifyLandSlot(
@@ -410,6 +412,67 @@ public sealed partial class BackendGameService : MonoBehaviour
     public Coroutine CompleteBuildingAction(LandSlotController slot, Action<bool, string> onComplete)
     {
         return RunPlayerBuildingAction("building/complete", slot, true, onComplete);
+    }
+
+    /// <summary>4.13.2.1 获取立即完成报价：只报价，不扣费、不完成任务。</summary>
+    public Coroutine GetBuildingInstantFinishQuote(LandSlotController slot, Action<BackendResult<BuildingInstantFinishQuoteResponse>> onComplete)
+    {
+        if (!IsAuthenticated || slot == null || slot.PlayerBuildingId <= 0)
+        {
+            onComplete?.Invoke(new BackendResult<BuildingInstantFinishQuoteResponse>(false, 0, "Backend session or building is missing.", null));
+            return null;
+        }
+        return StartCoroutine(BackendApiClient.Get<BuildingInstantFinishQuoteResponse>(
+            baseUrl, Token, $"building/{slot.PlayerBuildingId}/instant-finish/quote", value => onComplete?.Invoke(value)));
+    }
+
+    /// <summary>
+    /// 4.13.2.2 确认立即完成。幂等键按「玩家 + 建筑 + 任务」保存，请求体（任务、规则版本、最高费用）作为上下文：
+    /// 网络失败后用原键、原请求体重试；收到服务端明确结果（成功或业务错误）后清除，下次确认重新生成。
+    /// </summary>
+    public Coroutine ConfirmBuildingInstantFinish(LandSlotController slot, BuildingInstantFinishQuoteResponse quote,
+        Action<BackendResult<BuildingInstantFinishResponse>> onComplete)
+    {
+        if (!IsAuthenticated || slot == null || quote == null)
+        {
+            onComplete?.Invoke(new BackendResult<BuildingInstantFinishResponse>(false, 0, "Backend session, building or quote is missing.", null));
+            return null;
+        }
+        BuildingInstantFinishRequest request = new BuildingInstantFinishRequest
+        {
+            playerBuildingId = quote.playerBuildingId > 0 ? quote.playerBuildingId : slot.PlayerBuildingId,
+            expectedTaskId = quote.taskId,
+            expectedConfigVersion = quote.configVersion,
+            maxCost = Math.Max(0L, quote.cost)
+        };
+        string storageKey = $"weijun.building.instantFinish.{PlayerId}.{request.playerBuildingId}.{request.expectedTaskId}";
+        string context = $"{request.expectedTaskId}|{request.expectedConfigVersion}|{request.maxCost}";
+        string idempotencyKey = GetOrCreatePersistedIdempotencyKey(storageKey, context);
+        return StartCoroutine(ConfirmBuildingInstantFinishRoutine(slot, request, idempotencyKey, storageKey, onComplete));
+    }
+
+    private IEnumerator ConfirmBuildingInstantFinishRoutine(LandSlotController slot, BuildingInstantFinishRequest request,
+        string idempotencyKey, string storageKey, Action<BackendResult<BuildingInstantFinishResponse>> onComplete)
+    {
+        BackendResult<BuildingInstantFinishResponse> result = null;
+        yield return BackendApiClient.Post<BuildingInstantFinishResponse>(baseUrl, Token, "building/instant-finish", request, idempotencyKey, value => result = value);
+
+        // 只有拿到服务端明确答复才丢弃幂等键；超时、断网、5xx 保留原键，玩家再点时用原请求重试，避免重复扣费
+        bool definitive = result != null && result.HttpStatus > 0 && result.HttpStatus < 500;
+        if (definitive) DeletePersistedIdempotencyKey(storageKey, idempotencyKey);
+
+        if (result != null && result.Success && result.Data != null)
+        {
+            // 重放返回的是首次快照：不直接用 building / balanceAfter 覆盖，统一以服务端最新状态刷新
+            yield return SyncMapRoutine(null);
+            yield return RefreshUserAndInventoryAfterMutation();
+            yield return LoadAvailableBuildingsRoutine();
+        }
+        else if (result != null && result.Code == 409)
+        {
+            yield return SyncMapRoutine(null);
+        }
+        onComplete?.Invoke(result);
     }
 
     public Coroutine DemolishBuilding(LandSlotController slot, Action<bool, string> onComplete)
@@ -1237,6 +1300,11 @@ public sealed partial class BackendGameService : MonoBehaviour
                 onComplete?.Invoke(false, "Land map response did not match the requested scene.");
                 yield break;
             }
+            if (result.Data.minimumClientVersionCode > BackendClientMetadata.GetClientVersionCode())
+            {
+                onComplete?.Invoke(false, "此场景需要更新游戏版本，请更新后重新进入。");
+                yield break;
+            }
             int resolvedSceneId = result.Data.sceneId > 0 ? result.Data.sceneId : CurrentSceneId;
             if (resolvedSceneId != CurrentSceneId)
             {
@@ -1564,32 +1632,43 @@ public sealed partial class BackendGameService : MonoBehaviour
 
     private IEnumerator PurchaseLandSlotRoutine(
         LandSlotController slot,
+        LandPurchaseQuote quote,
         Action<BackendResult<LandSlotStateResponse>> onComplete)
     {
-        PurchaseLandSlotRequest request = new PurchaseLandSlotRequest
-        {
-            playerId = PlayerId,
-            sceneId = CurrentSceneId,
-            positionX = slot.GridPosition.x,
-            positionY = slot.GridPosition.y,
-            expectedSceneVersion = CurrentSceneConfigVersion,
-            expectedPolicyRevision = CurrentLandPolicyRevision
-        };
+        SessionRequestSnapshot session = CaptureSessionRequest();
+        int requestSceneGeneration = sceneRequestGeneration;
+        PurchaseLandSlotRequest request = quote.ToRequest();
 
         BackendResult<LandSlotStateResponse> result = null;
         yield return BackendApiClient.Post<LandSlotStateResponse>(
             baseUrl,
-            Token,
+            session.Token,
             "land/slot/purchase",
             request,
             value => result = value);
 
+        if (!IsSessionRequestCurrent(session) || !IsSceneRequestCurrent(quote.SceneId, requestSceneGeneration))
+        {
+            onComplete?.Invoke(Failed<LandSlotStateResponse>("账号或场景已变化，请重新读取地图。"));
+            yield break;
+        }
         bool success = result != null && result.Success && result.Data != null;
         if (success)
         {
-            slot.ApplyRemoteUnlockState(result.Data);
+            if (slot != null) slot.ApplyRemoteUnlockState(result.Data);
             yield return RequestUserRoutine(null);
+            if (!IsSessionRequestCurrent(session) || !IsSceneRequestCurrent(quote.SceneId, requestSceneGeneration))
+            {
+                onComplete?.Invoke(Failed<LandSlotStateResponse>("账号或场景已变化，请重新读取地图。"));
+                yield break;
+            }
             yield return SyncMapRoutine(null);
+            if (!IsSessionRequestCurrent(session) || !IsSceneRequestCurrent(quote.SceneId, requestSceneGeneration))
+            {
+                onComplete?.Invoke(Failed<LandSlotStateResponse>("账号或场景已变化，请重新读取地图。"));
+                yield break;
+            }
+            yield return LoadLandScenesRoutine(null);
         }
 
         onComplete?.Invoke(result);
@@ -1599,9 +1678,11 @@ public sealed partial class BackendGameService : MonoBehaviour
         LandSlotController slot,
         Action<BackendResult<LandSlotStateResponse>> onComplete)
     {
-        PurchaseLandSlotRequest request = new PurchaseLandSlotRequest
+        SessionRequestSnapshot session = CaptureSessionRequest();
+        int requestSceneGeneration = sceneRequestGeneration;
+        PurifyLandSlotRequest request = new PurifyLandSlotRequest
         {
-            playerId = PlayerId,
+            playerId = session.PlayerId,
             sceneId = CurrentSceneId,
             positionX = slot.GridPosition.x,
             positionY = slot.GridPosition.y,
@@ -1612,16 +1693,26 @@ public sealed partial class BackendGameService : MonoBehaviour
         BackendResult<LandSlotStateResponse> result = null;
         yield return BackendApiClient.Post<LandSlotStateResponse>(
             baseUrl,
-            Token,
+            session.Token,
             "land/slot/purify",
             request,
             value => result = value);
 
+        if (!IsSessionRequestCurrent(session) || !IsSceneRequestCurrent(request.sceneId, requestSceneGeneration))
+        {
+            onComplete?.Invoke(Failed<LandSlotStateResponse>("账号或场景已变化，请重新读取地图。"));
+            yield break;
+        }
         bool success = result != null && result.Success && result.Data != null;
         if (success)
         {
-            slot.ApplyRemoteUnlockState(result.Data);
+            if (slot != null) slot.ApplyRemoteUnlockState(result.Data);
             yield return RefreshUserAndInventoryAfterMutation();
+            if (!IsSessionRequestCurrent(session) || !IsSceneRequestCurrent(request.sceneId, requestSceneGeneration))
+            {
+                onComplete?.Invoke(Failed<LandSlotStateResponse>("账号或场景已变化，请重新读取地图。"));
+                yield break;
+            }
             yield return SyncMapRoutine(null);
         }
 
@@ -2353,9 +2444,21 @@ public sealed partial class BackendGameService : MonoBehaviour
         PlayerPrefs.SetString("PlayerNicknameUpdatedTime", snapshot.nicknameUpdatedTime ?? string.Empty);
         PlayerPrefs.SetInt("PlayerNicknameChangeCount", Math.Max(0, snapshot.nicknameChangeCount));
         PlayerPrefs.SetInt("PlayerNicknameChangeRequired", snapshot.nicknameChangeRequired ? 1 : 0);
+        long cachedAvatarVersion;
+        if (PlayerPrefs.GetInt("PlayerAvatarOwnerId", 0) == ToSafeInt(snapshot.id)
+            && long.TryParse(PlayerPrefs.GetString("PlayerAvatarVersion", "0"), out cachedAvatarVersion)
+            && cachedAvatarVersion > snapshot.avatarVersion)
+        {
+            snapshot.avatarUrl = PlayerPrefs.GetString("PlayerAvatarUrl", string.Empty);
+            snapshot.avatarSource = PlayerPrefs.GetString("PlayerAvatarSource", "DEFAULT");
+            snapshot.avatarCode = PlayerPrefs.GetString("PlayerAvatarCode", string.Empty);
+            snapshot.avatarVersion = cachedAvatarVersion;
+            snapshot.avatarUpdatedTime = PlayerPrefs.GetString("PlayerAvatarUpdatedTime", string.Empty);
+        }
         PlayerPrefs.SetInt("PlayerAvatarOwnerId", ToSafeInt(snapshot.id));
         PlayerPrefs.SetString("PlayerAvatarUrl", snapshot.avatarUrl ?? string.Empty);
         PlayerPrefs.SetString("PlayerAvatarSource", snapshot.avatarSource ?? "DEFAULT");
+        PlayerPrefs.SetString("PlayerAvatarCode", snapshot.avatarCode ?? string.Empty);
         PlayerPrefs.SetString("PlayerAvatarVersion", Math.Max(0L, snapshot.avatarVersion).ToString());
         PlayerPrefs.SetString("PlayerAvatarUpdatedTime", snapshot.avatarUpdatedTime ?? string.Empty);
         PlayerPrefs.SetString("PlayerTotalExperience", Math.Max(0L, snapshot.totalExperience).ToString());

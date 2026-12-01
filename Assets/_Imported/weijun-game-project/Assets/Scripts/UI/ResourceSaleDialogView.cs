@@ -382,7 +382,7 @@ public sealed class ResourceSaleDialogView : MonoBehaviour
     {
         if (button == null) return;
         Image image = button.GetComponent<Image>();
-        Sprite sprite = Resources.Load<Sprite>(resourcePath);
+        Sprite sprite = GameContent.Load<Sprite>(resourcePath);
         if (image == null || sprite == null) return;
         image.sprite = sprite;
         image.overrideSprite = null;

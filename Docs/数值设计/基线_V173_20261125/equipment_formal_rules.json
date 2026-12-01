@@ -1,0 +1,122 @@
+{
+  "slots" : {
+    "ARMOR" : {
+      "speedBonus" : {
+        "base" : 0,
+        "perLevel" : 0,
+        "acceleration" : 0
+      },
+      "attackBonus" : {
+        "base" : 0,
+        "perLevel" : 0,
+        "acceleration" : 0
+      },
+      "healthBonus" : {
+        "base" : 40,
+        "perLevel" : 10,
+        "acceleration" : 0
+      },
+      "defenseBonus" : {
+        "base" : 4,
+        "perLevel" : 0.4,
+        "acceleration" : 0
+      }
+    },
+    "BOOTS" : {
+      "speedBonus" : {
+        "base" : 0,
+        "perLevel" : 0,
+        "acceleration" : 0
+      },
+      "attackBonus" : {
+        "base" : 0,
+        "perLevel" : 0,
+        "acceleration" : 0
+      },
+      "healthBonus" : {
+        "base" : 15,
+        "perLevel" : 4,
+        "acceleration" : 0
+      },
+      "defenseBonus" : {
+        "base" : 1,
+        "perLevel" : 0.1,
+        "acceleration" : 0
+      }
+    },
+    "GLOVES" : {
+      "speedBonus" : {
+        "base" : 0,
+        "perLevel" : 0,
+        "acceleration" : 0
+      },
+      "attackBonus" : {
+        "base" : 4,
+        "perLevel" : 0.8,
+        "acceleration" : 0
+      },
+      "healthBonus" : {
+        "base" : 0,
+        "perLevel" : 0,
+        "acceleration" : 0
+      },
+      "defenseBonus" : {
+        "base" : 1,
+        "perLevel" : 0.1,
+        "acceleration" : 0
+      }
+    },
+    "HELMET" : {
+      "speedBonus" : {
+        "base" : 0,
+        "perLevel" : 0,
+        "acceleration" : 0
+      },
+      "attackBonus" : {
+        "base" : 0,
+        "perLevel" : 0,
+        "acceleration" : 0
+      },
+      "healthBonus" : {
+        "base" : 25,
+        "perLevel" : 6,
+        "acceleration" : 0
+      },
+      "defenseBonus" : {
+        "base" : 2,
+        "perLevel" : 0.2,
+        "acceleration" : 0
+      }
+    },
+    "WEAPON" : {
+      "speedBonus" : {
+        "base" : 0,
+        "perLevel" : 0,
+        "acceleration" : 0
+      },
+      "attackBonus" : {
+        "base" : 10,
+        "perLevel" : 2,
+        "acceleration" : 0
+      },
+      "healthBonus" : {
+        "base" : 0,
+        "perLevel" : 0,
+        "acceleration" : 0
+      },
+      "defenseBonus" : {
+        "base" : 0,
+        "perLevel" : 0,
+        "acceleration" : 0
+      }
+    }
+  },
+  "schemaVersion" : 1,
+  "qualityMultipliers" : {
+    "EPIC" : 1.65,
+    "FINE" : 1.15,
+    "COMMON" : 1,
+    "EXCELLENT" : 1.35,
+    "LEGENDARY" : 2
+  }
+}

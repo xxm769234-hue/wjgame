@@ -27,7 +27,7 @@ MonoBehaviour:
   action: 4
   frameRate: 24
   playbackDuration: 2.268000
-  audioReferenceDuration: 2.100000
+  audioReferenceDuration: 0
   loop: 0
   frames:
   - {fileID: 21300000, guid: d12ff8dda3495853b06be991c790c37a, type: 3}
@@ -212,7 +212,8 @@ MonoBehaviour:
   - 2.221891
   - 2.244946
   audioCues:
-  - clip: {fileID: 8300000, guid: b34430fba27a5db5bab351f5422e6b42, type: 3}
-    startFrame: 18
-    endFrame: 59
-    volume: 0.38
+  - clip: {fileID: 8300000, guid: 2aa4695068e660e76a8f2dd92297e83d, type: 3}
+    startFrame: 0
+    endFrame: 90
+    volume: 0.8
+  audioCuesIncludeImpacts: 1

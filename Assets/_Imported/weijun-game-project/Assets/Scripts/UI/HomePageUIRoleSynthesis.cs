@@ -54,7 +54,7 @@ public partial class HomePageUI
         shade.raycastTarget = true;
         BookArea(shade.transform,0,0,1,1);
         Image page = CreateImage("Synthesis Paper",shade.transform,Color.white);
-        page.sprite = Resources.Load<Sprite>("UI/ApprovedUi/Panels/PaperPanel");
+        page.sprite = GameContent.Load<Sprite>("UI/ApprovedUi/Panels/PaperPanel");
         BookArea(page.transform,.22f,.13f,.78f,.87f);
         SynthesisLabel(page.transform,"Title","角色合成",36,.12f,.77f,.88f,.91f).fontStyle = FontStyles.Bold;
         synthesisIcon = CreateImage("Fragment",page.transform,Color.white);

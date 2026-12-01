@@ -20,7 +20,7 @@ MonoBehaviour:
   action: 3
   frameRate: 67.59259
   playbackDuration: 0.993452
-  audioReferenceDuration: 1.080000
+  audioReferenceDuration: 0
   loop: 0
   targetsEnemy: 1
   frames:
@@ -185,14 +185,30 @@ MonoBehaviour:
   - 29
   impactFeedback:
   - {fileID: 11400000, guid: 4ca690a3749d511c85307105ac5c4389, type: 2}
-  approachDistance: 1.85
+  effects:
+  - effect: {fileID: 11400000, guid: 1e710cfed8df50bd9ae47c2d6e7f85d7, type: 2}
+    placement: 1
+    startFrame: 17
+    launchFrame: 17
+    contactFrame: 29
+    endFrame: 73
+    firstEffectFrame: 0
+    launchEffectFrame: 0
+    contactEffectFrame: 10
+    impactIndex: 0
+    width: 6.4
+    opacity: 1
+    sourceOffset: {x: -0.24, y: 0.64}
+    targetBodyOffset: {x: 0, y: 0}
+    arcHeight: 0
+    projectileDirection: {x: 0, y: 0}
+    projectileDistance: 0
+    formationOffset: {x: 0, y: 0}
+    formationCoverage: {x: 0, y: 0}
+  approachDistance: 0
   audioCues:
-  - clip: {fileID: 8300000, guid: 81e0775e04df5c439d49e5307bbbaf23, type: 3}
+  - clip: {fileID: 8300000, guid: 49298aa83ae6f141ec6147c420e4fd93, type: 3}
     startFrame: 0
     endFrame: 73
-    volume: 0.69
-  - clip: {fileID: 8300000, guid: 47ee52c8e2fd582b82e0e2590bd1a407, type: 3}
-    startFrame: 0
-    endFrame: 73
-    volume: 0.48
+    volume: 0.8
   audioCuesIncludeImpacts: 1

@@ -90,6 +90,21 @@ public sealed class ProductionWorkTimePanel : MonoBehaviour
     private string workTimeIdempotencyKey = string.Empty;
     private bool stateRequestRunning;
     private bool workTimeRequestRunning;
+    private bool continuousMode;
+    private bool policyRequestRunning;
+    private bool policyConfirmationReady;
+    private bool policyConfirmationEnabled;
+    private long policyConfirmationFuelId;
+    private ProductionContinuousPolicyResponse continuousPolicy;
+    private Button manualTab;
+    private Button continuousTab;
+    private Button disableContinuousButton;
+    private TMP_Text continuousText;
+    private Image quantityBackground;
+    private float nextPolicyRefresh;
+    private string policyOwnerToken;
+    private int policySessionRevision;
+    private BackendGameService observedService;
 
     public RectTransform ResolveOnboardingTarget()
     {
@@ -147,8 +162,15 @@ public sealed class ProductionWorkTimePanel : MonoBehaviour
         SmallButtonIconUtility.ApplyOutlinedLabel(title);
         stateText = CreateText("Work State", popupObject.transform, "正在读取工作时间...", 20f,
             TextAlignmentOptions.Center, PaperTextColor, new Vector2(0f, 208f), new Vector2(480f, 64f));
-        CreateText("Fuel Heading", popupObject.transform, "选择补充资源", 18f, TextAlignmentOptions.MidlineLeft,
-            MutedTextColor, new Vector2(0f, 161f), new Vector2(516f, 28f));
+        manualTab = CreateButton("Manual Supply Tab", popupObject.transform, "手动补充", Color.white, () => SetSupplyMode(false));
+        continuousTab = CreateButton("Continuous Supply Tab", popupObject.transform, "持续供给", Color.white, () => SetSupplyMode(true));
+        disableContinuousButton = CreateButton("Disable Continuous Supply", popupObject.transform, "关闭供给", Color.white, () => PreviewContinuousPolicy(false));
+        SetCenterRect(manualTab.GetComponent<RectTransform>(), new Vector2(-170f, 161f), new Vector2(156f, 32f));
+        SetCenterRect(continuousTab.GetComponent<RectTransform>(), new Vector2(0f, 161f), new Vector2(156f, 32f));
+        SetCenterRect(disableContinuousButton.GetComponent<RectTransform>(), new Vector2(170f, 161f), new Vector2(156f, 32f));
+        ApplyButtonSkin(manualTab, "ButtonSecondary");
+        ApplyButtonSkin(continuousTab, "ButtonSecondary");
+        ApplyButtonSkin(disableContinuousButton, "ButtonSecondary");
 
         BuildFuelList();
 
@@ -161,7 +183,7 @@ public sealed class ProductionWorkTimePanel : MonoBehaviour
         selectionText.overflowMode = TextOverflowModes.Ellipsis;
         decreaseButton = CreateButton("Decrease Quantity", popupObject.transform, "−", Color.white, DecreaseQuantity);
         SetCenterRect(decreaseButton.GetComponent<RectTransform>(), new Vector2(-136f, -134f), new Vector2(42f, 42f));
-        Image quantityBackground = CreateImage("Quantity Background", popupObject.transform, Color.white).GetComponent<Image>();
+        quantityBackground = CreateImage("Quantity Background", popupObject.transform, Color.white).GetComponent<Image>();
         quantityBackground.sprite = resourceCardSprite;
         quantityBackground.type = Image.Type.Sliced;
         quantityBackground.pixelsPerUnitMultiplier = 2f;
@@ -180,6 +202,11 @@ public sealed class ProductionWorkTimePanel : MonoBehaviour
 
         previewText = CreateText("Preview", popupObject.transform, string.Empty, 17f, TextAlignmentOptions.Center,
             MutedTextColor, new Vector2(0f, -182f), new Vector2(516f, 40f));
+        continuousText = CreateText("Continuous Policy", popupObject.transform, string.Empty, 16f, TextAlignmentOptions.Center,
+            PaperTextColor, new Vector2(0f, -157f), new Vector2(516f, 90f));
+        continuousText.enableAutoSizing = true;
+        continuousText.fontSizeMin = 13f;
+        continuousText.fontSizeMax = 16f;
         statusText = CreateText("Status", popupObject.transform, string.Empty, 15f, TextAlignmentOptions.Center,
             new Color(0.62f, 0.20f, 0.08f, 1f), new Vector2(0f, -224f), new Vector2(516f, 42f));
         ConfigureStatusScroll();
@@ -253,6 +280,7 @@ public sealed class ProductionWorkTimePanel : MonoBehaviour
         popupObject.SetActive(true);
         SetStatus(string.Empty);
         LoadWorkState();
+        LoadContinuousPolicy();
     }
 
     private void ClosePopup()
@@ -261,6 +289,7 @@ public sealed class ProductionWorkTimePanel : MonoBehaviour
         workTimePreview = null;
         workTimePreviewRequest = null;
         workTimeIdempotencyKey = string.Empty;
+        policyConfirmationReady = false;
         SetStatus(string.Empty);
         RefreshUi();
     }
@@ -300,12 +329,14 @@ public sealed class ProductionWorkTimePanel : MonoBehaviour
 
     private void SelectFuel(ProductionFuelResponse fuel)
     {
-        if (fuel == null || fuel.itemId <= 0L || fuel.maxConsumableQuantity <= 0L) return;
+        if (fuel == null || fuel.itemId <= 0L || (!continuousMode && fuel.maxConsumableQuantity <= 0L)) return;
+        if (policyRequestRunning || workTimeRequestRunning) return;
         selectedFuel = fuel;
         selectedQuantity = 1L;
         workTimePreview = null;
         workTimePreviewRequest = null;
         workTimeIdempotencyKey = string.Empty;
+        policyConfirmationReady = false;
         SetStatus(string.Empty);
         RefreshUi();
     }
@@ -342,6 +373,7 @@ public sealed class ProductionWorkTimePanel : MonoBehaviour
 
     private void PreviewWorkTime()
     {
+        if (continuousMode) { PreviewContinuousPolicy(true); return; }
         BackendGameService service = BackendGameService.Instance;
         if (workTimeRequestRunning || stateRequestRunning) return;
         if (service == null || !service.IsAuthenticated)
@@ -406,6 +438,7 @@ public sealed class ProductionWorkTimePanel : MonoBehaviour
 
     private void ConfirmWorkTime()
     {
+        if (continuousMode) { ConfirmContinuousPolicy(); return; }
         BackendGameService service = BackendGameService.Instance;
         if (workTimeRequestRunning || workTimePreviewRequest == null || workTimePreview == null) return;
         if (service == null || !service.IsAuthenticated)
@@ -484,7 +517,7 @@ public sealed class ProductionWorkTimePanel : MonoBehaviour
             }
         }
         selectedFuel = replacement;
-        if (selectedFuel == null || selectedFuel.maxConsumableQuantity <= 0L)
+        if (selectedFuel == null || (!continuousMode && selectedFuel.maxConsumableQuantity <= 0L))
         {
             selectedFuel = null;
             selectedQuantity = 0L;
@@ -525,12 +558,151 @@ public sealed class ProductionWorkTimePanel : MonoBehaviour
         }
 
         bool hasSelection = selectedFuel != null && selectedQuantity > 0L;
-        bool busy = stateRequestRunning || workTimeRequestRunning;
+        bool busy = stateRequestRunning || workTimeRequestRunning || policyRequestRunning;
         if (decreaseButton != null) decreaseButton.interactable = hasSelection && !busy && selectedQuantity > 1L;
         if (increaseButton != null) increaseButton.interactable = hasSelection && !busy && selectedQuantity < selectedFuel.maxConsumableQuantity;
         if (maximumButton != null) maximumButton.interactable = hasSelection && !busy;
         if (previewButton != null) previewButton.interactable = hasSelection && !busy;
         if (confirmButton != null) confirmButton.interactable = workTimePreview != null && workTimePreviewRequest != null && !busy;
+        RefreshContinuousUi(busy);
+    }
+
+    private void SetSupplyMode(bool continuous)
+    {
+        if (policyRequestRunning || workTimeRequestRunning) return;
+        continuousMode = continuous;
+        policyConfirmationReady = false;
+        workTimePreview = null;
+        workTimePreviewRequest = null;
+        RebindSelectedFuel();
+        SetStatus(string.Empty);
+        RefreshUi();
+        if (continuous) LoadContinuousPolicy();
+    }
+
+    private void LoadContinuousPolicy()
+    {
+        BackendGameService service = BackendGameService.Instance;
+        if (policyRequestRunning || workTimeRequestRunning || service == null || !service.IsAuthenticated) return;
+        policyRequestRunning = true;
+        policyOwnerToken = service.Token;
+        int requestedRevision = policySessionRevision;
+        policyConfirmationReady = false;
+        nextPolicyRefresh = Time.unscaledTime + 45f;
+        RefreshUi();
+        service.LoadProductionContinuousPolicy(result =>
+        {
+            if (this == null || requestedRevision != policySessionRevision) return;
+            policyRequestRunning = false;
+            if (!service.IsAuthenticated || policyOwnerToken != service.Token) return;
+            if (result != null && result.Success && result.Data != null)
+            {
+                continuousPolicy = result.Data;
+                workState = service.CurrentWorkState;
+                RebindSelectedFuel();
+            }
+            else
+            {
+                continuousPolicy = null;
+                if (continuousMode) SetStatus(result == null ? "持续供给状态读取失败" : result.Message);
+            }
+            RefreshUi();
+        });
+    }
+
+    private void PreviewContinuousPolicy(bool enable)
+    {
+        if (continuousPolicy == null || policyRequestRunning || stateRequestRunning || workTimeRequestRunning) return;
+        if (enable && (!continuousPolicy.featureAvailable || selectedFuel == null)) return;
+        continuousMode = true;
+        policyConfirmationEnabled = enable;
+        policyConfirmationFuelId = enable ? selectedFuel.itemId : 0L;
+        policyConfirmationReady = true;
+        SetStatus(enable
+            ? "确认后持续消耗所选食品。工时耗尽时可能立即扣除一周期费用，库存不足则等待资源。"
+            : "确认后停止自动扣费，已支付的工作时间保留。请点击下方确认关闭。");
+        RefreshUi();
+    }
+
+    private void ConfirmContinuousPolicy()
+    {
+        BackendGameService service = BackendGameService.Instance;
+        if (!policyConfirmationReady || policyRequestRunning || stateRequestRunning || workTimeRequestRunning
+            || continuousPolicy == null || service == null || !service.IsAuthenticated || service.Token != policyOwnerToken) return;
+        if (policyConfirmationEnabled && !continuousPolicy.featureAvailable) return;
+        policyConfirmationReady = false;
+        policyRequestRunning = true;
+        int requestedRevision = policySessionRevision;
+        SetStatus("正在更新持续供给…");
+        RefreshUi();
+        service.UpdateProductionContinuousPolicy(policyConfirmationEnabled, policyConfirmationFuelId, continuousPolicy.version, result =>
+        {
+            if (this == null || requestedRevision != policySessionRevision) return;
+            policyRequestRunning = false;
+            if (!service.IsAuthenticated || service.Token != policyOwnerToken) return;
+            if (result != null && result.Success && result.Data != null)
+            {
+                continuousPolicy = result.Data;
+                workState = service.CurrentWorkState;
+                RebindSelectedFuel();
+                SetStatus("持续供给设置已更新");
+                service.RefreshProductions();
+                nextPolicyRefresh = Time.unscaledTime + 45f;
+            }
+            else
+            {
+                continuousPolicy = null;
+                SetStatus((result == null ? "更新结果未确认" : result.Message) + "，正在刷新，请核对后重新确认。");
+                LoadContinuousPolicy();
+            }
+            RefreshUi();
+        });
+    }
+
+    private void RefreshContinuousUi(bool busy)
+    {
+        if (continuousText == null) return;
+        manualTab.interactable = !busy && continuousMode;
+        continuousTab.interactable = !busy && !continuousMode;
+        disableContinuousButton.gameObject.SetActive(continuousMode);
+        disableContinuousButton.interactable = !busy && continuousPolicy != null && continuousPolicy.enabled;
+        decreaseButton.gameObject.SetActive(!continuousMode);
+        increaseButton.gameObject.SetActive(!continuousMode);
+        maximumButton.gameObject.SetActive(!continuousMode);
+        quantityText.gameObject.SetActive(!continuousMode);
+        quantityBackground.gameObject.SetActive(!continuousMode);
+        previewText.gameObject.SetActive(!continuousMode);
+        continuousText.gameObject.SetActive(continuousMode);
+        previewButton.GetComponentInChildren<TMP_Text>().text = continuousMode ? "预览供给" : "预览补充";
+        confirmButton.GetComponentInChildren<TMP_Text>().text = continuousMode
+            ? (policyConfirmationReady && !policyConfirmationEnabled ? "确认关闭" : "确认供给") : "确认补充";
+        if (!continuousMode) return;
+        previewButton.interactable = !busy && continuousPolicy != null && continuousPolicy.featureAvailable && selectedFuel != null;
+        confirmButton.interactable = !busy && policyConfirmationReady && continuousPolicy != null;
+        if (continuousPolicy == null)
+        {
+            continuousText.text = policyRequestRunning ? "正在读取持续供给…" : "持续供给状态暂不可用";
+            return;
+        }
+        string state;
+        switch (continuousPolicy.status)
+        {
+            case "DISABLED": state = "持续生产已关闭"; break;
+            case "RUNNING": state = "持续生产已开启"; break;
+            case "WAITING_RESOURCE": state = "供给物品不足，等待资源"; break;
+            case "NO_ACTIVE_BUILDING": state = "暂无有效生产建筑"; break;
+            default: state = "持续生产暂不可用"; break;
+        }
+        if (!continuousPolicy.featureAvailable) state = "持续生产暂未开放";
+        stateText.text = $"剩余工时  {FormatDuration(continuousPolicy.remainingWorkSeconds)}\n<size=16>{state}</size>";
+        string duration = continuousPolicy.renewalCycleSeconds > 0 ? FormatDuration(continuousPolicy.renewalCycleSeconds) : "选择食品后由服务端确认";
+        string fuelName = string.IsNullOrEmpty(continuousPolicy.fuelItemName) ? "未选择" : continuousPolicy.fuelItemName;
+        continuousText.text = $"当前供给：{fuelName} · 库存 {continuousPolicy.ownedFuelQuantity}\n"
+            + $"有效建筑 {continuousPolicy.activeBuildingCount} · 每周期 {continuousPolicy.nextRenewalCost} 份 · {duration}";
+        if (selectedFuel != null && selectedFuel.itemId != continuousPolicy.fuelItemId)
+            continuousText.text += $"\n拟选 {ResolveFuelName(selectedFuel)} · 库存 {selectedFuel.ownedQuantity} · 每栋 {continuousPolicy.fuelPerBuilding} 份，实际时长以提交结果为准";
+        else if (!string.IsNullOrWhiteSpace(continuousPolicy.lastFailureReason))
+            continuousText.text += "\n" + continuousPolicy.lastFailureReason;
     }
 
     private void ConfigureOpenButtonVisual()
@@ -600,7 +772,7 @@ public sealed class ProductionWorkTimePanel : MonoBehaviour
         iconRect.anchoredPosition = new Vector2(0f, 18f);
 
         openButtonIcon = iconObject.GetComponent<Image>();
-        openButtonIcon.sprite = Resources.Load<Sprite>("UI/Simulation/ProductionWorkTimeButton");
+        openButtonIcon.sprite = GameContent.Load<Sprite>("UI/Simulation/ProductionWorkTimeButton");
         openButtonIcon.color = Color.white;
         openButtonIcon.preserveAspect = true;
         openButtonIcon.raycastTarget = false;
@@ -631,7 +803,8 @@ public sealed class ProductionWorkTimePanel : MonoBehaviour
             LayoutElement element = button.gameObject.AddComponent<LayoutElement>();
             element.minHeight = 68f;
             element.preferredHeight = 68f;
-            button.interactable = fuel.maxConsumableQuantity > 0L;
+            button.interactable = (continuousMode || fuel.maxConsumableQuantity > 0L)
+                && !stateRequestRunning && !workTimeRequestRunning && !policyRequestRunning;
             if (selectedFuel != null && selectedFuel.itemId == fuel.itemId)
             {
                 button.GetComponent<Image>().color = new Color(1f, 0.89f, 0.64f, 1f);
@@ -699,10 +872,10 @@ public sealed class ProductionWorkTimePanel : MonoBehaviour
     {
         if (popupObject == null) return;
         Image image = popupObject.GetComponent<Image>();
-        popupsTexture = Resources.Load<Texture2D>("UI/LandInfoPanelPopups");
-        controlsTexture = Resources.Load<Texture2D>("UI/LandInfoPanelControls");
-        resourceCardSprite = Resources.Load<Sprite>("UI/WorkTimeResourceCard");
-        resourceIcons = Resources.Load<ProductionWorkTimeIconCatalog>("UI/ProductionWorkTimeIcons");
+        popupsTexture = GameContent.Load<Texture2D>("UI/LandInfoPanelPopups");
+        controlsTexture = GameContent.Load<Texture2D>("UI/LandInfoPanelControls");
+        resourceCardSprite = GameContent.Load<Sprite>("UI/WorkTimeResourceCard");
+        resourceIcons = GameContent.Load<ProductionWorkTimeIconCatalog>("UI/ProductionWorkTimeIcons");
         image.sprite = GetSkinSprite("BuildingListPanel", true);
         image.type = Image.Type.Simple;
         image.preserveAspect = true;
@@ -956,10 +1129,51 @@ public sealed class ProductionWorkTimePanel : MonoBehaviour
     {
         if (popupObject != null && popupObject.activeSelf && canvasRect != null && lastCanvasSize != canvasRect.rect.size)
             FitPopupToCanvas();
+        BackendGameService service = BackendGameService.Instance;
+        if (observedService != service)
+        {
+            if (observedService != null) observedService.InventorySnapshotChanged -= OnSupplyInventoryChanged;
+            observedService = service;
+            if (observedService != null) observedService.InventorySnapshotChanged += OnSupplyInventoryChanged;
+        }
+        string currentToken = service != null && service.IsAuthenticated ? service.Token : null;
+        if (policyOwnerToken != currentToken)
+        {
+            policySessionRevision++;
+            policyOwnerToken = currentToken;
+            continuousPolicy = null;
+            workState = null;
+            selectedFuel = null;
+            policyConfirmationReady = false;
+            policyRequestRunning = false;
+            nextPolicyRefresh = 0f;
+            RefreshUi();
+        }
+        if (popupObject != null && popupObject.activeSelf && Time.unscaledTime >= nextPolicyRefresh
+            && !policyConfirmationReady && !stateRequestRunning) LoadContinuousPolicy();
+    }
+
+    private void OnApplicationFocus(bool focused)
+    {
+        if (focused && popupObject != null && popupObject.activeSelf) LoadContinuousPolicy();
+    }
+
+    private void OnApplicationPause(bool paused)
+    {
+        if (!paused && popupObject != null && popupObject.activeSelf) LoadContinuousPolicy();
+    }
+
+    private void OnSupplyInventoryChanged(InventoryItemResponse[] items)
+    {
+        if (policyRequestRunning) return;
+        policyConfirmationReady = false;
+        nextPolicyRefresh = Time.unscaledTime + 1f;
+        RefreshUi();
     }
 
     private void OnDestroy()
     {
+        if (observedService != null) observedService.InventorySnapshotChanged -= OnSupplyInventoryChanged;
         if (popupObject != null) Destroy(popupObject);
         if (openButton != null) Destroy(openButton.gameObject);
         foreach (Sprite sprite in skinSprites.Values)

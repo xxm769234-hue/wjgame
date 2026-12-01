@@ -119,12 +119,8 @@ MonoBehaviour:
     opacity: 1
     sourceOffset: {x: -0.24, y: 0.64}
   audioCues:
-  - clip: {fileID: 8300000, guid: 709a4cd990175999a1d0b1fe8561a565, type: 3}
+  - clip: {fileID: 8300000, guid: df41e321c5cee4a0728f5df83299c9aa, type: 3}
     startFrame: 0
     endFrame: 73
-    volume: 0.69
-  - clip: {fileID: 8300000, guid: a711a409c2a756d38077a045ba4f06e2, type: 3}
-    startFrame: 0
-    endFrame: 73
-    volume: 0.48
-  audioCuesIncludeImpacts: 1
+    volume: 0.8
+  audioCuesIncludeImpacts: 0

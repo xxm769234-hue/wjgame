@@ -84,24 +84,24 @@ public sealed class IdleAdventureActorView : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (battleAnimation != null && battleAnimation.IsBound && !Mathf.Approximately(headerBodyHeight, battleAnimation.BodyHeight))
+            ConfigureActorHeader();
         if (labelsAnchor != null)
         {
             bool visible = actorRoot.gameObject.activeInHierarchy;
             if (labelsAnchor.gameObject.activeSelf != visible) labelsAnchor.gameObject.SetActive(visible);
             if (visible)
-                labelsAnchor.position = battleAnimation != null && battleAnimation.InMeleeContact
-                    ? battleAnimation.GroundShadowCenter() - actorRoot.TransformVector(headerSoleOffset)
+                labelsAnchor.position = battleAnimation != null && battleAnimation.IsBound
+                    ? battleAnimation.GroundFootPosition() - actorRoot.TransformVector(headerSoleOffset)
                     : actorRoot.position;
         }
-        if (battleAnimation != null && battleAnimation.IsBound && !Mathf.Approximately(headerBodyHeight, battleAnimation.BodyHeight))
-            ConfigureActorHeader();
         if (groundShadow != null) UpdateGroundShadow();
     }
 
     private void EnsureGroundShadow()
     {
         if (groundShadow != null) return;
-        if (groundShadowSprite == null) groundShadowSprite = Resources.Load<Sprite>("IdleAdventureUI/FormationFootShadow");
+        if (groundShadowSprite == null) groundShadowSprite = GameContent.Load<Sprite>("IdleAdventureUI/FormationFootShadow");
         if (groundShadowSprite == null) return;
         var field = BattleFieldLayers.For(transform);
         Transform layer = field != null ? field.Shadows : null;
@@ -320,7 +320,7 @@ public sealed class IdleAdventureActorView : MonoBehaviour
 
     private static Sprite ResolveCharacterSprite()
     {
-        if (characterSprite == null) characterSprite = Resources.Load<Sprite>(CharacterSpriteResourceName);
+        if (characterSprite == null) characterSprite = GameContent.Load<Sprite>(CharacterSpriteResourceName);
         return characterSprite;
     }
 
@@ -435,7 +435,7 @@ public sealed class IdleAdventureActorView : MonoBehaviour
             return flameRaiderSprite;
         }
 
-        if (unknownEnemySprite == null) unknownEnemySprite = Resources.Load<Sprite>("UI/ApprovedUi/Controls/11_unknown_enemy_candidate");
+        if (unknownEnemySprite == null) unknownEnemySprite = GameContent.Load<Sprite>("UI/ApprovedUi/Controls/11_unknown_enemy_candidate");
         return unknownEnemySprite;
     }
 
@@ -451,8 +451,8 @@ public sealed class IdleAdventureActorView : MonoBehaviour
 
     private static void EnsureEnemySpritesLoaded()
     {
-        if (forestSlimeSprite == null) forestSlimeSprite = Resources.Load<Sprite>(ForestSlimeSpriteResourceName);
-        if (flameRaiderSprite == null) flameRaiderSprite = Resources.Load<Sprite>(FlameRaiderSpriteResourceName);
+        if (forestSlimeSprite == null) forestSlimeSprite = GameContent.Load<Sprite>(ForestSlimeSpriteResourceName);
+        if (flameRaiderSprite == null) flameRaiderSprite = GameContent.Load<Sprite>(FlameRaiderSpriteResourceName);
     }
 
     private void ConfigureBodyLayout(bool useActorSprite)
@@ -726,7 +726,7 @@ public sealed class IdleAdventureActorView : MonoBehaviour
         if (string.IsNullOrEmpty(key)) return null;
         if (!statusSprites.TryGetValue(key, out Sprite sprite) || sprite == null)
         {
-            sprite = Resources.Load<Sprite>("UI/ApprovedUi/States/" + key);
+            sprite = GameContent.Load<Sprite>("UI/ApprovedUi/States/" + key);
             statusSprites[key] = sprite;
         }
         return sprite;

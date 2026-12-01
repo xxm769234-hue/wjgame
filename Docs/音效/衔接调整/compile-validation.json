@@ -1,0 +1,32 @@
+[
+  {
+    "assembly": "BookDream.Content",
+    "exitCode": 0,
+    "sources": 3,
+    "warnings": 0
+  },
+  {
+    "assembly": "WeijunGameProject",
+    "exitCode": 0,
+    "sources": 98,
+    "warnings": 2
+  },
+  {
+    "assembly": "Assembly-CSharp",
+    "exitCode": 0,
+    "sources": 133,
+    "warnings": 1
+  },
+  {
+    "assembly": "WeijunGameProject.Editor",
+    "exitCode": 0,
+    "sources": 12,
+    "warnings": 0
+  },
+  {
+    "assembly": "Assembly-CSharp-Editor",
+    "exitCode": 0,
+    "sources": 9,
+    "warnings": 0
+  }
+]

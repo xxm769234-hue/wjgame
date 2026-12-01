@@ -198,7 +198,7 @@ public sealed class RuntimeFontAssetProvider : MonoBehaviour
             return cachedFontAsset;
         }
 
-        RuntimeFontAssetProvider provider = Resources.Load<RuntimeFontAssetProvider>("UI/SourceHanSansSC-Normal SDF");
+        RuntimeFontAssetProvider provider = GameContent.Load<RuntimeFontAssetProvider>("UI/SourceHanSansSC-Normal SDF");
         cachedFontAsset = provider != null && provider.fontAsset != null
             ? provider.fontAsset
             : TMP_Settings.defaultFontAsset;
@@ -212,7 +212,7 @@ public sealed class RuntimeFontAssetProvider : MonoBehaviour
             return cachedLegacyFont;
         }
 
-        RuntimeFontAssetProvider provider = Resources.Load<RuntimeFontAssetProvider>("UI/SourceHanSansSC-Normal SDF");
+        RuntimeFontAssetProvider provider = GameContent.Load<RuntimeFontAssetProvider>("UI/SourceHanSansSC-Normal SDF");
         cachedLegacyFont = provider != null ? provider.legacyFont : null;
         return cachedLegacyFont;
     }

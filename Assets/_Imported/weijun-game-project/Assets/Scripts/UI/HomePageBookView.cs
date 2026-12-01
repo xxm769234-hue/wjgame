@@ -254,7 +254,7 @@ public sealed class HomePageBookView : MonoBehaviour
         badge.anchoredPosition = new Vector2(18f, 18f);
         badge.sizeDelta = new Vector2(202f, 58f);
         Image background = badge.GetComponent<Image>();
-        background.sprite = Resources.Load<Sprite>("UI/ApprovedUi/Controls/SecondaryButton");
+        background.sprite = GameContent.Load<Sprite>("UI/ApprovedUi/Controls/SecondaryButton");
         background.color = Color.white;
         background.raycastTarget = false;
         TMP_Text label = badge.GetComponentInChildren<TMP_Text>(true);
@@ -284,12 +284,56 @@ public sealed class HomePageBookView : MonoBehaviour
         if (button == null) return;
         Transform iconTransform = button.transform.Find("IconPatch");
         Image icon = iconTransform == null ? button.GetComponent<Image>() : iconTransform.GetComponent<Image>();
-        Sprite approved = Resources.Load<Sprite>("UI/ApprovedUi/Icons/" + resourceName);
+        Sprite approved = GameContent.Load<Sprite>("UI/ApprovedUi/Icons/" + resourceName);
         if (icon == null || approved == null) return;
         icon.overrideSprite = null;
         icon.sprite = approved;
         icon.color = Color.white;
         icon.preserveAspect = true;
+    }
+
+    public void SetManagementEntryStatus(string message)
+    {
+        if (enterMapButton == null || enterMapButton.transform.parent == null) return;
+        Transform entry = enterMapButton.transform.parent;
+        Transform existing = entry.Find("ManagementEntryStatus");
+        Image panel = existing == null ? null : existing.GetComponent<Image>();
+        if (panel == null)
+        {
+            GameObject panelObject = new GameObject("ManagementEntryStatus", typeof(RectTransform), typeof(Image));
+            panelObject.layer = entry.gameObject.layer;
+            panelObject.transform.SetParent(entry, false);
+            panel = panelObject.GetComponent<Image>();
+            panel.sprite = GameContent.Load<Sprite>("UI/ApprovedUi/Controls/SecondaryButton");
+            panel.color = panel.sprite != null ? Color.white : new Color(.98f, .93f, .82f, .98f);
+            panel.raycastTarget = false;
+            RectTransform rect = panel.rectTransform;
+            rect.anchorMin = new Vector2(0f, 0f);
+            rect.anchorMax = new Vector2(1f, 0f);
+            rect.pivot = new Vector2(.5f, 0f);
+            rect.offsetMin = new Vector2(18f, 112f);
+            rect.offsetMax = new Vector2(-18f, 202f);
+
+            GameObject textObject = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI));
+            textObject.layer = entry.gameObject.layer;
+            textObject.transform.SetParent(panelObject.transform, false);
+            TMP_Text label = textObject.GetComponent<TMP_Text>();
+            label.font = RuntimeFontAssetProvider.Resolve();
+            label.fontSize = 22f;
+            label.enableAutoSizing = true;
+            label.fontSizeMin = 18f;
+            label.fontSizeMax = 22f;
+            label.alignment = TextAlignmentOptions.Center;
+            label.color = new Color(.25f, .17f, .11f, 1f);
+            label.raycastTarget = false;
+            label.rectTransform.anchorMin = Vector2.zero;
+            label.rectTransform.anchorMax = Vector2.one;
+            label.rectTransform.offsetMin = new Vector2(16f, 10f);
+            label.rectTransform.offsetMax = new Vector2(-16f, -10f);
+        }
+
+        panel.GetComponentInChildren<TMP_Text>(true).text = message ?? string.Empty;
+        panel.gameObject.SetActive(!string.IsNullOrWhiteSpace(message));
     }
 
     private T FindComponent<T>(string path) where T : Component

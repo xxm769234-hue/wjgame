@@ -17,6 +17,7 @@ public sealed class ProjectSpriteRegistryBuilder : IPreprocessBuildWithReport
 
     public void OnPreprocessBuild(BuildReport report)
     {
+        if (File.Exists("ProjectSettings/ContentStaging.json")) return;
         Rebuild();
     }
 

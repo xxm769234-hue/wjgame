@@ -91,6 +91,9 @@ public sealed class IdleAdventureAfkRewardPanel : MonoBehaviour
 
         entryButton.onClick.RemoveListener(Show);
         entryButton.onClick.AddListener(Show);
+        PlayerFeatureBridge.BindButton(entryButton, "AFK");
+        PlayerFeatureBridge.BindButton(collectButton, "AFK");
+        PlayerFeatureBridge.BindButton(accelerateButton, "AFK");
         closeButton.onClick.RemoveListener(Hide);
         closeButton.onClick.AddListener(Hide);
         backdropButton.onClick.RemoveListener(Hide);
@@ -101,18 +104,19 @@ public sealed class IdleAdventureAfkRewardPanel : MonoBehaviour
         accelerateAction = accelerate;
         if (accelerateAction != null) accelerateButton.onClick.AddListener(accelerateAction);
 
-        icons = Resources.Load<IdleAdventurePreviewIconCatalog>("IdleAdventureUI/PreviewIcons");
+        icons = GameContent.Load<IdleAdventurePreviewIconCatalog>("IdleAdventureUI/PreviewIcons");
         source.Initialize(ledger, collectButton, entryIcon, accumulationFill, iconText, amountText, timerText,
             collectButton.GetComponentInChildren<TextMeshProUGUI>(true));
         source.FeedbackChanged += HandleFeedback;
-        source.SetIconSprites(Resources.Load<Sprite>("UI/ApprovedUi/Icons/AfkAvailable") ?? Resources.Load<Sprite>("UI/SmallIcons/挂机奖励"),
-            Resources.Load<Sprite>("UI/ApprovedUi/Icons/AfkUnavailable") ?? Resources.Load<Sprite>(Art + "RewardIconGray"));
+        source.SetIconSprites(GameContent.Load<Sprite>("UI/ApprovedUi/Icons/AfkAvailable") ?? GameContent.Load<Sprite>("UI/SmallIcons/挂机奖励"),
+            GameContent.Load<Sprite>("UI/ApprovedUi/Icons/AfkUnavailable") ?? GameContent.Load<Sprite>(Art + "RewardIconGray"));
         UpdateLayout();
         RefreshRewardDetails();
     }
 
     public void Show()
     {
+        if (Application.isPlaying && !PlayerFeatureBridge.IsUnlocked("AFK")) return;
         if (modal == null) return;
         modal.SetActive(true);
         modal.transform.SetAsLastSibling();
@@ -269,7 +273,7 @@ public sealed class IdleAdventureAfkRewardPanel : MonoBehaviour
         rulesText.text = source.HasServerSnapshot
             ? $"每小时产出 {source.QuantityPerCycle * (3600d / source.ProductionIntervalSeconds):N0} {source.DisplayName}，每 {source.ProductionIntervalSeconds:0} 秒结算一次。\n最多储存 {source.MaxStoredQuantity:N0} {source.DisplayName}，存满后暂停积累，请及时领取。\n快速收益消耗体力，获得的奖励直接到账，无需再次领取。"
             : "正在查看挂机收益…";
-        if (icons == null) icons = Resources.Load<IdleAdventurePreviewIconCatalog>("IdleAdventureUI/PreviewIcons");
+        if (icons == null) icons = GameContent.Load<IdleAdventurePreviewIconCatalog>("IdleAdventureUI/PreviewIcons");
         Sprite sprite = icons != null ? icons.Find(source.ItemKey) ?? icons.Find(source.DisplayName) : null;
         itemIcon.sprite = sprite;
         itemIcon.enabled = sprite != null;
@@ -306,7 +310,7 @@ public sealed class IdleAdventureAfkRewardPanel : MonoBehaviour
         backdropButton = modal.AddComponent<Button>();
         backdropButton.targetGraphic = backdrop;
         backdropButton.transition = Selectable.Transition.None;
-        Image paper = MakeImage("Paper Window", backdrop.transform, Resources.Load<Sprite>(Art + "Panel"));
+        Image paper = MakeImage("Paper Window", backdrop.transform, GameContent.Load<Sprite>(Art + "Panel"));
         paper.raycastTarget = true;
         Button paperBlocker = paper.gameObject.AddComponent<Button>();
         paperBlocker.targetGraphic = paper;
@@ -319,12 +323,12 @@ public sealed class IdleAdventureAfkRewardPanel : MonoBehaviour
         TextMeshProUGUI title = MakeText("Title", window, "挂机奖励", 34f);
         Place(title.rectTransform, 285f, 31f, 280f, 52f);
         title.fontStyle = FontStyles.Bold;
-        closeButton = MakeButton("Close Button", window, string.Empty, Resources.Load<Sprite>(Art + "Close"));
+        closeButton = MakeButton("Close Button", window, string.Empty, GameContent.Load<Sprite>(Art + "Close"));
         Place(closeButton.GetComponent<RectTransform>(), 744f, 34f, 62f, 62f);
         closeButton.image.type = Image.Type.Simple;
         closeButton.image.preserveAspect = true;
 
-        rulesButton = MakeButton("Rules Button", window, "收益说明", Resources.Load<Sprite>("UI/ApprovedUi/Controls/SecondaryButton"));
+        rulesButton = MakeButton("Rules Button", window, "收益说明", GameContent.Load<Sprite>("UI/ApprovedUi/Controls/SecondaryButton"));
         Place(rulesButton.GetComponent<RectTransform>(), 606f, 40f, 122f, 46f);
         rulesButton.transition = Selectable.Transition.ColorTint;
         TextMeshProUGUI rulesLabel = rulesButton.GetComponentInChildren<TextMeshProUGUI>();
@@ -342,11 +346,11 @@ public sealed class IdleAdventureAfkRewardPanel : MonoBehaviour
         itemText = MakeText("Item Name", rewardContent.transform, string.Empty, 24f);
         Place(itemText.rectTransform, 175f, 208f, 500f, 38f);
         itemText.fontStyle = FontStyles.Bold;
-        Image accumulationTrack = MakeImage("Accumulation Track", rewardContent.transform, Resources.Load<Sprite>(Art + "ProgressTrack"));
+        Image accumulationTrack = MakeImage("Accumulation Track", rewardContent.transform, GameContent.Load<Sprite>(Art + "ProgressTrack"));
         Place(accumulationTrack.rectTransform, 165f, 255f, 520f, 34f);
         accumulationTrack.type = Image.Type.Sliced;
         accumulationTrack.pixelsPerUnitMultiplier = 2f;
-        accumulationFill = MakeImage("Accumulation Fill", accumulationTrack.transform, Resources.Load<Sprite>("IdleAdventureUI/RoundedPanel"));
+        accumulationFill = MakeImage("Accumulation Fill", accumulationTrack.transform, GameContent.Load<Sprite>("IdleAdventureUI/RoundedPanel"));
         Place(accumulationFill.rectTransform, 9f, 9f, 502f, 16f);
         accumulationFill.type = Image.Type.Filled;
         accumulationFill.fillMethod = Image.FillMethod.Horizontal;
@@ -383,9 +387,9 @@ public sealed class IdleAdventureAfkRewardPanel : MonoBehaviour
         Place(accelerationText.rectTransform, 449f, 355f, 236f, 34f);
         accelerationText.color = Ink;
 
-        collectButton = MakeButton("Collect Reward Button", window, "领取奖励", Resources.Load<Sprite>(Art + "ButtonPrimary"));
+        collectButton = MakeButton("Collect Reward Button", window, "领取奖励", GameContent.Load<Sprite>(Art + "ButtonPrimary"));
         Place(collectButton.GetComponent<RectTransform>(), 165f, 393f, 236f, 66f);
-        accelerateButton = MakeButton("Accelerate Button", window, "快速收益", Resources.Load<Sprite>(Art + "ButtonSecondary"));
+        accelerateButton = MakeButton("Accelerate Button", window, "快速收益", GameContent.Load<Sprite>(Art + "ButtonSecondary"));
         Place(accelerateButton.GetComponent<RectTransform>(), 449f, 393f, 236f, 66f);
         receiptIcon = MakeImage("Receipt Icon", rewardContent.transform, null);
         receiptIcon.preserveAspect = true;
@@ -439,7 +443,7 @@ public sealed class IdleAdventureAfkRewardPanel : MonoBehaviour
         button.targetGraphic = image;
         button.transition = Selectable.Transition.SpriteSwap;
         SpriteState state = button.spriteState;
-        state.disabledSprite = Resources.Load<Sprite>(Art + "ButtonDisabled");
+        state.disabledSprite = GameContent.Load<Sprite>(Art + "ButtonDisabled");
         button.spriteState = state;
         if (!string.IsNullOrEmpty(value))
         {

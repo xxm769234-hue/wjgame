@@ -1,6 +1,7 @@
 {
     "name": "WeijunGameProject",
     "references": [
+        "BookDream.Content",
         "Unity.TextMeshPro",
         "Unity.ugui"
     ],

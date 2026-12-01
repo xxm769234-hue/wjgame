@@ -1,0 +1,237 @@
+{
+  "checkedAt": "2026-11-26T15:11:40.553519+08:00",
+  "baseUrl": "http://192.168.1.186:8080/api",
+  "source": "Fresh GET requests using the Unity project endpoint rules and saved session; not an in-memory network capture.",
+  "stages": [
+    {
+      "stage": 1,
+      "name": "林地入口",
+      "slots": [
+        {
+          "slot": 0,
+          "enemyId": 16222,
+          "key": "forest_moth",
+          "model": "enemy_forest_moth",
+          "icon": "enemy_forest_moth",
+          "name": "飞蛾",
+          "expectedAppearance": "MinorMoth",
+          "previousAppearance": "Elite03",
+          "skills": []
+        },
+        {
+          "slot": 1,
+          "enemyId": 16223,
+          "key": "fire_fox",
+          "model": "enemy_fire_fox",
+          "icon": "enemy_fire_fox",
+          "name": "火狐",
+          "expectedAppearance": "MinorWolf",
+          "previousAppearance": "Elite04",
+          "skills": []
+        }
+      ]
+    },
+    {
+      "stage": 2,
+      "name": "林地深处",
+      "slots": [
+        {
+          "slot": 0,
+          "enemyId": 16224,
+          "key": "forest_spider",
+          "model": "enemy_forest_spider",
+          "icon": "enemy_forest_spider",
+          "name": "蜘蛛",
+          "expectedAppearance": "MinorSpider",
+          "previousAppearance": "MinorSpider",
+          "skills": []
+        },
+        {
+          "slot": 1,
+          "enemyId": 16222,
+          "key": "forest_moth",
+          "model": "enemy_forest_moth",
+          "icon": "enemy_forest_moth",
+          "name": "飞蛾",
+          "expectedAppearance": "MinorMoth",
+          "previousAppearance": "Elite03",
+          "skills": []
+        },
+        {
+          "slot": 3,
+          "enemyId": 16223,
+          "key": "fire_fox",
+          "model": "enemy_fire_fox",
+          "icon": "enemy_fire_fox",
+          "name": "火狐",
+          "expectedAppearance": "MinorWolf",
+          "previousAppearance": "Elite04",
+          "skills": []
+        }
+      ]
+    },
+    {
+      "stage": 3,
+      "name": "烈焰边境",
+      "slots": [
+        {
+          "slot": 0,
+          "enemyId": 16225,
+          "key": "stone_golem",
+          "model": "enemy_stone_golem",
+          "icon": "enemy_stone_golem",
+          "name": "石人",
+          "expectedAppearance": "MinorStone",
+          "previousAppearance": "MinorStone",
+          "skills": []
+        },
+        {
+          "slot": 1,
+          "enemyId": 16224,
+          "key": "forest_spider",
+          "model": "enemy_forest_spider",
+          "icon": "enemy_forest_spider",
+          "name": "蜘蛛",
+          "expectedAppearance": "MinorSpider",
+          "previousAppearance": "MinorSpider",
+          "skills": []
+        },
+        {
+          "slot": 3,
+          "enemyId": 16223,
+          "key": "fire_fox",
+          "model": "enemy_fire_fox",
+          "icon": "enemy_fire_fox",
+          "name": "火狐",
+          "expectedAppearance": "MinorWolf",
+          "previousAppearance": "Elite04",
+          "skills": []
+        }
+      ]
+    },
+    {
+      "stage": 4,
+      "name": "灼热营地",
+      "slots": [
+        {
+          "slot": 0,
+          "enemyId": 16228,
+          "key": "sword_guard",
+          "model": "enemy_sword_guard",
+          "icon": "enemy_sword_guard",
+          "name": "持剑守卫",
+          "expectedAppearance": "Elite02",
+          "previousAppearance": "Elite01",
+          "skills": [
+            {
+              "key": "guard_blade_storm",
+              "name": "剑刃风暴",
+              "action": 3,
+              "expectedSequence": "Elite02_Normal"
+            }
+          ]
+        },
+        {
+          "slot": 1,
+          "enemyId": 16225,
+          "key": "stone_golem",
+          "model": "enemy_stone_golem",
+          "icon": "enemy_stone_golem",
+          "name": "石人",
+          "expectedAppearance": "MinorStone",
+          "previousAppearance": "MinorStone",
+          "skills": []
+        },
+        {
+          "slot": 3,
+          "enemyId": 16224,
+          "key": "forest_spider",
+          "model": "enemy_forest_spider",
+          "icon": "enemy_forest_spider",
+          "name": "蜘蛛",
+          "expectedAppearance": "MinorSpider",
+          "previousAppearance": "MinorSpider",
+          "skills": []
+        }
+      ]
+    },
+    {
+      "stage": 5,
+      "name": "精英据点",
+      "slots": [
+        {
+          "slot": 0,
+          "enemyId": 16226,
+          "key": "fire_raider",
+          "model": "enemy_fire_raider",
+          "icon": "enemy_raider",
+          "name": "烈焰掠夺者",
+          "expectedAppearance": "Elite01",
+          "previousAppearance": "MinorWolf",
+          "skills": [
+            {
+              "key": "raider_column_strike",
+              "name": "焰矛横扫",
+              "action": 3,
+              "expectedSequence": "Elite01_Skill"
+            }
+          ]
+        },
+        {
+          "slot": 1,
+          "enemyId": 16229,
+          "key": "twin_hound",
+          "model": "enemy_twin_hound",
+          "icon": "enemy_twin_hound",
+          "name": "双头魔犬",
+          "expectedAppearance": "Elite03",
+          "previousAppearance": "Elite02",
+          "skills": [
+            {
+              "key": "hound_twin_fang",
+              "name": "双牙撕咬",
+              "action": 3,
+              "expectedSequence": "Elite03_Skill"
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "enemyId": 16227,
+          "key": "purple_mage",
+          "model": "enemy_purple_mage",
+          "icon": "enemy_purple_mage",
+          "name": "紫袍法师",
+          "expectedAppearance": "Elite04",
+          "previousAppearance": "Elite04",
+          "skills": [
+            {
+              "key": "mage_armor_mist",
+              "name": "蚀甲迷雾",
+              "action": 4,
+              "expectedSequence": "Elite04_Skill"
+            }
+          ]
+        },
+        {
+          "slot": 4,
+          "enemyId": 16228,
+          "key": "sword_guard",
+          "model": "enemy_sword_guard",
+          "icon": "enemy_sword_guard",
+          "name": "持剑守卫",
+          "expectedAppearance": "Elite02",
+          "previousAppearance": "Elite01",
+          "skills": [
+            {
+              "key": "guard_blade_storm",
+              "name": "剑刃风暴",
+              "action": 3,
+              "expectedSequence": "Elite02_Normal"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

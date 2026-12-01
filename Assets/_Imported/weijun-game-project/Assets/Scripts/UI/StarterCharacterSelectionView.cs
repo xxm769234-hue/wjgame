@@ -487,7 +487,7 @@ public sealed class StarterCharacterSelectionView : MonoBehaviour
     {
         RectTransform rect = Rect(objectName, parent);
         Image image = rect.gameObject.AddComponent<Image>();
-        image.sprite = string.IsNullOrEmpty(asset) ? null : Resources.Load<Sprite>(AssetRoot + asset);
+        image.sprite = string.IsNullOrEmpty(asset) ? null : GameContent.Load<Sprite>(AssetRoot + asset);
         image.color = color;
         image.raycastTarget = false;
         return image;

@@ -13,7 +13,7 @@ public sealed class BattleAnimationCatalog : ScriptableObject
         public string[] skillKeys;
         public bool archived;
         [NonSerialized] private BattleAnimationSequence cached;
-        [NonSerialized] private ResourceRequest pending;
+        [NonSerialized] private ContentRequest pending;
 
         public BattleAnimationSequence Load()
         {
@@ -22,7 +22,7 @@ public sealed class BattleAnimationCatalog : ScriptableObject
                 cached = pending.asset as BattleAnimationSequence;   // 后台加载还没完成时，这里会等它完成
                 pending = null;
             }
-            if (cached == null && !string.IsNullOrEmpty(resource)) cached = Resources.Load<BattleAnimationSequence>(resource);
+            if (cached == null && !string.IsNullOrEmpty(resource)) cached = GameContent.Load<BattleAnimationSequence>(resource);
             return cached;
         }
 
@@ -30,7 +30,7 @@ public sealed class BattleAnimationCatalog : ScriptableObject
         public void BeginLoad()
         {
             if (cached != null || pending != null || string.IsNullOrEmpty(resource)) return;
-            ResourceRequest request = Resources.LoadAsync<BattleAnimationSequence>(resource);
+            ContentRequest request = GameContent.LoadAsync<BattleAnimationSequence>(resource);
             pending = request;
             request.completed += _ =>
             {
@@ -56,6 +56,9 @@ public sealed class BattleAnimationCatalog : ScriptableObject
         [Range(0f, 1f)] public float groundShadowOpacity;
         public Vector2 offset;
         public Animation[] animations;
+
+        public bool IsEnemy => !string.IsNullOrEmpty(key) &&
+            (key.StartsWith("Elite", StringComparison.Ordinal) || key.StartsWith("Minor", StringComparison.Ordinal));
 
         public BattleAnimationSequence Resolve(BattleAnimationAction action, string skillKey = null, int variantSeed = 0, bool? enemyTargets = null, int allyCount = 0)
         {
@@ -137,7 +140,7 @@ public sealed class BattleAnimationCatalog : ScriptableObject
 
     public Entry[] entries;
     private static BattleAnimationCatalog cached;
-    public static BattleAnimationCatalog Instance => cached != null ? cached : cached = Resources.Load<BattleAnimationCatalog>("BattleAnimationCatalog");
+    public static BattleAnimationCatalog Instance => cached != null ? cached : cached = GameContent.Load<BattleAnimationCatalog>("BattleAnimationCatalog");
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetCache() { cached = null; }

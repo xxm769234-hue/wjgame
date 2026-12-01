@@ -16,6 +16,7 @@ public sealed class BattleFieldLayers : MonoBehaviour
         public int priority;
         public int order;
         public int depth;
+        public int foreground;
         public bool label;   // 某个单位的血条/BUFF 行：和该单位同一深度，紧跟在它后面画
     }
 
@@ -87,7 +88,8 @@ public sealed class BattleFieldLayers : MonoBehaviour
 
     private float GroundY(BattleActorAnimation unit)
     {
-        return Figures.InverseTransformPoint(unit.GroundShadowCenter()).y;
+        BattleActorAnimation anchor = unit.ForegroundTarget ?? unit;
+        return Figures.InverseTransformPoint(anchor.GroundShadowCenter()).y;
     }
 
     private void LateUpdate()
@@ -102,17 +104,20 @@ public sealed class BattleFieldLayers : MonoBehaviour
                 continue;
             }
             float ground;
+            item.foreground = 0;
             if (item.view != null)
             {
                 var actor = item.view.Animation;
                 ground = actor != null && actor.ActorRoot != null && item.view.Body.sprite != null
                     ? GroundY(actor) : Figures.InverseTransformPoint(item.rect.position).y;
                 item.priority = actor != null && actor.InMeleeContact ? 1 : 0;
+                item.foreground = actor != null && actor.ForegroundTarget != null ? 1 : 0;
             }
             else if (item.formationGroundY.HasValue) ground = item.formationGroundY.Value;
             else if (item.target != null)
             {
                 ground = GroundY(item.target);
+                item.foreground = item.target.ForegroundTarget != null ? 1 : 0;
                 if (item.origin != null && item.travel < 1f)
                     ground = Mathf.Lerp(GroundY(item.origin), ground, item.travel);
             }
@@ -127,6 +132,8 @@ public sealed class BattleFieldLayers : MonoBehaviour
     private static int CompareDepth(DepthItem left, DepthItem right)
     {
         int order = right.depth.CompareTo(left.depth);
+        if (order != 0) return order;
+        order = left.foreground.CompareTo(right.foreground);
         if (order != 0) return order;
         order = left.priority.CompareTo(right.priority);
         if (order != 0) return order;

@@ -1,0 +1,6 @@
+﻿id,pool_code,pool_type,activation_scope,activity_code,version,name,card_count,status,active_marker,start_time,end_time,enabled,broadcast_enabled,broadcast_template,create_time,update_time
+1,DEFAULT_CARD_9,STANDARD,STANDARD,,1,默认可配置卡池,8,RETIRED,,,,1,0,,2026-07-21 10:21:50.255517,2026-09-28 14:45:18.846097
+2,DEFAULT_CARD_9,STANDARD,STANDARD,,2,默认可配置卡池,9,RETIRED,,,,1,0,,2026-07-30 10:05:28.321666,2026-09-28 14:45:18.846097
+3,DEFAULT_CARD_9,STANDARD,STANDARD,,3,默认可配置卡池,11,RETIRED,,,,1,0,,2026-07-30 10:07:18.724032,2026-09-28 14:45:18.846097
+4,DEFAULT_CARD_9,STANDARD,STANDARD,,4,默认可配置卡池,11,RETIRED,,,,1,0,,2026-08-14 14:31:56.082978,2026-09-28 14:45:18.846097
+5,DEFAULT_CARD_9,STANDARD,STANDARD,,5,默认可配置卡池,11,ACTIVE,1,,,1,1,恭喜 {playerName} 在 {poolName} 中抽到 {rewardSummary}！,2026-09-02 11:38:11.568057,2026-09-28 14:45:18.846097

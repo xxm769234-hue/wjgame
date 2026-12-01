@@ -1,0 +1,1841 @@
+fileFormatVersion: 2
+guid: d5480f5a7c6654df890bb97e4427fd93
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 100
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0000
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1605
+        width: 160
+        height: 325
+      alignment: 9
+      pivot:
+        x: 0.5111955128205128
+        y: 0.008307692307692238
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d86f53ea18059e0ab8decfca146d72b
+      internalID: 21300000
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0001
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 1605
+        width: 160
+        height: 325
+      alignment: 9
+      pivot:
+        x: 0.5111955128205128
+        y: 0.008307692307692238
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cfc4de62f785ecb9110c39d0facc211
+      internalID: 21300002
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0002
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 1605
+        width: 161
+        height: 325
+      alignment: 9
+      pivot:
+        x: 0.5080203854116898
+        y: 0.008307692307692238
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5a33b8c0916517c99e0bc2a57f9f2ca
+      internalID: 21300004
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0003
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 1605
+        width: 160
+        height: 325
+      alignment: 9
+      pivot:
+        x: 0.5111955128205128
+        y: 0.008307692307692238
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95be8021e958533bb492f58c62912717
+      internalID: 21300006
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0004
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 1605
+        width: 160
+        height: 325
+      alignment: 9
+      pivot:
+        x: 0.5111955128205128
+        y: 0.008307692307692238
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e768fa48825582e9108c87e2de50e1a
+      internalID: 21300008
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0005
+      rect:
+        serializedVersion: 2
+        x: 823
+        y: 1605
+        width: 160
+        height: 325
+      alignment: 9
+      pivot:
+        x: 0.5111955128205128
+        y: 0.008307692307692238
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d876b5f79fd451cd9080036e25dd0336
+      internalID: 21300010
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0006
+      rect:
+        serializedVersion: 2
+        x: 987
+        y: 1605
+        width: 160
+        height: 325
+      alignment: 9
+      pivot:
+        x: 0.5111955128205128
+        y: 0.008307692307692238
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 747e3bf6879a5fbaa0b64f92be93b18f
+      internalID: 21300012
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0007
+      rect:
+        serializedVersion: 2
+        x: 1151
+        y: 1605
+        width: 161
+        height: 325
+      alignment: 9
+      pivot:
+        x: 0.5142315655359134
+        y: 0.008307692307692238
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a73fae768b859d59a8922d624dd1e37
+      internalID: 21300014
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0008
+      rect:
+        serializedVersion: 2
+        x: 1316
+        y: 1605
+        width: 160
+        height: 325
+      alignment: 9
+      pivot:
+        x: 0.5111955128205128
+        y: 0.008307692307692238
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dc80e51317e59d3aba8591df5a338b5
+      internalID: 21300016
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0009
+      rect:
+        serializedVersion: 2
+        x: 1480
+        y: 1605
+        width: 160
+        height: 325
+      alignment: 9
+      pivot:
+        x: 0.5111955128205128
+        y: 0.008307692307692238
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8edbcab0601f51a698428c1e17976925
+      internalID: 21300018
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0010
+      rect:
+        serializedVersion: 2
+        x: 1644
+        y: 1604
+        width: 161
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5080203854116898
+        y: 0.008282208588957007
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08a578cfb22e50988a27981d92b5c2ab
+      internalID: 21300020
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0011
+      rect:
+        serializedVersion: 2
+        x: 1809
+        y: 1602
+        width: 161
+        height: 328
+      alignment: 9
+      pivot:
+        x: 0.5080203854116898
+        y: 0.008231707317073123
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6974f49867845042b3a69919f6c4e7e7
+      internalID: 21300022
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0012
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1267
+        width: 161
+        height: 331
+      alignment: 9
+      pivot:
+        x: 0.5080203854116898
+        y: 0.00815709969788514
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d88e701daf815cf683aee7184440b539
+      internalID: 21300024
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0013
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 1267
+        width: 160
+        height: 331
+      alignment: 9
+      pivot:
+        x: 0.5111955128205128
+        y: 0.00815709969788514
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f949d503071959218c505396f402d288
+      internalID: 21300026
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0014
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 1274
+        width: 160
+        height: 324
+      alignment: 9
+      pivot:
+        x: 0.5111955128205128
+        y: 0.008333333333333304
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0332ac08b6f502283f766a688797e7d
+      internalID: 21300028
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0015
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 1276
+        width: 166
+        height: 322
+      alignment: 9
+      pivot:
+        x: 0.49874266295953046
+        y: 0.008385093167701863
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de58605ae2455d32824a9a70030f8efc
+      internalID: 21300030
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0016
+      rect:
+        serializedVersion: 2
+        x: 665
+        y: 1279
+        width: 172
+        height: 319
+      alignment: 9
+      pivot:
+        x: 0.48134466308884916
+        y: 0.008463949843260155
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cfc10e4efde57e4a8b2a7870b255edf
+      internalID: 21300032
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0017
+      rect:
+        serializedVersion: 2
+        x: 841
+        y: 1280
+        width: 176
+        height: 318
+      alignment: 9
+      pivot:
+        x: 0.47040501165501164
+        y: 0.008490566037735792
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81a37d10af285af1a02802054e8fee27
+      internalID: 21300034
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0018
+      rect:
+        serializedVersion: 2
+        x: 1021
+        y: 1282
+        width: 180
+        height: 316
+      alignment: 9
+      pivot:
+        x: 0.45995156695156697
+        y: 0.008544303797468289
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c91436038589524292d8aa11f83a4a35
+      internalID: 21300036
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0019
+      rect:
+        serializedVersion: 2
+        x: 1205
+        y: 1281
+        width: 180
+        height: 317
+      alignment: 9
+      pivot:
+        x: 0.4543960113960114
+        y: 0.008517350157728698
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26c72c28202d5679812db0f9015bb921
+      internalID: 21300038
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0020
+      rect:
+        serializedVersion: 2
+        x: 1389
+        y: 1279
+        width: 180
+        height: 319
+      alignment: 9
+      pivot:
+        x: 0.4543960113960114
+        y: 0.008463949843260155
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b89a0723c575108a4061fa505eded3e
+      internalID: 21300040
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0021
+      rect:
+        serializedVersion: 2
+        x: 1573
+        y: 1277
+        width: 180
+        height: 321
+      alignment: 9
+      pivot:
+        x: 0.4543960113960114
+        y: 0.008411214953271018
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e77fcd64dbf05fc0b1cd43cb13a8754e
+      internalID: 21300042
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0022
+      rect:
+        serializedVersion: 2
+        x: 1757
+        y: 1274
+        width: 180
+        height: 324
+      alignment: 9
+      pivot:
+        x: 0.45995156695156697
+        y: 0.008333333333333304
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b79b7d11879656bdafcca1b2df482ccd
+      internalID: 21300044
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0023
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 939
+        width: 182
+        height: 324
+      alignment: 9
+      pivot:
+        x: 0.46039165962242884
+        y: 0.008333333333333304
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 747187e4e7b5556f85e4e588ca6ead90
+      internalID: 21300046
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0024
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 942
+        width: 183
+        height: 321
+      alignment: 9
+      pivot:
+        x: 0.463340339078044
+        y: 0.008411214953271018
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d113881b88e1574d83312dad2c695f75
+      internalID: 21300048
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0025
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 947
+        width: 187
+        height: 316
+      alignment: 9
+      pivot:
+        x: 0.4801672836966955
+        y: 0.008544303797468289
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c237937471ef57a9b58bb5e2d98a51ee
+      internalID: 21300050
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0026
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 968
+        width: 247
+        height: 295
+      alignment: 9
+      pivot:
+        x: 0.6550254334060002
+        y: 0.009152542372881323
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af2ab5a95f005703ad4b6393c347f3e0
+      internalID: 21300052
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0027
+      rect:
+        serializedVersion: 2
+        x: 817
+        y: 974
+        width: 210
+        height: 289
+      alignment: 9
+      pivot:
+        x: 0.7513870573870574
+        y: 0.009342560553633139
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3b2b2b68dd05b7ba9b5b27af106ba63
+      internalID: 21300054
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0028
+      rect:
+        serializedVersion: 2
+        x: 1031
+        y: 973
+        width: 215
+        height: 290
+      alignment: 9
+      pivot:
+        x: 0.7571687537268933
+        y: 0.009310344827586192
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 519107013d8050bdb7a5a6e75d412d81
+      internalID: 21300056
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0029
+      rect:
+        serializedVersion: 2
+        x: 1250
+        y: 974
+        width: 216
+        height: 289
+      alignment: 9
+      pivot:
+        x: 0.7582929724596391
+        y: 0.009342560553633139
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 977eeea98dde5d359848319de8b5a30b
+      internalID: 21300058
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0030
+      rect:
+        serializedVersion: 2
+        x: 1470
+        y: 977
+        width: 216
+        height: 286
+      alignment: 9
+      pivot:
+        x: 0.7582929724596391
+        y: 0.009440559440559437
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 332ebb49095857d1b9d6e2a4dcb965f8
+      internalID: 21300060
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0031
+      rect:
+        serializedVersion: 2
+        x: 1690
+        y: 975
+        width: 215
+        height: 288
+      alignment: 9
+      pivot:
+        x: 0.7571687537268933
+        y: 0.009374999999999911
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78bca5eede4f504b9053c7a080bb1fc4
+      internalID: 21300062
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0032
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 646
+        width: 214
+        height: 289
+      alignment: 9
+      pivot:
+        x: 0.7560340282770189
+        y: 0.009342560553633139
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb78140743e85a92b9e1769ae5622da2
+      internalID: 21300064
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0033
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 646
+        width: 215
+        height: 289
+      alignment: 9
+      pivot:
+        x: 0.7571687537268933
+        y: 0.009342560553633139
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a29c1ca1f3b5481ad01ca05ce8d6fbf
+      internalID: 21300066
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0034
+      rect:
+        serializedVersion: 2
+        x: 439
+        y: 646
+        width: 218
+        height: 289
+      alignment: 9
+      pivot:
+        x: 0.760510468125147
+        y: 0.009342560553633139
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04288ea0742253a3ad17afdd03be447e
+      internalID: 21300068
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0035
+      rect:
+        serializedVersion: 2
+        x: 661
+        y: 649
+        width: 220
+        height: 286
+      alignment: 9
+      pivot:
+        x: 0.7626876456876457
+        y: 0.009440559440559437
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce92af7ab093563cb74c90b8ef09effa
+      internalID: 21300070
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0036
+      rect:
+        serializedVersion: 2
+        x: 885
+        y: 651
+        width: 221
+        height: 284
+      alignment: 9
+      pivot:
+        x: 0.7637614572456202
+        y: 0.009507042253521059
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33dda05c44515ac08da5b8671e19bb96
+      internalID: 21300072
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0037
+      rect:
+        serializedVersion: 2
+        x: 1110
+        y: 652
+        width: 222
+        height: 283
+      alignment: 9
+      pivot:
+        x: 0.7648255948255949
+        y: 0.00954063604240274
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ba4c13de6615d57945f74ce1510e8f8
+      internalID: 21300074
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0038
+      rect:
+        serializedVersion: 2
+        x: 1336
+        y: 652
+        width: 222
+        height: 283
+      alignment: 9
+      pivot:
+        x: 0.7648255948255949
+        y: 0.00954063604240274
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5a83907e5bc58e0a4b5816d15b2db82
+      internalID: 21300076
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0039
+      rect:
+        serializedVersion: 2
+        x: 1562
+        y: 653
+        width: 223
+        height: 282
+      alignment: 9
+      pivot:
+        x: 0.7658801885707716
+        y: 0.009574468085106314
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaeb04818bca5559b12bce036e787c9b
+      internalID: 21300078
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0040
+      rect:
+        serializedVersion: 2
+        x: 1789
+        y: 654
+        width: 224
+        height: 281
+      alignment: 9
+      pivot:
+        x: 0.7669253663003663
+        y: 0.009608540925266862
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f7c6c5ff6f95a94975ca7e854dd5678
+      internalID: 21300080
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0041
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 361
+        width: 223
+        height: 281
+      alignment: 9
+      pivot:
+        x: 0.7658801885707716
+        y: 0.009608540925266862
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63a95b45599c583fb46a89c318fe4e5e
+      internalID: 21300082
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0042
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 361
+        width: 223
+        height: 281
+      alignment: 9
+      pivot:
+        x: 0.7658801885707716
+        y: 0.009608540925266862
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebd064193e195deea71dc16d532068ad
+      internalID: 21300084
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0043
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 362
+        width: 223
+        height: 280
+      alignment: 9
+      pivot:
+        x: 0.7658801885707716
+        y: 0.009642857142857064
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 764d7d7d734f57948297dfa555a946c2
+      internalID: 21300086
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0044
+      rect:
+        serializedVersion: 2
+        x: 683
+        y: 362
+        width: 210
+        height: 280
+      alignment: 9
+      pivot:
+        x: 0.7513870573870574
+        y: 0.009642857142857064
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6caac0ee616450e691d8c7e8a6436dd8
+      internalID: 21300088
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0045
+      rect:
+        serializedVersion: 2
+        x: 897
+        y: 362
+        width: 210
+        height: 280
+      alignment: 9
+      pivot:
+        x: 0.7513870573870574
+        y: 0.009642857142857064
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ecc1761e25852128579c45abe371c50
+      internalID: 21300090
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0046
+      rect:
+        serializedVersion: 2
+        x: 1111
+        y: 362
+        width: 210
+        height: 280
+      alignment: 9
+      pivot:
+        x: 0.7513870573870574
+        y: 0.009642857142857064
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de77aa45688a5a41ab93ede74de201d4
+      internalID: 21300092
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0047
+      rect:
+        serializedVersion: 2
+        x: 1325
+        y: 362
+        width: 210
+        height: 280
+      alignment: 9
+      pivot:
+        x: 0.7513870573870574
+        y: 0.009642857142857064
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19425dc1d0ea532f8eb4f9346f6f407e
+      internalID: 21300094
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0048
+      rect:
+        serializedVersion: 2
+        x: 1539
+        y: 362
+        width: 210
+        height: 280
+      alignment: 9
+      pivot:
+        x: 0.7513870573870574
+        y: 0.009642857142857064
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a42f38c9729a5d71a76777e9cb1b2627
+      internalID: 21300096
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0049
+      rect:
+        serializedVersion: 2
+        x: 1753
+        y: 362
+        width: 210
+        height: 280
+      alignment: 9
+      pivot:
+        x: 0.7513870573870574
+        y: 0.009642857142857064
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7041222c22315e54885de1af4557524e
+      internalID: 21300098
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0050
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 77
+        width: 210
+        height: 280
+      alignment: 9
+      pivot:
+        x: 0.7513870573870574
+        y: 0.009642857142857064
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfc204b70fb152b3aa2dba9507172512
+      internalID: 21300100
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0051
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 77
+        width: 210
+        height: 280
+      alignment: 9
+      pivot:
+        x: 0.7513870573870574
+        y: 0.009642857142857064
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e764e2c878985335923a4674965a5ac7
+      internalID: 21300102
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0052
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 77
+        width: 209
+        height: 280
+      alignment: 9
+      pivot:
+        x: 0.7501975217764691
+        y: 0.009642857142857064
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90137b9248045a5385554d232c7add13
+      internalID: 21300104
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0053
+      rect:
+        serializedVersion: 2
+        x: 643
+        y: 73
+        width: 201
+        height: 284
+      alignment: 9
+      pivot:
+        x: 0.7402551345834928
+        y: 0.009507042253521059
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b589896785b65df49f216059a0b4cce4
+      internalID: 21300106
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0054
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 70
+        width: 192
+        height: 287
+      alignment: 9
+      pivot:
+        x: 0.728079594017094
+        y: 0.009407665505226426
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a65b8ff850a531587148dc246e007b7
+      internalID: 21300108
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0055
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 66
+        width: 179
+        height: 291
+      alignment: 9
+      pivot:
+        x: 0.7083311846440338
+        y: 0.009278350515463885
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85b3cfb3307d5e9885090b739913902f
+      internalID: 21300110
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0056
+      rect:
+        serializedVersion: 2
+        x: 1227
+        y: 54
+        width: 158
+        height: 303
+      alignment: 9
+      pivot:
+        x: 0.669565076273937
+        y: 0.008910891089108919
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e95a9eab747757678c9d4f7f26dd1265
+      internalID: 21300112
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0057
+      rect:
+        serializedVersion: 2
+        x: 1389
+        y: 42
+        width: 152
+        height: 315
+      alignment: 9
+      pivot:
+        x: 0.6565215924426451
+        y: 0.008571428571428563
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 575884122dd150edb03b854d36a5de44
+      internalID: 21300114
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0058
+      rect:
+        serializedVersion: 2
+        x: 1545
+        y: 21
+        width: 141
+        height: 336
+      alignment: 9
+      pivot:
+        x: 0.6297254046190216
+        y: 0.008035714285714257
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a944dae436b52478640fb28088a64bc
+      internalID: 21300116
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0059
+      rect:
+        serializedVersion: 2
+        x: 1690
+        y: 8
+        width: 146
+        height: 349
+      alignment: 9
+      pivot:
+        x: 0.6355567263786442
+        y: 0.007736389684813716
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77fb8d99e2a85ed5a9514d9e6c99d00d
+      internalID: 21300118
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorStone_NormalAttack_0060
+      rect:
+        serializedVersion: 2
+        x: 1840
+        y: 3
+        width: 162
+        height: 354
+      alignment: 9
+      pivot:
+        x: 0.6406869262424818
+        y: 0.007627118644067732
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85b8981a820a578283a6d37d9e00871f
+      internalID: 21300120
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 65f2f6432e0a505e81e4b65f79984a53
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      MinorStone_NormalAttack_0000: 21300000
+      MinorStone_NormalAttack_0001: 21300002
+      MinorStone_NormalAttack_0002: 21300004
+      MinorStone_NormalAttack_0003: 21300006
+      MinorStone_NormalAttack_0004: 21300008
+      MinorStone_NormalAttack_0005: 21300010
+      MinorStone_NormalAttack_0006: 21300012
+      MinorStone_NormalAttack_0007: 21300014
+      MinorStone_NormalAttack_0008: 21300016
+      MinorStone_NormalAttack_0009: 21300018
+      MinorStone_NormalAttack_0010: 21300020
+      MinorStone_NormalAttack_0011: 21300022
+      MinorStone_NormalAttack_0012: 21300024
+      MinorStone_NormalAttack_0013: 21300026
+      MinorStone_NormalAttack_0014: 21300028
+      MinorStone_NormalAttack_0015: 21300030
+      MinorStone_NormalAttack_0016: 21300032
+      MinorStone_NormalAttack_0017: 21300034
+      MinorStone_NormalAttack_0018: 21300036
+      MinorStone_NormalAttack_0019: 21300038
+      MinorStone_NormalAttack_0020: 21300040
+      MinorStone_NormalAttack_0021: 21300042
+      MinorStone_NormalAttack_0022: 21300044
+      MinorStone_NormalAttack_0023: 21300046
+      MinorStone_NormalAttack_0024: 21300048
+      MinorStone_NormalAttack_0025: 21300050
+      MinorStone_NormalAttack_0026: 21300052
+      MinorStone_NormalAttack_0027: 21300054
+      MinorStone_NormalAttack_0028: 21300056
+      MinorStone_NormalAttack_0029: 21300058
+      MinorStone_NormalAttack_0030: 21300060
+      MinorStone_NormalAttack_0031: 21300062
+      MinorStone_NormalAttack_0032: 21300064
+      MinorStone_NormalAttack_0033: 21300066
+      MinorStone_NormalAttack_0034: 21300068
+      MinorStone_NormalAttack_0035: 21300070
+      MinorStone_NormalAttack_0036: 21300072
+      MinorStone_NormalAttack_0037: 21300074
+      MinorStone_NormalAttack_0038: 21300076
+      MinorStone_NormalAttack_0039: 21300078
+      MinorStone_NormalAttack_0040: 21300080
+      MinorStone_NormalAttack_0041: 21300082
+      MinorStone_NormalAttack_0042: 21300084
+      MinorStone_NormalAttack_0043: 21300086
+      MinorStone_NormalAttack_0044: 21300088
+      MinorStone_NormalAttack_0045: 21300090
+      MinorStone_NormalAttack_0046: 21300092
+      MinorStone_NormalAttack_0047: 21300094
+      MinorStone_NormalAttack_0048: 21300096
+      MinorStone_NormalAttack_0049: 21300098
+      MinorStone_NormalAttack_0050: 21300100
+      MinorStone_NormalAttack_0051: 21300102
+      MinorStone_NormalAttack_0052: 21300104
+      MinorStone_NormalAttack_0053: 21300106
+      MinorStone_NormalAttack_0054: 21300108
+      MinorStone_NormalAttack_0055: 21300110
+      MinorStone_NormalAttack_0056: 21300112
+      MinorStone_NormalAttack_0057: 21300114
+      MinorStone_NormalAttack_0058: 21300116
+      MinorStone_NormalAttack_0059: 21300118
+      MinorStone_NormalAttack_0060: 21300120
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

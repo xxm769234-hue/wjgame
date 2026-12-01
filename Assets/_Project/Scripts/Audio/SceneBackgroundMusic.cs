@@ -18,6 +18,8 @@ public sealed class SceneBackgroundMusic : MonoBehaviour
     private float trackGain = 1f;
     private float duckGain = 1f;
     private float duckUntil;
+    private ContentRequest pendingTrack;
+    private string pendingTrackName;
 
     public static void EmphasizeBattleSound()
     {
@@ -191,8 +193,23 @@ public sealed class SceneBackgroundMusic : MonoBehaviour
         AudioClip clip = track == "Battle" ? battleMusic : null;
         if (clip == null && !string.IsNullOrEmpty(track) && !clips.TryGetValue(track, out clip))
         {
-            clip = Resources.Load<AudioClip>(MusicPath + track);
+            clip = GameContent.Load<AudioClip>(MusicPath + track);
             if (clip != null) clips[track] = clip;
+            else if (GameContent.Enabled && (pendingTrack == null || pendingTrackName != track))
+            {
+                pendingTrackName = track;
+                ContentRequest request = GameContent.LoadAsync<AudioClip>(MusicPath + track);
+                pendingTrack = request;
+                request.completed += loaded =>
+                {
+                    if (this == null || pendingTrack != request) return;
+                    pendingTrack = null;
+                    AudioClip downloaded = loaded.asset as AudioClip;
+                    if (downloaded == null) return;
+                    clips[track] = downloaded;
+                    if (currentTrack == track) PlayTrack(track);
+                };
+            }
         }
         if (currentTrack == track && musicSource.clip == clip)
         {

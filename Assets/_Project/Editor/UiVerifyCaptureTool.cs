@@ -35,6 +35,19 @@ public static class UiVerifyCaptureTool
         EditorApplication.update += Tick;
     }
 
+    private static string burstPrefix;
+    private static int burstLeft, burstIndex;
+    private static double burstInterval, burstNext;
+
+    private static void BurstTick()
+    {
+        if (burstLeft <= 0 || !EditorApplication.isPlaying) { EditorApplication.update -= BurstTick; return; }
+        if (EditorApplication.timeSinceStartup < burstNext) return;
+        burstNext = EditorApplication.timeSinceStartup + burstInterval;
+        ScreenCapture.CaptureScreenshot($"{burstPrefix}_{burstIndex++:00}.png");
+        burstLeft--;
+    }
+
     [MenuItem("Tools/UI/运行 UI 截图核对")]
     private static void RunFromMenu()
     {
@@ -115,6 +128,51 @@ public static class UiVerifyCaptureTool
                 SceneManager.LoadScene(arg);
                 WaitSeconds(1f);
                 break;
+            case "gameload":
+                // 通过 GameContent 切场景（会触发翻页转场），并立即开始连拍
+                RequirePlay();
+                Log("GameContent 加载场景 " + arg);
+                PageTurnTransition.DebugCaptureDir = System.IO.Path.GetFullPath(Dir + "/curl_" + arg.Replace(' ', '_'));
+                GameContent.LoadScene(arg);
+                WaitSeconds(4f);
+                break;
+            case "burst":
+                // burst 前缀 帧数 间隔秒：在运行时用协程连续截取 Game 视图（不受编辑器 update 频率限制）
+                RequirePlay();
+                {
+                    string[] parts = arg.Split(' ');
+                    int count = parts.Length > 1 ? int.Parse(parts[1]) : 24;
+                    float interval = parts.Length > 2 ? float.Parse(parts[2], System.Globalization.CultureInfo.InvariantCulture) : 0.05f;
+                    burstPrefix = System.IO.Path.GetFullPath(Dir + "/" + parts[0]);
+                    burstLeft = count;
+                    burstIndex = 0;
+                    burstInterval = interval;
+                    burstNext = 0;
+                    EditorApplication.update -= BurstTick;
+                    EditorApplication.update += BurstTick;
+                    Log($"连拍 {parts[0]} ×{count} 间隔 {interval}s");
+                    WaitSeconds(count * interval + 1f);
+                }
+                break;
+            case "colortest":
+                RequirePlay();
+                {
+                    var runner = new GameObject("ColorTest").AddComponent<UnityEngine.UI.Image>();   // 任意 MonoBehaviour 宿主
+                    runner.enabled = false;
+                    runner.StartCoroutine(PageTurnTransition.DebugColorTest(System.IO.Path.GetFullPath(Dir + "/colortest.txt")));
+                    WaitSeconds(2f);
+                }
+                break;
+            case "turncap":
+                // 下一次翻页转场逐帧截图到 Temp/ui_verify/turn_<名字>/
+                PageTurnTransition.DebugCaptureDir = System.IO.Path.GetFullPath(Dir + "/turn_" + arg);
+                Log("翻页转场截图 → turn_" + arg);
+                break;
+            case "comiccap":
+                // 下一次漫画格转场逐帧截图到 Temp/ui_verify/comic_<名字>/
+                ComicPanelTransition.DebugCaptureDir = System.IO.Path.GetFullPath(Dir + "/comic_" + arg);
+                Log("漫画格转场截图 → comic_" + arg);
+                break;
             case "click":
                 RequirePlay();
                 Button button = FindButtons().FirstOrDefault(b => b.name == arg)
@@ -123,6 +181,23 @@ public static class UiVerifyCaptureTool
                 Log("点击 " + Path(button.transform));
                 button.onClick.Invoke();
                 WaitSeconds(0.8f);
+                break;
+            case "toggle":
+                // toggle 物体名：把场景里第一个同名/路径结尾匹配的激活 Toggle 设为勾选
+                RequirePlay();
+                {
+                    Toggle toggle = Resources.FindObjectsOfTypeAll<Toggle>()
+                        .Where(t => t != null && t.gameObject.scene.IsValid() && t.isActiveAndEnabled)
+                        .FirstOrDefault(t => t.name == arg || Path(t.transform).EndsWith(arg, StringComparison.Ordinal));
+                    if (toggle == null)
+                    {
+                        var all = Resources.FindObjectsOfTypeAll<Toggle>().Where(t => t != null && t.gameObject.scene.IsValid() && t.isActiveAndEnabled);
+                        Log("找不到 Toggle " + arg + "，现有：" + string.Join(", ", all.Select(t => Path(t.transform))));
+                        break;
+                    }
+                    toggle.isOn = true;
+                    Log("勾选 " + Path(toggle.transform));
+                }
                 break;
             case "hide":
                 RequirePlay();

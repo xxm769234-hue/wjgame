@@ -118,7 +118,7 @@ public partial class HomePageUI
     {
         if (image == null) return;
         image.overrideSprite = null;
-        image.sprite = Resources.Load<Sprite>("UI/SummonBook/" + asset);
+        image.sprite = GameContent.Load<Sprite>("UI/SummonBook/" + asset);
         image.color = Color.white;
         image.type = Image.Type.Simple;
         image.preserveAspect = true;
@@ -194,10 +194,10 @@ public partial class HomePageUI
         TMP_Text caption = button.transform.Find("Text")?.GetComponent<TMP_Text>();
         if (caption != null) BookArea(caption.transform,.09f,.49f,.91f,.78f);
         bool ink = string.Equals(option.costItemKey,"diamond",StringComparison.OrdinalIgnoreCase);
-        Sprite sprite = ink ? Resources.Load<Sprite>("IdleAdventureUI/FormationBook/InkIcon")
+        Sprite sprite = ink ? GameContent.Load<Sprite>("IdleAdventureUI/FormationBook/InkIcon")
             : ResolveMailInventorySprite(option.costItemKey) ?? ResolveMailInventorySprite(option.costItemName);
         if (sprite == null && viewingLimitedSummon && !ink)
-            sprite = ResolveSummonTicketIcon(option) ?? Resources.Load<Sprite>("UI/SummonBook/Ticket");
+            sprite = ResolveSummonTicketIcon(option) ?? GameContent.Load<Sprite>("UI/SummonBook/Ticket");
         if (sprite == null && currentInventoryItems != null)
         {
             InventoryItemResponse item = Array.Find(currentInventoryItems, entry => entry != null
@@ -262,7 +262,7 @@ public partial class HomePageUI
         BookButton(detail,"Tab",22);
         Image wallet = FindSceneComponent<Image>(root,"LotteryDiamondBadge");
         ConfigureSummonWallet(wallet,.680f,FindSceneComponent<TMP_Text>(wallet.transform,"LotteryDiamondText"),
-            Resources.Load<Sprite>("IdleAdventureUI/FormationBook/InkIcon"),"Ink Icon",locked,() => { HideLotteryPanel(); ShowRechargeContent(); });
+            GameContent.Load<Sprite>("IdleAdventureUI/FormationBook/InkIcon"),"Ink Icon",locked,() => { HideLotteryPanel(); ShowRechargeContent(); });
         Image tickets = BookIllustration(header,"LotteryTicketBadge",null,0,0,1,1);
         TMP_Text ticketCount = EnsurePresentationCaption(tickets.transform,"LotteryTicketText",SummonTicketCountText());
         ticketCount.text = SummonTicketCountText();
@@ -411,7 +411,7 @@ public partial class HomePageUI
             }
         }
         if (key == "field_steward" && starterGenderSnapshot?.gender == "MALE") key = "field_steward_male";
-        return key == null ? null : Resources.Load<Sprite>("UI/SummonBook/Standing/" + key);
+        return key == null ? null : GameContent.Load<Sprite>("UI/SummonBook/Standing/" + key);
     }
 
     private static string SummonStandingKey(string value)
@@ -484,7 +484,7 @@ public partial class HomePageUI
         var options = viewingLimitedSummon ? serverCardDrawPool?.options : null;
         var ticketOption = options == null ? null : Array.Find(options, option => option != null &&
             !string.IsNullOrEmpty(option.costItemKey) && !string.Equals(option.costItemKey,"diamond",StringComparison.OrdinalIgnoreCase));
-        return ResolveSummonTicketIcon(ticketOption) ?? Resources.Load<Sprite>("UI/SummonBook/Ticket");
+        return ResolveSummonTicketIcon(ticketOption) ?? GameContent.Load<Sprite>("UI/SummonBook/Ticket");
     }
 
     private Sprite ResolveSummonTicketIcon(CardDrawOptionResponse option)
@@ -553,7 +553,7 @@ public partial class HomePageUI
         Image sheet = overlay.Find(cardName).GetComponent<Image>();
         BookArea(sheet.transform, .105f, .035f, .895f, .965f);
         sheet.overrideSprite = null;
-        sheet.sprite = Resources.Load<Sprite>("UI/ApprovedUi/Panels/PaperPanel");
+        sheet.sprite = GameContent.Load<Sprite>("UI/ApprovedUi/Panels/PaperPanel");
         sheet.color = Color.white;
         sheet.type = Image.Type.Simple;
         sheet.preserveAspect = false;

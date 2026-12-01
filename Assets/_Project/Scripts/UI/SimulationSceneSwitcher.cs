@@ -88,7 +88,7 @@ public sealed class SimulationSceneSwitcher : MonoBehaviour
         RectTransform plaqueRect = (RectTransform)plaque.transform;
         Place(plaqueRect, new Vector2(0f, 8f), PlaqueSize);
         Image plaqueImage = plaque.GetComponent<Image>();
-        plaqueImage.sprite = Resources.Load<Sprite>(ControlsPath + "SecondaryButton");
+        plaqueImage.sprite = GameContent.Load<Sprite>(ControlsPath + "SecondaryButton");
         plaqueImage.color = plaqueImage.sprite != null ? Color.white : new Color32(251, 243, 226, 245);
         plaqueImage.raycastTarget = true;   // 挡住点击，避免点牌子时点到下面的地块
 
@@ -108,7 +108,7 @@ public sealed class SimulationSceneSwitcher : MonoBehaviour
         GameObject lockObject = new GameObject("Lock", typeof(RectTransform), typeof(Image));
         lockObject.transform.SetParent(plaqueRect, false);
         lockIcon = lockObject.GetComponent<Image>();
-        lockIcon.sprite = Resources.Load<Sprite>(ControlsPath + "09_locked");
+        lockIcon.sprite = GameContent.Load<Sprite>(ControlsPath + "09_locked");
         lockIcon.preserveAspect = true;
         lockIcon.raycastTarget = false;
         RectTransform lockRect = lockIcon.rectTransform;
@@ -141,7 +141,7 @@ public sealed class SimulationSceneSwitcher : MonoBehaviour
         arrow.transform.SetParent(root, false);
         Place((RectTransform)arrow.transform, position, new Vector2(ArrowSize, ArrowSize));
         Image image = arrow.GetComponent<Image>();
-        image.sprite = Resources.Load<Sprite>(ControlsPath + spriteName);
+        image.sprite = GameContent.Load<Sprite>(ControlsPath + spriteName);
         image.preserveAspect = true;
         Button button = arrow.GetComponent<Button>();
         button.targetGraphic = image;
@@ -235,6 +235,7 @@ public sealed class SimulationSceneSwitcher : MonoBehaviour
         {
             if (scene == null) continue;
             builder.Append(scene.ResolvedSceneId).Append(':').Append(scene.IsEnterable ? '1' : '0').Append(':')
+                .Append(scene.minimumClientVersionCode).Append(':')
                 .Append(scene.sortOrder > 0 ? scene.sortOrder : scene.sort_order).Append(':').Append(scene.ResolvedSceneName).Append(';');
         }
         return builder.ToString();
@@ -255,7 +256,7 @@ public sealed class SimulationSceneSwitcher : MonoBehaviour
         });
 
         // 正在翻看未解锁的场景时保留它；否则回到服务端认定的当前场景
-        int keep = switching || shownSceneId <= 0 ? -1 : scenes.FindIndex(scene => scene.ResolvedSceneId == shownSceneId && !scene.IsEnterable);
+        int keep = switching || shownSceneId <= 0 ? -1 : scenes.FindIndex(scene => scene.ResolvedSceneId == shownSceneId && (!scene.IsEnterable || scene.RequiresClientUpdate));
         shownIndex = keep >= 0 ? keep : CurrentIndex(service);
 
         while (dots.Count < scenes.Count)
@@ -263,7 +264,7 @@ public sealed class SimulationSceneSwitcher : MonoBehaviour
             GameObject dotObject = new GameObject("Dot" + (dots.Count + 1), typeof(RectTransform), typeof(Image));
             dotObject.transform.SetParent(dotsRoot, false);
             Image dot = dotObject.GetComponent<Image>();
-            dot.sprite = Resources.Load<Sprite>(ControlsPath + "18_alert_dot");
+            dot.sprite = GameContent.Load<Sprite>(ControlsPath + "18_alert_dot");
             dot.raycastTarget = false;
             dots.Add(dot);
         }
@@ -296,10 +297,10 @@ public sealed class SimulationSceneSwitcher : MonoBehaviour
         shownIndex = Mathf.Clamp(shownIndex, 0, scenes.Count - 1);
         LandSceneResponse shown = scenes[shownIndex];
         int currentIndex = CurrentIndex(service);
-        bool locked = !shown.IsEnterable;
+        bool locked = !shown.IsEnterable || shown.RequiresClientUpdate;
 
         string sceneName = string.IsNullOrEmpty(shown.ResolvedSceneName) ? "场景 " + (shownIndex + 1) : shown.ResolvedSceneName;
-        nameText.text = switching ? "前往" + sceneName + "…" : sceneName;
+        nameText.text = shown.RequiresClientUpdate ? sceneName + "（需要更新）" : switching ? "前往" + sceneName + "…" : sceneName;
         lockIcon.gameObject.SetActive(locked && lockIcon.sprite != null);
 
         previousButton.interactable = !switching && shownIndex > 0;
@@ -339,6 +340,13 @@ public sealed class SimulationSceneSwitcher : MonoBehaviour
         if (target == shownIndex) return;
         shownIndex = target;
         LandSceneResponse scene = scenes[target];
+
+        if (scene.RequiresClientUpdate)
+        {
+            ShowMessage("此场景需要更新游戏版本，请更新后重新进入");
+            Render(service);
+            return;
+        }
 
         if (!scene.IsEnterable)
         {

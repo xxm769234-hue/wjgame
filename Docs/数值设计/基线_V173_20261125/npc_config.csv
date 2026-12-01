@@ -1,0 +1,8 @@
+﻿npc_id,npc_code,name,quality,icon,portrait_key,model_key,description,fragment_item_id,duplicate_fragment_amount,upgrade_gold_curve_id,max_level,combat_attribute,produce_bonus_rate,sort_order,enabled,obtainable,created_by_type,create_time,update_time,synthesis_enabled,synthesis_fragment_cost
+3001,field_steward,漫画家,LEGENDARY,Npc_1,,npc_field_steward,在伏案睡去之前，漫画家正为下一部作品的开篇发愁。进入梦境之后，却发现自己出现在了一本空白的漫画书书页之上。在空白书页上苏醒后，突如其来的饥饿让他开始寻找果腹的方法，他使用不知何时出现在身上的颜料画出蔚蓝的海洋，钓起鱼，与围拢过来的不知名颜料生命分享了第一顿晚餐。,10001,20,1,100,STAR,0.2000,0,1,1,MANUAL,2026-07-10 13:26:03,2026-11-17 15:36:22,0,
+3002,workshop_foreman,沧祈,LEGENDARY,Npc_2,,npc_workshop_foreman,澄言来自奇幻漫画《星图之书》，曾在一座收藏旅行手稿的书馆担任年轻的编录员，他相信，只要记录足够完整，每个迷路的人都能找到归途，他手中的书抄录着各地见闻，指尖的星形光纹则是故乡学者们辨认图文的标记。,10002,20,1,100,STAR,0.3500,0,1,1,MANUAL,2026-07-10 13:26:03,2026-11-17 15:36:22,0,
+3003,master_manager,岑岳,EPIC,Npc_3,,npc_master_manager,,10003,20,1,100,PHYSICAL,0.5000,0,1,1,MANUAL,2026-07-10 13:26:03,2026-11-17 15:36:22,0,
+400000,chief_manager,绮萝,LEGENDARY,Npc_4,Npc_4,Npc_4,,200000,20,1,100,STAR,0.3500,40,1,1,MANUAL,2026-08-05 15:29:50,2026-11-23 15:02:03,1,100
+400001,yanheng,砚衡,EPIC,Npc_5,Npc_5,Npc_5,,200009,20,1,100,POISON,0.0000,50,1,0,MANUAL,2026-09-30 15:02:05,2026-11-17 15:36:22,0,
+400002,lingke,铃珂,LEGENDARY,,,,,200010,20,1,100,ROCK,0.0000,70,1,0,MANUAL,2026-11-17 15:36:22,2026-11-17 15:36:22,0,
+400003,shuoying,朔影,EPIC,,,,,200011,20,1,100,DARK,0.0000,60,1,0,MANUAL,2026-11-17 15:36:22,2026-11-17 15:36:22,0,

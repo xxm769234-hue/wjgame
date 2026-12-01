@@ -1,0 +1,637 @@
+fileFormatVersion: 2
+guid: f2ae5858336b592984220c8d008d65d3
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 100
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SwordGuard_RangedEffect_0055
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 405
+        width: 481
+        height: 209
+      alignment: 9
+      pivot:
+        x: 0.9501039501039501
+        y: 1.076555023923445
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d5bb02a3aed55d8825b4fd456db2ed1
+      internalID: 21300110
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SwordGuard_RangedEffect_0056
+      rect:
+        serializedVersion: 2
+        x: 487
+        y: 405
+        width: 299
+        height: 209
+      alignment: 9
+      pivot:
+        x: 0.919732441471572
+        y: 1.076555023923445
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00dde6a7293d5eab98afc54f3e4d1ad4
+      internalID: 21300112
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SwordGuard_RangedEffect_0057
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 405
+        width: 272
+        height: 209
+      alignment: 9
+      pivot:
+        x: 0.9117647058823529
+        y: 1.076555023923445
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ae09f63815650cda1b657f9be4911ed
+      internalID: 21300114
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SwordGuard_RangedEffect_0058
+      rect:
+        serializedVersion: 2
+        x: 1066
+        y: 404
+        width: 273
+        height: 210
+      alignment: 9
+      pivot:
+        x: 0.9120879120879121
+        y: 1.0761904761904761
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c16de138afb35ee5bcbd49f6b75f4109
+      internalID: 21300116
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SwordGuard_RangedEffect_0059
+      rect:
+        serializedVersion: 2
+        x: 1343
+        y: 405
+        width: 273
+        height: 209
+      alignment: 9
+      pivot:
+        x: 0.9120879120879121
+        y: 1.076555023923445
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd94df09ef74510e869f8dad234505d1
+      internalID: 21300118
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SwordGuard_RangedEffect_0060
+      rect:
+        serializedVersion: 2
+        x: 1620
+        y: 405
+        width: 277
+        height: 209
+      alignment: 9
+      pivot:
+        x: 0.9133574007220217
+        y: 1.076555023923445
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38ad0a5ce82956aabf34098d77def611
+      internalID: 21300120
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SwordGuard_RangedEffect_0061
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 191
+        width: 285
+        height: 209
+      alignment: 9
+      pivot:
+        x: 0.9157894736842105
+        y: 1.076555023923445
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbc9234020255baf8d298b91ddd67055
+      internalID: 21300122
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SwordGuard_RangedEffect_0062
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 191
+        width: 239
+        height: 209
+      alignment: 9
+      pivot:
+        x: 1.096234309623431
+        y: 1.076555023923445
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 337a0af5663e58419de6eff9f643043c
+      internalID: 21300124
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SwordGuard_RangedEffect_0063
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 191
+        width: 242
+        height: 209
+      alignment: 9
+      pivot:
+        x: 1.0950413223140496
+        y: 1.076555023923445
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 593c5b6c1d51538dba080974d0aef421
+      internalID: 21300126
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SwordGuard_RangedEffect_0064
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 199
+        width: 272
+        height: 201
+      alignment: 9
+      pivot:
+        x: 0.9705882352941176
+        y: 1.1194029850746268
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94579fbeb3f852fba166f7529fdf30ad
+      internalID: 21300128
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SwordGuard_RangedEffect_0065
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 234
+        width: 196
+        height: 166
+      alignment: 9
+      pivot:
+        x: 0.9591836734693877
+        y: 1.180722891566265
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bef743b5c92b5b2495d5017682b0811e
+      internalID: 21300130
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SwordGuard_RangedEffect_0066
+      rect:
+        serializedVersion: 2
+        x: 1256
+        y: 234
+        width: 244
+        height: 166
+      alignment: 9
+      pivot:
+        x: 0.9672131147540983
+        y: 1.180722891566265
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a509d44ff595dbbb54c0447748955f9
+      internalID: 21300132
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SwordGuard_RangedEffect_0067
+      rect:
+        serializedVersion: 2
+        x: 1504
+        y: 215
+        width: 196
+        height: 185
+      alignment: 9
+      pivot:
+        x: 0.9591836734693877
+        y: 1.172972972972973
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5542efc9099859e08c3baaba42da6b8f
+      internalID: 21300134
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SwordGuard_RangedEffect_0068
+      rect:
+        serializedVersion: 2
+        x: 1704
+        y: 217
+        width: 206
+        height: 183
+      alignment: 9
+      pivot:
+        x: 0.8786407766990292
+        y: 1.174863387978142
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea24d4bc65d357ce88b7a65143e56c60
+      internalID: 21300136
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SwordGuard_RangedEffect_0069
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 207
+        height: 185
+      alignment: 9
+      pivot:
+        x: 0.855072463768116
+        y: 1.1297297297297297
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49883bf28db859e08d8ab1ad8eb1b1d5
+      internalID: 21300138
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SwordGuard_RangedEffect_0070
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 6
+        width: 200
+        height: 181
+      alignment: 9
+      pivot:
+        x: 0.84
+        y: 1.132596685082873
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 515a5be212f75467b4d853411b238c1d
+      internalID: 21300140
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SwordGuard_RangedEffect_0071
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 10
+        width: 203
+        height: 177
+      alignment: 9
+      pivot:
+        x: 0.7980295566502463
+        y: 1.1355932203389831
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9bf1fdcea6853be962303845094ea90
+      internalID: 21300142
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SwordGuard_RangedEffect_0072
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 19
+        width: 177
+        height: 168
+      alignment: 9
+      pivot:
+        x: 0.8135593220338984
+        y: 1.1904761904761905
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fcd9d93b9575c398d5232d3109cc34b
+      internalID: 21300144
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 58855c84082551c4a2527e52e0ef9050
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      SwordGuard_RangedEffect_0055: 21300110
+      SwordGuard_RangedEffect_0056: 21300112
+      SwordGuard_RangedEffect_0057: 21300114
+      SwordGuard_RangedEffect_0058: 21300116
+      SwordGuard_RangedEffect_0059: 21300118
+      SwordGuard_RangedEffect_0060: 21300120
+      SwordGuard_RangedEffect_0061: 21300122
+      SwordGuard_RangedEffect_0062: 21300124
+      SwordGuard_RangedEffect_0063: 21300126
+      SwordGuard_RangedEffect_0064: 21300128
+      SwordGuard_RangedEffect_0065: 21300130
+      SwordGuard_RangedEffect_0066: 21300132
+      SwordGuard_RangedEffect_0067: 21300134
+      SwordGuard_RangedEffect_0068: 21300136
+      SwordGuard_RangedEffect_0069: 21300138
+      SwordGuard_RangedEffect_0070: 21300140
+      SwordGuard_RangedEffect_0071: 21300142
+      SwordGuard_RangedEffect_0072: 21300144
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

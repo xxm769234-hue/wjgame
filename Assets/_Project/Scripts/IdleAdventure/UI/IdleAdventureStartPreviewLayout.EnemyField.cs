@@ -117,7 +117,7 @@ public sealed partial class IdleAdventureStartPreviewLayout
         if (plate == null)
         {
             plate = CreateImage(objectName, parent, new Color32(48,36,34,195));
-            plate.sprite = Resources.Load<Sprite>("IdleAdventureUI/RoundedPanel");
+            plate.sprite = GameContent.Load<Sprite>("IdleAdventureUI/RoundedPanel");
             plate.type = Image.Type.Sliced;
             plate.raycastTarget = false;
         }

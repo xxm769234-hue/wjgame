@@ -67,8 +67,8 @@ public sealed class LoginCanvasStyle : MonoBehaviour
     public static void ApplyCheckbox(Toggle toggle)
     {
         if (toggle == null) return;
-        if (consentBoxSprite == null) consentBoxSprite = Resources.Load<Sprite>("UI/ApprovedUi/Controls/ConsentBox");
-        if (checkmarkSprite == null) checkmarkSprite = Resources.Load<Sprite>("UI/ApprovedUi/Controls/Checkmark");
+        if (consentBoxSprite == null) consentBoxSprite = GameContent.Load<Sprite>("UI/ApprovedUi/Controls/ConsentBox");
+        if (checkmarkSprite == null) checkmarkSprite = GameContent.Load<Sprite>("UI/ApprovedUi/Controls/Checkmark");
         if (toggle.targetGraphic is Image box && consentBoxSprite != null)
         {
             box.sprite = consentBoxSprite;
@@ -106,7 +106,7 @@ public sealed class LoginCanvasStyle : MonoBehaviour
     {
         if (button == null) return;
         if (dialogCloseSprite == null)
-            dialogCloseSprite = Resources.Load<Sprite>("UI/ApprovedUi/Controls/05_close");
+            dialogCloseSprite = GameContent.Load<Sprite>("UI/ApprovedUi/Controls/05_close");
         Image hitArea = button.GetComponent<Image>();
         if (hitArea == null) hitArea = button.gameObject.AddComponent<Image>();
         hitArea.sprite = null;
@@ -221,7 +221,7 @@ public sealed class LoginCanvasStyle : MonoBehaviour
     public static void ApplyDialogInput(InputField input)
     {
         if (input == null || !(input.targetGraphic is Image image)) return;
-        Sprite sprite = Resources.Load<Sprite>("IdleAdventureUI/RoundedPanel");
+        Sprite sprite = GameContent.Load<Sprite>("IdleAdventureUI/RoundedPanel");
         if (sprite != null)
         {
             image.sprite = sprite;
@@ -260,7 +260,7 @@ public sealed class LoginCanvasStyle : MonoBehaviour
 
     private static Sprite LoadSlicedSprite(string resource, Vector4 border)
     {
-        Sprite source = Resources.Load<Sprite>(resource);
+        Sprite source = GameContent.Load<Sprite>(resource);
         if (source == null) return null;
         return Sprite.Create(source.texture, source.rect, new Vector2(0.5f, 0.5f), source.pixelsPerUnit, 0, SpriteMeshType.FullRect, border);
     }

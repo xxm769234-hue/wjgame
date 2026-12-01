@@ -32,62 +32,78 @@ MonoBehaviour:
     left: {x: -0.2598, y: 0.0819}
     right: {x: 0.4520, y: 0.0391}
   - frame: 45
-    left: {x: -0.1950, y: 0.0600}
-    right: {x: 0.3975, y: 0.0600}
+    left: {x: 0.03559, y: 0.01335}
+    right: {x: 0.48932, y: 0.02669}
   - frame: 48
-    left: {x: -0.0961, y: -0.0285}
-    right: {x: 0.3975, y: 0.0750}
+    left: {x: -0.00890, y: -0.03559}
+    right: {x: 0.75623, y: -0.03559}
   - frame: 51
-    left: {x: -0.0961, y: -0.0320}
-    right: {x: 0.5600, y: 0.0900}
+    left: {x: -0.08452, y: -0.03559}
+    right: {x: 0.71619, y: -0.04004}
   - frame: 54
-    left: {x: -0.0961, y: -0.0285}
-    right: {x: 0.5996, y: 0.0900}
+    left: {x: -0.08897, y: -0.03559}
+    right: {x: 0.70730, y: -0.04448}
   - frame: 56
-    left: {x: -0.0712, y: -0.0285}
-    right: {x: 0.5996, y: -0.0107}
+    left: {x: -0.03559, y: -0.04004}
+    right: {x: 0.62278, y: -0.03114}
   - frame: 57
-    left: {x: -0.0676, y: -0.0285}
-    right: {x: 0.5730, y: -0.0107}
+    left: {x: -0.03559, y: -0.04004}
+    right: {x: 0.61833, y: -0.04004}
   - frame: 60
-    left: {x: 0.0391, y: 0.0036}
-    right: {x: 0.1566, y: 0.0000}
+    left: {x: 0.09786, y: -0.01779}
+    right: {x: 0.19128, y: -0.00445}
   - frame: 63
-    left: {x: 0.0391, y: 0.0107}
-    right: {x: 0.2130, y: 0.0880}
+    left: {x: -0.10676, y: -0.00445}
+    right: {x: -0.00890, y: 0.03559}
   - frame: 66
-    left: {x: -0.0641, y: 0.0996}
-    right: {x: 0.3150, y: 0.0880}
+    left: {x: -0.32473, y: 0.03114}
+    right: {x: -0.22687, y: 0.08452}
   - frame: 69
-    left: {x: -0.0641, y: 0.0996}
-    right: {x: 0.3345, y: 0.0880}
+    left: {x: -0.45819, y: 0.05783}
+    right: {x: -0.09342, y: 0.09342}
   - frame: 71
-    left: {x: -0.4199, y: 0.0854}
-    right: {x: 0.3345, y: 0.0356}
+    left: {x: -0.42260, y: 0.06673}
+    right: {x: 0.32028, y: 0.03559}
   - frame: 84
-    left: {x: -0.4555, y: 0.0783}
-    right: {x: 0.3203, y: 0.0427}
+    left: {x: -0.45819, y: 0.05783}
+    right: {x: 0.32028, y: 0.03559}
   - frame: 86
-    left: {x: -0.4555, y: 0.0783}
-    right: {x: 0.1850, y: 0.0605}
+    left: {x: -0.46263, y: 0.05783}
+    right: {x: 0.16014, y: 0.04448}
   - frame: 87
-    left: {x: -0.3010, y: 0.1460}
-    right: {x: 0.1744, y: 0.1460}
+    left: {x: -0.47153, y: 0.05783}
+    right: {x: -0.13345, y: 0.09786}
+  - frame: 88
+    left: {x: -0.46708, y: 0.06673}
+    right: {x: -0.38701, y: 0.12900}
+  - frame: 89
+    left: {x: -0.49377, y: 0.07562}
+    right: {x: -0.40925, y: 0.13790}
   - frame: 90
-    left: {x: -0.1390, y: 0.2240}
-    right: {x: 0.1550, y: 0.2240}
+    left: {x: -0.59609, y: 0.11566}
+    right: {x: -0.42260, y: 0.13790}
   - frame: 91
-    left: {x: -0.1390, y: 0.2240}
-    right: {x: 0.1550, y: 0.2240}
+    left: {x: -0.59609, y: 0.11566}
+    right: {x: -0.42260, y: 0.13345}
+  - frame: 92
+    left: {x: -0.80071, y: 0.18683}
+    right: {x: -0.42705, y: 0.13790}
   - frame: 93
-    left: {x: -0.1910, y: 0.2100}
-    right: {x: 0.1550, y: 0.2100}
+    left: {x: -0.90747, y: 0.21352}
+    right: {x: -0.43149, y: 0.14235}
+  - frame: 94
+    left: {x: -0.96975, y: 0.23132}
+    right: {x: -0.44929, y: 0.13790}
+  - frame: 95
+    left: {x: -0.98754, y: 0.24021}
+    right: {x: -0.44929, y: 0.13790}
   - frame: 96
-    left: {x: -0.4520, y: 0.1495}
-    right: {x: 0.1700, y: 0.1500}
+    left: {x: -0.98754, y: 0.24021}
+    right: {x: -0.45374, y: 0.14680}
   sequenceId: Swordsman_SkillAttack_03
   sourceFolder: "D:\\\u89D2\u8272\u52A8\u753B\\\u5251\u58EB\\\u8FDE\u7EED\u653B\u51FB\\\u9AD8\u901F\u8FDE\u65A9_20261112_9853"
   action: 3
+  alignFeetOnReturn: 1
   frameRate: 24
   playbackDuration: 2.85
   loop: 0
@@ -304,18 +320,10 @@ MonoBehaviour:
   movementTravelLastFrame: 0
   effects: []
   audioCues:
-  - clip: {fileID: 8300000, guid: cd0af157cb1a5d0a8fc280d39a3c62eb, type: 3}
-    startFrame: 38
-    endFrame: 51
-    volume: 0.78
-  - clip: {fileID: 8300000, guid: 4975e8fff4ec59c7b57bead33a181a06, type: 3}
-    startFrame: 49
-    endFrame: 61
-    volume: 0.71
-  - clip: {fileID: 8300000, guid: cd0af157cb1a5d0a8fc280d39a3c62eb, type: 3}
-    startFrame: 72
-    endFrame: 85
-    volume: 0.89
+  - clip: {fileID: 8300000, guid: 505c3302008f732b0d94002229889059, type: 3}
+    startFrame: 0
+    endFrame: 97
+    volume: 0.8
   impactFrames: 260000003100000048000000
   impactFeedback:
   - {fileID: 11400000, guid: 4ca690a3749d511c85307105ac5c4389, type: 2}

@@ -1,0 +1,23 @@
+{
+  "source_directory": "Docs/怪物动画",
+  "moth_clips": [
+    {"action": "Idle", "video": "D:/怪物动画/怪物6_四翼飞蛾/MiniMax_H3_CombatV2_FL2V_00293_.mp4", "duration": 2.433333333},
+    {"action": "NormalAttack", "video": "C:/Users/KMYF/Documents/Codex/2026-11-05/wei/outputs/普通攻击后收回_00339接00343.mp4", "duration": 1.1},
+    {"action": "Hit", "video": "D:/怪物动画/怪物6_四翼飞蛾/MiniMax_H3_CombatV2_FL2V_00296_.mp4", "duration": 2.433333333},
+    {"action": "Death", "video": "D:/怪物动画/怪物6_四翼飞蛾/MiniMax_H3_CombatV2_FL2V_00348_.mp4", "duration": 0.95},
+    {"action": "Effect", "video": "D:/怪物动画/怪物6_四翼飞蛾/MiniMax_H3_CombatV2_FL2V_00345_.mp4", "duration": 0.733333333}
+  ],
+  "monsters": [
+    {"key": "MinorStone", "label": "石头人", "visual_scale": 1.0},
+    {"key": "MinorSpider", "label": "紫黑蜘蛛", "visual_scale": 1.12},
+    {"key": "MinorWolf", "label": "熔岩狼", "visual_scale": 1.16}
+  ],
+  "clips": [
+    {"action": "Idle", "video": "待机_三只怪物_循环预览x3.mp4", "cycles": 3, "splits": [0, 328, 898, 1532], "duration": 3.0},
+    {"action": "Walk", "video": "移动_三只怪物_循环预览x3.mp4", "cycles": 3, "splits": [0, 370, 1002, 1648], "duration": 3.0},
+    {"action": "Move", "video": "移动冲刺_三只怪物_原速.mp4", "cycles": 1, "splits": [0, 605, 1200, 1810], "duration": 4.458333333},
+    {"action": "NormalAttack", "video": "普攻_三只怪物_预览x3.mp4", "cycles": 3, "splits": [0, 468, 1060, 1664], "duration": 1.12},
+    {"action": "Hit", "video": "受击_三只怪物_预览x3.mp4", "cycles": 3, "splits": [0, 490, 1065, 1664], "duration": 2.333333333},
+    {"action": "Death", "video": "死亡_三只怪物_预览.mp4", "cycles": 1, "splits": [0, 643, 1227, 1834], "duration": 0.95}
+  ]
+}

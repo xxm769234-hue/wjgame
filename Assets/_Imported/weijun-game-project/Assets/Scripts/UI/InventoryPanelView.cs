@@ -149,7 +149,7 @@ public sealed class InventoryPanelView : MonoBehaviour
     {
         GameObject frameObject = FindObject("InventoryGridFrame");
         Image frame = frameObject != null ? frameObject.GetComponent<Image>() : null;
-        Sprite sprite = Resources.Load<Sprite>("UI/ApprovedUi/Panels/InventoryFrame");
+        Sprite sprite = GameContent.Load<Sprite>("UI/ApprovedUi/Panels/InventoryFrame");
         if (frame == null || sprite == null) return;
         frame.sprite = sprite;
         frame.overrideSprite = null;

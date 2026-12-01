@@ -191,7 +191,7 @@ public sealed class PlayerComplianceGuard : MonoBehaviour
     private IEnumerator ReturnToLaunchScene()
     {
         yield return new WaitForSecondsRealtime(1.2f);
-        SceneManager.LoadScene(LaunchSceneName);
+        GameContent.LoadScene(LaunchSceneName);
         Destroy(gameObject);
     }
 

@@ -30,7 +30,7 @@ MonoBehaviour:
   action: 2
   frameRate: 24
   playbackDuration: 1.781962
-  audioReferenceDuration: 1.650000
+  audioReferenceDuration: 0
   loop: 0
   frames:
   - {fileID: 21300000, guid: 3a62d00c1cc15fb1a582d13ba8519279, type: 3}
@@ -213,12 +213,9 @@ MonoBehaviour:
     - frame: 26
       localPosition: {x: 1.2100000, y: 1.9700000}
   audioCues:
-  - clip: {fileID: 8300000, guid: b2d4510a0f5355139c92ad401ca0920c, type: 3}
-    startFrame: 26
-    endFrame: 38
-    volume: 0.65
-  - clip: {fileID: 8300000, guid: 4975e8fff4ec59c7b57bead33a181a06, type: 3}
-    startFrame: 46
-    endFrame: 61
-    volume: 0.55
+  - clip: {fileID: 8300000, guid: 90fae80b2a954181a6b4e623cf2fa4d9, type: 3}
+    startFrame: 0
+    endFrame: 73
+    volume: 0.8
+    preservePitch: 0
   audioCuesIncludeImpacts: 1

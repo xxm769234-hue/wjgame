@@ -37,7 +37,7 @@ public sealed class IdleAdventureDialogLayout : MonoBehaviour
         Image background = paper.GetComponent<Image>();
         if (background != null)
         {
-            Sprite sprite = Resources.Load<Sprite>(Art + "Panel");
+            Sprite sprite = GameContent.Load<Sprite>(Art + "Panel");
             if (sprite != null)
             {
                 background.sprite = sprite;
@@ -158,7 +158,7 @@ public sealed class IdleAdventureDialogLayout : MonoBehaviour
         Image image = button.targetGraphic as Image;
         if (image != null)
         {
-            Sprite sprite = Resources.Load<Sprite>(Art + spriteName);
+            Sprite sprite = GameContent.Load<Sprite>(Art + spriteName);
             if (sprite != null)
             {
                 image.sprite = sprite;

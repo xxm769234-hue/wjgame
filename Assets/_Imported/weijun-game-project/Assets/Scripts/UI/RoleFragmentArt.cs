@@ -49,7 +49,7 @@ public static class RoleFragmentArt
             default: tier=0; break;
         }
         if (sprites[index,tier] != null) return sprites[index,tier];
-        if (sheet == null) sheet = Resources.Load<Texture2D>("UI/SummonBook/RoleFragmentIcons");
+        if (sheet == null) sheet = GameContent.Load<Texture2D>("UI/SummonBook/RoleFragmentIcons");
         if (sheet == null) return null;
         var rect = new Rect(index*Cell,(4-tier)*Cell,Cell,Cell);
         var sprite = Sprite.Create(sheet,rect,new Vector2(.5f,.5f),100f,0,SpriteMeshType.FullRect);

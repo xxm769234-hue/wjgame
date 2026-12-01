@@ -90,6 +90,9 @@ public static class ApiRequestUtility
             return false;
         }
 
+        ApiEnvelope response = ParseEnvelope(request.downloadHandler != null ? request.downloadHandler.text : string.Empty);
+        if (response != null) PlayerFeatureAccess.ObserveResponse(response.code, request.method != UnityWebRequest.kHttpVerbGET,
+            (request.GetRequestHeader("Authorization") ?? string.Empty).Replace("Bearer ", string.Empty));
         if (request.responseCode == 401)
         {
             return true;

@@ -1,0 +1,48 @@
+﻿id,mode_config_id,skill_key,display_name,icon,cooldown_rounds,initial_cooldown_rounds,damage_multiplier,damage_attribute,effect_type,target_side,target_mode,target_count,include_self,target_groups,heal_formula,heal_base_value,heal_multiplier,self_buff_id,target_buff_id,enabled,create_time,update_time
+16001,1,power_strike,强力一击,skill_power_strike,2,0,1.3500,,DAMAGE,OPPONENT,SINGLE,,0,,,,,,,1,2026-07-23 09:34:22.863446,2026-07-23 09:34:22.863446
+16002,1,battle_focus,战意集中,skill_battle_focus,3,0,1.0000,,DAMAGE,OPPONENT,SINGLE,,0,,,,,16001,,1,2026-07-23 09:34:22.863446,2026-07-23 09:34:22.863446
+16003,1,crushing_blow,粉碎打击,skill_crushing_blow,3,0,1.5000,PHYSICAL,DAMAGE,OPPONENT,SINGLE,,0,,,,,,16002,1,2026-07-23 09:34:22.863446,2026-07-23 09:34:22.863446
+16004,2,battle_focus,战意集中,skill_battle_focus,3,0,1.0000,,DAMAGE,OPPONENT,SINGLE,,0,,,,,16005,,1,2026-09-02 10:03:46.489504,2026-09-02 10:03:46.489504
+16005,2,crushing_blow,粉碎打击,skill_crushing_blow,3,0,1.5000,PHYSICAL,DAMAGE,OPPONENT,SINGLE,,0,,,,,,16004,1,2026-09-02 10:03:46.489504,2026-09-02 10:03:46.489504
+16006,2,power_strike,强力一击,skill_power_strike,2,0,1.3500,,DAMAGE,OPPONENT,SINGLE,,0,,,,,,,1,2026-09-02 10:03:46.489504,2026-09-02 10:03:46.489504
+16007,3,battle_focus,战意集中,skill_battle_focus,3,0,1.0000,,DAMAGE,OPPONENT,SINGLE,,0,,,,,16008,,1,2026-10-14 15:08:03.350373,2026-10-14 15:08:03.350373
+16008,3,crushing_blow,粉碎打击,skill_crushing_blow,3,0,1.5000,PHYSICAL,DAMAGE,OPPONENT,SINGLE,,0,,,,,,16007,1,2026-10-14 15:08:03.350373,2026-10-14 15:08:03.350373
+16009,3,power_strike,强力一击,skill_power_strike,2,0,1.3500,,DAMAGE,OPPONENT,SINGLE,,0,,,,,,,1,2026-10-14 15:08:03.350373,2026-10-14 15:08:03.350373
+16010,4,battle_focus,战意集中,skill_battle_focus,3,0,0.0000,,BUFF,SELF,SINGLE,,0,,,,,,16011,1,2026-11-24 17:44:46.950199,2026-11-24 17:44:46.950199
+16011,4,crushing_blow,粉碎打击,skill_crushing_blow,3,0,1.5000,PHYSICAL,DAMAGE,OPPONENT,SINGLE,,0,,,,,,,1,2026-11-24 17:44:46.950199,2026-11-24 17:44:46.950199
+16012,4,power_strike,强力一击,skill_power_strike,2,0,1.3500,,DAMAGE,OPPONENT,SINGLE,,0,,,,,,,1,2026-11-24 17:44:46.950199,2026-11-24 17:44:46.950199
+16013,4,battle_focus_3001,战意集中·漫画家,skill_battle_focus,3,0,0.0000,,BUFF,SELF,SINGLE,,0,,,,,,16011,1,2026-11-24 17:44:46.950199,2026-11-24 17:44:46.950199
+16014,4,power_strike_3001,强力一击·漫画家,skill_power_strike,2,0,1.3500,,DAMAGE,OPPONENT,SINGLE,,0,,,,,,,1,2026-11-24 17:44:46.950199,2026-11-24 17:44:46.950199
+16015,4,armor_break_3002,破甲·澄言,skill_crushing_blow,3,0,0.0000,,BUFF,OPPONENT,RANDOM_N,1,0,,,,,,16010,1,2026-11-24 17:44:46.950199,2026-11-24 17:44:46.950199
+16016,4,team_focus_3003,全队战意·岑岳,skill_battle_focus,3,0,0.0000,,BUFF,ALLY,ALL,,1,,,,,,16011,1,2026-11-24 17:44:46.950199,2026-11-24 17:44:46.950199
+16017,4,crushing_blow_3002,粉碎打击·沧祈,skill_crushing_blow,3,0,1.5000,PHYSICAL,DAMAGE,OPPONENT,ORDERED_GROUPS,,0,"[[0, 1, 2], [3, 4, 5]]",,,,,,1,2026-11-24 17:44:46.950199,2026-11-24 17:44:46.950199
+16018,4,power_strike_3002,强力一击·沧祈,skill_power_strike,2,0,1.3500,,DAMAGE,OPPONENT,ALL,,0,,,,,,,1,2026-11-24 17:44:46.950199,2026-11-24 17:44:46.950199
+16019,4,crushing_blow_3003,粉碎打击·岑岳,skill_crushing_blow,3,0,1.5000,PHYSICAL,DAMAGE,OPPONENT,ORDERED_GROUPS,,0,"[[0, 3], [1, 4], [2, 5]]",,,,,,1,2026-11-24 17:44:46.950199,2026-11-24 17:44:46.950199
+16020,4,battle_focus_strike_3003,战意斩击·岑岳,skill_battle_focus,3,0,1.0000,,DAMAGE,OPPONENT,SINGLE,,0,,,,,,,1,2026-11-24 17:44:46.950199,2026-11-24 17:44:46.950199
+16021,4,single_heal_qiluo,花光疗愈·绮萝,,2,0,0.0000,,HEAL,ALLY,SINGLE,,0,,TARGET_MAX_HEALTH_RATE,0.0000,0.300000,,,1,2026-11-24 17:44:46.950199,2026-11-24 17:44:46.950199
+16022,4,group_heal_qiluo,繁花回春·绮萝,,4,0,0.0000,,HEAL,ALLY,ALL,,1,,TARGET_MAX_HEALTH_RATE,0.0000,0.300000,,,0,2026-11-24 17:44:46.950199,2026-11-24 17:44:46.950199
+16023,4,team_focus_yanheng,全队战意·砚衡,skill_battle_focus,3,0,0.0000,,BUFF,ALLY,ALL,,1,,,,,,16011,1,2026-11-24 17:44:46.950199,2026-11-24 17:44:46.950199
+16024,4,armor_break_yanheng,群体破甲·砚衡,skill_crushing_blow,3,0,0.0000,,BUFF,OPPONENT,ALL,,0,,,,,,16010,1,2026-11-24 17:44:46.950199,2026-11-24 17:44:46.950199
+16025,4,hammer_focus_lingke,战锤强化·铃珂,skill_battle_focus,3,0,0.0000,,BUFF,SELF,SINGLE,,0,,,,,,16011,1,2026-11-24 17:44:46.950199,2026-11-24 17:44:46.950199
+16026,4,row_strike_lingke,横排重击·铃珂,skill_crushing_blow,3,0,1.5000,,DAMAGE,OPPONENT,ORDERED_GROUPS,,0,"[[0, 3], [1, 4], [2, 5]]",,,,,,1,2026-11-24 17:44:46.950199,2026-11-24 17:44:46.950199
+16027,4,shadow_focus_shuoying,潜影强化·朔影,skill_battle_focus,3,0,0.0000,,BUFF,SELF,SINGLE,,0,,,,,,16011,1,2026-11-24 17:44:46.950199,2026-11-24 17:44:46.950199
+16028,4,backstab_shuoying,背刺·朔影,skill_power_strike,3,0,1.5000,,DAMAGE,OPPONENT,SINGLE,,0,,,,,,,1,2026-11-24 17:44:46.950199,2026-11-24 17:44:46.950199
+16029,5,armor_break_3002,破甲·澄言,skill_crushing_blow,3,0,0.0000,,BUFF,OPPONENT,RANDOM_N,1,0,,,,,,16013,1,2026-11-24 18:04:05.966520,2026-11-24 18:04:05.966520
+16030,5,armor_break_yanheng,群体破甲·砚衡,skill_crushing_blow,3,0,0.0000,,BUFF,OPPONENT,ALL,,0,,,,,,16013,1,2026-11-24 18:04:05.966520,2026-11-24 18:04:05.966520
+16031,5,backstab_shuoying,背刺·朔影,skill_power_strike,3,0,1.5000,,DAMAGE,OPPONENT,SINGLE,,0,,,,,,,1,2026-11-24 18:04:05.966520,2026-11-24 18:04:05.966520
+16032,5,battle_focus,战意集中,skill_battle_focus,3,0,0.0000,,BUFF,SELF,SINGLE,,0,,,,,,16014,1,2026-11-24 18:04:05.966520,2026-11-24 18:04:05.966520
+16033,5,battle_focus_3001,战意集中·漫画家,skill_battle_focus,3,0,0.0000,,BUFF,SELF,SINGLE,,0,,,,,,16014,1,2026-11-24 18:04:05.966520,2026-11-24 18:04:05.966520
+16034,5,battle_focus_strike_3003,战意斩击·岑岳,skill_battle_focus,3,0,1.0000,,DAMAGE,OPPONENT,SINGLE,,0,,,,,,,1,2026-11-24 18:04:05.966520,2026-11-24 18:04:05.966520
+16035,5,crushing_blow,粉碎打击,skill_crushing_blow,3,0,1.5000,PHYSICAL,DAMAGE,OPPONENT,SINGLE,,0,,,,,,,1,2026-11-24 18:04:05.966520,2026-11-24 18:04:05.966520
+16036,5,crushing_blow_3002,粉碎打击·沧祈,skill_crushing_blow,3,0,1.5000,PHYSICAL,DAMAGE,OPPONENT,ORDERED_GROUPS,,0,"[[0, 1, 2], [3, 4, 5]]",,,,,,1,2026-11-24 18:04:05.966520,2026-11-24 18:04:05.966520
+16037,5,crushing_blow_3003,粉碎打击·岑岳,skill_crushing_blow,3,0,1.5000,PHYSICAL,DAMAGE,OPPONENT,ORDERED_GROUPS,,0,"[[0, 3], [1, 4], [2, 5]]",,,,,,1,2026-11-24 18:04:05.966520,2026-11-24 18:04:05.966520
+16038,5,group_heal_qiluo,繁花回春·绮萝,,4,0,0.0000,,HEAL,ALLY,ALL,,1,,TARGET_MAX_HEALTH_RATE,0.0000,0.300000,,,1,2026-11-24 18:04:05.966520,2026-11-24 18:04:05.966520
+16039,5,hammer_focus_lingke,战锤强化·铃珂,skill_battle_focus,3,0,0.0000,,BUFF,SELF,SINGLE,,0,,,,,,16014,1,2026-11-24 18:04:05.966520,2026-11-24 18:04:05.966520
+16040,5,power_strike,强力一击,skill_power_strike,2,0,1.3500,,DAMAGE,OPPONENT,SINGLE,,0,,,,,,,1,2026-11-24 18:04:05.966520,2026-11-24 18:04:05.966520
+16041,5,power_strike_3001,强力一击·漫画家,skill_power_strike,2,0,1.3500,,DAMAGE,OPPONENT,SINGLE,,0,,,,,,,1,2026-11-24 18:04:05.966520,2026-11-24 18:04:05.966520
+16042,5,power_strike_3002,强力一击·沧祈,skill_power_strike,2,0,1.3500,,DAMAGE,OPPONENT,ALL,,0,,,,,,,1,2026-11-24 18:04:05.966520,2026-11-24 18:04:05.966520
+16043,5,row_strike_lingke,横排重击·铃珂,skill_crushing_blow,3,0,1.5000,,DAMAGE,OPPONENT,ORDERED_GROUPS,,0,"[[0, 3], [1, 4], [2, 5]]",,,,,,1,2026-11-24 18:04:05.966520,2026-11-24 18:04:05.966520
+16044,5,shadow_focus_shuoying,潜影强化·朔影,skill_battle_focus,3,0,0.0000,,BUFF,SELF,SINGLE,,0,,,,,,16014,1,2026-11-24 18:04:05.966520,2026-11-24 18:04:05.966520
+16045,5,single_heal_qiluo,花光疗愈·绮萝,,2,0,0.0000,,HEAL,ALLY,SINGLE,,0,,TARGET_MAX_HEALTH_RATE,0.0000,0.300000,,,1,2026-11-24 18:04:05.966520,2026-11-24 18:04:05.966520
+16046,5,team_focus_3003,全队战意·岑岳,skill_battle_focus,3,0,0.0000,,BUFF,ALLY,ALL,,1,,,,,,16014,1,2026-11-24 18:04:05.966520,2026-11-24 18:04:05.966520
+16047,5,team_focus_yanheng,全队战意·砚衡,skill_battle_focus,3,0,0.0000,,BUFF,ALLY,ALL,,1,,,,,,16014,1,2026-11-24 18:04:05.966520,2026-11-24 18:04:05.966520

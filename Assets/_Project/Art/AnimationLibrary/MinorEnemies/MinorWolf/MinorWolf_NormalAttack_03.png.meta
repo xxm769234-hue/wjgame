@@ -1,0 +1,553 @@
+fileFormatVersion: 2
+guid: 8647ceff9c1d5131a6cedaed9e024c6d
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 100
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: MinorWolf_NormalAttack_0058
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 683
+        width: 356
+        height: 291
+      alignment: 9
+      pivot:
+        x: 0.4778815388049706
+        y: 0.020618556701030966
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 136589d75ab95ff8a718f57415ab6c26
+      internalID: 21300116
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_NormalAttack_0059
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 679
+        width: 356
+        height: 295
+      alignment: 9
+      pivot:
+        x: 0.4778815388049706
+        y: 0.02033898305084747
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6632965d4d53552c80a525cf7b0b6ff3
+      internalID: 21300118
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_NormalAttack_0060
+      rect:
+        serializedVersion: 2
+        x: 722
+        y: 673
+        width: 356
+        height: 301
+      alignment: 9
+      pivot:
+        x: 0.4778815388049706
+        y: 0.01661129568106312
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95dfb82cde965440b61b2b640aed1df9
+      internalID: 21300120
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_NormalAttack_0061
+      rect:
+        serializedVersion: 2
+        x: 1082
+        y: 668
+        width: 356
+        height: 306
+      alignment: 9
+      pivot:
+        x: 0.4778815388049706
+        y: 0.016339869281045805
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b86fcedf4fb5c4f9e416a238877e1bb
+      internalID: 21300122
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_NormalAttack_0062
+      rect:
+        serializedVersion: 2
+        x: 1442
+        y: 664
+        width: 357
+        height: 310
+      alignment: 9
+      pivot:
+        x: 0.4793440555029959
+        y: 0.016129032258064502
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d0971a146aa5c959346c104743b9015
+      internalID: 21300124
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_NormalAttack_0063
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 337
+        width: 352
+        height: 323
+      alignment: 9
+      pivot:
+        x: 0.48615291992775433
+        y: 0.012383900928792602
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c16eb68c81ac5c838223f13805108ecd
+      internalID: 21300126
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_NormalAttack_0064
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 334
+        width: 340
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5062524347487339
+        y: 0.012269938650306789
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68ee5743f9b753aa819ad7c5939b8af4
+      internalID: 21300128
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_NormalAttack_0065
+      rect:
+        serializedVersion: 2
+        x: 702
+        y: 335
+        width: 327
+        height: 325
+      alignment: 9
+      pivot:
+        x: 0.5263786783320169
+        y: 0.009230769230769265
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac0ee275cb7a52f89ad33c9cbb892d5a
+      internalID: 21300130
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_NormalAttack_0066
+      rect:
+        serializedVersion: 2
+        x: 1033
+        y: 334
+        width: 327
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5263786783320169
+        y: 0.009202453987730008
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c9a6be236265c2baf450e9ebe29ecaa
+      internalID: 21300132
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_NormalAttack_0067
+      rect:
+        serializedVersion: 2
+        x: 1364
+        y: 334
+        width: 327
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5263786783320169
+        y: 0.009202453987730008
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e218fedfff405f0c93c7f1a1fb05c2af
+      internalID: 21300134
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_NormalAttack_0068
+      rect:
+        serializedVersion: 2
+        x: 1695
+        y: 334
+        width: 327
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5263786783320169
+        y: 0.009202453987730008
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db28af31dce85667b3832d9fdc6a91d6
+      internalID: 21300136
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_NormalAttack_0069
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 4
+        width: 327
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5263786783320169
+        y: 0.009202453987730008
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eefb5f5ec88d598e914267acba3cbbb5
+      internalID: 21300138
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_NormalAttack_0070
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 4
+        width: 327
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5263786783320169
+        y: 0.009202453987730008
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 276d0f0579c152379729a25f2fab9dd3
+      internalID: 21300140
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_NormalAttack_0071
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 4
+        width: 327
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5263786783320169
+        y: 0.009202453987730008
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e85624fad6a55fdc8425ac14b3db38ce
+      internalID: 21300142
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_NormalAttack_0072
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 4
+        width: 327
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5263786783320169
+        y: 0.009202453987730008
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09eba47f4ccb52268a7b710e750a94e6
+      internalID: 21300144
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 0d31d0a4ff3f5922a63326212bb7d887
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      MinorWolf_NormalAttack_0058: 21300116
+      MinorWolf_NormalAttack_0059: 21300118
+      MinorWolf_NormalAttack_0060: 21300120
+      MinorWolf_NormalAttack_0061: 21300122
+      MinorWolf_NormalAttack_0062: 21300124
+      MinorWolf_NormalAttack_0063: 21300126
+      MinorWolf_NormalAttack_0064: 21300128
+      MinorWolf_NormalAttack_0065: 21300130
+      MinorWolf_NormalAttack_0066: 21300132
+      MinorWolf_NormalAttack_0067: 21300134
+      MinorWolf_NormalAttack_0068: 21300136
+      MinorWolf_NormalAttack_0069: 21300138
+      MinorWolf_NormalAttack_0070: 21300140
+      MinorWolf_NormalAttack_0071: 21300142
+      MinorWolf_NormalAttack_0072: 21300144
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

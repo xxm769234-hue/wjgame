@@ -24,6 +24,7 @@ public sealed class IdleAdventureFormationDragItem : MonoBehaviour, IBeginDragHa
 
     public void OnBeginDrag(PointerEventData eventData)
     {
+        if (!PlayerFeatureBridge.IsUnlocked("ADVENTURE")) return;
         if (rectTransform == null || canvas == null) return;
 
         originalParent = rectTransform.parent;
@@ -35,7 +36,7 @@ public sealed class IdleAdventureFormationDragItem : MonoBehaviour, IBeginDragHa
 
     public void OnDrag(PointerEventData eventData)
     {
-        if (rectTransform == null) return;
+        if (rectTransform == null || originalParent == null || !PlayerFeatureBridge.IsUnlocked("ADVENTURE")) return;
         rectTransform.position = eventData.position;
     }
 
@@ -45,6 +46,7 @@ public sealed class IdleAdventureFormationDragItem : MonoBehaviour, IBeginDragHa
 
         rectTransform.SetParent(originalParent, false);
         rectTransform.anchoredPosition = originalAnchoredPosition;
+        originalParent = null;
         if (canvasGroup != null) canvasGroup.blocksRaycasts = true;
     }
 }

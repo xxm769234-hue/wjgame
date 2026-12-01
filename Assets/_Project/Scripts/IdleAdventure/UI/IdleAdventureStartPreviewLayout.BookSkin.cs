@@ -32,7 +32,7 @@ public sealed partial class IdleAdventureStartPreviewLayout
     {
         if (bookSkinLayout == null)
         {
-            TextAsset layout = Resources.Load<TextAsset>(BookSkinResource + "Layout");
+            TextAsset layout = GameContent.Load<TextAsset>(BookSkinResource + "Layout");
             if (layout == null) return false;
             bookSkinLayout = JsonUtility.FromJson<BookSkinLayout>(layout.text);
         }

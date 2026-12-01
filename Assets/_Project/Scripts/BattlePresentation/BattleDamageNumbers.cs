@@ -40,10 +40,10 @@ public sealed class BattleDamageNumbers : MonoBehaviour
     private bool EnsureFont()
     {
         if (font != null) return true;
-        TextAsset json = Resources.Load<TextAsset>(ResourceFolder + "DamageDigits");
+        TextAsset json = GameContent.Load<TextAsset>(ResourceFolder + "DamageDigits");
         if (json == null) { Debug.LogWarning("Damage digit metrics missing: Resources/" + ResourceFolder + "DamageDigits.json", this); return false; }
         font = JsonUtility.FromJson<FontJson>(json.text);
-        Texture2D fxTexture = Resources.Load<Texture2D>(ResourceFolder + "DamageFx");
+        Texture2D fxTexture = GameContent.Load<Texture2D>(ResourceFolder + "DamageFx");
         if (fxTexture != null && font.fx != null && font.fx.names != null)
             for (int i = 0; i < font.fx.names.Length; i++)
                 fx[font.fx.names[i]] = Sprite.Create(fxTexture, new Rect(i * font.fx.cell, 0, font.fx.cell, font.fx.cell),
@@ -65,8 +65,8 @@ public sealed class BattleDamageNumbers : MonoBehaviour
     {
         if (styles.TryGetValue(key, out Dictionary<char, Glyph> cached)) return cached;
         var glyphs = new Dictionary<char, Glyph>();
-        Texture2D texture = Resources.Load<Texture2D>(ResourceFolder + "DamageDigits_" + key);
-        if (texture == null) texture = Resources.Load<Texture2D>(ResourceFolder + "DamageDigits_normal");
+        Texture2D texture = GameContent.Load<Texture2D>(ResourceFolder + "DamageDigits_" + key);
+        if (texture == null) texture = GameContent.Load<Texture2D>(ResourceFolder + "DamageDigits_normal");
         if (texture != null)
         {
             float h = font.cellHeight;
@@ -129,7 +129,7 @@ public sealed class BattleDamageNumbers : MonoBehaviour
     private Sprite AttributeIcon(string attribute)
     {
         if (attributeIcons.TryGetValue(attribute, out Sprite cached)) return cached;
-        Sprite sprite = Resources.Load<Sprite>("BattleUI/AttributeIcons/" + attribute);
+        Sprite sprite = GameContent.Load<Sprite>("BattleUI/AttributeIcons/" + attribute);
         attributeIcons[attribute] = sprite;
         return sprite;
     }

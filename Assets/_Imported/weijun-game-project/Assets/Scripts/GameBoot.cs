@@ -43,6 +43,10 @@ public partial class GameBoot : MonoBehaviour
     private Button weChatButton;
     private GameObject settingsPanel;
     private bool requestRunning;
+    private bool authRequestRunning;
+    private bool waitingForWeChatPrivacyAuthorization;
+    private bool waitingForWeChatLoginCode;
+    private float weChatLoginStartedAt;
     private bool runtimePolicyBlocked;
     private GameObject runtimePolicyOverlay;
 
@@ -611,6 +615,9 @@ public partial class GameBoot : MonoBehaviour
         }
 
         waitingForManagementConsent = false;
+        waitingForWeChatPrivacyAuthorization = true;
+        weChatLoginStartedAt = Time.realtimeSinceStartup;
+        Debug.Log("[LoginTiming] WeChat login started; waiting for privacy authorization.");
         SetBusyState(true, "正在调用微信隐私授权...");
         if (WeChatPlatformBridge.IsAvailable)
         {
@@ -623,6 +630,8 @@ public partial class GameBoot : MonoBehaviour
 
     private void BeginWeChatLogin()
     {
+        waitingForWeChatPrivacyAuthorization = false;
+        waitingForWeChatLoginCode = true;
         SetBusyState(true, "正在调用微信登录...");
         WeChatPlatformBridge.RequestLogin(this);
     }
@@ -635,17 +644,22 @@ public partial class GameBoot : MonoBehaviour
             return;
         }
 
+        if (!waitingForWeChatPrivacyAuthorization) return;
+        Debug.Log($"[LoginTiming] Privacy authorized after {Time.realtimeSinceStartup - weChatLoginStartedAt:F2}s.");
         BeginWeChatLogin();
     }
 
     public void OnWeChatPrivacyAuthorizationFailed(string message)
     {
+        if (!waitingForManagementConsent && !waitingForWeChatPrivacyAuthorization) return;
         waitingForManagementConsent = false;
         SetBusyState(false, string.IsNullOrEmpty(message) ? "隐私授权未完成，请重试" : message);
     }
 
     public void OnWeChatLoginCodeReceived(string code)
     {
+        if (!waitingForWeChatLoginCode) return;
+        waitingForWeChatLoginCode = false;
         if (string.IsNullOrEmpty(code))
         {
             SetBusyState(false, string.Empty);
@@ -653,25 +667,34 @@ public partial class GameBoot : MonoBehaviour
             return;
         }
 
-        WeChatLoginRequest request = new WeChatLoginRequest
+        Debug.Log($"[LoginTiming] WeChat code received after {Time.realtimeSinceStartup - weChatLoginStartedAt:F2}s; starting backend login.");
+        if (pendingCancellationRecovery
+            && !Guid.TryParseExact(cancellationRecoveryRequestId, "D", out _))
         {
-            code = code,
-            nickname = nicknameInput.text.Trim(),
-            privacyAuthorized = true,
-            privacyPolicyVersion = currentPolicyVersion,
-            privacyConsentRequestId = privacyConsentRequestId,
-            clientVersion = Application.version,
-            recoverCancellation = pendingCancellationRecovery,
-            cancellationRecoveryRequestId = pendingCancellationRecovery
-                ? cancellationRecoveryRequestId
-                : null
-        };
+            SetBusyState(false, "账号恢复请求信息无效，请重新发起恢复操作。");
+            return;
+        }
+
+        // JsonUtility writes null strings as "". Omit the optional UUID field
+        // entirely for ordinary login, or the server rejects it before login.
+        WeChatLoginRequest request = pendingCancellationRecovery
+            ? new WeChatRecoveryLoginRequest { cancellationRecoveryRequestId = cancellationRecoveryRequestId }
+            : new WeChatLoginRequest();
+        request.code = code;
+        request.nickname = nicknameInput != null ? nicknameInput.text.Trim() : string.Empty;
+        request.privacyAuthorized = true;
+        request.privacyPolicyVersion = currentPolicyVersion;
+        request.privacyConsentRequestId = privacyConsentRequestId;
+        request.clientVersion = Application.version;
+        request.recoverCancellation = pendingCancellationRecovery;
 
         StartCoroutine(SendAuthRequest("/user/wx-login", JsonUtility.ToJson(request)));
     }
 
     public void OnWeChatLoginFailed(string message)
     {
+        if (!waitingForWeChatLoginCode) return;
+        Debug.LogWarning($"[LoginTiming] WeChat login failed after {Time.realtimeSinceStartup - weChatLoginStartedAt:F2}s.");
         SetBusyState(false, string.IsNullOrEmpty(message) ? "微信登录失败" : message);
     }
 
@@ -717,12 +740,27 @@ public partial class GameBoot : MonoBehaviour
 
     private IEnumerator SendAuthRequest(string path, string json)
     {
-        if (requestRunning)
+        // The UI is already busy while wx.login is obtaining a code. Only an
+        // actual auth request may block the handoff from WeChat to the backend.
+        if (authRequestRunning)
         {
             yield break;
         }
 
-        SetBusyState(true, "正在连接服务器...");
+        authRequestRunning = true;
+        try
+        {
+            yield return SendAuthRequestCore(path, json);
+        }
+        finally
+        {
+            authRequestRunning = false;
+        }
+    }
+
+    private IEnumerator SendAuthRequestCore(string path, string json)
+    {
+        SetBusyState(true, "正在验证登录信息...");
 
         if (!ApiRequestUtility.TryCreateJsonRequest(
                 path,
@@ -738,7 +776,10 @@ public partial class GameBoot : MonoBehaviour
 
         using (request)
         {
+            float startedAt = Time.realtimeSinceStartup;
+            Debug.Log("[LoginTiming] Backend request started: " + path);
             yield return request.SendWebRequest();
+            Debug.Log($"[LoginTiming] Backend request completed in {Time.realtimeSinceStartup - startedAt:F2}s; HTTP {request.responseCode}; result {request.result}.");
 
             ApiResponse response = null;
             try
@@ -858,7 +899,8 @@ public partial class GameBoot : MonoBehaviour
 
             SaveLoginState(response.data);
             PlayerComplianceGuard.StartSession();
-            SceneManager.LoadScene(HomeSceneName);
+            SetBusyState(true, "登录成功，正在加载首页...");
+            GameContent.LoadScene(HomeSceneName);
         }
     }
 
@@ -1044,6 +1086,11 @@ public partial class GameBoot : MonoBehaviour
     private void SetBusyState(bool busy, string message)
     {
         requestRunning = busy;
+        if (!busy)
+        {
+            waitingForWeChatPrivacyAuthorization = false;
+            waitingForWeChatLoginCode = false;
+        }
 
         if (accountInput != null) accountInput.interactable = !busy;
         if (nicknameInput != null) nicknameInput.interactable = !busy;
@@ -1286,6 +1333,11 @@ public partial class GameBoot : MonoBehaviour
         public string privacyConsentRequestId;
         public string clientVersion;
         public bool recoverCancellation;
+    }
+
+    [Serializable]
+    private class WeChatRecoveryLoginRequest : WeChatLoginRequest
+    {
         public string cancellationRecoveryRequestId;
     }
 

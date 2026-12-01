@@ -77,6 +77,16 @@ skillDamage = floor(baseDamage * skillMultiplier * bonusMultiplier)
 | Attribute Restraints | Attribute relationship table; multiplier is fixed in code at 20% |
 | Stage Rewards | Per-stage reward items. Cleared stages add these into the current run's pending reward pool |
 
+战斗播放中的空等由 `IdleAdventureModeController` 的 `Timing` 区域单独控制：
+
+- `Max Action Pause` 默认 `0.08` 秒，限制相邻行动之间的等待；若原有 `Turn Interval × 0.35` 更短，则沿用更短值。
+- `Max Round Pause` 默认 `0.22` 秒，限制回合之间的等待；若原有 `Turn Interval` 更短，则沿用更短值。
+- 每回合最后一个行动不额外叠加行动间隔。暂停时停止等待计时，退出或切换战斗时终止旧等待。
+- 动作往返、受击、死亡及命中停顿沿用原设置。个别攻击的收势通过对应 `BattleAnimationSequence` 的 `frameTimes` 调整，命中前的时间轴和伤害结算保持原样。
+- 具体收势边界、前后时长和对比动图见 `Docs/动画节奏/调整说明.md`。
+
+旧版普通敌人 ID `16101`、`16102`、`16103` 保留 `MinorSpider`、`MinorWolf`、`MinorStone` 别名。2026-11-26 按当前 Unity 接口实际返回，新增 `16222–16229` 的四种小怪及四种精英映射，并绑定对应的稳定编码、模型键和技能键；关卡编排与映射详见 `Docs/怪物动画/后端对应/对应说明.md`。小怪技能动画不导入；移动和冲刺素材入库备用，以保留现有往返时间。飞蛾 `MinorMoth` 已接入连续待机、普攻、普攻特效、受击与死亡，受击保留原速。透明帧、预览、再生成命令与 Unity 验证入口见 `Docs/怪物动画/导入说明.md`。
+
 `IdleAdventureRewardLedger` is created as a persistent scene component under the mode controller. It stores the granted reward totals for the current scene run and exposes Inspector events:
 
 | Event | Payload | Purpose |

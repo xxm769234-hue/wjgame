@@ -1,0 +1,917 @@
+fileFormatVersion: 2
+guid: 75b31113dd055474927920995c2f19a8
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 100
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: MinorSpider_Death_0067
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 4
+        width: 407
+        height: 314
+      alignment: 9
+      pivot:
+        x: 0.5856690283060146
+        y: -0.23547239915074303
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 849cf280d5f75dbfad0b5a2854857c2c
+      internalID: 21300134
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Death_0068
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 8
+        width: 409
+        height: 310
+      alignment: 9
+      pivot:
+        x: 0.5852501088521954
+        y: -0.25141397849462366
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc1e94b79b3c5a488489b7490bcf7011
+      internalID: 21300136
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Death_0069
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 77
+        width: 381
+        height: 241
+      alignment: 9
+      pivot:
+        x: 0.5731425053032755
+        y: -0.6221507607192254
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7961f584f455f5dac3eae887098e31a
+      internalID: 21300138
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Death_0070
+      rect:
+        serializedVersion: 2
+        x: 1211
+        y: 146
+        width: 307
+        height: 172
+      alignment: 9
+      pivot:
+        x: 0.4669944446923386
+        y: -1.197315891472868
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ecf62fca06c5354b683bc732b2fceff
+      internalID: 21300140
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Death_0071
+      rect:
+        serializedVersion: 2
+        x: 1522
+        y: 205
+        width: 166
+        height: 113
+      alignment: 9
+      pivot:
+        x: 0.7311282802442647
+        y: -2.220693215339233
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3688ba4fdf4e52f1ba33f178c32e230a
+      internalID: 21300142
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Death_0072
+      rect:
+        serializedVersion: 2
+        x: 1692
+        y: 317
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 252.36729452054794
+        y: -410.93833333333333
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2400f79314245ec4ba544ad96defa08f
+      internalID: 21300144
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Death_0073
+      rect:
+        serializedVersion: 2
+        x: 1697
+        y: 317
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 252.36729452054794
+        y: -410.93833333333333
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71d9d173c4305b6388db7bb8bbff46a9
+      internalID: 21300146
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Death_0074
+      rect:
+        serializedVersion: 2
+        x: 1702
+        y: 317
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 252.36729452054794
+        y: -410.93833333333333
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab0391b353605c518f26913ffc4e0b27
+      internalID: 21300148
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Death_0075
+      rect:
+        serializedVersion: 2
+        x: 1707
+        y: 317
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 252.36729452054794
+        y: -410.93833333333333
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e77f958502e454a1890f51fd778acf91
+      internalID: 21300150
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Death_0076
+      rect:
+        serializedVersion: 2
+        x: 1712
+        y: 317
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 252.36729452054794
+        y: -410.93833333333333
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1722f720ad4d5d17acbbf0fb1459c7d9
+      internalID: 21300152
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Death_0077
+      rect:
+        serializedVersion: 2
+        x: 1717
+        y: 317
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 252.36729452054794
+        y: -410.93833333333333
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76e5adc5f10558319461321dde4af70b
+      internalID: 21300154
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Death_0078
+      rect:
+        serializedVersion: 2
+        x: 1722
+        y: 317
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 252.36729452054794
+        y: -410.93833333333333
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e458cb8b11df54a996c3d9063bbfbe87
+      internalID: 21300156
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Death_0079
+      rect:
+        serializedVersion: 2
+        x: 1727
+        y: 317
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 252.36729452054794
+        y: -410.93833333333333
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7c13667aedd536682aa58f43610b391
+      internalID: 21300158
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Death_0080
+      rect:
+        serializedVersion: 2
+        x: 1732
+        y: 317
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 252.36729452054794
+        y: -410.93833333333333
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52ebe7d0eaff5c35a1db98a93149d03e
+      internalID: 21300160
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Death_0081
+      rect:
+        serializedVersion: 2
+        x: 1737
+        y: 317
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 252.36729452054794
+        y: -410.93833333333333
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 650d4bbd23a2561ba796dc0a5b26feeb
+      internalID: 21300162
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Death_0082
+      rect:
+        serializedVersion: 2
+        x: 1742
+        y: 317
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 252.36729452054794
+        y: -410.93833333333333
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32e26500991f5c1490986d365e6364fc
+      internalID: 21300164
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Death_0083
+      rect:
+        serializedVersion: 2
+        x: 1747
+        y: 317
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 252.36729452054794
+        y: -410.93833333333333
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af36e8b052aa5a63bc07367579520ecc
+      internalID: 21300166
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Death_0084
+      rect:
+        serializedVersion: 2
+        x: 1752
+        y: 317
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 252.36729452054794
+        y: -410.93833333333333
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 555a97c917005656a5318d5c5527143d
+      internalID: 21300168
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Death_0085
+      rect:
+        serializedVersion: 2
+        x: 1757
+        y: 317
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 252.36729452054794
+        y: -410.93833333333333
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cd661d4ac4959a4b9447b951aa7c0d0
+      internalID: 21300170
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Death_0086
+      rect:
+        serializedVersion: 2
+        x: 1762
+        y: 317
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 252.36729452054794
+        y: -410.93833333333333
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ca66ab17832571096fe9cb316b42606
+      internalID: 21300172
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Death_0087
+      rect:
+        serializedVersion: 2
+        x: 1767
+        y: 317
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 252.36729452054794
+        y: -410.93833333333333
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a206583629825c03a6cae5602033b386
+      internalID: 21300174
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Death_0088
+      rect:
+        serializedVersion: 2
+        x: 1772
+        y: 317
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 252.36729452054794
+        y: -410.93833333333333
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1311e154cacb5fa699fb01a635facc05
+      internalID: 21300176
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Death_0089
+      rect:
+        serializedVersion: 2
+        x: 1777
+        y: 317
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 252.36729452054794
+        y: -410.93833333333333
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88bf777d94705ebabf71203b0f78e39a
+      internalID: 21300178
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Death_0090
+      rect:
+        serializedVersion: 2
+        x: 1782
+        y: 317
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 252.36729452054794
+        y: -410.93833333333333
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a8cefd508c753ef8c73a1d70116a9ed
+      internalID: 21300180
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Death_0091
+      rect:
+        serializedVersion: 2
+        x: 1787
+        y: 317
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 252.36729452054794
+        y: -410.93833333333333
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ae47d78a12c5985a0d91541aeeb3d7f
+      internalID: 21300182
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Death_0092
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 317
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 252.36729452054794
+        y: -410.93833333333333
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5046b37bbf6c5ea682f0f0c0d916eef8
+      internalID: 21300184
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Death_0093
+      rect:
+        serializedVersion: 2
+        x: 1797
+        y: 317
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 252.36729452054794
+        y: -410.93833333333333
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11ac8ebe0c5f5c3baf6b85f82ff631bc
+      internalID: 21300186
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Death_0094
+      rect:
+        serializedVersion: 2
+        x: 1802
+        y: 317
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 252.36729452054794
+        y: -410.93833333333333
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6971049d4e8d5ae29b4b180bd42c996c
+      internalID: 21300188
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 94fd5e73aa89572dba35791cc13a3bb1
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      MinorSpider_Death_0067: 21300134
+      MinorSpider_Death_0068: 21300136
+      MinorSpider_Death_0069: 21300138
+      MinorSpider_Death_0070: 21300140
+      MinorSpider_Death_0071: 21300142
+      MinorSpider_Death_0072: 21300144
+      MinorSpider_Death_0073: 21300146
+      MinorSpider_Death_0074: 21300148
+      MinorSpider_Death_0075: 21300150
+      MinorSpider_Death_0076: 21300152
+      MinorSpider_Death_0077: 21300154
+      MinorSpider_Death_0078: 21300156
+      MinorSpider_Death_0079: 21300158
+      MinorSpider_Death_0080: 21300160
+      MinorSpider_Death_0081: 21300162
+      MinorSpider_Death_0082: 21300164
+      MinorSpider_Death_0083: 21300166
+      MinorSpider_Death_0084: 21300168
+      MinorSpider_Death_0085: 21300170
+      MinorSpider_Death_0086: 21300172
+      MinorSpider_Death_0087: 21300174
+      MinorSpider_Death_0088: 21300176
+      MinorSpider_Death_0089: 21300178
+      MinorSpider_Death_0090: 21300180
+      MinorSpider_Death_0091: 21300182
+      MinorSpider_Death_0092: 21300184
+      MinorSpider_Death_0093: 21300186
+      MinorSpider_Death_0094: 21300188
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

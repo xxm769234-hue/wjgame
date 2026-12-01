@@ -1,0 +1,7 @@
+<linker>
+  <assembly fullname="WeijunGameProject">
+    <type fullname="PlayerFeatureAccess" preserve="all" />
+    <type fullname="PlayerFeatureButton" preserve="all" />
+    <type fullname="PlayerFeatureGrayGraphic" preserve="all" />
+  </assembly>
+</linker>

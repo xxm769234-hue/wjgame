@@ -1,0 +1,973 @@
+fileFormatVersion: 2
+guid: 4ffdcd8ebfae5e3980d15d1f3949c9c2
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 100
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: MinorMoth_NormalAttack_0020
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1454
+        width: 345
+        height: 356
+      alignment: 9
+      pivot:
+        x: 0.8286536069651741
+        y: 0.26212300413956247
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34751bb12d93591687b0a38366923ac2
+      internalID: 21300040
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_NormalAttack_0021
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 1564
+        width: 381
+        height: 246
+      alignment: 9
+      pivot:
+        x: 0.7766023475143965
+        y: -0.03530166880616181
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0582dfad08ee5ddeab72a70c4f560bb7
+      internalID: 21300042
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_NormalAttack_0022
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 1452
+        width: 404
+        height: 358
+      alignment: 9
+      pivot:
+        x: 0.7076373623836264
+        y: -0.024257571302558123
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a127b701bc515e6e967c010d5ed1a380
+      internalID: 21300044
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_NormalAttack_0023
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 1437
+        width: 371
+        height: 373
+      alignment: 9
+      pivot:
+        x: 0.7705808474473991
+        y: -0.02328206575419789
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38306c01045d5d308623d419eb157abd
+      internalID: 21300046
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_NormalAttack_0024
+      rect:
+        serializedVersion: 2
+        x: 1519
+        y: 1447
+        width: 346
+        height: 363
+      alignment: 9
+      pivot:
+        x: 0.8262586543438875
+        y: 0.2708423952443092
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d41e8bbb998250388fef8680b8fb5894
+      internalID: 21300048
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_NormalAttack_0025
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1072
+        width: 345
+        height: 361
+      alignment: 9
+      pivot:
+        x: 0.8286536069651741
+        y: 0.266802740924333
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccb463bf59a0539da1190467253bc6fe
+      internalID: 21300050
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_NormalAttack_0026
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 1168
+        width: 384
+        height: 265
+      alignment: 9
+      pivot:
+        x: 0.7366809750077735
+        y: -0.09314796425024818
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2d23457fcbe5c209020b3a1e0d9fb90
+      internalID: 21300052
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_NormalAttack_0027
+      rect:
+        serializedVersion: 2
+        x: 739
+        y: 1100
+        width: 328
+        height: 333
+      alignment: 9
+      pivot:
+        x: 0.6246508975700764
+        y: -0.07112375533428161
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65b57583f64d53a38960265f8993f7fc
+      internalID: 21300054
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_NormalAttack_0028
+      rect:
+        serializedVersion: 2
+        x: 1071
+        y: 1114
+        width: 327
+        height: 319
+      alignment: 9
+      pivot:
+        x: 0.626561144963257
+        y: -0.0742451740636858
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59d2e090415a53f4adde3f1447de4b36
+      internalID: 21300056
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_NormalAttack_0029
+      rect:
+        serializedVersion: 2
+        x: 1402
+        y: 1183
+        width: 334
+        height: 250
+      alignment: 9
+      pivot:
+        x: 0.553549384440075
+        y: -0.1987368421052631
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c9b2bb84e3a595e9abb6491c012162f
+      internalID: 21300058
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_NormalAttack_0030
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 819
+        width: 332
+        height: 249
+      alignment: 9
+      pivot:
+        x: 0.5508599229005574
+        y: -0.1995349820333967
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c1a03c477a050a09fb212db62161a96
+      internalID: 21300060
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_NormalAttack_0031
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 827
+        width: 413
+        height: 241
+      alignment: 9
+      pivot:
+        x: 0.5953643932275667
+        y: -0.03603406857392444
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3263ece4cb1b5c29b00f9e7532a7e63d
+      internalID: 21300062
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_NormalAttack_0032
+      rect:
+        serializedVersion: 2
+        x: 755
+        y: 806
+        width: 314
+        height: 262
+      alignment: 9
+      pivot:
+        x: 0.5219283261241562
+        y: -0.25070309361189236
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bac4c16d7d7c573088086f50cf03017d
+      internalID: 21300064
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_NormalAttack_0033
+      rect:
+        serializedVersion: 2
+        x: 1073
+        y: 804
+        width: 314
+        height: 264
+      alignment: 9
+      pivot:
+        x: 0.5219283261241562
+        y: -0.24501594896331724
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc86806da04250c49c397d65f65cad61
+      internalID: 21300066
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_NormalAttack_0034
+      rect:
+        serializedVersion: 2
+        x: 1391
+        y: 887
+        width: 394
+        height: 181
+      alignment: 9
+      pivot:
+        x: 0.5377804426471702
+        y: -0.3573713288746727
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c84e9c4d1d465d18bab99ecadc2cb1ac
+      internalID: 21300068
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_NormalAttack_0035
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 572
+        width: 450
+        height: 228
+      alignment: 9
+      pivot:
+        x: 0.584189987562189
+        y: 0.01454293628808867
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e0261ea6b875ab6b24036c78f02fe65
+      internalID: 21300070
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_NormalAttack_0036
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 576
+        width: 365
+        height: 224
+      alignment: 9
+      pivot:
+        x: 0.5914671079533836
+        y: -0.28876879699248126
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 615f58f2f8af57e7b77031afb42e2ef1
+      internalID: 21300072
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_NormalAttack_0037
+      rect:
+        serializedVersion: 2
+        x: 825
+        y: 536
+        width: 314
+        height: 264
+      alignment: 9
+      pivot:
+        x: 0.5219283261241562
+        y: -0.24501594896331724
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62afcb518a215d5ab93caaa5d3b2d9a1
+      internalID: 21300074
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_NormalAttack_0038
+      rect:
+        serializedVersion: 2
+        x: 1143
+        y: 585
+        width: 350
+        height: 215
+      alignment: 9
+      pivot:
+        x: 0.5453871268656716
+        y: -0.3008567931456547
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7d7c6177e235b6f9e2b03aa3e6c9d1e
+      internalID: 21300076
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_NormalAttack_0039
+      rect:
+        serializedVersion: 2
+        x: 1497
+        y: 571
+        width: 451
+        height: 229
+      alignment: 9
+      pivot:
+        x: 0.5851119609822285
+        y: 0.014479430016088313
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d44964dfda25d458f19d742eb385ca3
+      internalID: 21300078
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_NormalAttack_0040
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 320
+        width: 375
+        height: 212
+      alignment: 9
+      pivot:
+        x: 0.5756946517412934
+        y: -0.2956802383316781
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fd76ac89794531887e22c673d18c9e0
+      internalID: 21300080
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_NormalAttack_0041
+      rect:
+        serializedVersion: 2
+        x: 381
+        y: 315
+        width: 406
+        height: 217
+      alignment: 9
+      pivot:
+        x: 0.6401120551797661
+        y: -0.04001940334707732
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77573ce7ec7f5aff909c8a58fdf75238
+      internalID: 21300082
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_NormalAttack_0042
+      rect:
+        serializedVersion: 2
+        x: 791
+        y: 287
+        width: 366
+        height: 245
+      alignment: 9
+      pivot:
+        x: 0.5898510776037843
+        y: -0.2640171858216971
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff0111c6e83c5664b525e13cf92d7bd5
+      internalID: 21300084
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_NormalAttack_0043
+      rect:
+        serializedVersion: 2
+        x: 1161
+        y: 308
+        width: 304
+        height: 224
+      alignment: 9
+      pivot:
+        x: 0.4996233368519245
+        y: -0.28876879699248126
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52fc841041d0548fa8fca7b5be070821
+      internalID: 21300086
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_NormalAttack_0044
+      rect:
+        serializedVersion: 2
+        x: 1469
+        y: 269
+        width: 314
+        height: 263
+      alignment: 9
+      pivot:
+        x: 0.5219283261241562
+        y: -0.24594756854112454
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ce219e00cf85b7381db1573b037bbd5
+      internalID: 21300088
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_NormalAttack_0045
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 37
+        width: 451
+        height: 228
+      alignment: 9
+      pivot:
+        x: 0.5851119609822285
+        y: 0.01454293628808867
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1874bf8ef84951f9b1b66d6743e39c92
+      internalID: 21300090
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_NormalAttack_0046
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 36
+        width: 450
+        height: 229
+      alignment: 9
+      pivot:
+        x: 0.584189987562189
+        y: 0.014479430016088313
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e4d7cc335315c8f91bcec477bfdad55
+      internalID: 21300092
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_NormalAttack_0047
+      rect:
+        serializedVersion: 2
+        x: 911
+        y: 45
+        width: 366
+        height: 220
+      alignment: 9
+      pivot:
+        x: 0.5898510776037843
+        y: -0.29401913875598074
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d2dd2794ee155f190aa917f02ad3d87
+      internalID: 21300094
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_NormalAttack_0048
+      rect:
+        serializedVersion: 2
+        x: 1281
+        y: 2
+        width: 314
+        height: 263
+      alignment: 9
+      pivot:
+        x: 0.5219283261241562
+        y: -0.24594756854112454
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 289463c694cd5fe383c8c446ee51c783
+      internalID: 21300096
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_NormalAttack_0049
+      rect:
+        serializedVersion: 2
+        x: 1599
+        y: 2
+        width: 314
+        height: 263
+      alignment: 9
+      pivot:
+        x: 0.5219283261241562
+        y: -0.24594756854112454
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d16daa038db57599a504a2e81a14b32
+      internalID: 21300098
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 0a07e185e452558da13bcca12451b53a
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      MinorMoth_NormalAttack_0020: 21300040
+      MinorMoth_NormalAttack_0021: 21300042
+      MinorMoth_NormalAttack_0022: 21300044
+      MinorMoth_NormalAttack_0023: 21300046
+      MinorMoth_NormalAttack_0024: 21300048
+      MinorMoth_NormalAttack_0025: 21300050
+      MinorMoth_NormalAttack_0026: 21300052
+      MinorMoth_NormalAttack_0027: 21300054
+      MinorMoth_NormalAttack_0028: 21300056
+      MinorMoth_NormalAttack_0029: 21300058
+      MinorMoth_NormalAttack_0030: 21300060
+      MinorMoth_NormalAttack_0031: 21300062
+      MinorMoth_NormalAttack_0032: 21300064
+      MinorMoth_NormalAttack_0033: 21300066
+      MinorMoth_NormalAttack_0034: 21300068
+      MinorMoth_NormalAttack_0035: 21300070
+      MinorMoth_NormalAttack_0036: 21300072
+      MinorMoth_NormalAttack_0037: 21300074
+      MinorMoth_NormalAttack_0038: 21300076
+      MinorMoth_NormalAttack_0039: 21300078
+      MinorMoth_NormalAttack_0040: 21300080
+      MinorMoth_NormalAttack_0041: 21300082
+      MinorMoth_NormalAttack_0042: 21300084
+      MinorMoth_NormalAttack_0043: 21300086
+      MinorMoth_NormalAttack_0044: 21300088
+      MinorMoth_NormalAttack_0045: 21300090
+      MinorMoth_NormalAttack_0046: 21300092
+      MinorMoth_NormalAttack_0047: 21300094
+      MinorMoth_NormalAttack_0048: 21300096
+      MinorMoth_NormalAttack_0049: 21300098
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

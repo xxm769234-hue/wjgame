@@ -122,7 +122,7 @@ public partial class HomePageUI : MonoBehaviour
     {
         if (!GameSession.HasValidSession)
         {
-            SceneManager.LoadScene(LaunchSceneName);
+            GameContent.LoadScene(LaunchSceneName);
             return;
         }
 
@@ -225,10 +225,12 @@ public partial class HomePageUI : MonoBehaviour
         BindButton(view.ActivityButton, ShowNewbieSignContent);
         BindButton(view.RoleButton, ShowCharacterContent);
         BindButton(view.BattleButton, ShowBattleContent);
+        PlayerFeatureButton.Bind(view.BattleButton, "ADVENTURE");
         BindButton(view.LotteryButton, ShowLotteryContent);
         BindButton(view.MailButton, ShowMailContent);
         BindButton(view.BagButton, ShowBagContent);
         BindButton(view.EquipmentButton, ShowEquipmentContent);
+        PlayerFeatureButton.Bind(view.EquipmentButton, "EQUIPMENT");
         BindButton(view.ShopButton, ShowShopContent);
         BindButton(view.FriendsButton, ShowFriendsContent);
         BindButton(view.NoticeButton, ShowAnnouncement);
@@ -261,6 +263,8 @@ public partial class HomePageUI : MonoBehaviour
         bookAvatarExperienceFill = view.AvatarExperienceFill;
         bookAvatarExperienceText = view.AvatarExperienceText;
         RefreshBookAvatarSummary();
+        PlayerFeatureButton.Bind(view.BattleButton, "ADVENTURE");
+        PlayerFeatureButton.Bind(view.EquipmentButton, "EQUIPMENT");
     }
 
     private static void BindButton(Button button, UnityAction action)
@@ -286,6 +290,7 @@ public partial class HomePageUI : MonoBehaviour
         ConfigureIrregularButtonHitArea(view.FriendsButton);
         ConfigureIrregularButtonHitArea(view.ShopButton);
         ConfigureIrregularButtonHitArea(view.BagButton);
+        HomeModeEntryClickTarget.Bind(view.EnterMapButton);
     }
 
     private static void ConfigureIrregularButtonHitArea(Button button)
@@ -546,6 +551,12 @@ public partial class HomePageUI : MonoBehaviour
         {
             bookRoot.gameObject.AddComponent<HomePageBookView>();
         }
+
+        // The authored book, its irregular artwork and its hit areas share one
+        // 1920 x 1080 design. Stretching only the background separates them.
+        HomePageBookLayout layout = bookRoot.GetComponent<HomePageBookLayout>();
+        if (layout == null) layout = bookRoot.gameObject.AddComponent<HomePageBookLayout>();
+        layout.RefreshLayout();
 
         return bookRoot;
     }
@@ -1217,6 +1228,7 @@ public partial class HomePageUI : MonoBehaviour
 
         Button equipmentButton = CreatePanelSideButton(page, "EquipmentButton", "装备", new Vector2(0f, -174f), new Color(1f, 0.78f, 0.56f, 1f));
         equipmentButton.onClick.AddListener(ShowEquipmentContent);
+        PlayerFeatureButton.Bind(equipmentButton, "EQUIPMENT");
 
         Button noticeButton = CreatePanelSideButton(page, "NoticeButton", "公告", new Vector2(0f, -217f), Color.white);
         noticeButton.onClick.AddListener(ShowAnnouncement);
@@ -1264,6 +1276,7 @@ public partial class HomePageUI : MonoBehaviour
 
         Button battleButton = CreatePanelBottomButton(page, "BattleButton", "对战", new Vector2(0f, -828f));
         battleButton.onClick.AddListener(ShowBattleContent);
+        PlayerFeatureButton.Bind(battleButton, "ADVENTURE");
         statusText = CreateText("Status", page, string.Empty, 16, FontStyle.Normal, DisabledTextColor, TextAnchor.MiddleLeft);
         SetRect(statusText.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(220f, -828f), new Vector2(520f, 28f));
         ShowAnnouncement();
@@ -1528,6 +1541,7 @@ public partial class HomePageUI : MonoBehaviour
 
     private void ShowEquipmentContent()
     {
+        if (!PlayerFeatureAccess.IsUnlocked("EQUIPMENT")) { SetStatus(PlayerFeatureAccess.LockedReason("EQUIPMENT")); return; }
         ShowEquipmentPanel();
     }
 
@@ -2070,7 +2084,7 @@ public partial class HomePageUI : MonoBehaviour
             return;
         }
 
-        InventoryPanelView inventoryPrefab = Resources.Load<InventoryPanelView>("UI/InventoryPanel");
+        InventoryPanelView inventoryPrefab = GameContent.Load<InventoryPanelView>("UI/InventoryPanel");
         if (inventoryPrefab != null)
         {
             EnsureInventoryInputBlocker(mainPageTransform);
@@ -3114,6 +3128,7 @@ public partial class HomePageUI : MonoBehaviour
 
     private void ShowBattleContent()
     {
+        if (!PlayerFeatureAccess.IsUnlocked("ADVENTURE")) { SetStatus(PlayerFeatureAccess.LockedReason("ADVENTURE")); return; }
         SelectHomeMode(
             "battle",
             "对战模式",
@@ -3134,7 +3149,7 @@ public partial class HomePageUI : MonoBehaviour
                 return;
             }
 
-            SceneManager.LoadScene(IdleAdventureSceneName);
+            GameContent.LoadScene(IdleAdventureSceneName);
             return;
         }
         SetLeftContent(title, body, $"已选择{title}");
@@ -5388,7 +5403,7 @@ public partial class HomePageUI : MonoBehaviour
             return;
         }
 
-        SetStatus("请先登录，再进入模拟经营。");
+        SetMapEntryStatus("请先登录，再进入模拟经营。");
     }
 
     private string GetSelectedModeSceneName()

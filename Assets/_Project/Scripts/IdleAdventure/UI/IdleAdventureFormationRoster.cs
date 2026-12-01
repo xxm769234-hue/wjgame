@@ -81,7 +81,7 @@ public sealed class IdleAdventureFormationRoster : MonoBehaviour
         artwork = Rect("Roster Artwork", transform, 0f, 0f, DesignWidth, DesignHeight);
         artwork.anchorMin = artwork.anchorMax = artwork.pivot = new Vector2(0.5f, 0.5f);
         artwork.anchoredPosition = Vector2.zero;
-        portraits = Resources.Load<IdleAdventurePreviewIconCatalog>(ResourceRoot + "Portraits");
+        portraits = GameContent.Load<IdleAdventurePreviewIconCatalog>(ResourceRoot + "Portraits");
         string[] captions = { "全部", "未上阵", "已上阵" };
         for (int index = 0; index < captions.Length; index++)
         {
@@ -274,7 +274,7 @@ public sealed class IdleAdventureFormationRoster : MonoBehaviour
 
     private static Sprite Sprite(string resource)
     {
-        return string.IsNullOrEmpty(resource) ? null : Resources.Load<Sprite>(ResourceRoot + resource);
+        return string.IsNullOrEmpty(resource) ? null : GameContent.Load<Sprite>(ResourceRoot + resource);
     }
 
     private static TMP_Text Text(string name, Transform parent, string caption, float size, float horizontal, float vertical, float width, float height)

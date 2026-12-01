@@ -83,7 +83,7 @@ public sealed class BuildPanelController : MonoBehaviour
 
         if (sidebarWoodSprite == null)
         {
-            sidebarWoodSprite = Resources.Load<Sprite>(SidebarWoodResourcePath);
+            sidebarWoodSprite = GameContent.Load<Sprite>(SidebarWoodResourcePath);
         }
 
         if (sidebarWoodSprite == null)

@@ -66,6 +66,17 @@ public sealed class LandInfoPanel : MonoBehaviour
     [SerializeField] private Button demolishButton;
     [SerializeField] private Button cancelActionButton;
     [SerializeField] private Button completeActionButton;
+    [SerializeField] private Button instantFinishButton;
+
+    // 4.13 万能彩墨立即完成
+    private RectTransform instantFinishPopup;
+    private TMP_Text instantFinishText;
+    private Button instantFinishConfirmButton;
+    private const string InstantFinishIcon = "InstantFinishInk";
+    private TMP_Text instantFinishTitle;
+    private BuildingInstantFinishQuoteResponse instantFinishQuote;
+    private bool instantFinishBusy;
+    private int instantFinishRequestSerial;
     [SerializeField] private RectTransform buildingListPanel;
     [SerializeField] private RectTransform buildingListContent;
     [SerializeField] private RectTransform npcListPanel;
@@ -186,6 +197,7 @@ public sealed class LandInfoPanel : MonoBehaviour
         panel.SetActive(false);
         HideBuildingList();
         HideNpcList();
+        HideInstantFinishPopup();
         current = null;
         productionRecipes = null;
         productionRecipesBuildingId = 0;
@@ -280,7 +292,7 @@ public sealed class LandInfoPanel : MonoBehaviour
 
         panelImage = panel.GetComponent<Image>();
         if (panelImage == null) panelImage = panel.AddComponent<Image>();
-        panelImage.sprite = Resources.Load<Sprite>("UI/LandInfoPanelBase");
+        panelImage.sprite = GameContent.Load<Sprite>("UI/LandInfoPanelBase");
         panelImage.color = Color.white;
         panelImage.type = Image.Type.Simple;
         panelImage.preserveAspect = true;
@@ -288,8 +300,8 @@ public sealed class LandInfoPanel : MonoBehaviour
         if (panelImage.sprite != null)
             panelSize = new Vector2(700f, 700f * panelImage.sprite.rect.height / panelImage.sprite.rect.width);
 
-        controlsTexture = Resources.Load<Texture2D>("UI/LandInfoPanelControls");
-        popupsTexture = Resources.Load<Texture2D>("UI/LandInfoPanelPopups");
+        controlsTexture = GameContent.Load<Texture2D>("UI/LandInfoPanelControls");
+        popupsTexture = GameContent.Load<Texture2D>("UI/LandInfoPanelPopups");
         panelSkinSprites.Clear();
 
         closeButton = EnsureCloseButton();
@@ -386,7 +398,7 @@ public sealed class LandInfoPanel : MonoBehaviour
             ? (slot.HasBuilding ? "已开发地块" : "可建造建筑") : description));
         Sprite scene = slot.ArchiveScene;
         landPreviewImage.sprite = scene;
-        landPreviewImage.material = LandSceneMotion.ForImage(scene);
+        LandSceneMotion.Apply(landPreviewImage, scene);
         landPreviewImage.gameObject.SetActive(scene != null);
     }
 
@@ -430,6 +442,7 @@ public sealed class LandInfoPanel : MonoBehaviour
         ApplyButtonSkin(demolishButton, "ButtonDanger");
         ApplyButtonSkin(cancelActionButton, "ButtonSecondary");
         ApplyButtonSkin(completeActionButton, "ButtonPrimary");
+        ApplyButtonSkin(instantFinishButton, "ButtonPrimary");
         ApplyButtonSkin(recipeButton, "ButtonCompact");
         ApplyPopupSkin(buildingListPanel, "BuildingListPanel");
         ApplyPopupSkin(npcListPanel, "NpcListPanel");
@@ -526,7 +539,7 @@ public sealed class LandInfoPanel : MonoBehaviour
         iconRect.sizeDelta = new Vector2(19f, 19f);
 
         Image icon = iconObject.GetComponent<Image>();
-        icon.sprite = GetPanelSkinSprite(iconName);
+        icon.sprite = iconName == InstantFinishIcon ? GameContent.Load<Sprite>("UI/SimResourceIcons/万能彩墨") : GetPanelSkinSprite(iconName);
         icon.type = Image.Type.Simple;
         icon.preserveAspect = true;
         icon.color = Color.white;
@@ -548,6 +561,7 @@ public sealed class LandInfoPanel : MonoBehaviour
         if (objectName.Contains("Demolish Building")) return "Demolish";
         if (objectName.Contains("Cancel Building")) return "Close";
         if (objectName.Contains("Complete Building")) return "Inspect";
+        if (objectName.Contains("Instant Finish Building")) return InstantFinishIcon;
         return string.Empty;
     }
 
@@ -594,12 +608,8 @@ public sealed class LandInfoPanel : MonoBehaviour
             }
 
             bool canBuild = buildingManager.CanBuildOnSlot(current, config, out string disabledReason);
-            string label = FormatBuildingLabel(config, canBuild ? string.Empty : disabledReason);
-            BuildingConfig captured = config;
             visibleCount++;
-            Button itemButton = CreateTextButton($"Building Item {visibleCount}", buildingListContent, label, new Vector2(0f, 0f), new Vector2(220f, 64f), 16f, () => SelectBuilding(captured));
-            ApplyListItemSkin(itemButton, "ListItem");
-            itemButton.interactable = canBuild;
+            Button itemButton = CreateBuildingOption(config, visibleCount, canBuild, disabledReason);
             onboardingBuildingButtons[config.buildingId] = itemButton;
             if (logButtonClicks) Debug.Log($"LandInfoPanel shown building item: {config.buildingName} type={config.buildingType} id={config.buildingId} canBuild={canBuild}", this);
         }
@@ -608,6 +618,63 @@ public sealed class LandInfoPanel : MonoBehaviour
         buildingListPanel.SetAsLastSibling();
         Canvas.ForceUpdateCanvases();
         buildingListPanel.GetComponent<ScrollRect>().verticalNormalizedPosition = 1f;
+    }
+
+    private Button CreateBuildingOption(BuildingConfig config, int index, bool canBuild, string disabledReason)
+    {
+        const float previewWidth = 112f;
+        const float previewHeight = 84f;
+        const float textLeft = 138f;
+        string label = FormatBuildingLabel(config, canBuild ? string.Empty : disabledReason);
+        Button button = CreateTextButton($"Building Item {index}", buildingListContent, label,
+            Vector2.zero, new Vector2(buildingListContent.rect.width, 108f), 13f, () => SelectBuilding(config));
+        ApplyListItemSkin(button, "ListItem");
+
+        TMP_Text text = button.GetComponentInChildren<TMP_Text>(true);
+        SimResourceText.Attach(text);
+        text.fontSize = 13f;
+        text.margin = Vector4.zero;
+        text.rectTransform.offsetMin = new Vector2(textLeft, 12f);
+        text.rectTransform.offsetMax = new Vector2(-14f, -12f);
+        text.color = canBuild ? PanelTextColor : new Color(.42f, .42f, .42f, 1f);
+        text.tintAllSprites = !canBuild;
+        float textWidth = Mathf.Max(100f, buildingListContent.rect.width - textLeft - 14f);
+        float height = Mathf.Max(108f, text.GetPreferredValues(text.text, textWidth, Mathf.Infinity).y + 24f);
+        LayoutElement layout = button.GetComponent<LayoutElement>();
+        if (layout == null) layout = button.gameObject.AddComponent<LayoutElement>();
+        layout.minHeight = layout.preferredHeight = height;
+        layout.flexibleHeight = 0f;
+        ((RectTransform)button.transform).SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, height);
+
+        GameObject frameObject = new GameObject("Building Preview Frame", typeof(RectTransform), typeof(Image));
+        frameObject.transform.SetParent(button.transform, false);
+        Image frame = frameObject.GetComponent<Image>();
+        frame.raycastTarget = false;
+        frame.color = canBuild ? new Color(.48f, .32f, .19f, 1f) : new Color(.50f, .50f, .50f, 1f);
+        RectTransform frameRect = frame.rectTransform;
+        frameRect.anchorMin = frameRect.anchorMax = frameRect.pivot = new Vector2(0f, 1f);
+        frameRect.anchoredPosition = new Vector2(12f, -12f);
+        frameRect.sizeDelta = new Vector2(previewWidth + 4f, previewHeight + 4f);
+
+        GameObject imageObject = new GameObject("Building Preview", typeof(RectTransform), typeof(Image));
+        imageObject.transform.SetParent(frameRect, false);
+        Image preview = imageObject.GetComponent<Image>();
+        preview.rectTransform.anchorMin = Vector2.zero;
+        preview.rectTransform.anchorMax = Vector2.one;
+        preview.rectTransform.offsetMin = Vector2.one * 2f;
+        preview.rectTransform.offsetMax = Vector2.one * -2f;
+        preview.preserveAspect = true;
+        preview.raycastTarget = false;
+        preview.color = canBuild ? Color.white : new Color(.55f, .55f, .55f, 1f);
+        preview.sprite = SimulationBuildingSceneCatalog.GetScene(config);
+        if (preview.sprite == null) preview.sprite = config.buildingSprite;
+        preview.enabled = preview.sprite != null;
+
+        ColorBlock colors = button.colors;
+        colors.disabledColor = new Color(.72f, .72f, .72f, 1f);
+        button.colors = colors;
+        button.interactable = canBuild;
+        return button;
     }
 
     private void SelectBuilding(BuildingConfig config)
@@ -727,6 +794,7 @@ public sealed class LandInfoPanel : MonoBehaviour
 
     private void ShowNpcList()
     {
+        if (!PlayerFeatureBridge.IsUnlocked("NPC_SETTLEMENT")) { SetText(npcText, PlayerFeatureBridge.LockedReason("NPC_SETTLEMENT")); return; }
         if (npcManager == null) npcManager = NpcManager.EnsureInstance();
         EnsureNpcControls();
         if (npcListPanel == null || npcListContent == null || npcManager == null) return;
@@ -778,6 +846,7 @@ public sealed class LandInfoPanel : MonoBehaviour
 
     private void SelectNpc(NpcConfig config)
     {
+        if (!PlayerFeatureBridge.IsUnlocked("NPC_SETTLEMENT")) { SetText(npcText, PlayerFeatureBridge.LockedReason("NPC_SETTLEMENT")); return; }
         if (npcManager == null) npcManager = NpcManager.EnsureInstance();
         if (npcManager == null || current == null) return;
 
@@ -803,6 +872,11 @@ public sealed class LandInfoPanel : MonoBehaviour
 
     private void OnRemoveNpcClicked()
     {
+        if (!PlayerFeatureBridge.IsUnlocked("NPC_SETTLEMENT"))
+        {
+            SetText(npcText, PlayerFeatureBridge.LockedReason("NPC_SETTLEMENT"));
+            return;
+        }
         if (npcManager == null) npcManager = NpcManager.EnsureInstance();
         if (npcManager == null || current == null) return;
 
@@ -862,6 +936,8 @@ public sealed class LandInfoPanel : MonoBehaviour
     private void RefreshNpcStatus()
     {
         if (current == null) return;
+        PlayerFeatureBridge.BindButton(assignNpcButton, "NPC_SETTLEMENT");
+        PlayerFeatureBridge.BindButton(removeNpcButton, "NPC_SETTLEMENT");
 
         if (!current.HasBuilding)
         {
@@ -1151,7 +1227,9 @@ public sealed class LandInfoPanel : MonoBehaviour
 
         for (int i = buildingListContent.childCount - 1; i >= 0; i--)
         {
-            Destroy(buildingListContent.GetChild(i).gameObject);
+            GameObject item = buildingListContent.GetChild(i).gameObject;
+            item.SetActive(false);
+            Destroy(item);
         }
     }
 
@@ -1169,14 +1247,18 @@ public sealed class LandInfoPanel : MonoBehaviour
     {
         string buildTime = config.buildSeconds > 0 ? FormatDuration(config.buildSeconds) : "立即完成";
         List<string> costs = new List<string>();
-        if (config.goldCost > 0L) costs.Add($"金币 {config.goldCost:N0}");
-        if (config.woodCost > 0L) costs.Add($"木材 {config.woodCost:N0}");
-        if (config.stoneCost > 0L) costs.Add($"石材 {config.stoneCost:N0}");
-        if (config.ironCost > 0L) costs.Add($"铁矿 {config.ironCost:N0}");
-        string cost = costs.Count > 0 ? string.Join("、", costs) : config.cost > 0 ? $"消耗 {config.cost:N0}" : "免费";
-        string ownership = config.hasOwnershipLimit ? $"  已拥有 {config.ownedCount}/{config.maxOwnedCount}" : string.Empty;
+        if (config.goldCost > 0L) costs.Add(SimResourceText.Format("gold", "金币", config.goldCost.ToString("N0")));
+        if (config.woodCost > 0L) costs.Add(SimResourceText.Format("wood", "木材", config.woodCost.ToString("N0")));
+        if (config.stoneCost > 0L) costs.Add(SimResourceText.Format("stone", "石材", config.stoneCost.ToString("N0")));
+        if (config.ironCost > 0L) costs.Add(SimResourceText.Format("iron", "铁矿", config.ironCost.ToString("N0")));
+        string cost = costs.Count > 0 ? string.Join("\n", costs) : config.cost > 0 ? $"消耗 {config.cost:N0}" : "免费";
+        string output = config.canProduceResource && !string.IsNullOrEmpty(config.resourceName)
+            ? "\n产出 " + SimResourceText.Format(config.resourceName, null, $"×{config.resourceAmount:N0}") : string.Empty;
+        string productionCost = FormatProductionCosts(config);
+        if (!string.IsNullOrEmpty(productionCost)) output += "\n每轮消耗 " + productionCost;
+        string ownership = config.hasOwnershipLimit ? $"\n已拥有 {config.ownedCount}/{config.maxOwnedCount}" : string.Empty;
         string reason = string.IsNullOrEmpty(disabledReason) ? string.Empty : "\n不可用：" + FrontendTextLocalization.NormalizePlayerMessage(disabledReason);
-        return $"{config.buildingName}\n{cost}\n建造：{buildTime}{ownership}{reason}";
+        return $"<size=16><b>{config.buildingName}</b></size>\n{cost}\n建造：{buildTime}{output}{ownership}{reason}";
     }
 
     private static string FormatBuildingStatus(LandSlotController slot)
@@ -1203,15 +1285,13 @@ public sealed class LandInfoPanel : MonoBehaviour
             ProductionResponse production = productions[i];
             if (production == null) continue;
 
-            string itemName = !string.IsNullOrEmpty(production.itemName) ? production.itemName : production.itemKey;
-            if (string.IsNullOrEmpty(itemName)) itemName = "资源";
-            itemName = TranslateResourceLabel(itemName);
+            string itemName = SimResourceText.Format(production.itemKey, production.itemName, null, production.icon);
 
             string collectState = production.canCollect ? "可收取" : FormatRemaining(production.remainingSeconds);
             string bonus = production.npcProduceBonusRate > 0f && (slot == null || !slot.HasNpc || !(slot.CurrentNpc.role ?? "").Contains($"{Mathf.RoundToInt(production.npcProduceBonusRate * 100f)}%"))
                 ? $"\n居民加成 +{Mathf.RoundToInt(production.npcProduceBonusRate * 100f)}%" : string.Empty;
             string cost = string.IsNullOrEmpty(costText) ? string.Empty : $"\n每轮消耗 {costText}";
-            lines.Add($"{CardLead(itemName)}  {production.storedAmount}/{production.storageCapacity}\n每{FormatCardInterval(production.produceIntervalSeconds)} +{production.produceAmount}\n{collectState}{bonus}{cost}");
+            lines.Add($"{CardLead(itemName)}  {production.storedAmount:N0}/{production.storageCapacity:N0}\n每{FormatCardInterval(production.produceIntervalSeconds)} +{production.produceAmount:N0}{cost}\n{collectState}{bonus}");
         }
 
         return lines.Count == 0 ? "暂无产出" : string.Join("\n\n", lines);
@@ -1227,9 +1307,7 @@ public sealed class LandInfoPanel : MonoBehaviour
             ProductionResourceCost cost = building.productionCosts[i];
             if (cost == null || !cost.IsValid) continue;
 
-            string itemName = string.IsNullOrEmpty(cost.itemName) ? cost.itemKey : cost.itemName;
-            itemName = TranslateResourceLabel(itemName);
-            parts.Add($"{itemName}×{cost.amount}");
+            parts.Add(SimResourceText.Format(cost.itemKey, cost.itemName, $"×{cost.amount:N0}"));
         }
 
         return string.Join(", ", parts);
@@ -1445,6 +1523,7 @@ public sealed class LandInfoPanel : MonoBehaviour
         areaRect.anchoredPosition = ArtPoint(artworkBounds.center.x, artworkBounds.center.y);
         areaRect.sizeDelta = artworkBounds.size * (panelSize.x / 2048f);
         text.fontSize = 12f;
+        SimResourceText.Attach(text);
         text.richText = true;
         text.color = new Color32(81, 59, 39, 255);
         text.enableAutoSizing = false;
@@ -1514,8 +1593,8 @@ public sealed class LandInfoPanel : MonoBehaviour
     private void ConfigureSelectionList(RectTransform list, RectTransform content, string title, bool npc)
     {
         list.pivot = new Vector2(0.5f, 0.5f);
-        list.anchoredPosition = new Vector2(0f, -8f);
-        list.sizeDelta = npc ? new Vector2(240f, 324f) : new Vector2(320f, 320f);
+        list.anchoredPosition = new Vector2(0f, npc ? -8f : 0f);
+        list.sizeDelta = npc ? new Vector2(240f, 324f) : new Vector2(380f, 380f);
         if (list.GetComponent<ScrollRect>() != null) return;
 
         VerticalLayoutGroup layout = content.GetComponent<VerticalLayoutGroup>();
@@ -1628,6 +1707,8 @@ public sealed class LandInfoPanel : MonoBehaviour
         if (demolishButton == null) demolishButton = CreateTextButton("Demolish Building Button", panelRect, "拆除", new Vector2(240f, -79f), new Vector2(135f, 42f), 18f, OnDemolishClicked);
         if (cancelActionButton == null) cancelActionButton = CreateTextButton("Cancel Building Action Button", panelRect, "取消", new Vector2(240f, -126f), new Vector2(135f, 42f), 18f, OnCancelActionClicked);
         if (completeActionButton == null) completeActionButton = CreateTextButton("Complete Building Action Button", panelRect, "完成", new Vector2(240f, -173f), new Vector2(135f, 42f), 18f, OnCompleteActionClicked);
+        if (instantFinishButton == null) instantFinishButton = CreateTextButton("Instant Finish Building Button", panelRect, "加速", new Vector2(240f, 15f), new Vector2(135f, 42f), 18f, OnInstantFinishClicked);
+        ConfigureButtonRect(instantFinishButton, ArtPoint(1806f, 425f), new Vector2(78f, 38f));
 
         ConfigureButtonRect(upgradeButton, ArtPoint(1806f, 425f), new Vector2(78f, 38f));
         ConfigureButtonRect(moveButton, ArtPoint(1806f, 565f), new Vector2(78f, 38f));
@@ -1648,6 +1729,246 @@ public sealed class LandInfoPanel : MonoBehaviour
         SetButtonVisible(demolishButton, completed, true);
         SetButtonVisible(cancelActionButton, inProgress, true);
         SetButtonVisible(completeActionButton, inProgress, current != null && current.BuildingRemainingSeconds <= 0f);
+        // 建造／升级中且未到期时显示「加速」（升级按钮此时隐藏，复用其位置）
+        bool canInstantFinish = inProgress && current.BuildingRemainingSeconds > 0f && current.PlayerBuildingId > 0;
+        SetButtonVisible(instantFinishButton, canInstantFinish, !instantFinishBusy);
+        if (!inProgress && instantFinishPopup != null && instantFinishPopup.gameObject.activeSelf && !instantFinishBusy) HideInstantFinishPopup();
+    }
+
+    // ------------------------------------------------------------------ 4.13 万能彩墨立即完成
+
+    private void OnInstantFinishClicked()
+    {
+        if (current == null || !current.IsBuildingInProgress || instantFinishBusy) return;
+        BackendGameService service = BackendGameService.Instance;
+        if (service == null || !service.IsAuthenticated)
+        {
+            ShowInstantFinishPopup("未连接服务器，暂时无法加速。", false);
+            return;
+        }
+
+        LandSlotController slot = current;
+        int serial = ++instantFinishRequestSerial;
+        instantFinishQuote = null;
+        instantFinishBusy = true;
+        ShowInstantFinishPopup("正在查询加速费用……", false);
+        service.GetBuildingInstantFinishQuote(slot, result =>
+        {
+            instantFinishBusy = false;
+            if (serial != instantFinishRequestSerial || current != slot) return;
+            if (result == null || !result.Success || result.Data == null)
+            {
+                if (result != null && result.Code == 409) service.SyncMap();
+                ShowInstantFinishPopup(InstantFinishErrorText(result, "查询加速费用失败"), false);
+                return;
+            }
+
+            instantFinishQuote = result.Data;
+            ShowInstantFinishPopup(FormatInstantFinishQuote(result.Data), result.Data.enabled && result.Data.affordable);
+        });
+    }
+
+    private void OnInstantFinishConfirmClicked()
+    {
+        if (current == null || instantFinishQuote == null || instantFinishBusy) return;
+        BackendGameService service = BackendGameService.Instance;
+        if (service == null || !service.IsAuthenticated) return;
+
+        LandSlotController slot = current;
+        BuildingInstantFinishQuoteResponse quote = instantFinishQuote;
+        int serial = ++instantFinishRequestSerial;
+        instantFinishBusy = true;   // 提交期间禁止重复点击
+        ShowInstantFinishPopup("正在加速……", false);
+        service.ConfirmBuildingInstantFinish(slot, quote, result =>
+        {
+            instantFinishBusy = false;
+            if (serial != instantFinishRequestSerial) return;
+            instantFinishQuote = null;
+            if (result != null && result.Success && result.Data != null)
+            {
+                HideInstantFinishPopup();
+                if (current == slot)
+                {
+                    RefreshBuildingStatus();
+                    RefreshProductionStatus();
+                    RefreshNpcStatus();
+                    RefreshRemoteDetails(slot);
+                }
+                return;
+            }
+
+            if (current != slot) return;
+            bool networkFailure = result == null || result.HttpStatus == 0 || result.HttpStatus >= 500;
+            if (networkFailure)
+            {
+                // 保留原报价：再次点「确认」会用原幂等键与原请求体重试，不会重复扣费
+                instantFinishQuote = quote;
+                ShowInstantFinishPopup("网络异常，加速结果未确认。\n请点「确认加速」重试（不会重复扣费）。", true);
+                return;
+            }
+            ShowInstantFinishPopup(InstantFinishErrorText(result, "加速失败"), false);
+        });
+    }
+
+    private static string FormatInstantFinishQuote(BuildingInstantFinishQuoteResponse quote)
+    {
+        string currency = string.IsNullOrEmpty(quote.currencyName) ? "万能彩墨" : quote.currencyName;
+        string target = string.Equals(quote.taskType, "UPGRADE", StringComparison.OrdinalIgnoreCase) ? $"升级到 {quote.targetLevel} 级" : "建造";
+        if (quote.remainingSeconds <= 0 || quote.cost <= 0)
+            return $"{target}已到期\n<size=120%><b>可免费完成</b></size>";
+
+        string text = $"{target} · 剩余 {FormatDuration(quote.remainingSeconds)}\n"
+            + $"<size=125%>消耗 {SimResourceText.Format(null, currency, $"×{quote.cost:N0}")}</size>\n"
+            + $"<size=82%><color=#8A6A4A>拥有 {quote.balance}　·　每 {quote.unitMinutes} 分钟 {quote.unitCost} {currency}</color></size>";
+        if (!quote.enabled) text += "\n<size=85%><color=#B03A2E>加速功能暂未开放</color></size>";
+        else if (!quote.affordable) text += $"\n<size=85%><color=#B03A2E>{currency}不足，可补充后再试或继续等待</color></size>";
+        return text;
+    }
+
+    private static string InstantFinishErrorText<T>(BackendResult<T> result, string fallback)
+    {
+        if (result == null) return fallback;
+        switch (result.Code)
+        {
+            case 409: return "建筑状态或加速规则已变化，请重新点「加速」获取新报价。";
+            case 404: return "建筑不存在或不属于你。";
+            case 6401: return "当前暂停消费万能彩墨，请稍后再试。";
+            case 401: return "登录已失效，请重新登录。";
+        }
+        string message = string.IsNullOrEmpty(result.Message) ? fallback : FrontendTextLocalization.NormalizePlayerMessage(result.Message);
+        return fallback + "：" + message;
+    }
+
+    // ConfirmPanel 美术为 569×421：顶部木牌 (68~500, 8~88)，正文区 (30~540, 100~278)，
+    // 左按钮底板 (67~260, 285~358)，右按钮底板 (298~492, 285~358)。下列坐标按美术像素换算到弹窗本地坐标。
+    private const float ConfirmArtWidth = 569f;
+    private const float ConfirmArtHeight = 421f;
+    private const float ConfirmPopupWidth = 360f;
+
+    private static Vector2 ConfirmArtPoint(float x, float y)
+    {
+        float scale = ConfirmPopupWidth / ConfirmArtWidth;
+        return new Vector2((x - ConfirmArtWidth * 0.5f) * scale, (ConfirmArtHeight * 0.5f - y) * scale);
+    }
+
+    private static Vector2 ConfirmArtSize(float width, float height)
+    {
+        float scale = ConfirmPopupWidth / ConfirmArtWidth;
+        return new Vector2(width * scale, height * scale);
+    }
+
+    private void EnsureInstantFinishPopup()
+    {
+        if (instantFinishPopup != null || panelRect == null) return;
+
+        GameObject popupObject = new GameObject("Instant Finish Popup", typeof(RectTransform), typeof(Image));
+        popupObject.transform.SetParent(panelRect, false);
+        instantFinishPopup = popupObject.GetComponent<RectTransform>();
+        instantFinishPopup.anchorMin = instantFinishPopup.anchorMax = instantFinishPopup.pivot = new Vector2(0.5f, 0.5f);
+        instantFinishPopup.anchoredPosition = new Vector2(0f, -10f);
+        instantFinishPopup.sizeDelta = new Vector2(ConfirmPopupWidth, ConfirmPopupWidth * ConfirmArtHeight / ConfirmArtWidth);
+        Image background = popupObject.GetComponent<Image>();
+        background.color = new Color(0.98f, 0.94f, 0.84f, 0.98f);
+        background.raycastTarget = true;
+        ApplyPopupSkin(instantFinishPopup, "ConfirmPanel");
+
+        // 标题：放在顶部木牌上，白字描边
+        instantFinishTitle = CreatePanelText("Instant Finish Title", instantFinishPopup);
+        PlaceConfirmRect(instantFinishTitle.rectTransform, ConfirmArtPoint(284f, 46f), ConfirmArtSize(400f, 66f));
+        instantFinishTitle.alignment = TextAlignmentOptions.Center;
+        instantFinishTitle.enableWordWrapping = false;
+        instantFinishTitle.fontSize = 22f;
+        SmallButtonIconUtility.ApplyOutlinedLabel(instantFinishTitle);
+        instantFinishTitle.fontStyle = FontStyles.Bold;
+        instantFinishTitle.raycastTarget = false;
+
+        // 正文：剩余时间、费用、余额、计费说明
+        instantFinishText = CreatePanelText("Instant Finish Text", instantFinishPopup);
+        SimResourceText.Attach(instantFinishText);
+        PlaceConfirmRect(instantFinishText.rectTransform, ConfirmArtPoint(284f, 190f), ConfirmArtSize(470f, 170f));
+        instantFinishText.enableAutoSizing = true;
+        instantFinishText.fontSizeMin = 12f;
+        instantFinishText.fontSizeMax = 17f;
+        instantFinishText.lineSpacing = 6f;
+        instantFinishText.color = new Color(0.36f, 0.22f, 0.10f, 1f);
+        instantFinishText.alignment = TextAlignmentOptions.Center;
+        instantFinishText.richText = true;
+        instantFinishText.raycastTarget = false;
+
+        // 按钮：透明热区正好盖在美术的两块按钮底板上，文字用底板配色
+        instantFinishConfirmButton = CreateConfirmPlateButton("Instant Finish Confirm", "确认加速", ConfirmArtPoint(163.5f, 321.5f), new Color(0.45f, 0.26f, 0.08f, 1f), false, OnInstantFinishConfirmClicked);
+        CreateConfirmPlateButton("Instant Finish Cancel", "关闭", ConfirmArtPoint(395f, 321.5f), Color.white, true, () =>
+        {
+            if (!instantFinishBusy) HideInstantFinishPopup();
+        });
+        instantFinishPopup.gameObject.SetActive(false);
+    }
+
+    private static void PlaceConfirmRect(RectTransform rect, Vector2 position, Vector2 size)
+    {
+        rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
+        rect.anchoredPosition = position;
+        rect.sizeDelta = size;
+    }
+
+    private Button CreateConfirmPlateButton(string objectName, string label, Vector2 position, Color labelColor, bool outlined, UnityAction action)
+    {
+        Button button = CreateTextButton(objectName, instantFinishPopup, label, position, ConfirmArtSize(193f, 73f), 18f, action);
+        Image image = button.GetComponent<Image>();
+        image.sprite = null;
+        image.color = new Color(1f, 1f, 1f, 0.001f);   // 只保留点击区域，不遮挡底板美术
+        button.transition = Selectable.Transition.None;
+        TMP_Text text = button.GetComponentInChildren<TMP_Text>(true);
+        if (text != null)
+        {
+            if (outlined) SmallButtonIconUtility.ApplyOutlinedLabel(text);
+            text.color = labelColor;
+            text.fontStyle = FontStyles.Bold;
+            text.enableAutoSizing = true;
+            text.fontSizeMin = 13f;
+            text.fontSizeMax = 18f;
+            text.enableWordWrapping = false;
+        }
+        return button;
+    }
+
+    private void ShowInstantFinishPopup(string message, bool canConfirm)
+    {
+        EnsureInstantFinishPopup();
+        if (instantFinishPopup == null) return;
+        HideBuildingList();
+        HideNpcList();
+        instantFinishPopup.gameObject.SetActive(true);
+        instantFinishPopup.SetAsLastSibling();
+        if (instantFinishTitle != null) instantFinishTitle.text = InstantFinishTitle();
+        if (instantFinishText != null) instantFinishText.text = FrontendTextLocalization.Normalize(message);
+        if (instantFinishConfirmButton != null)
+        {
+            bool interactable = canConfirm && !instantFinishBusy;
+            instantFinishConfirmButton.interactable = interactable;
+            TMP_Text label = instantFinishConfirmButton.GetComponentInChildren<TMP_Text>(true);
+            if (label != null)
+            {
+                label.text = instantFinishBusy ? "处理中…" : "确认加速";
+                label.alpha = interactable || instantFinishBusy ? 1f : 0.35f;
+            }
+        }
+    }
+
+    private string InstantFinishTitle()
+    {
+        BuildingInstantFinishQuoteResponse quote = instantFinishQuote;
+        bool upgrade = quote != null
+            ? string.Equals(quote.taskType, "UPGRADE", StringComparison.OrdinalIgnoreCase)
+            : current != null && current.BuildingStatus == BuildingRuntimeStatus.UPGRADING;
+        return upgrade ? "加速升级" : "加速建造";
+    }
+
+    private void HideInstantFinishPopup()
+    {
+        instantFinishRequestSerial++;
+        instantFinishQuote = null;
+        if (instantFinishPopup != null) instantFinishPopup.gameObject.SetActive(false);
     }
 
     private static void SetButtonVisible(Button button, bool visible, bool interactable)

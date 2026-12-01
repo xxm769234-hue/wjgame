@@ -16,7 +16,7 @@ public sealed class CharacterAppearanceCatalog : ScriptableObject
         public CharacterIdleSequence LoadIdle()
         {
             if (idle == null && !string.IsNullOrEmpty(idleResource))
-                idle = Resources.Load<CharacterIdleSequence>(idleResource);
+                idle = GameContent.Load<CharacterIdleSequence>(idleResource);
             return idle;
         }
     }
@@ -27,7 +27,7 @@ public sealed class CharacterAppearanceCatalog : ScriptableObject
     public static Entry Find(params string[] keys)
     {
         if (keys == null) return null;
-        if (cached == null) cached = Resources.Load<CharacterAppearanceCatalog>("CharacterAppearanceCatalog");
+        if (cached == null) cached = GameContent.Load<CharacterAppearanceCatalog>("CharacterAppearanceCatalog");
         if (cached == null || cached.entries == null) return null;
         foreach (string key in keys)
         {

@@ -68,6 +68,7 @@ public static class BackendApiClient
             yield return request.SendWebRequest();
 
             string responseText = request.downloadHandler != null ? request.downloadHandler.text : string.Empty;
+            PlayerFeatureBridge.ObserveResponse(ExtractResponseCode(responseText), method != UnityWebRequest.kHttpVerbGET, token);
             int status = (int)request.responseCode;
             if (request.result != UnityWebRequest.Result.Success)
             {
@@ -99,7 +100,7 @@ public static class BackendApiClient
 
     private static string BuildUrl(string baseUrl, string path)
     {
-        string safeBase = string.IsNullOrEmpty(baseUrl) ? "http://localhost:8080/api" : baseUrl.TrimEnd('/');
+        string safeBase = string.IsNullOrEmpty(baseUrl) ? "http://192.168.1.186:8080/api" : baseUrl.TrimEnd('/');
         string safePath = string.IsNullOrEmpty(path) ? string.Empty : path.TrimStart('/');
         return $"{safeBase}/{safePath}";
     }
@@ -151,12 +152,12 @@ internal static class BackendClientMetadata
     public static long GetClientVersionCode()
     {
         BackendClientConfig config = LoadConfig();
-        return config.clientVersionCode > 0L ? config.clientVersionCode : 10001L;
+        return config.clientVersionCode > 0L ? config.clientVersionCode : 10005L;
     }
 
     private static BackendClientConfig LoadConfig()
     {
-        TextAsset asset = Resources.Load<TextAsset>("ApiConfig");
+        TextAsset asset = GameContent.Load<TextAsset>("ApiConfig");
         if (asset == null || string.IsNullOrWhiteSpace(asset.text)) return new BackendClientConfig();
 
         try

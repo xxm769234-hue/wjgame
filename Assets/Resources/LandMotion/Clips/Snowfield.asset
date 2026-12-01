@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 638c48670c2a560195f614c77d8bc708, type: 3}
+  m_Name: Snowfield
+  m_EditorClassIdentifier: ''
+  atlas: {fileID: 2800000, guid: f415da3001bb5e22bbf2de32689d4beb, type: 3}
+  columns: 7
+  rows: 8
+  frameCount: 50
+  duration: 4.125
+  cellSize:
+    x: 516
+    y: 388
+  frameSize:
+    x: 512
+    y: 382

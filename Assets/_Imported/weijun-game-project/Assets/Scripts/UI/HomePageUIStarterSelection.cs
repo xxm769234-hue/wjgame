@@ -224,7 +224,7 @@ public partial class HomePageUI
         {
             HideStarterSelection(true);
             GameSession.Clear();
-            SceneManager.LoadScene(LaunchSceneName);
+            GameContent.LoadScene(LaunchSceneName);
             return true;
         }
         bool accessFailure = code == 7901 || code == 7903 || code == 7904 || code == 7905
@@ -234,7 +234,7 @@ public partial class HomePageUI
         PlayerPrefs.SetString("ComplianceBlockedMessage", FrontendTextLocalization.NormalizePlayerMessage(
             ApiRequestUtility.GetErrorMessage(request, "请先完成账号授权与游戏准入检查。")));
         PlayerPrefs.Save();
-        SceneManager.LoadScene(LaunchSceneName);
+        GameContent.LoadScene(LaunchSceneName);
         return true;
     }
 

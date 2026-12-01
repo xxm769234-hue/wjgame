@@ -1,0 +1,1085 @@
+fileFormatVersion: 2
+guid: 5a256f5f5b27521db128b62630425155
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 100
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: MinorWolf_Idle_0000
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1663
+        width: 328
+        height: 327
+      alignment: 9
+      pivot:
+        x: 0.5276626336846965
+        y: 0.011274209989806327
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2b1bfc17b75550a8a4aefbb1da27e63
+      internalID: 21300000
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Idle_0001
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 1664
+        width: 327
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.529276280882509
+        y: 0.008241308793456081
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26e35a680da857d696a76a2bc2fa1a6b
+      internalID: 21300002
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Idle_0002
+      rect:
+        serializedVersion: 2
+        x: 665
+        y: 1664
+        width: 327
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.529276280882509
+        y: 0.008241308793456081
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ca22a269d705a0c9910afc1bbea78b5
+      internalID: 21300004
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Idle_0003
+      rect:
+        serializedVersion: 2
+        x: 996
+        y: 1664
+        width: 327
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.529276280882509
+        y: 0.008241308793456081
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c56231c3b8953649b3eb19edad51ae7
+      internalID: 21300006
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Idle_0004
+      rect:
+        serializedVersion: 2
+        x: 1327
+        y: 1663
+        width: 327
+        height: 327
+      alignment: 9
+      pivot:
+        x: 0.5384505928091144
+        y: 0.00821610601427114
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51123cc9ab72563c9ac5b6d0cf30059f
+      internalID: 21300008
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Idle_0005
+      rect:
+        serializedVersion: 2
+        x: 1658
+        y: 1662
+        width: 327
+        height: 328
+      alignment: 9
+      pivot:
+        x: 0.5415086967846496
+        y: 0.011239837398373975
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8169a5955083555eac042f52799f247c
+      internalID: 21300010
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Idle_0006
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1330
+        width: 330
+        height: 328
+      alignment: 9
+      pivot:
+        x: 0.5396161934805468
+        y: 0.011239837398373975
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f95f1a8ac58e5af094bb748a0628eb8f
+      internalID: 21300012
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Idle_0007
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 1330
+        width: 335
+        height: 328
+      alignment: 9
+      pivot:
+        x: 0.537532369697255
+        y: 0.011239837398373975
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f94fdf1f45a568ab13c3db9eab65c59
+      internalID: 21300014
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Idle_0008
+      rect:
+        serializedVersion: 2
+        x: 675
+        y: 1330
+        width: 337
+        height: 328
+      alignment: 9
+      pivot:
+        x: 0.5343422666129983
+        y: 0.011239837398373975
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b63fc58f419d5f30a10b1954886602d2
+      internalID: 21300016
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Idle_0009
+      rect:
+        serializedVersion: 2
+        x: 1016
+        y: 1332
+        width: 339
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5311898048630691
+        y: 0.01130879345603275
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76e748cd7e0a51be96184fa75978bffb
+      internalID: 21300018
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Idle_0010
+      rect:
+        serializedVersion: 2
+        x: 1359
+        y: 1334
+        width: 349
+        height: 324
+      alignment: 9
+      pivot:
+        x: 0.5159694666148437
+        y: 0.011378600823045315
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b30fd201a4c65d92967739548a51d473
+      internalID: 21300020
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Idle_0011
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1003
+        width: 353
+        height: 323
+      alignment: 9
+      pivot:
+        x: 0.5129556482962618
+        y: 0.011413828689370464
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48005a7794a05b898f7e77e89723b725
+      internalID: 21300022
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Idle_0012
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 1002
+        width: 355
+        height: 324
+      alignment: 9
+      pivot:
+        x: 0.5100657573199449
+        y: 0.011378600823045315
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2eda0e25e4a0530291c712a2b73812cd
+      internalID: 21300024
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Idle_0013
+      rect:
+        serializedVersion: 2
+        x: 718
+        y: 1000
+        width: 356
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5086329883387091
+        y: 0.01130879345603275
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45ed5678d6ce5041916854132512c7ba
+      internalID: 21300026
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Idle_0014
+      rect:
+        serializedVersion: 2
+        x: 1078
+        y: 998
+        width: 356
+        height: 328
+      alignment: 9
+      pivot:
+        x: 0.5086329883387091
+        y: 0.011239837398373975
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a329225982b5e57958a2a097f37a480
+      internalID: 21300028
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Idle_0015
+      rect:
+        serializedVersion: 2
+        x: 1438
+        y: 997
+        width: 355
+        height: 329
+      alignment: 9
+      pivot:
+        x: 0.5072488559114942
+        y: 0.011205673758865276
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1047e3fe95e35977bad23636772afa9f
+      internalID: 21300030
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Idle_0016
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 662
+        width: 354
+        height: 331
+      alignment: 9
+      pivot:
+        x: 0.5086817622841255
+        y: 0.011137965760322222
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26199c84fba7585588f4fa6893ea128b
+      internalID: 21300032
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Idle_0017
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 659
+        width: 319
+        height: 334
+      alignment: 9
+      pivot:
+        x: 0.4610449650425719
+        y: 0.01403193612774456
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5107a32fa65a5c5fa9d86080375cfa86
+      internalID: 21300034
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Idle_0018
+      rect:
+        serializedVersion: 2
+        x: 683
+        y: 658
+        width: 317
+        height: 335
+      alignment: 9
+      pivot:
+        x: 0.46710834021634207
+        y: 0.013990049751243738
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9fa4e7cffbc5ce28abd101996572be4
+      internalID: 21300036
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Idle_0019
+      rect:
+        serializedVersion: 2
+        x: 1004
+        y: 658
+        width: 317
+        height: 335
+      alignment: 9
+      pivot:
+        x: 0.46710834021634207
+        y: 0.013990049751243738
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 721ad850e98c5983927f297d75da02a4
+      internalID: 21300038
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Idle_0020
+      rect:
+        serializedVersion: 2
+        x: 1325
+        y: 666
+        width: 320
+        height: 327
+      alignment: 9
+      pivot:
+        x: 0.46272919952681385
+        y: 0.014332313965341514
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdb61fc149ae5c4eb27c53e8a2959699
+      internalID: 21300040
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Idle_0021
+      rect:
+        serializedVersion: 2
+        x: 1649
+        y: 667
+        width: 322
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.45985510511981503
+        y: 0.01130879345603275
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 974fc44f352459e0949dadad6552cdec
+      internalID: 21300042
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Idle_0022
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 327
+        width: 322
+        height: 327
+      alignment: 9
+      pivot:
+        x: 0.45985510511981503
+        y: 0.011274209989806327
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bbec1139d375b0b84935dfedd49a949
+      internalID: 21300044
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Idle_0023
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 327
+        width: 322
+        height: 327
+      alignment: 9
+      pivot:
+        x: 0.45985510511981503
+        y: 0.011274209989806327
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cec909d1d2f5d4e929a58170ded5992
+      internalID: 21300046
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Idle_0024
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 327
+        width: 322
+        height: 327
+      alignment: 9
+      pivot:
+        x: 0.45985510511981503
+        y: 0.011274209989806327
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 469de2c0b6455cb7b10f58636bbad034
+      internalID: 21300048
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Idle_0025
+      rect:
+        serializedVersion: 2
+        x: 980
+        y: 337
+        width: 322
+        height: 317
+      alignment: 9
+      pivot:
+        x: 0.45985510511981503
+        y: 0.011629863301787613
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec4fd2a731dd50b09e034f6ad2b66cc9
+      internalID: 21300050
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Idle_0026
+      rect:
+        serializedVersion: 2
+        x: 1306
+        y: 336
+        width: 324
+        height: 318
+      alignment: 9
+      pivot:
+        x: 0.4693621723721618
+        y: 0.011593291404612183
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 266fbfc63abe5b719204c54a54476483
+      internalID: 21300052
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Idle_0027
+      rect:
+        serializedVersion: 2
+        x: 1634
+        y: 336
+        width: 328
+        height: 318
+      alignment: 9
+      pivot:
+        x: 0.47278458490420866
+        y: 0.011593291404612183
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4199cdab6335845b58f9a2c533da0e9
+      internalID: 21300054
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Idle_0028
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 5
+        width: 329
+        height: 318
+      alignment: 9
+      pivot:
+        x: 0.4743870633695454
+        y: 0.011593291404612183
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 184743663eab5f839c4cefd55265af60
+      internalID: 21300056
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Idle_0029
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 5
+        width: 330
+        height: 318
+      alignment: 9
+      pivot:
+        x: 0.47597982984418313
+        y: 0.011593291404612183
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19a9d805c71b5f9d9ad264041e7eff40
+      internalID: 21300058
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Idle_0030
+      rect:
+        serializedVersion: 2
+        x: 669
+        y: 5
+        width: 331
+        height: 318
+      alignment: 9
+      pivot:
+        x: 0.48058412038846055
+        y: 0.011593291404612183
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4a6449d47325a878339ffbff40281a0
+      internalID: 21300060
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Idle_0031
+      rect:
+        serializedVersion: 2
+        x: 1004
+        y: 5
+        width: 332
+        height: 318
+      alignment: 9
+      pivot:
+        x: 0.4821486260499411
+        y: 0.011593291404612183
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69ce48e272b55efbaa5541ed4da4d844
+      internalID: 21300062
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Idle_0032
+      rect:
+        serializedVersion: 2
+        x: 1340
+        y: 3
+        width: 332
+        height: 320
+      alignment: 9
+      pivot:
+        x: 0.48817272243548326
+        y: 0.011520833333333313
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9dad34f73285c3fb3fa060583113533
+      internalID: 21300064
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorWolf_Idle_0033
+      rect:
+        serializedVersion: 2
+        x: 1676
+        y: 3
+        width: 331
+        height: 320
+      alignment: 9
+      pivot:
+        x: 0.49266871253347566
+        y: 0.011520833333333313
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee2a7d64af985f6baedf0f5df1c99af3
+      internalID: 21300066
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: bcff9c0323da50a99c38286130855dde
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      MinorWolf_Idle_0000: 21300000
+      MinorWolf_Idle_0001: 21300002
+      MinorWolf_Idle_0002: 21300004
+      MinorWolf_Idle_0003: 21300006
+      MinorWolf_Idle_0004: 21300008
+      MinorWolf_Idle_0005: 21300010
+      MinorWolf_Idle_0006: 21300012
+      MinorWolf_Idle_0007: 21300014
+      MinorWolf_Idle_0008: 21300016
+      MinorWolf_Idle_0009: 21300018
+      MinorWolf_Idle_0010: 21300020
+      MinorWolf_Idle_0011: 21300022
+      MinorWolf_Idle_0012: 21300024
+      MinorWolf_Idle_0013: 21300026
+      MinorWolf_Idle_0014: 21300028
+      MinorWolf_Idle_0015: 21300030
+      MinorWolf_Idle_0016: 21300032
+      MinorWolf_Idle_0017: 21300034
+      MinorWolf_Idle_0018: 21300036
+      MinorWolf_Idle_0019: 21300038
+      MinorWolf_Idle_0020: 21300040
+      MinorWolf_Idle_0021: 21300042
+      MinorWolf_Idle_0022: 21300044
+      MinorWolf_Idle_0023: 21300046
+      MinorWolf_Idle_0024: 21300048
+      MinorWolf_Idle_0025: 21300050
+      MinorWolf_Idle_0026: 21300052
+      MinorWolf_Idle_0027: 21300054
+      MinorWolf_Idle_0028: 21300056
+      MinorWolf_Idle_0029: 21300058
+      MinorWolf_Idle_0030: 21300060
+      MinorWolf_Idle_0031: 21300062
+      MinorWolf_Idle_0032: 21300064
+      MinorWolf_Idle_0033: 21300066
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

@@ -2085,6 +2085,14 @@ public static class HomePageScenePanelsBuilder
 
         RectTransform viewportRect = viewportTransform.GetComponent<RectTransform>();
         SetTopLeft(viewportRect, new Vector2(465f, -216f), new Vector2(1260f, 769f));
+        Graphic dragSurface = viewportTransform.GetComponent<Graphic>();
+        if (dragSurface == null)
+        {
+            Image background = viewportTransform.gameObject.AddComponent<Image>();
+            background.color = Color.clear;
+            dragSurface = background;
+        }
+        dragSurface.raycastTarget = true;
         RectMask2D mask = viewportTransform.GetComponent<RectMask2D>();
         if (mask == null)
         {

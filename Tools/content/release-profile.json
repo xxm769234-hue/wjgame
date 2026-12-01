@@ -1,0 +1,14 @@
+{
+  "contentVersion": "20261127-01",
+  "wechatAppId": "wxa0184e0ec91cd01d",
+  "cdnBaseUrl": "https://assets.shuyumengxing.com/game-assets/webgl/20261127-01/",
+  "bucket": "shuyumengxing-assets-1443558543",
+  "region": "ap-guangzhou",
+  "wechatCacheStorageMB": 200,
+  "objectPrefix": "game-assets/webgl",
+  "targetBytes": 27000000,
+  "limitBytes": 30000000,
+  "textureMaxSize": 1024,
+  "animationMaxSize": 512,
+  "buildPlayer": true
+}

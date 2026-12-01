@@ -1287,7 +1287,7 @@ public partial class HomePageUI
     private static void ConfigureCoinShopHistoryPresentation(Transform root)
     {
         Image paper = root.GetComponent<Image>();
-        Sprite approved = Resources.Load<Sprite>("UI/ApprovedUi/Panels/PaperPanel");
+        Sprite approved = GameContent.Load<Sprite>("UI/ApprovedUi/Panels/PaperPanel");
         if (paper != null && approved != null)
         {
             paper.overrideSprite = null;

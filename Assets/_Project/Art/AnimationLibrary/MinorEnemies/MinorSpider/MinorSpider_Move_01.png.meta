@@ -1,0 +1,833 @@
+fileFormatVersion: 2
+guid: 4b4c8d51599c591b8ea88da61be42efb
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 100
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: MinorSpider_Move_0000
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1454
+        width: 351
+        height: 360
+      alignment: 9
+      pivot:
+        x: 0.5691924633101104
+        y: 0.008472222222222214
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 626052aafb125bde8eab545cbe358854
+      internalID: 21300000
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Move_0001
+      rect:
+        serializedVersion: 2
+        x: 357
+        y: 1454
+        width: 351
+        height: 360
+      alignment: 9
+      pivot:
+        x: 0.5691924633101104
+        y: 0.008472222222222214
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 596763bfcb8a5f36873607d0c8feaa23
+      internalID: 21300002
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Move_0002
+      rect:
+        serializedVersion: 2
+        x: 712
+        y: 1454
+        width: 351
+        height: 360
+      alignment: 9
+      pivot:
+        x: 0.5691924633101104
+        y: 0.008472222222222214
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34cfa724a70b562a8b329a532950c6d7
+      internalID: 21300004
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Move_0003
+      rect:
+        serializedVersion: 2
+        x: 1067
+        y: 1454
+        width: 351
+        height: 360
+      alignment: 9
+      pivot:
+        x: 0.5691924633101104
+        y: 0.008472222222222214
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f283ee636b255d35870464adb56fd41e
+      internalID: 21300006
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Move_0004
+      rect:
+        serializedVersion: 2
+        x: 1422
+        y: 1454
+        width: 351
+        height: 360
+      alignment: 9
+      pivot:
+        x: 0.5691924633101104
+        y: 0.008472222222222214
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c11b57691a2d5f9f965159ddb12a1d23
+      internalID: 21300008
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Move_0005
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1090
+        width: 351
+        height: 360
+      alignment: 9
+      pivot:
+        x: 0.5691924633101104
+        y: 0.008472222222222214
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 563e7834d15350e18b795a191a16831f
+      internalID: 21300010
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Move_0006
+      rect:
+        serializedVersion: 2
+        x: 357
+        y: 1090
+        width: 351
+        height: 360
+      alignment: 9
+      pivot:
+        x: 0.5691924633101104
+        y: 0.008472222222222214
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 581e9aa756385b10a5f247306c8830ef
+      internalID: 21300012
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Move_0007
+      rect:
+        serializedVersion: 2
+        x: 712
+        y: 1090
+        width: 351
+        height: 360
+      alignment: 9
+      pivot:
+        x: 0.5691924633101104
+        y: 0.008472222222222214
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0d7e3bbb16d52d6a2778b6d334f86bd
+      internalID: 21300014
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Move_0008
+      rect:
+        serializedVersion: 2
+        x: 1067
+        y: 1090
+        width: 351
+        height: 360
+      alignment: 9
+      pivot:
+        x: 0.5691924633101104
+        y: 0.008472222222222214
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e413ad50056159e4a74e21f33fc776ad
+      internalID: 21300016
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Move_0009
+      rect:
+        serializedVersion: 2
+        x: 1422
+        y: 1090
+        width: 351
+        height: 360
+      alignment: 9
+      pivot:
+        x: 0.5691924633101104
+        y: 0.008472222222222214
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f0795e958315417b05a20ee41586717
+      internalID: 21300018
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Move_0010
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 725
+        width: 351
+        height: 361
+      alignment: 9
+      pivot:
+        x: 0.5691924633101104
+        y: 0.011218836565097035
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 455c647c554f500096ce571cd95118cf
+      internalID: 21300020
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Move_0011
+      rect:
+        serializedVersion: 2
+        x: 357
+        y: 726
+        width: 351
+        height: 360
+      alignment: 9
+      pivot:
+        x: 0.5691924633101104
+        y: 0.011249999999999982
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3c3482de4765766a12515aed04d9374
+      internalID: 21300022
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Move_0012
+      rect:
+        serializedVersion: 2
+        x: 712
+        y: 728
+        width: 351
+        height: 358
+      alignment: 9
+      pivot:
+        x: 0.5691924633101104
+        y: 0.005726256983240252
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a22f4db179a504ba8320c60c0624475
+      internalID: 21300024
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Move_0013
+      rect:
+        serializedVersion: 2
+        x: 1067
+        y: 730
+        width: 350
+        height: 356
+      alignment: 9
+      pivot:
+        x: 0.5679615846338536
+        y: 0.0001404494382022392
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7884210ef1c51a6ac9013d6ba671593
+      internalID: 21300026
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Move_0014
+      rect:
+        serializedVersion: 2
+        x: 1421
+        y: 731
+        width: 349
+        height: 355
+      alignment: 9
+      pivot:
+        x: 0.569588981724495
+        y: -0.0026760563380281432
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 315454493d8456b2ba2b653c2286d66a
+      internalID: 21300028
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Move_0015
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 369
+        width: 349
+        height: 352
+      alignment: 9
+      pivot:
+        x: 0.569588981724495
+        y: -0.011221590909090917
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea94d8e753005f22855edbc57832d5dd
+      internalID: 21300030
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Move_0016
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 368
+        width: 349
+        height: 353
+      alignment: 9
+      pivot:
+        x: 0.569588981724495
+        y: -0.00835694050991509
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d525b0c6a5f5c23819c800530f2b7c9
+      internalID: 21300032
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Move_0017
+      rect:
+        serializedVersion: 2
+        x: 708
+        y: 368
+        width: 349
+        height: 353
+      alignment: 9
+      pivot:
+        x: 0.569588981724495
+        y: -0.00835694050991509
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d57e492435d5d2092f215e806aa1735
+      internalID: 21300034
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Move_0018
+      rect:
+        serializedVersion: 2
+        x: 1061
+        y: 371
+        width: 349
+        height: 350
+      alignment: 9
+      pivot:
+        x: 0.569588981724495
+        y: -0.016999999999999904
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d3dd95427b058a39143427619fd484b
+      internalID: 21300036
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Move_0019
+      rect:
+        serializedVersion: 2
+        x: 1414
+        y: 371
+        width: 349
+        height: 350
+      alignment: 9
+      pivot:
+        x: 0.569588981724495
+        y: -0.016999999999999904
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5221fc58128f5e0da092be5d289fa31c
+      internalID: 21300038
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Move_0020
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 12
+        width: 349
+        height: 352
+      alignment: 9
+      pivot:
+        x: 0.569588981724495
+        y: -0.011221590909090917
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c038a2b4377f51598e29938305b734a5
+      internalID: 21300040
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Move_0021
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 14
+        width: 349
+        height: 350
+      alignment: 9
+      pivot:
+        x: 0.569588981724495
+        y: -0.016999999999999904
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77a5ed07dc30594ba1cf1bc27ac6ffa4
+      internalID: 21300042
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Move_0022
+      rect:
+        serializedVersion: 2
+        x: 708
+        y: 13
+        width: 354
+        height: 351
+      alignment: 9
+      pivot:
+        x: 0.5700185158809287
+        y: -0.016951566951566965
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41ca3a725c5f57f587ca013773b7f987
+      internalID: 21300044
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Move_0023
+      rect:
+        serializedVersion: 2
+        x: 1066
+        y: 7
+        width: 358
+        height: 357
+      alignment: 9
+      pivot:
+        x: 0.5636495939157786
+        y: -0.008263305322128822
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 405bc3e20b83526da606d0c0f314d248
+      internalID: 21300046
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorSpider_Move_0024
+      rect:
+        serializedVersion: 2
+        x: 1428
+        y: 2
+        width: 352
+        height: 362
+      alignment: 9
+      pivot:
+        x: 0.5448481665393431
+        y: -0.010911602209944693
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b785d2e632c25dd3b61b9664cef55d97
+      internalID: 21300048
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: fe7a1c9340a45e19beffb5ede5b85ed6
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      MinorSpider_Move_0000: 21300000
+      MinorSpider_Move_0001: 21300002
+      MinorSpider_Move_0002: 21300004
+      MinorSpider_Move_0003: 21300006
+      MinorSpider_Move_0004: 21300008
+      MinorSpider_Move_0005: 21300010
+      MinorSpider_Move_0006: 21300012
+      MinorSpider_Move_0007: 21300014
+      MinorSpider_Move_0008: 21300016
+      MinorSpider_Move_0009: 21300018
+      MinorSpider_Move_0010: 21300020
+      MinorSpider_Move_0011: 21300022
+      MinorSpider_Move_0012: 21300024
+      MinorSpider_Move_0013: 21300026
+      MinorSpider_Move_0014: 21300028
+      MinorSpider_Move_0015: 21300030
+      MinorSpider_Move_0016: 21300032
+      MinorSpider_Move_0017: 21300034
+      MinorSpider_Move_0018: 21300036
+      MinorSpider_Move_0019: 21300038
+      MinorSpider_Move_0020: 21300040
+      MinorSpider_Move_0021: 21300042
+      MinorSpider_Move_0022: 21300044
+      MinorSpider_Move_0023: 21300046
+      MinorSpider_Move_0024: 21300048
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

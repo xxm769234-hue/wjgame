@@ -1,0 +1,805 @@
+fileFormatVersion: 2
+guid: 1d7ef025ef0951cba1650c03ca61a142
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 100
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: MinorMoth_Idle_0025
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1670
+        width: 370
+        height: 328
+      alignment: 9
+      pivot:
+        x: 0.47266349838644606
+        y: -0.08440308087291393
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2de0eceb80925912a7a0e8e41d0302fe
+      internalID: 21300050
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_Idle_0026
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 1656
+        width: 394
+        height: 342
+      alignment: 9
+      pivot:
+        x: 0.47940480812940367
+        y: -0.0780240073868883
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d161b22c673566282b5b560c80bed4a
+      internalID: 21300052
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_Idle_0027
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 1655
+        width: 394
+        height: 343
+      alignment: 9
+      pivot:
+        x: 0.47940480812940367
+        y: -0.07488108025164952
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b00577a18f15999a447fe28bd1bc62e
+      internalID: 21300054
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_Idle_0028
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 1670
+        width: 465
+        height: 328
+      alignment: 9
+      pivot:
+        x: 0.5244849341999679
+        y: -0.0752567394094994
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ff1662b79275713bb756b267615b817
+      internalID: 21300056
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_Idle_0029
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1322
+        width: 465
+        height: 329
+      alignment: 9
+      pivot:
+        x: 0.5244849341999679
+        y: -0.07198848184290507
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4259d9f1aaf750a8b2b838838a565cec
+      internalID: 21300058
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_Idle_0030
+      rect:
+        serializedVersion: 2
+        x: 471
+        y: 1415
+        width: 534
+        height: 236
+      alignment: 9
+      pivot:
+        x: 0.5803099146123315
+        y: 0.11998215878679752
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3be8833a70d5147b33eb0b92dbcb2c6
+      internalID: 21300060
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_Idle_0031
+      rect:
+        serializedVersion: 2
+        x: 1009
+        y: 1414
+        width: 535
+        height: 237
+      alignment: 9
+      pivot:
+        x: 0.5810943820616543
+        y: 0.11947590495225413
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9caf952057365a3bb032c5ff4674d40b
+      internalID: 21300062
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_Idle_0032
+      rect:
+        serializedVersion: 2
+        x: 1548
+        y: 1344
+        width: 451
+        height: 307
+      alignment: 9
+      pivot:
+        x: 0.63832703858755
+        y: 0.3202468712497857
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39278c1e44b750e7ac9fc13f98d36226
+      internalID: 21300064
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_Idle_0033
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1035
+        width: 423
+        height: 283
+      alignment: 9
+      pivot:
+        x: 0.5812895848770332
+        y: 0.25906639389994424
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed6bfdd935ad565db18d591fb19a833e
+      internalID: 21300066
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_Idle_0034
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 1071
+        width: 459
+        height: 247
+      alignment: 9
+      pivot:
+        x: 0.5705566326862419
+        y: 0.14702748774770935
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cdf40d168035440b040a726b3de8e79
+      internalID: 21300068
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_Idle_0035
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 1107
+        width: 475
+        height: 211
+      alignment: 9
+      pivot:
+        x: 0.5744957776904949
+        y: -0.0032427039161886384
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c99f021af3f2531ba9591214d2bbfe2f
+      internalID: 21300070
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_Idle_0036
+      rect:
+        serializedVersion: 2
+        x: 1371
+        y: 992
+        width: 474
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.5482816337615718
+        y: -0.09719082983532457
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6c8ceadbb465ea086cb652546deb2d9
+      internalID: 21300072
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_Idle_0037
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 664
+        width: 477
+        height: 324
+      alignment: 9
+      pivot:
+        x: 0.5469297576582496
+        y: -0.10705003248862899
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b5b0e957603581ab2e9de48fa58cb5b
+      internalID: 21300074
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_Idle_0038
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 700
+        width: 501
+        height: 288
+      alignment: 9
+      pivot:
+        x: 0.5366975936187326
+        y: -0.1308479532163742
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b80b75424cc50d78d7f5e6a7bd54375
+      internalID: 21300076
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_Idle_0039
+      rect:
+        serializedVersion: 2
+        x: 988
+        y: 701
+        width: 502
+        height: 287
+      alignment: 9
+      pivot:
+        x: 0.5376205067788546
+        y: -0.13478818998716302
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f1df680c7425fda980b2ed9da19b438
+      internalID: 21300078
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_Idle_0040
+      rect:
+        serializedVersion: 2
+        x: 1494
+        y: 743
+        width: 534
+        height: 245
+      alignment: 9
+      pivot:
+        x: 0.5840552329643914
+        y: 0.09924812030075192
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 902d404ecd0b5cbda6876b719c6296f2
+      internalID: 21300080
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_Idle_0041
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 334
+        width: 461
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.6331572546702495
+        y: 0.3199870842751049
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9f12b780fea560fbe42f2ef7c339e13
+      internalID: 21300082
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_Idle_0042
+      rect:
+        serializedVersion: 2
+        x: 467
+        y: 349
+        width: 453
+        height: 311
+      alignment: 9
+      pivot:
+        x: 0.6399238287041612
+        y: 0.2871890336774412
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56b366158a845fea9f54884eafed5ee0
+      internalID: 21300084
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_Idle_0043
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 349
+        width: 453
+        height: 311
+      alignment: 9
+      pivot:
+        x: 0.6399238287041612
+        y: 0.2871890336774412
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0a54b43995a58b4b505e3ff7ca9cbf4
+      internalID: 21300086
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_Idle_0044
+      rect:
+        serializedVersion: 2
+        x: 1381
+        y: 408
+        width: 460
+        height: 252
+      alignment: 9
+      pivot:
+        x: 0.5693162921804023
+        y: 0.12823725981620726
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed48ae7729405c1c830af7583509b617
+      internalID: 21300088
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_Idle_0045
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 152
+        width: 475
+        height: 178
+      alignment: 9
+      pivot:
+        x: 0.5323905145326001
+        y: -0.22856298048492008
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b5142776267522cb724c07c6290224e
+      internalID: 21300090
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_Idle_0046
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 153
+        width: 524
+        height: 177
+      alignment: 9
+      pivot:
+        x: 0.5436746076392844
+        y: -0.21290514421647333
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec73cc5d9ebf56af8d153b592d2289c1
+      internalID: 21300092
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_Idle_0047
+      rect:
+        serializedVersion: 2
+        x: 1009
+        y: 121
+        width: 383
+        height: 209
+      alignment: 9
+      pivot:
+        x: 0.44095429348037873
+        y: -0.16595316041299424
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ab959c654755ade99e050f2fdfee897
+      internalID: 21300094
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinorMoth_Idle_0048
+      rect:
+        serializedVersion: 2
+        x: 1396
+        y: 5
+        width: 367
+        height: 325
+      alignment: 9
+      pivot:
+        x: 0.4710776414250274
+        y: -0.09748987854251001
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea6e001221fb5b3caff84a49be4d5638
+      internalID: 21300096
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: c60e08e1587750bc99442ce732abd231
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      MinorMoth_Idle_0025: 21300050
+      MinorMoth_Idle_0026: 21300052
+      MinorMoth_Idle_0027: 21300054
+      MinorMoth_Idle_0028: 21300056
+      MinorMoth_Idle_0029: 21300058
+      MinorMoth_Idle_0030: 21300060
+      MinorMoth_Idle_0031: 21300062
+      MinorMoth_Idle_0032: 21300064
+      MinorMoth_Idle_0033: 21300066
+      MinorMoth_Idle_0034: 21300068
+      MinorMoth_Idle_0035: 21300070
+      MinorMoth_Idle_0036: 21300072
+      MinorMoth_Idle_0037: 21300074
+      MinorMoth_Idle_0038: 21300076
+      MinorMoth_Idle_0039: 21300078
+      MinorMoth_Idle_0040: 21300080
+      MinorMoth_Idle_0041: 21300082
+      MinorMoth_Idle_0042: 21300084
+      MinorMoth_Idle_0043: 21300086
+      MinorMoth_Idle_0044: 21300088
+      MinorMoth_Idle_0045: 21300090
+      MinorMoth_Idle_0046: 21300092
+      MinorMoth_Idle_0047: 21300094
+      MinorMoth_Idle_0048: 21300096
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

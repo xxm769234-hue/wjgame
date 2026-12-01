@@ -140,7 +140,7 @@ public partial class HomePageUI
         Image background = toggle.targetGraphic as Image;
         if (background != null)
         {
-            Sprite paper = Resources.Load<Sprite>("UI/ApprovedUi/Controls/SecondaryButton");
+            Sprite paper = GameContent.Load<Sprite>("UI/ApprovedUi/Controls/SecondaryButton");
             if (paper != null)
             {
                 background.overrideSprite = null;
@@ -182,7 +182,7 @@ public partial class HomePageUI
         Image surface = card.GetComponent<Image>();
         if (surface != null)
         {
-            Sprite paper = Resources.Load<Sprite>("IdleAdventureUI/RoundedPanel");
+            Sprite paper = GameContent.Load<Sprite>("IdleAdventureUI/RoundedPanel");
             if (paper != null)
             {
                 surface.sprite = paper;
@@ -263,7 +263,7 @@ public partial class HomePageUI
         if (rectangle == null || rectangle.rect.width < 300f) return;
         Image rowImage = row.GetComponent<Image>();
         if (presentationRowSprite == null)
-            presentationRowSprite = Resources.Load<Sprite>("IdleAdventureUI/RoundedPanel");
+            presentationRowSprite = GameContent.Load<Sprite>("IdleAdventureUI/RoundedPanel");
         if (rowImage != null && presentationRowSprite != null)
         {
             rowImage.sprite = presentationRowSprite;

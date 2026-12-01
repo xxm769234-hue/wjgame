@@ -1,0 +1,11 @@
+﻿id,pool_id,option_code,draw_count,cost_item_id,cost_item_key_snapshot,cost_item_name_snapshot,cost_item_icon_snapshot,cost_item_category_snapshot,cost_amount,sort_order,enabled,create_time,update_time
+1,1,SINGLE,1,6,diamond,万能彩墨,diamond,CURRENCY,100,10,1,2026-07-21 10:21:50.257107,2026-10-29 18:06:05.881982
+2,1,FIVE,5,6,diamond,万能彩墨,diamond,CURRENCY,450,20,1,2026-07-21 10:21:50.257107,2026-10-29 18:06:05.882370
+3,2,SINGLE,1,6,diamond,万能彩墨,diamond,CURRENCY,100,10,1,2026-07-30 10:05:28.321666,2026-10-29 18:06:05.882757
+4,2,FIVE,5,6,diamond,万能彩墨,diamond,CURRENCY,450,20,1,2026-07-30 10:05:28.321666,2026-10-29 18:06:05.883061
+5,3,SINGLE,1,6,diamond,万能彩墨,diamond,CURRENCY,100,10,1,2026-07-30 10:07:18.724032,2026-10-29 18:06:05.883220
+6,3,FIVE,5,6,diamond,万能彩墨,diamond,CURRENCY,450,20,1,2026-07-30 10:07:18.724032,2026-10-29 18:06:05.883470
+7,4,SINGLE,1,6,diamond,万能彩墨,diamond,CURRENCY,100,10,1,2026-08-14 14:31:56.082978,2026-10-29 18:06:05.883717
+8,4,FIVE,5,6,diamond,万能彩墨,diamond,CURRENCY,450,20,1,2026-08-14 14:31:56.082978,2026-10-29 18:06:05.884005
+9,5,SINGLE,1,6,diamond,万能彩墨,diamond,CURRENCY,100,10,1,2026-09-02 11:38:11.568057,2026-10-29 18:06:05.884246
+10,5,FIVE,5,6,diamond,万能彩墨,diamond,CURRENCY,450,20,1,2026-09-02 11:38:11.568057,2026-10-29 18:06:05.884478

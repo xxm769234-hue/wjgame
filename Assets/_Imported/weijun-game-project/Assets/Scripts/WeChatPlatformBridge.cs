@@ -4,6 +4,31 @@ using UnityEngine;
 
 public static class WeChatPlatformBridge
 {
+    private static readonly float[] homeSafeArea = new float[4];
+    private static readonly float[] homeCapsule = new float[4];
+
+    public static Rect GetHomeCapsule()
+    {
+#if UNITY_WEBGL && !UNITY_EDITOR
+        if (WJ_GetHomeCapsule(homeCapsule) == 1)
+            return new Rect(homeCapsule[0], homeCapsule[1], homeCapsule[2], homeCapsule[3]);
+#endif
+        return Rect.zero;
+    }
+
+    public static bool TryGetHomeSafeArea(out Rect safeArea)
+    {
+        safeArea = new Rect(0f, 0f, 1f, 1f);
+#if UNITY_WEBGL && !UNITY_EDITOR
+        if (WJ_GetHomeSafeArea(homeSafeArea) == 1)
+        {
+            safeArea = new Rect(homeSafeArea[0], homeSafeArea[1], homeSafeArea[2], homeSafeArea[3]);
+            return true;
+        }
+#endif
+        return false;
+    }
+
     public static bool IsAvailable
     {
         get
@@ -115,6 +140,18 @@ public static class WeChatPlatformBridge
             "微信订阅消息只能在微信小游戏运行环境中调用。",
             SendMessageOptions.DontRequireReceiver);
 #endif
+    }
+
+    public static bool SupportsAvatarSelection
+    {
+        get
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            return WJ_WeChatSupportsAvatarSelection() != 0;
+#else
+            return false;
+#endif
+        }
     }
 
     public static void RequestAvatarSelection(MonoBehaviour receiver)
@@ -353,6 +390,12 @@ public static class WeChatPlatformBridge
 
 #if UNITY_WEBGL && !UNITY_EDITOR
     [DllImport("__Internal")]
+    private static extern int WJ_GetHomeSafeArea([Out] float[] bounds);
+
+    [DllImport("__Internal")]
+    private static extern int WJ_GetHomeCapsule([Out] float[] bounds);
+
+    [DllImport("__Internal")]
     private static extern void WJ_WeChatLogin(string receiverName);
 
     [DllImport("__Internal")]
@@ -372,6 +415,9 @@ public static class WeChatPlatformBridge
 
     [DllImport("__Internal")]
     private static extern void WJ_WeChatChooseAvatar(string receiverName);
+
+    [DllImport("__Internal")]
+    private static extern int WJ_WeChatSupportsAvatarSelection();
 
     [DllImport("__Internal")]
     private static extern void WJ_WeChatSyncFriendLevel(int level);
