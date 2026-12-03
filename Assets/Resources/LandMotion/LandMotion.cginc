@@ -4,7 +4,6 @@ float _LandMotionCapturePhase;
 
 #ifdef LAND_FRAME_ANIMATION
 sampler2D _AnimationAtlas;
-float4 _AnimationAtlas_TexelSize;
 float4 _AnimationLayout;
 float4 _AnimationCell;
 float4 _SceneUVRect;
@@ -15,7 +14,8 @@ fixed4 SampleLandFrame(float frame, float2 uv)
         _AnimationLayout.y - 1.0 - floor(frame / _AnimationLayout.x));
     float2 padding = (_AnimationCell.xy - _AnimationCell.zw) * .5;
     float2 pixel = cell * _AnimationCell.xy + padding + .5 + saturate(uv) * (_AnimationCell.zw - 1.0);
-    return tex2D(_AnimationAtlas, pixel * _AnimationAtlas_TexelSize.xy);
+    float2 sourceAtlasSize = _AnimationCell.xy * _AnimationLayout.xy;
+    return tex2D(_AnimationAtlas, pixel / sourceAtlasSize);
 }
 #endif
 

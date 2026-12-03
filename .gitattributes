@@ -1,0 +1,6 @@
+Assets/_Project/Art/Characters/boss/**/*.png filter=lfs diff=lfs merge=lfs -text
+Assets/_Project/Art/Characters/boss/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
+Assets/_Project/Art/Characters/Idle[[:space:]]animation/**/*.png filter=lfs diff=lfs merge=lfs -text
+Assets/_Project/Art/Characters/Idle[[:space:]]animation/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
+Assets/_Project/Art/Characters/BOOS*/**/*.png filter=lfs diff=lfs merge=lfs -text
+Assets/_Project/Art/Characters/BOOS*/**/*.mp4 filter=lfs diff=lfs merge=lfs -text

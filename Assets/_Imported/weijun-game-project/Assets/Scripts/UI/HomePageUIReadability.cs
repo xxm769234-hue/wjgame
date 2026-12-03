@@ -30,7 +30,7 @@ public partial class HomePageUI
             }
             else if (panel.PanelType == HomePageScenePanelType.AccountProfile)
             {
-                string[] columns = { "ProfileExperienceText", "ProfileAccountStatusText", "ProfileCancellationDetailsText", "ProfileComplianceText" };
+                string[] columns = { "ProfileExperienceText", "ProfileAccountStatusText" };
                 for (int index = 0; index < columns.Length; index++)
                     PlaceReadableRect(root, columns[index], index * 275f, 0f, 255f, 100f);
                 ResizeReadableRect(root, "ProfileIdentifier", 222f, 38f);
@@ -384,8 +384,6 @@ public partial class HomePageUI
                 break;
             case "ProfileExperienceText":
             case "ProfileAccountStatusText":
-            case "ProfileCancellationDetailsText":
-            case "ProfileComplianceText":
                 EnsureReadableBodyScroll(label, 18f);
                 break;
             case "Explain":

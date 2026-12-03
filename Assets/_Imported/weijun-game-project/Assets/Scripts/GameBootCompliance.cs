@@ -13,6 +13,8 @@ public partial class GameBoot
     private Button privacyPolicyButton;
     private TMP_Text privacyConsentLabel;
     private RectTransform privacyControlsHome;
+    private Action restorePrivacyControlsHomeLayout;
+    private Color privacyConsentHomeColor;
     private GameObject privacyPolicyOverlay;
     private TMP_Text privacyPolicyBody;
     private RectTransform privacyPolicyContentRect;
@@ -78,13 +80,13 @@ public partial class GameBoot
                 CenterAnchor(),
                 CenterAnchor(),
                 CenterAnchor(),
-                new Vector2(-60f, -332f),
-                new Vector2(500f, 34f));
+                new Vector2(0f, -310f),
+                new Vector2(332f, 34f));
 
             Image box = CreateImage("Box", toggleObject.transform, Color.white);
-            SetRect(box.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), Vector2.zero, new Vector2(22f, 22f));
+            SetRect(box.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), Vector2.zero, new Vector2(24f, 24f));
             Image checkmark = CreateImage("Checkmark", box.transform, PrimaryColor);
-            SetRect(checkmark.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(13f, 13f));
+            SetRect(checkmark.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(16f, 16f));
             privacyConsentToggle.targetGraphic = box;
             privacyConsentToggle.graphic = checkmark;
             privacyConsentToggle.isOn = false;
@@ -93,11 +95,13 @@ public partial class GameBoot
                 "Label",
                 toggleObject.transform,
                 "我已阅读并同意当前隐私协议",
-                15,
+                19,
                 FontStyle.Normal,
-                FieldTextColor,
+                new Color32(255, 241, 213, 255),
                 TextAnchor.MiddleLeft);
-            SetRect(privacyConsentLabel.rectTransform, Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), new Vector2(32f, 0f), new Vector2(-44f, 0f));
+            SetRect(privacyConsentLabel.rectTransform, Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), new Vector2(18f, 0f), new Vector2(-44f, 0f));
+            privacyConsentLabel.enableAutoSizing = false;
+            privacyConsentLabel.enableWordWrapping = false;
         }
 
         Transform existingPolicyButton = root.Find("PrivacyPolicyButton");
@@ -111,29 +115,25 @@ public partial class GameBoot
             privacyPolicyButton = CreateComplianceButton(
                 root,
                 "PrivacyPolicyButton",
-                "查看隐私协议",
-                new Vector2(250f, -332f),
-                new Vector2(170f, 38f),
+                "隐私协议",
+                new Vector2(-180f, -350f),
+                new Vector2(144f, 34f),
                 SecondaryButtonColor,
                 FieldTextColor,
-                15);
+                17);
+            LoginCanvasStyle.ApplyLegalDocumentButton(privacyPolicyButton);
         }
 
-        LoginCanvasStyle.ApplyDialogButton(privacyPolicyButton, false);
-        LoginCanvasStyle.ApplyCheckbox(privacyConsentToggle);
-        if (privacyConsentToggle.targetGraphic != null)
-            privacyConsentToggle.targetGraphic.rectTransform.sizeDelta = new Vector2(28f, 28f);
-        if (privacyConsentToggle.graphic != null)
-            privacyConsentToggle.graphic.rectTransform.sizeDelta = new Vector2(20f, 20f);
         Image consentHitArea = privacyConsentToggle.GetComponent<Image>();
-        if (consentHitArea == null) consentHitArea = privacyConsentToggle.gameObject.AddComponent<Image>();
-        consentHitArea.color = Color.clear;
-        consentHitArea.raycastTarget = true;
-        if (privacyConsentLabel != null)
+        if (consentHitArea == null)
         {
-            privacyConsentLabel.rectTransform.offsetMin = new Vector2(40f, 0f);
-            privacyConsentLabel.rectTransform.offsetMax = new Vector2(-4f, 0f);
+            consentHitArea = privacyConsentToggle.gameObject.AddComponent<Image>();
+            consentHitArea.color = Color.clear;
         }
+        consentHitArea.raycastTarget = true;
+        restorePrivacyControlsHomeLayout = CapturePrivacyControlHomeLayout(privacyConsentToggle.GetComponent<RectTransform>());
+        restorePrivacyControlsHomeLayout += CapturePrivacyControlHomeLayout(privacyPolicyButton.GetComponent<RectTransform>());
+        if (privacyConsentLabel != null) privacyConsentHomeColor = privacyConsentLabel.color;
         privacyPolicyButton.onClick.RemoveListener(ShowPrivacyPolicyOverlay);
         privacyPolicyButton.onClick.AddListener(ShowPrivacyPolicyOverlay);
         EnsureAgeRatingControl(root);
@@ -148,37 +148,52 @@ public partial class GameBoot
     private void PlacePrivacyControlsInLogin(bool inDialog)
     {
         if (privacyControlsHome == null || privacyConsentToggle == null || privacyPolicyButton == null) return;
-        Transform parent = inDialog && loginDialog != null ? loginDialog.transform : privacyControlsHome;
-        privacyConsentToggle.transform.SetParent(parent, false);
-        privacyPolicyButton.transform.SetParent(parent, false);
-        SetRect(privacyConsentToggle.GetComponent<RectTransform>(), CenterAnchor(), CenterAnchor(), CenterAnchor(),
-            inDialog ? new Vector2(-116f, -282f) : new Vector2(-84f, -336f),
-            inDialog ? new Vector2(412f, 44f) : new Vector2(380f, 44f));
-        SetRect(privacyPolicyButton.GetComponent<RectTransform>(), CenterAnchor(), CenterAnchor(), CenterAnchor(),
-            inDialog ? new Vector2(250f, -282f) : new Vector2(210f, -336f), new Vector2(180f, 44f));
-        if (privacyConsentLabel != null)
+        inDialog = inDialog && loginDialog != null;
+        if (inDialog)
         {
-            privacyConsentLabel.color = inDialog ? new Color32(88, 66, 47, 255) : new Color32(255, 241, 213, 255);
-            privacyConsentLabel.fontSize = 19f;
-            privacyConsentLabel.enableAutoSizing = false;
+            privacyConsentToggle.transform.SetParent(loginDialog.transform, false);
+            privacyPolicyButton.transform.SetParent(loginDialog.transform, false);
+            SetRect(privacyConsentToggle.GetComponent<RectTransform>(), CenterAnchor(), CenterAnchor(), CenterAnchor(),
+                new Vector2(-116f, -282f), new Vector2(412f, 44f));
+            SetRect(privacyPolicyButton.GetComponent<RectTransform>(), CenterAnchor(), CenterAnchor(), CenterAnchor(),
+                new Vector2(250f, -282f), new Vector2(180f, 44f));
+            if (privacyConsentLabel != null) privacyConsentLabel.color = new Color32(88, 66, 47, 255);
+            if (statusText != null)
+                SetRect(statusText.rectTransform, CenterAnchor(), CenterAnchor(), CenterAnchor(),
+                    new Vector2(0f, -324f), new Vector2(650f, 30f));
         }
-        TMP_Text policyLabel = privacyPolicyButton.GetComponentInChildren<TMP_Text>(true);
-        if (policyLabel != null)
+        else
         {
-            policyLabel.fontSize = 18f;
-            policyLabel.color = new Color32(62, 48, 33, 255);
+            restorePrivacyControlsHomeLayout?.Invoke();
+            if (privacyConsentLabel != null) privacyConsentLabel.color = privacyConsentHomeColor;
         }
-        Text legacyPolicyLabel = privacyPolicyButton.GetComponentInChildren<Text>(true);
-        if (legacyPolicyLabel != null)
-        {
-            legacyPolicyLabel.fontSize = 18;
-            legacyPolicyLabel.resizeTextForBestFit = false;
-            legacyPolicyLabel.color = new Color32(62, 48, 33, 255);
-        }
-        if (inDialog && statusText != null)
-            SetRect(statusText.rectTransform, CenterAnchor(), CenterAnchor(), CenterAnchor(),
-                new Vector2(0f, -324f), new Vector2(650f, 30f));
         PlaceLegalDocumentControls(inDialog);
+    }
+
+    private static Action CapturePrivacyControlHomeLayout(RectTransform rect)
+    {
+        Transform parent = rect.parent;
+        int siblingIndex = rect.GetSiblingIndex();
+        Vector2 anchorMin = rect.anchorMin;
+        Vector2 anchorMax = rect.anchorMax;
+        Vector2 pivot = rect.pivot;
+        Vector2 sizeDelta = rect.sizeDelta;
+        Vector3 anchoredPosition = rect.anchoredPosition3D;
+        Vector3 localScale = rect.localScale;
+        Quaternion localRotation = rect.localRotation;
+        return () =>
+        {
+            if (rect == null || parent == null) return;
+            rect.SetParent(parent, false);
+            rect.SetSiblingIndex(siblingIndex);
+            rect.anchorMin = anchorMin;
+            rect.anchorMax = anchorMax;
+            rect.pivot = pivot;
+            rect.sizeDelta = sizeDelta;
+            rect.anchoredPosition3D = anchoredPosition;
+            rect.localScale = localScale;
+            rect.localRotation = localRotation;
+        };
     }
 
     private IEnumerator LoadPrivacyPolicies()
@@ -233,10 +248,6 @@ public partial class GameBoot
         }
 
         privacyPolicyLoaded = true;
-        if (privacyConsentLabel != null)
-        {
-            privacyConsentLabel.text = "我已阅读并同意《隐私协议》";
-        }
         RefreshPrivacyPolicyOverlayContent();
     }
 

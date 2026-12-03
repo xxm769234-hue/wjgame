@@ -10,14 +10,13 @@ public partial class HomePageUI
     private int lotterySceneFlipPhase;
     private readonly HashSet<string> _missingMailRewardIcons = new HashSet<string>(StringComparer.Ordinal);
 
-    private const int TaskVisibleRows = 4;
+    private const int TaskVisibleRows = 3;
     [Header("Task list layout")]
     [Tooltip("Spacing between runtime task rows. TaskRow0 controls the row size and child layout.")]
     [SerializeField] private float taskRowSpacing = 17.182f;
     private RectTransform _taskRowsContent;
     private RectTransform _taskRowTemplate;
     private readonly List<RectTransform> _taskRows = new List<RectTransform>();
-    private float _taskRowsMinimumHeight;
 
     private HomePageScenePanel GetRegisteredScenePanel(HomePageScenePanelType type)
     {
@@ -182,11 +181,17 @@ public partial class HomePageUI
                 Debug.LogWarning("TaskRow0 is missing; task rows cannot be generated.", this);
                 return;
             }
-
-            ScrollRect scroll = FindSceneComponent<ScrollRect>(root, "TaskRowsViewport");
-            _taskRowsMinimumHeight = scroll != null && scroll.viewport != null
-                ? scroll.viewport.rect.height : content.rect.height;
         }
+
+        ScrollRect taskScroll = content.GetComponentInParent<ScrollRect>();
+        RectTransform viewport = taskScroll != null && taskScroll.viewport != null
+            ? taskScroll.viewport : (RectTransform)content.parent;
+        float rowHeight = GetTaskRowHeight(viewport.rect.height);
+        float rowStride = rowHeight + taskRowSpacing;
+        float rowScale = rowHeight / Mathf.Max(1f, _taskRowTemplate.rect.height);
+        float rowWidth = (viewport.rect.width - _taskRowTemplate.anchoredPosition.x) / rowScale;
+        float requiredHeight = tasks.Length > 0 ? tasks.Length * rowStride - taskRowSpacing : 0f;
+        content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, Mathf.Max(viewport.rect.height, requiredHeight));
 
         _taskRowTemplate.gameObject.SetActive(false);
         HideTaskRowsFrom(tasks.Length);
@@ -196,14 +201,6 @@ public partial class HomePageUI
             row.name = "TaskRowRuntime" + (_taskRows.Count + 1);
             _taskRows.Add(row);
         }
-
-        float rowStride = Mathf.Max(1f, _taskRowTemplate.rect.height + taskRowSpacing);
-        float requiredHeight = tasks.Length == 0
-            ? 0f
-            : _taskRowTemplate.rect.height + Mathf.Max(0, tasks.Length - 1) * rowStride;
-        content.SetSizeWithCurrentAnchors(
-            RectTransform.Axis.Vertical,
-            Mathf.Max(_taskRowsMinimumHeight, requiredHeight));
 
         for (int index = 0; index < _taskRows.Count; index++)
         {
@@ -216,10 +213,21 @@ public partial class HomePageUI
 
             row.anchoredPosition = _taskRowTemplate.anchoredPosition
                 - new Vector2(0f, index * rowStride);
+            row.localScale = new Vector3(rowScale, rowScale, 1f);
+            row.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, rowWidth);
             ConfigureTaskSceneRow(row, tasks[index], index);
         }
 
-        ScrollRect taskScroll = FindSceneComponent<ScrollRect>(root, "TaskRowsViewport");
+        ConfigureTaskScroll(taskScroll, tasks.Length);
+    }
+
+    private float GetTaskRowHeight(float viewportHeight)
+    {
+        return Mathf.Max(1f, (viewportHeight - (TaskVisibleRows - 1) * taskRowSpacing) / TaskVisibleRows);
+    }
+
+    private static void ConfigureTaskScroll(ScrollRect taskScroll, int taskCount)
+    {
         if (taskScroll != null)
         {
             Graphic dragSurface = taskScroll.GetComponent<Graphic>();
@@ -230,6 +238,7 @@ public partial class HomePageUI
                 dragSurface = background;
             }
             dragSurface.raycastTarget = true;
+            taskScroll.vertical = taskCount > TaskVisibleRows;
             taskScroll.StopMovement();
             taskScroll.verticalNormalizedPosition = 1f;
         }
@@ -332,6 +341,7 @@ public partial class HomePageUI
             return false;
         }
 
+        MatchInventoryToShop(view);
         EnsureInventoryInputBlocker(panel.transform.parent != null ? panel.transform.parent : panel.transform);
         panel.SetVisible(true);
         view.gameObject.SetActive(true);
@@ -340,6 +350,14 @@ public partial class HomePageUI
         inventoryPanelView = view;
         ConfigureInventoryPrefab(view, visibleItems, selectedIndex, ownedCount, unlockedSlots);
         return true;
+    }
+
+    private void MatchInventoryToShop(InventoryPanelView view)
+    {
+        HomePageScenePanel shop = GetRegisteredScenePanel(HomePageScenePanelType.Shop);
+        if (shop == null || !(shop.FindTransform("ShopPanel") is RectTransform surface)) return;
+
+        view.ApplyShopLayout(surface, shop.FindButton("ShopCategory_gold"), shop.FindButton("ShopCategory_diamond"));
     }
 
     private bool TryShowRechargeScenePanel(PaymentProductResponse[] products, string status, bool disabled)

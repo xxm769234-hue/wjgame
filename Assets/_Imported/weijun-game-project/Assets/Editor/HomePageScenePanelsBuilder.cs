@@ -3240,8 +3240,6 @@ public static class HomePageScenePanelsBuilder
         SetTopLeft(account.rectTransform, new Vector2(28f, -430f), new Vector2(328f, 30f));
         TMP_Text level = CreateTMPText("ProfileLevel", identityCard.transform, "领主等级  Lv.1", 18, new Color(0.50f, 0.20f, 0.12f, 1f), TextAlignmentOptions.MidlineLeft);
         SetTopLeft(level.rectTransform, new Vector2(28f, -468f), new Vector2(328f, 32f));
-        TMP_Text cancellationStatus = CreateTMPText("ProfileCancellationStatus", identityCard.transform, "正在查询注销状态…", 15, new Color(0.46f, 0.30f, 0.18f, 1f), TextAlignmentOptions.MidlineLeft);
-        SetTopLeft(cancellationStatus.rectTransform, new Vector2(28f, -510f), new Vector2(328f, 30f));
 
         Image vitalBar = CreateImage("ProfileVitalBar", panel.transform, new Color(0.98f, 0.78f, 0.52f, 1f));
         SetTopLeft(vitalBar.rectTransform, new Vector2(454f, -306f), new Vector2(746f, 50f));
@@ -3287,12 +3285,6 @@ public static class HomePageScenePanelsBuilder
 
         TMP_Text accountStatus = CreateProfileTMPText("ProfileAccountStatusText", card.transform, "账号状态\n状态：ACTIVE\n可正常进入游戏", 14, new Color(0.40f, 0.31f, 0.22f, 1f), TextAlignmentOptions.TopLeft);
         SetTopLeft(accountStatus.rectTransform, new Vector2(382f, -40f), new Vector2(342f, 48f));
-
-        TMP_Text cancellation = CreateProfileTMPText("ProfileCancellationDetailsText", card.transform, "注销详情\n状态：未申请\n冷静期截止：未设置", 14, new Color(0.40f, 0.31f, 0.22f, 1f), TextAlignmentOptions.TopLeft);
-        SetTopLeft(cancellation.rectTransform, new Vector2(20f, -92f), new Vector2(342f, 58f));
-
-        TMP_Text compliance = CreateProfileTMPText("ProfileComplianceText", card.transform, "实名与防沉迷\n正在查询…", 14, new Color(0.40f, 0.31f, 0.22f, 1f), TextAlignmentOptions.TopLeft);
-        SetTopLeft(compliance.rectTransform, new Vector2(382f, -92f), new Vector2(342f, 58f));
     }
 
     private static TMP_Text CreateProfileTMPText(string name, Transform parent, string value, int fontSize, Color color, TextAlignmentOptions alignment)
@@ -3386,9 +3378,6 @@ public static class HomePageScenePanelsBuilder
         SetTopLeft(detailArea.rectTransform, new Vector2(936f, -196f), new Vector2(522f, 498f));
         BuildFriendDetail(detailArea.transform);
 
-        Image footerDivider = CreateImage("FriendsFooterDivider", panel.transform, new Color(0.47f, 0.27f, 0.13f, 0.48f));
-        SetTopLeft(footerDivider.rectTransform, new Vector2(42f, -714f), new Vector2(1416f, 4f));
-        footerDivider.raycastTarget = false;
         Text status = CreateText("FriendsStatus", panel.transform, "好友名册已打开", 17, FontStyle.Bold, new Color(0.36f, 0.42f, 0.24f, 1f), TextAnchor.MiddleLeft);
         SetTopLeft(status.rectTransform, new Vector2(50f, -734f), new Vector2(850f, 52f));
         return scenePanel;

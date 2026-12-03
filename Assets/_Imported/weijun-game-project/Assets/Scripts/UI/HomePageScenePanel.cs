@@ -99,6 +99,13 @@ public sealed class HomePageScenePanel : MonoBehaviour
         RectTransform root = transform as RectTransform;
         RectTransform viewport = transform.parent as RectTransform;
         if (root == null || viewport == null || viewport.rect.width <= 0f || viewport.rect.height <= 0f) return;
+        if (panelType == HomePageScenePanelType.Lottery && root.Find("LotteryBackground") is RectTransform background)
+        {
+            ApplySummonViewport(root, viewport, background, safe, capsule);
+            lastViewport = viewport.rect;
+            return;
+        }
+
         root.anchorMin = root.anchorMax = root.pivot = new Vector2(.5f, .5f);
         root.sizeDelta = HomePageBookLayout.DesignSize;
         root.localScale = Vector3.one;
@@ -108,6 +115,9 @@ public sealed class HomePageScenePanel : MonoBehaviour
         foreach (Transform child in root)
         {
             RectTransform rectangle = child as RectTransform;
+            if (panelType == HomePageScenePanelType.Inventory && child.TryGetComponent(out InventoryPanelView inventory)
+                && inventory.PanelRect != null)
+                rectangle = inventory.PanelRect;
             if (rectangle == null || child.name == "Dimmer" || !child.gameObject.activeSelf
                 || rectangle.rect.width <= 1f || rectangle.rect.height <= 1f) continue;
             Rect area = HomePageBookLayout.BoundsInViewport(rectangle, root);
@@ -143,6 +153,32 @@ public sealed class HomePageScenePanel : MonoBehaviour
         }
         HomePageBookLayout.KeepControlsVisible(root, viewport, safe, capsule, controlPositions);
         lastViewport = viewport.rect;
+    }
+
+    private static void ApplySummonViewport(RectTransform root, RectTransform viewport, RectTransform background, Rect safe, Rect capsule)
+    {
+        Vector2 design = HomePageBookLayout.DesignSize;
+        Rect available = HomePageBookLayout.ViewportRect(viewport, safe);
+        if (capsule.width > 0f)
+        {
+            Rect blocked = HomePageBookLayout.ViewportRect(viewport, capsule);
+            if (available.Overlaps(blocked) && blocked.yMin > available.yMin)
+                available.yMax = blocked.yMin;
+        }
+
+        float scale = Mathf.Min(available.width / design.x, available.height / design.y);
+        Vector2 center = new Vector2(.5f, .5f);
+        root.anchorMin = root.anchorMax = root.pivot = center;
+        root.sizeDelta = design;
+        root.localScale = new Vector3(scale, scale, 1f);
+        root.anchoredPosition = available.center - viewport.rect.center;
+
+        if (background.TryGetComponent(out AspectRatioFitter fitter) && fitter.enabled)
+            fitter.enabled = false;
+        float coverScale = Mathf.Max(viewport.rect.width / design.x, viewport.rect.height / design.y);
+        background.anchorMin = background.anchorMax = background.pivot = center;
+        background.sizeDelta = design * (coverScale / scale);
+        background.anchoredPosition = -root.anchoredPosition / scale;
     }
 
 #if UNITY_EDITOR

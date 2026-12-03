@@ -5,8 +5,16 @@ using UnityEngine.UI;
 [RequireComponent(typeof(Image))]
 public sealed class CharacterIdleImage : MonoBehaviour
 {
+    private const string FemaleStarterIdle = "RoleCharacterIdle/StarterFemale";
+    private const string MaleStarterIdle = "RoleCharacterIdle/StarterMale";
+    private const float RoleGroundFromTop = 0.89f;
+    private const float RoleBodyHeight = 0.78f;
+
     private Image target;
     private CharacterIdleSequence sequence;
+    private Sprite[] croppedFrames;
+    private Vector2? originalPreviewPosition;
+    private Vector3 originalPreviewScale;
     private float elapsed;
     private int frameIndex;
     public BattleActorAnimation BattlePlayback { private get; set; }
@@ -26,17 +34,8 @@ public sealed class CharacterIdleImage : MonoBehaviour
         CharacterIdleSequence animation = appearance.LoadIdle();
         if (animation != null && animation.FrameCount > 0)
         {
-            CharacterIdleImage player = image.GetComponent<CharacterIdleImage>();
-            if (player == null) player = image.gameObject.AddComponent<CharacterIdleImage>();
-            player.target = image;
-            if (player.sequence != animation)
-            {
-                player.sequence = animation;
-                player.elapsed = 0f;
-                player.frameIndex = 0;
-            }
-            player.enabled = true;
-            image.sprite = animation.FrameAt(player.frameIndex);
+            CharacterIdleImage player = Play(image, animation);
+            player.RestorePreviewTransform();
         }
         else
         {
@@ -48,6 +47,50 @@ public sealed class CharacterIdleImage : MonoBehaviour
         return image.sprite != null;
     }
 
+    [UnityEngine.Scripting.Preserve]
+    public static bool TryApplyRolePreview(Image image, string starterGender, string[] keys)
+    {
+        if (image == null) return false;
+
+        string resource = CharacterAppearanceCatalog.Find(keys)?.roleIdleResource;
+        if (resource == FemaleStarterIdle && starterGender == "MALE")
+            resource = MaleStarterIdle;
+        CharacterIdleSequence animation = !string.IsNullOrEmpty(resource)
+            ? GameContent.Load<CharacterIdleSequence>(resource)
+            : null;
+        if (animation == null || animation.FrameCount == 0 || animation.FrameAt(0) == null)
+        {
+            Stop(image);
+            return false;
+        }
+
+        CharacterIdleImage player = Play(image, animation);
+        image.type = Image.Type.Simple;
+        image.preserveAspect = true;
+        player.AlignRolePreview(image.sprite.rect.size);
+        return true;
+    }
+
+    private static CharacterIdleImage Play(Image image, CharacterIdleSequence animation)
+    {
+        CharacterIdleImage player = image.GetComponent<CharacterIdleImage>();
+        if (player == null) player = image.gameObject.AddComponent<CharacterIdleImage>();
+        player.target = image;
+        if (player.sequence != animation)
+        {
+            player.ReleaseCroppedFrames();
+            player.sequence = animation;
+            player.elapsed = 0f;
+            player.frameIndex = 0;
+            Rect crop = animation.FrameCrop;
+            if (crop.width > 0f && crop.height > 0f && (crop.width < 1f || crop.height < 1f))
+                player.croppedFrames = new Sprite[animation.FrameCount];
+        }
+        player.enabled = true;
+        image.sprite = player.GetFrame();
+        return player;
+    }
+
     public static void Stop(Image image)
     {
         if (image == null) return;
@@ -55,9 +98,43 @@ public sealed class CharacterIdleImage : MonoBehaviour
         if (player == null) return;
         player.enabled = false;
         player.BattlePlayback = null;
+        player.RestorePreviewTransform();
+        if (player.croppedFrames != null) image.sprite = null;
+        player.ReleaseCroppedFrames();
         player.sequence = null;
         player.elapsed = 0f;
         player.frameIndex = 0;
+    }
+
+    private void AlignRolePreview(Vector2 spriteSize)
+    {
+        RectTransform preview = target.rectTransform;
+        Rect bounds = preview.rect;
+        float fit = Mathf.Min(bounds.width / spriteSize.x, bounds.height / spriteSize.y);
+        if (fit <= 0f || sequence.BodyHeight <= 0f) return;
+
+        Vector2 fittedSize = spriteSize * fit;
+        Vector2 fittedMin = bounds.min + Vector2.Scale(bounds.size - fittedSize, preview.pivot);
+        Vector2 feet = fittedMin + Vector2.Scale(fittedSize, new Vector2(0.5f, sequence.GroundLine));
+        Vector2 platform = new Vector2(bounds.center.x, bounds.yMax - bounds.height * RoleGroundFromTop);
+        float scale = bounds.height * RoleBodyHeight / (fittedSize.y * sequence.BodyHeight);
+
+        if (!originalPreviewPosition.HasValue)
+        {
+            originalPreviewPosition = preview.anchoredPosition;
+            originalPreviewScale = preview.localScale;
+        }
+        preview.localScale = new Vector3(originalPreviewScale.x * scale, originalPreviewScale.y * scale, originalPreviewScale.z);
+        preview.anchoredPosition = originalPreviewPosition.Value
+            + Vector2.Scale(platform - feet * scale, (Vector2)originalPreviewScale);
+    }
+
+    private void RestorePreviewTransform()
+    {
+        if (!originalPreviewPosition.HasValue) return;
+        target.rectTransform.anchoredPosition = originalPreviewPosition.Value;
+        target.rectTransform.localScale = originalPreviewScale;
+        originalPreviewPosition = null;
     }
 
     private void Update()
@@ -74,6 +151,35 @@ public sealed class CharacterIdleImage : MonoBehaviour
         int nextFrame = Mathf.Min(sequence.FrameCount - 1, Mathf.FloorToInt(elapsed * sequence.FrameRate));
         if (nextFrame == frameIndex) return;
         frameIndex = nextFrame;
-        target.sprite = sequence.FrameAt(frameIndex);
+        target.sprite = GetFrame();
+    }
+
+    private Sprite GetFrame()
+    {
+        Sprite frame = sequence.FrameAt(frameIndex);
+        if (frame == null || croppedFrames == null) return frame;
+        if (croppedFrames[frameIndex] != null) return croppedFrames[frameIndex];
+
+        Rect crop = sequence.FrameCrop;
+        Rect source = frame.rect;
+        Rect rect = new Rect(source.x + crop.x * source.width, source.y + crop.y * source.height,
+            crop.width * source.width, crop.height * source.height);
+        Sprite cropped = Sprite.Create(frame.texture, rect, new Vector2(0.5f, 0.5f),
+            frame.pixelsPerUnit, 0, SpriteMeshType.FullRect);
+        croppedFrames[frameIndex] = cropped;
+        return cropped;
+    }
+
+    private void OnDestroy()
+    {
+        ReleaseCroppedFrames();
+    }
+
+    private void ReleaseCroppedFrames()
+    {
+        if (croppedFrames == null) return;
+        foreach (Sprite frame in croppedFrames)
+            if (frame != null) Destroy(frame);
+        croppedFrames = null;
     }
 }

@@ -652,7 +652,8 @@ public sealed partial class LandSlotController : MonoBehaviour
 
     private void OnMouseDown()
     {
-        if (PlayerOnboardingInputLock.IsGameplayInputBlocked) return;
+        if (PlayerOnboardingInputLock.IsGameplayInputBlocked
+            || ProductionWorkTimePanel.ContainsPointer(Input.mousePosition)) return;
         if (TryOpenPurificationPanel()) return;
         if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return;
         if (currentLand == null)
@@ -671,6 +672,7 @@ public sealed partial class LandSlotController : MonoBehaviour
     {
         if (PlayerOnboardingInputLock.IsGameplayInputBlocked) return;
         if (!Input.GetMouseButtonDown(0) || !IsPurificationAvailable || IsBuilt) return;
+        if (ProductionWorkTimePanel.ContainsPointer(Input.mousePosition)) return;
         if (LandSlotPurchasePanel.Instance != null
             && LandSlotPurchasePanel.Instance.gameObject.activeInHierarchy)
         {

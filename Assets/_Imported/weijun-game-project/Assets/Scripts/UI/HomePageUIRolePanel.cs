@@ -24,6 +24,7 @@ public partial class HomePageUI
     private const int MaxRoleAcquisitionRouteTokenLength = 128;
 
     private GameObject rolePanelObject;
+    private static Func<Image, string, string[], bool> applyRoleIdlePreview;
     [SerializeField] private Sprite roleQualityWhiteBackground;
     [SerializeField] private Sprite roleQualityPurpleBackground;
     [SerializeField] private Sprite roleQualityRedBackground;
@@ -783,8 +784,7 @@ public partial class HomePageUI
             if (autoUpgrade != null) autoUpgrade.gameObject.SetActive(false);
             if (acquire != null && acquire != autoUpgrade) acquire.gameObject.SetActive(false);
             ConfigureRoleBreakthrough(root, entry, breakthrough);
-            Image emptyModel = FindSceneComponent<Image>(root, "NPCModel");
-            if (emptyModel != null) emptyModel.enabled = false;
+            ClearRoleModel(root);
             return;
         }
 
@@ -808,7 +808,7 @@ public partial class HomePageUI
 
         TMP_Text fallback = FindSceneComponent<TMP_Text>(root, "RoleDetailIconText");
         Image npcModel = FindSceneComponent<Image>(root, "NPCModel");
-        ApplyRoleIcon(npcModel, fallback, entry.catalog.name, GetRoleModelKeys(entry), true);
+        ConfigureRoleModel(npcModel, fallback, entry);
 
         ConfigureNormalRoleUpgradeButton(upgrade, entry);
         if (acquire != null && acquire != autoUpgrade)
@@ -2327,6 +2327,7 @@ public partial class HomePageUI
         HomePageScenePanel panel = GetRegisteredScenePanel(HomePageScenePanelType.Role);
         if (panel != null)
         {
+            ClearRoleModel(panel.PanelRoot);
             CloseRoleActionPanels(panel.PanelRoot);
             panel.SetVisible(false);
         }
@@ -2395,6 +2396,41 @@ public partial class HomePageUI
             catalogNpcId > 0 ? "Npc_" + catalogNpcId.ToString(CultureInfo.InvariantCulture) : null,
             playerNpcId > 0 ? "Npc_" + playerNpcId.ToString(CultureInfo.InvariantCulture) : null
         };
+    }
+
+    private void ConfigureRoleModel(Image image, TMP_Text fallback, RoleDisplayEntry entry)
+    {
+        if (image == null) return;
+        if (applyRoleIdlePreview == null)
+        {
+            var method = Type.GetType("CharacterIdleImage, Assembly-CSharp")?.GetMethod("TryApplyRolePreview");
+            if (method != null)
+                applyRoleIdlePreview = (Func<Image, string, string[], bool>)Delegate.CreateDelegate(
+                    typeof(Func<Image, string, string[], bool>), method);
+        }
+
+        string[] modelKeys = GetRoleModelKeys(entry);
+        string[] previewKeys = new string[modelKeys.Length + 2];
+        previewKeys[0] = entry.catalog.npcId.ToString(CultureInfo.InvariantCulture);
+        previewKeys[1] = entry.catalog.name;
+        Array.Copy(modelKeys, 0, previewKeys, 2, modelKeys.Length);
+        if (applyRoleIdlePreview?.Invoke(image, starterGenderSnapshot?.gender, previewKeys) == true)
+        {
+            image.enabled = true;
+            image.raycastTarget = false;
+            if (fallback != null) fallback.gameObject.SetActive(false);
+            return;
+        }
+
+        ApplyRoleIcon(image, fallback, entry.catalog.name, modelKeys, true);
+    }
+
+    private static void ClearRoleModel(Transform root)
+    {
+        Image image = FindSceneComponent<Image>(root, "NPCModel");
+        if (image == null) return;
+        applyRoleIdlePreview?.Invoke(image, null, null);
+        image.enabled = false;
     }
 
     private void ApplyRoleIcon(Image image, TMP_Text fallback, string roleName, string[] iconKeys, bool preferFullPortrait = false)

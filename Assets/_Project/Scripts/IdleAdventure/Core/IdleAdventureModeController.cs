@@ -2237,7 +2237,7 @@ public sealed class IdleAdventureModeController : MonoBehaviour
             Vector2.zero,
             Vector2.zero);
         returnRect.pivot = new Vector2(0f, 1f);
-        SmallButtonIconUtility.ApplyIconButtonWithLabel(returnButton, "返回", "返回");
+        ReturnToHomeButton.ApplyButtonStyle(returnButton);
         returnButton.gameObject.SetActive(true);
         returnButton.transform.SetAsLastSibling();
     }

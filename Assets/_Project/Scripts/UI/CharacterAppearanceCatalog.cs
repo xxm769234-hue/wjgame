@@ -10,6 +10,7 @@ public sealed class CharacterAppearanceCatalog : ScriptableObject
         public Sprite portrait;
         public Sprite residentPortrait;
         public string idleResource;
+        public string roleIdleResource;
 
         [NonSerialized] private CharacterIdleSequence idle;
 

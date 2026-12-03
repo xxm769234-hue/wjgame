@@ -120,8 +120,10 @@ public static class LaunchLoginContentBuilder
 
         Button startGameButton = CreateStartGameButton(landingContent, style);
         Toggle privacyConsentToggle = CreatePrivacyConsentToggle(contentRoot, style);
-        SetCentered(privacyConsentToggle.GetComponent<RectTransform>(), new Vector2(-95f, -355f), new Vector2(490f, 38f));
-        CreateFixedButton(contentRoot, "PrivacyPolicyButton", "查看隐私协议", new Vector2(270f, -355f), new Vector2(180f, 42f), PaperColor, style.PaperTextColor, 15, style);
+        SetCentered(privacyConsentToggle.GetComponent<RectTransform>(), new Vector2(0f, -310f), new Vector2(332f, 34f));
+        CreateLegalDocumentButton(contentRoot, "PrivacyPolicyButton", "隐私协议", new Vector2(-180f, -350f), new Vector2(144f, 34f));
+        CreateLegalDocumentButton(contentRoot, "ServiceAgreementButton", "服务协议", new Vector2(-24f, -350f), new Vector2(144f, 34f));
+        CreateLegalDocumentButton(contentRoot, "ChildPrivacyButton", "儿童隐私保护指引", new Vector2(160f, -350f), new Vector2(200f, 34f));
 
         Text healthAdvice = CreateText(
             "HealthyGamingAdvice",
@@ -219,6 +221,24 @@ public static class LaunchLoginContentBuilder
         return button;
     }
 
+    private static Button CreateLegalDocumentButton(Transform parent, string name, string caption, Vector2 position, Vector2 size)
+    {
+        Image image = CreateImage(name, parent, Color.white);
+        SetCentered(image.rectTransform, position, size);
+        Button button = image.gameObject.AddComponent<Button>();
+        button.targetGraphic = image;
+        GameObject labelObject = new GameObject("Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+        labelObject.layer = image.gameObject.layer;
+        labelObject.transform.SetParent(image.transform, false);
+        TMP_Text label = labelObject.GetComponent<TextMeshProUGUI>();
+        label.font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(TmpFontPath);
+        label.text = caption;
+        label.raycastTarget = false;
+        Stretch(label.rectTransform);
+        LoginCanvasStyle.ApplyLegalDocumentButton(button);
+        return button;
+    }
+
     private static Toggle CreatePrivacyConsentToggle(Transform parent, LoginCanvasStyle style)
     {
         RectTransform root = CreateRectObject("PrivacyConsentToggle", parent);
@@ -228,7 +248,7 @@ public static class LaunchLoginContentBuilder
         Image box = CreateImage("Box", root, Color.white);
         SetRect(box.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), Vector2.zero, new Vector2(24f, 24f));
         Image checkmark = CreateImage("Checkmark", box.transform, PrimaryColor);
-        SetRect(checkmark.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(14f, 14f));
+        SetRect(checkmark.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(16f, 16f));
         toggle.targetGraphic = box;
         toggle.graphic = checkmark;
         toggle.isOn = false;
@@ -239,11 +259,13 @@ public static class LaunchLoginContentBuilder
         TMP_Text label = labelObject.GetComponent<TMP_Text>();
         label.font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(TmpFontPath);
         label.text = "我已阅读并同意当前隐私协议";
-        label.fontSize = style.ResolveFontSize(15);
-        label.color = Color.white;
+        label.fontSize = 19f;
+        label.enableAutoSizing = false;
+        label.enableWordWrapping = false;
+        label.color = new Color32(255, 241, 213, 255);
         label.alignment = TextAlignmentOptions.MidlineLeft;
         label.raycastTarget = false;
-        SetRect(label.rectTransform, Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), new Vector2(34f, 0f), Vector2.zero);
+        SetRect(label.rectTransform, Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), new Vector2(18f, 0f), new Vector2(-44f, 0f));
         Outline outline = labelObject.AddComponent<Outline>();
         outline.effectColor = new Color(0.24f, 0.13f, 0.07f, 0.88f);
         outline.effectDistance = new Vector2(1f, -1f);

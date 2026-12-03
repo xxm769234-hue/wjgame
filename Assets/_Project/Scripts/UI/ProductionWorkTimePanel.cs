@@ -10,6 +10,7 @@ public sealed class ProductionWorkTimePanel : MonoBehaviour
 {
     private const string SimulationSceneName = "Simulation management mode";
     private static readonly Vector2 PopupDesignSize = new Vector2(620f, 620f);
+    private static ProductionWorkTimePanel openPanel;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void RegisterSceneHook()
@@ -277,6 +278,7 @@ public sealed class ProductionWorkTimePanel : MonoBehaviour
     {
         popupRect.SetAsLastSibling();
         FitPopupToCanvas();
+        openPanel = this;
         popupObject.SetActive(true);
         SetStatus(string.Empty);
         LoadWorkState();
@@ -286,12 +288,23 @@ public sealed class ProductionWorkTimePanel : MonoBehaviour
     private void ClosePopup()
     {
         popupObject.SetActive(false);
+        if (openPanel == this) openPanel = null;
         workTimePreview = null;
         workTimePreviewRequest = null;
         workTimeIdempotencyKey = string.Empty;
         policyConfirmationReady = false;
         SetStatus(string.Empty);
         RefreshUi();
+    }
+
+    internal static bool ContainsPointer(Vector2 screenPosition)
+    {
+        if (openPanel == null || openPanel.popupObject == null || !openPanel.popupObject.activeInHierarchy)
+            return false;
+
+        Canvas canvas = openPanel.rootCanvas;
+        Camera eventCamera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+        return RectTransformUtility.RectangleContainsScreenPoint(openPanel.popupRect, screenPosition, eventCamera);
     }
 
     private void LoadWorkState()
@@ -1173,6 +1186,7 @@ public sealed class ProductionWorkTimePanel : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (openPanel == this) openPanel = null;
         if (observedService != null) observedService.InventorySnapshotChanged -= OnSupplyInventoryChanged;
         if (popupObject != null) Destroy(popupObject);
         if (openButton != null) Destroy(openButton.gameObject);

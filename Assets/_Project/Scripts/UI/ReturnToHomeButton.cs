@@ -37,21 +37,41 @@ public sealed class ReturnToHomeButton : MonoBehaviour
 
     private void ConfigureAppearance()
     {
-        Image background = GetComponent<Image>();
-        if (background != null)
-        {
-            background.sprite = null;
-            background.color = Color.clear;
-            background.type = Image.Type.Simple;
-            background.raycastTarget = false;
-        }
-
-        SmallButtonIconUtility.ApplyIconButtonWithLabel(button, "\u8FD4\u56DE", "返回");
+        ApplyButtonStyle(button);
         RectTransform rect = button.GetComponent<RectTransform>();
         rect.anchorMin = new Vector2(0f, 1f);
         rect.anchorMax = rect.anchorMin;
         rect.pivot = new Vector2(0f, 1f);
         rect.anchoredPosition = new Vector2(28f, -28f);
+    }
+
+    internal static void ApplyButtonStyle(Button target)
+    {
+        Image image = target.GetComponent<Image>();
+        Sprite sprite = GameContent.Load<Sprite>("UI/SummonBook/Back");
+        if (image == null || sprite == null)
+        {
+            SmallButtonIconUtility.ApplyIconButtonWithLabel(target, "返回", "返回");
+            return;
+        }
+
+        image.overrideSprite = null;
+        image.sprite = sprite;
+        image.color = Color.white;
+        image.type = Image.Type.Simple;
+        image.preserveAspect = true;
+        image.raycastTarget = true;
+        target.targetGraphic = image;
+        target.transition = Selectable.Transition.ColorTint;
+        ColorBlock colors = ColorBlock.defaultColorBlock;
+        colors.disabledColor = new Color(0.62f, 0.59f, 0.58f, 0.8f);
+        target.colors = colors;
+        ((RectTransform)target.transform).sizeDelta = new Vector2(96f, 108f);
+
+        Transform oldIcon = target.transform.Find("SmallIcon");
+        if (oldIcon != null) oldIcon.gameObject.SetActive(false);
+        TMP_Text oldLabel = target.GetComponentInChildren<TMP_Text>(true);
+        if (oldLabel != null) oldLabel.gameObject.SetActive(false);
     }
 }
 

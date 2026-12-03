@@ -49,7 +49,6 @@ public static class ValidateTaskPanelInteraction
         EventSystem events = new GameObject("TaskValidationEvents", typeof(EventSystem)).GetComponent<EventSystem>();
         RectTransform template = (RectTransform)scroll.content.Find("TaskRow0");
         Vector2 rowPoint = new Vector2(200f, -50f);
-        Vector2 gapPoint = new Vector2(200f, -template.rect.height - 8f);
         Canvas.ForceUpdateCanvases();
         camera.Render();
         Check(scroll.GetComponent<Graphic>() == null, "The published scene must reproduce the missing drag surface.");
@@ -63,6 +62,17 @@ public static class ValidateTaskPanelInteraction
         Canvas.ForceUpdateCanvases();
         camera.Render();
         Check(scroll.content.rect.height > scroll.viewport.rect.height, "Long task lists must overflow the viewport.");
+        RectTransform firstRow = (RectTransform)scroll.content.Find("TaskRowRuntime1");
+        RectTransform secondRow = (RectTransform)scroll.content.Find("TaskRowRuntime2");
+        RectTransform thirdRow = (RectTransform)scroll.content.Find("TaskRowRuntime3");
+        RectTransform fourthRow = (RectTransform)scroll.content.Find("TaskRowRuntime4");
+        float rowHeight = firstRow.rect.height * firstRow.localScale.y;
+        Check(rowHeight > template.rect.height && Mathf.Approximately(firstRow.localScale.x, firstRow.localScale.y),
+            "Task cards and their contents must enlarge uniformly.");
+        Check(Mathf.Abs(thirdRow.anchoredPosition.y - rowHeight + scroll.viewport.rect.height) < 0.1f
+            && fourthRow.anchoredPosition.y < -scroll.viewport.rect.height,
+            "Exactly three complete rows must fit before scrolling.");
+        Vector2 gapPoint = new Vector2(200f, (firstRow.anchoredPosition.y - rowHeight + secondRow.anchoredPosition.y) * 0.5f);
         Check(scroll.GetComponent<Image>().color.a == 0f, "The input surface must not cover the task artwork.");
         Drag(events, scroll, ScreenPoint(scroll.viewport, rowPoint, camera));
         Reset(scroll);

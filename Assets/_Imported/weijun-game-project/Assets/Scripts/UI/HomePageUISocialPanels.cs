@@ -25,8 +25,6 @@ public partial class HomePageUI
     private bool profileCancellationRequestRunning;
     private bool profileCancellationConfirmation;
     private bool profileCancellationStatusLoaded;
-    private bool profileComplianceStatusLoading;
-    private bool profileComplianceStatusLoaded;
     private bool friendDeleteConfirmation;
     private bool friendsOnlineOnly;
     private int friendsPageIndex;
@@ -39,8 +37,6 @@ public partial class HomePageUI
     private string profileNicknamePolicyStatus = string.Empty;
     private ProfileCancellationData profileCancellationStatus;
     private string profileCancellationStatusMessage = string.Empty;
-    private ProfileComplianceData profileComplianceStatus;
-    private string profileComplianceStatusMessage = string.Empty;
     private string profileCancellationRequestId = string.Empty;
     private string profileCancellationRecoveryRequestId = string.Empty;
 
@@ -65,10 +61,6 @@ public partial class HomePageUI
         profileCancellationStatusLoaded = false;
         profileCancellationStatus = null;
         profileCancellationStatusMessage = string.Empty;
-        profileComplianceStatusLoading = false;
-        profileComplianceStatusLoaded = false;
-        profileComplianceStatus = null;
-        profileComplianceStatusMessage = string.Empty;
         RefreshAccountProfileScenePanel(panel.PanelRoot, string.Empty);
         if (HasAuthSession())
         {
@@ -103,14 +95,8 @@ public partial class HomePageUI
         SetSceneText(root, "ProfileGrowthTitle", "旅途概览");
         SetSceneObjectActive(root, "ProfileSyncText", false);
         SetSceneText(root, "ProfileStatus", status);
-        bool hasCancellationDetails = FindSceneTransform(root, "ProfileCancellationDetailsText") != null;
-        SetSceneObjectActive(root, "ProfileCancellationStatus", !hasCancellationDetails);
-        if (!hasCancellationDetails)
-            SetSceneText(root, "ProfileCancellationStatus", BuildProfileCancellationStatus(isAuthenticated));
         SetSceneText(root, "ProfileExperienceText", BuildProfileExperienceText(isAuthenticated));
         SetSceneText(root, "ProfileAccountStatusText", BuildProfileAccountStatusText(isAuthenticated));
-        SetSceneText(root, "ProfileCancellationDetailsText", BuildProfileCancellationDetailsText(isAuthenticated));
-        SetSceneText(root, "ProfileComplianceText", BuildProfileComplianceText(isAuthenticated));
         SetSceneText(root, "ProfileNicknameHint", BuildProfileNicknameHint());
         ConfigureProfileAvatarControls(root, isAuthenticated, nickname);
 
@@ -418,59 +404,6 @@ public partial class HomePageUI
             profileCancellationConfirmation = false;
             profileCancellationStatusMessage = string.Empty;
             SaveProfileAccountStatus(response.data.accountStatus);
-            RefreshAccountProfileScenePanel(root, status);
-        }
-    }
-
-    private IEnumerator RefreshProfileComplianceStatus(Transform root, string status)
-    {
-        if (root == null || !HasAuthSession() || profileComplianceStatusLoading)
-        {
-            yield break;
-        }
-
-        profileComplianceStatusLoading = true;
-        profileComplianceStatusLoaded = false;
-        profileComplianceStatus = null;
-        profileComplianceStatusMessage = string.Empty;
-        RefreshAccountProfileScenePanel(root, status);
-
-        UnityWebRequest request = CreateAuthorizedGet("/anti-addiction/status");
-        if (request == null)
-        {
-            profileComplianceStatusLoading = false;
-            profileComplianceStatusMessage = requestCreationError;
-            RefreshAccountProfileScenePanel(root, status);
-            yield break;
-        }
-
-        using (request)
-        {
-            yield return request.SendWebRequest();
-
-            if (HandleUnauthorizedResponse(request))
-            {
-                profileComplianceStatusLoading = false;
-                profileComplianceStatusMessage = "登录状态已失效，请重新登录";
-                yield break;
-            }
-
-            ProfileComplianceApiResponse response = ParseJson<ProfileComplianceApiResponse>(request.downloadHandler.text);
-            if (request.result != UnityWebRequest.Result.Success || response == null || response.code != 200 || response.data == null)
-            {
-                profileComplianceStatusLoading = false;
-                profileComplianceStatusLoaded = false;
-                profileComplianceStatusMessage = response == null
-                    ? ApiRequestUtility.GetErrorMessage(request, "实名及防沉迷状态读取失败")
-                    : GetApiError(response);
-                RefreshAccountProfileScenePanel(root, status);
-                yield break;
-            }
-
-            profileComplianceStatus = response.data;
-            profileComplianceStatusLoaded = true;
-            profileComplianceStatusLoading = false;
-            profileComplianceStatusMessage = string.Empty;
             RefreshAccountProfileScenePanel(root, status);
         }
     }
@@ -799,51 +732,6 @@ public partial class HomePageUI
             ? "注销处理中" : "待确认";
     }
 
-    private string BuildProfileCancellationStatus(bool isAuthenticated)
-    {
-        if (!isAuthenticated)
-        {
-            return "账号注销仅适用于已登录账号";
-        }
-
-        if (profileCancellationStatusLoading)
-        {
-            return "注销状态：查询中";
-        }
-
-        if (!profileCancellationStatusLoaded || profileCancellationStatus == null)
-        {
-            return "注销状态：待确认";
-        }
-
-        if (string.IsNullOrEmpty(profileCancellationStatus.cancellationStatus))
-        {
-            return "账号注销状态：未申请";
-        }
-
-        string state = profileCancellationStatus.cancellationStatus;
-        if (string.Equals(state, "PENDING", StringComparison.OrdinalIgnoreCase)
-            || string.Equals(state, "PROCESSING", StringComparison.OrdinalIgnoreCase))
-        {
-            string scheduledTime = string.IsNullOrEmpty(profileCancellationStatus.scheduledTime)
-                ? string.Empty
-                : "，冷静期截止：" + profileCancellationStatus.scheduledTime;
-            return "账号注销状态：" + FrontendTextLocalization.DisplayStatus(state) + scheduledTime;
-        }
-
-        if (string.Equals(state, "CANCELLED", StringComparison.OrdinalIgnoreCase))
-        {
-            return "账号注销状态：已撤销，可重新申请";
-        }
-
-        if (string.Equals(state, "COMPLETED", StringComparison.OrdinalIgnoreCase))
-        {
-            return "账号注销状态：已完成，账号不可恢复";
-        }
-
-        return "账号注销状态：" + FrontendTextLocalization.DisplayStatus(state);
-    }
-
     private string BuildProfileExperienceText(bool isAuthenticated)
     {
         if (!isAuthenticated)
@@ -896,102 +784,6 @@ public partial class HomePageUI
         string mode = managementOnly ? "\n仅可进行账号管理" : string.Empty;
         string economy = economyFrozen ? "\n交易状态：受限" : string.Empty;
         return "账号状态\n" + FrontendTextLocalization.DisplayStatus(accountStatus) + mode + economy;
-    }
-
-    private string BuildProfileCancellationDetailsText(bool isAuthenticated)
-    {
-        if (!isAuthenticated)
-        {
-            return "注销详情\n仅适用于已登录账号";
-        }
-
-        if (profileCancellationStatusLoading)
-        {
-            return "注销详情\n查询中";
-        }
-
-        if (!profileCancellationStatusLoaded || profileCancellationStatus == null)
-        {
-            return "注销详情\n" + (string.IsNullOrEmpty(profileCancellationStatusMessage)
-                ? "待确认"
-                : FrontendTextLocalization.NormalizePlayerMessage(profileCancellationStatusMessage));
-        }
-
-        string cancellationState = string.IsNullOrEmpty(profileCancellationStatus.cancellationStatus)
-            ? "未申请"
-            : FrontendTextLocalization.DisplayStatus(profileCancellationStatus.cancellationStatus);
-        string requestedTime = string.IsNullOrEmpty(profileCancellationStatus.requestedTime)
-            ? "未记录"
-            : profileCancellationStatus.requestedTime;
-        string scheduledTime = string.IsNullOrEmpty(profileCancellationStatus.scheduledTime)
-            ? "未设置"
-            : profileCancellationStatus.scheduledTime;
-        return "注销详情\n状态：" + cancellationState
-            + "  可撤销：" + (profileCancellationStatus.cancellable ? "是" : "否")
-            + "\n申请时间：" + requestedTime + "\n冷静期截止：" + scheduledTime;
-    }
-
-    private string BuildProfileComplianceText(bool isAuthenticated)
-    {
-        if (!isAuthenticated)
-        {
-            return "实名/防沉迷\n仅适用于已登录账号";
-        }
-
-        if (profileComplianceStatusLoading)
-        {
-            return "实名/防沉迷\n查询中";
-        }
-
-        if (!profileComplianceStatusLoaded || profileComplianceStatus == null)
-        {
-            return "实名/防沉迷\n" + (string.IsNullOrEmpty(profileComplianceStatusMessage)
-                ? "待确认"
-                : FrontendTextLocalization.NormalizePlayerMessage(profileComplianceStatusMessage));
-        }
-
-        string verificationStatus = FrontendTextLocalization.DisplayStatus(profileComplianceStatus.verificationStatus);
-        string ageGroup = FrontendTextLocalization.DisplayStatus(profileComplianceStatus.ageGroup);
-        string access = profileComplianceStatus.gameAccessAllowed ? "允许进入" : "暂不允许进入";
-        string remaining = profileComplianceStatus.remainingSeconds < 0
-            ? "不限时"
-            : FormatProfileRemainingSeconds(profileComplianceStatus.remainingSeconds);
-        string reason = string.IsNullOrEmpty(profileComplianceStatus.blockReason)
-            ? "无"
-            : FrontendTextLocalization.DisplayStatus(profileComplianceStatus.blockReason);
-        string nextAllowed = string.IsNullOrEmpty(profileComplianceStatus.nextAllowedTime)
-            ? string.Empty
-            : "，下次可进入：" + profileComplianceStatus.nextAllowedTime;
-        string message = string.IsNullOrEmpty(profileComplianceStatus.message)
-            ? string.Empty
-            : "\n提示：" + FrontendTextLocalization.NormalizePlayerMessage(profileComplianceStatus.message);
-        return "实名：" + verificationStatus + "  年龄：" + ageGroup
-            + "\n防沉迷：" + (profileComplianceStatus.enforcementEnabled ? access : "未启用")
-            + "  剩余：" + remaining
-            + "\n限制原因：" + reason + nextAllowed + message;
-    }
-
-    private static string FormatProfileRemainingSeconds(int seconds)
-    {
-        if (seconds <= 0)
-        {
-            return "0秒";
-        }
-
-        int hours = seconds / 3600;
-        int minutes = (seconds % 3600) / 60;
-        int remainder = seconds % 60;
-        if (hours > 0)
-        {
-            return hours + "小时" + minutes + "分";
-        }
-
-        if (minutes > 0)
-        {
-            return minutes + "分" + remainder + "秒";
-        }
-
-        return remainder + "秒";
     }
 
     private void SaveProfileAccountStatus(string accountStatus)
@@ -1063,7 +855,6 @@ public partial class HomePageUI
             SaveUserProfile(response.data);
             yield return RefreshProfileNicknamePolicy(root);
             yield return RefreshProfileCancellationStatus(root, string.Empty);
-            yield return RefreshProfileComplianceStatus(root, string.Empty);
             profileRefreshRunning = false;
             RefreshAccountProfileScenePanel(root, string.Empty);
             SetStatus(string.Empty);
@@ -1569,29 +1360,6 @@ public partial class HomePageUI
         public string cancelledTime;
         public string completedTime;
         public bool cancellable;
-    }
-
-    [Serializable]
-    private class ProfileComplianceApiResponse : BasicApiResponse
-    {
-        public ProfileComplianceData data;
-    }
-
-    [Serializable]
-    private class ProfileComplianceData
-    {
-        public bool enforcementEnabled;
-        public string verificationStatus;
-        public string ageGroup;
-        public bool gameAccessAllowed;
-        public bool restrictedToken;
-        public string blockReason;
-        public string message;
-        public int usedSeconds;
-        public int remainingSeconds;
-        public string nextAllowedTime;
-        public string profileValidUntil;
-        public string serverTime;
     }
 
     [Serializable]

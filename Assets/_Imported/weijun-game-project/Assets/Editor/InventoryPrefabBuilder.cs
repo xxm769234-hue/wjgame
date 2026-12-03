@@ -323,7 +323,7 @@ public static class InventoryPrefabBuilder
 
         Image selectedImage = CreateImage("SelectedImage", button.transform, Color.white);
         SetTopLeft(selectedImage.rectTransform, Vector2.zero, size);
-        selectedImage.sprite = LoadInventoryArtSprite("格子（点击）");
+        selectedImage.sprite = LoadInventoryArtSprite("格子（点击外框）");
         selectedImage.color = Color.white;
         selectedImage.type = Image.Type.Simple;
         selectedImage.raycastTarget = false;

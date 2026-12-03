@@ -16,17 +16,14 @@ public sealed class BuildSceneHomeNavigation : MonoBehaviour
     private const string SimulationShortcutResourcesPath = "UI/ApprovedUi/Icons/";
 
     private const int NavigationSortingOrder = 220;
-    private const float LeftMargin = 28f;
+    private const float SideMargin = 28f;
     private const float VerticalShortcutTopMargin = 152f;
-    private const float BottomMargin = 28f;
-    private const float ButtonSpacing = 16f;
     private const float ShortcutSpacing = 14f;
-    private const float TopRightShortcutMargin = 28f;
+    private static readonly Vector2 ShortcutSize = new Vector2(96f, 108f);
 
     private Canvas navigationCanvas;
     private RectTransform navigationRoot;
     private Scene loadedHomeScene;
-    private float nextVerticalShortcutTop;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void RegisterSceneHook()
@@ -110,35 +107,12 @@ public sealed class BuildSceneHomeNavigation : MonoBehaviour
     {
         SetHomeBookInvisible(bookView);
         CreateNavigationCanvas();
-        nextVerticalShortcutTop = VerticalShortcutTopMargin;
-        Vector2 shortcutSize = new Vector2(96f, 108f);
-        MoveShortcut(bookView.TaskButton, "TaskShortcut", true, 0, "任务", shortcutSize);
-        MoveShortcut(bookView.BagButton, "BagShortcut", true, 1, "仓库", shortcutSize);
-        MoveShortcut(bookView.ShopButton, "ShopShortcut", true, 2, "商店", shortcutSize);
-        MoveShortcut(bookView.MailButton, "MailShortcut", true, 3, "邮件", shortcutSize);
-        MoveShortcut(bookView.NoticeButton, "NoticeShortcut", true, 4, "公告", shortcutSize);
-        MoveShortcut(bookView.SettingsButton, "SettingsShortcut", true, 5, "设置", shortcutSize);
-        ArrangeTopRightShortcuts(bookView.MailButton, bookView.NoticeButton, bookView.SettingsButton);
-    }
-
-    private static void ArrangeTopRightShortcuts(Button mailButton, Button noticeButton, Button settingsButton)
-    {
-        Button[] shortcuts = { settingsButton, noticeButton, mailButton };
-        float rightOffset = TopRightShortcutMargin;
-        foreach (Button shortcut in shortcuts)
-        {
-            RectTransform rect = shortcut != null ? shortcut.transform as RectTransform : null;
-            if (rect == null) continue;
-
-            rect.localScale = Vector3.one;
-            Vector2 scaledSize = Vector2.Scale(rect.rect.size, rect.localScale);
-            rect.anchorMin = Vector2.one;
-            rect.anchorMax = Vector2.one;
-            rect.anchoredPosition = new Vector2(
-                -rightOffset - scaledSize.x * (1f - rect.pivot.x),
-                -TopRightShortcutMargin - scaledSize.y * (1f - rect.pivot.y));
-            rightOffset += scaledSize.x + ShortcutSpacing;
-        }
+        MoveShortcut(bookView.TaskButton, "TaskShortcut", false, 0, "任务");
+        MoveShortcut(bookView.BagButton, "BagShortcut", false, 1, "仓库");
+        MoveShortcut(bookView.ShopButton, "ShopShortcut", false, 2, "商店");
+        MoveShortcut(bookView.SettingsButton, "SettingsShortcut", true, 0, "设置");
+        MoveShortcut(bookView.MailButton, "MailShortcut", true, 1, "邮件");
+        MoveShortcut(bookView.NoticeButton, "NoticeShortcut", true, 2, "公告");
     }
 
     private HomePageUI EnsureHomePageUi()
@@ -260,10 +234,9 @@ public sealed class BuildSceneHomeNavigation : MonoBehaviour
     private void MoveShortcut(
         Button button,
         string shortcutName,
-        bool vertical,
-        int index,
-        string simulationIconName = null,
-        Vector2? shortcutSizeOverride = null)
+        bool rightSide,
+        int row,
+        string simulationIconName)
     {
         if (button == null)
         {
@@ -278,39 +251,17 @@ public sealed class BuildSceneHomeNavigation : MonoBehaviour
             return;
         }
 
-        Vector2 originalSize = buttonRect.rect.size;
-        Vector2 shortcutSize = shortcutSizeOverride ?? originalSize;
-        Vector2 originalPivot = buttonRect.pivot;
         button.transform.SetParent(navigationRoot, false);
         button.name = shortcutName;
         buttonRect.localScale = Vector3.one;
         buttonRect.localRotation = Quaternion.identity;
         buttonRect.pivot = new Vector2(0.5f, 0.5f);
-        originalPivot = buttonRect.pivot;
-        buttonRect.sizeDelta = shortcutSize;
-        buttonRect.anchorMin = vertical ? new Vector2(0f, 1f) : Vector2.zero;
+        buttonRect.sizeDelta = ShortcutSize;
+        buttonRect.anchorMin = rightSide ? Vector2.one : new Vector2(0f, 1f);
         buttonRect.anchorMax = buttonRect.anchorMin;
-
-        if (vertical)
-        {
-            float top = nextVerticalShortcutTop;
-            nextVerticalShortcutTop += shortcutSize.y + ShortcutSpacing;
-            buttonRect.anchoredPosition = new Vector2(
-                LeftMargin + shortcutSize.x * originalPivot.x,
-                -top - shortcutSize.y * (1f - originalPivot.y));
-        }
-        else
-        {
-            float left = LeftMargin;
-            if (index > 0)
-            {
-                left = GetPreviousBottomShortcutRight(index) + ButtonSpacing;
-            }
-
-            buttonRect.anchoredPosition = new Vector2(
-                left + shortcutSize.x * originalPivot.x,
-                BottomMargin + shortcutSize.y * originalPivot.y);
-        }
+        float sideOffset = SideMargin + ShortcutSize.x * 0.5f;
+        float topOffset = VerticalShortcutTopMargin + ShortcutSize.y * 0.5f + row * (ShortcutSize.y + ShortcutSpacing);
+        buttonRect.anchoredPosition = new Vector2(rightSide ? -sideOffset : sideOffset, -topOffset);
 
         ApplySimulationShortcutIcon(button, simulationIconName);
     }
@@ -426,39 +377,4 @@ public sealed class BuildSceneHomeNavigation : MonoBehaviour
         titleRect.localScale = Vector3.one;
     }
 
-    private float GetPreviousBottomShortcutRight(int index)
-    {
-        Button[] buttons = navigationRoot.GetComponentsInChildren<Button>(true);
-        int bottomShortcutCount = 0;
-        float right = LeftMargin;
-        for (int i = 0; i < buttons.Length; i++)
-        {
-            if (buttons[i] == null || buttons[i].transform.parent != navigationRoot)
-            {
-                continue;
-            }
-
-            string name = buttons[i].name;
-            if (name != "TaskShortcut" && name != "BagShortcut" && name != "ShopShortcut")
-            {
-                continue;
-            }
-
-            RectTransform rect = buttons[i].transform as RectTransform;
-            if (rect == null)
-            {
-                continue;
-            }
-
-            right = Mathf.Max(right, GetRightEdge(rect));
-            bottomShortcutCount++;
-        }
-
-        return bottomShortcutCount >= index ? right : LeftMargin;
-    }
-
-    private static float GetRightEdge(RectTransform rect)
-    {
-        return rect.anchoredPosition.x + rect.rect.width * (1f - rect.pivot.x);
-    }
 }

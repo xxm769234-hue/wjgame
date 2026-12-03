@@ -1,4 +1,96 @@
 mergeInto(LibraryManager.library, {
+  WJ_KeyboardAvailable: function () {
+    return typeof wx !== 'undefined' && typeof wx.showKeyboard === 'function'
+      && typeof wx.hideKeyboard === 'function' && typeof wx.onKeyboardInput === 'function'
+      && typeof wx.onKeyboardConfirm === 'function' && typeof wx.onKeyboardComplete === 'function'
+      && typeof wx.offKeyboardInput === 'function' && typeof wx.offKeyboardConfirm === 'function'
+      && typeof wx.offKeyboardComplete === 'function' ? 1 : 0;
+  },
+
+  $WJKeyboard: {
+    current: null,
+    pending: null
+  },
+
+  $WJKeyboardFinish__deps: ['$WJKeyboard', '$WJWeChatBridgeNotify', '$WJKeyboardStart'],
+  $WJKeyboardFinish: function (request) {
+    if (WJKeyboard.current !== request) return;
+    wx.offKeyboardInput(request.onInput);
+    wx.offKeyboardConfirm(request.onConfirm);
+    wx.offKeyboardComplete(request.onComplete);
+    WJKeyboard.current = null;
+    WJWeChatBridgeNotify(request.receiver, 'OnKeyboardClosed', request.session);
+    WJKeyboardStart();
+  },
+
+  $WJKeyboardDismiss__deps: ['$WJKeyboardFinish'],
+  $WJKeyboardDismiss: function (request) {
+    if (request.hiding) return;
+    request.hiding = true;
+    try {
+      wx.hideKeyboard({
+        complete: function () {
+          setTimeout(function () { WJKeyboardFinish(request); }, 0);
+        }
+      });
+    } catch (error) {
+      WJKeyboardFinish(request);
+    }
+  },
+
+  $WJKeyboardStart__deps: ['$WJKeyboard', '$WJWeChatBridgeNotify', '$WJKeyboardFinish', '$WJKeyboardDismiss'],
+  $WJKeyboardStart: function () {
+    if (WJKeyboard.current || !WJKeyboard.pending) return;
+    var request = WJKeyboard.pending;
+    WJKeyboard.current = request;
+    WJKeyboard.pending = null;
+    request.onInput = function (event) {
+      if (WJKeyboard.current === request && !request.hiding && event && typeof event.value === 'string') {
+        WJWeChatBridgeNotify(request.receiver, 'OnKeyboardInput', request.session + ':' + event.value);
+      }
+    };
+    request.onConfirm = function (event) {
+      if (WJKeyboard.current !== request || request.hiding) return;
+      request.onInput(event);
+      WJKeyboardDismiss(request);
+    };
+    request.onComplete = function () { WJKeyboardFinish(request); };
+    try {
+      wx.onKeyboardInput(request.onInput);
+      wx.onKeyboardConfirm(request.onConfirm);
+      wx.onKeyboardComplete(request.onComplete);
+      wx.showKeyboard({
+        defaultValue: request.value,
+        maxLength: request.limit,
+        multiple: request.multiline,
+        confirmHold: false,
+        confirmType: 'done',
+        fail: function () { WJKeyboardFinish(request); }
+      });
+    } catch (error) {
+      WJKeyboardFinish(request);
+    }
+  },
+
+  WJ_KeyboardShow__deps: ['$WJKeyboard', '$WJKeyboardStart', '$WJKeyboardDismiss'],
+  WJ_KeyboardShow: function (receiver, session, value, limit, multiline) {
+    WJKeyboard.pending = {
+      receiver: UTF8ToString(receiver),
+      session: session,
+      value: UTF8ToString(value),
+      limit: limit > 0 ? limit : 524288,
+      multiline: !!multiline
+    };
+    if (WJKeyboard.current) WJKeyboardDismiss(WJKeyboard.current);
+    else WJKeyboardStart();
+  },
+
+  WJ_KeyboardHide__deps: ['$WJKeyboard', '$WJKeyboardDismiss'],
+  WJ_KeyboardHide: function (session) {
+    if (WJKeyboard.pending && WJKeyboard.pending.session === session) WJKeyboard.pending = null;
+    if (WJKeyboard.current && WJKeyboard.current.session === session) WJKeyboardDismiss(WJKeyboard.current);
+  },
+
   WJ_GetHomeSafeArea: function (bounds) {
     if (typeof wx === 'undefined') return 0;
     try {

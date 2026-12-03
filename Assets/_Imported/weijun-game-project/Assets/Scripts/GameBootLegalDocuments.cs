@@ -59,37 +59,24 @@ public partial class GameBoot
         Button button = existing != null ? existing.GetComponent<Button>() : null;
         if (button == null)
         {
-            button = CreateComplianceButton(root, objectName, label, Vector2.zero, new Vector2(180f, 40f),
+            bool service = objectName == "ServiceAgreementButton";
+            Vector2 position = service ? new Vector2(-24f, -350f) : new Vector2(160f, -350f);
+            Vector2 size = service ? new Vector2(144f, 34f) : new Vector2(200f, 34f);
+            button = CreateComplianceButton(root, objectName, label, position, size,
                 SecondaryButtonColor, FieldTextColor, 17);
-        }
-        LoginCanvasStyle.ApplyDialogButton(button, false);
-        TMP_Text text = button.GetComponentInChildren<TMP_Text>(true);
-        if (text != null)
-        {
-            text.text = label;
-            text.fontSize = 17f;
-            text.enableAutoSizing = false;
-            text.enableWordWrapping = false;
-            text.color = new Color32(62, 48, 33, 255);
+            LoginCanvasStyle.ApplyLegalDocumentButton(button);
         }
         button.onClick.RemoveAllListeners();
         button.onClick.AddListener(clicked);
         return button;
     }
 
-    /// <summary>跟随隐私协议控件摆放：登录首页时排在隐私协议那一行的下面；账号登录对话框里空间不够，不显示。</summary>
+    /// <summary>登录首页中三份协议入口横向排列在勾选项下方；账号登录对话框中不显示额外协议入口。</summary>
     private void PlaceLegalDocumentControls(bool inDialog)
     {
         if (serviceAgreementButton == null || childPrivacyButton == null || privacyControlsHome == null) return;
         serviceAgreementButton.gameObject.SetActive(!inDialog);
         childPrivacyButton.gameObject.SetActive(!inDialog);
-        if (inDialog) return;
-        serviceAgreementButton.transform.SetParent(privacyControlsHome, false);
-        childPrivacyButton.transform.SetParent(privacyControlsHome, false);
-        SetRect(serviceAgreementButton.GetComponent<RectTransform>(), CenterAnchor(), CenterAnchor(), CenterAnchor(),
-            new Vector2(-126f, -384f), new Vector2(150f, 38f));
-        SetRect(childPrivacyButton.GetComponent<RectTransform>(), CenterAnchor(), CenterAnchor(), CenterAnchor(),
-            new Vector2(84f, -384f), new Vector2(250f, 38f));
     }
 
     private void ShowLegalDocument(string documentType)

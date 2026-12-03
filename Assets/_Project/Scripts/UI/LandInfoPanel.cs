@@ -10,6 +10,8 @@ using UnityEngine.UI;
 /// <summary>Read-only presentation for an occupied land slot.</summary>
 public sealed class LandInfoPanel : MonoBehaviour
 {
+    private const int ArchiveSortingOrder = 225;
+
     public static LandInfoPanel Instance { get; private set; }
     private readonly Dictionary<int, Button> onboardingBuildingButtons = new Dictionary<int, Button>();
 
@@ -152,11 +154,12 @@ public sealed class LandInfoPanel : MonoBehaviour
         Instance = this;
         if (panel == null) panel = gameObject;
         panelRect = panel.GetComponent<RectTransform>();
-        rootCanvas = panel.GetComponentInParent<Canvas>();
+        rootCanvas = panel.GetComponentInParent<Canvas>()?.rootCanvas;
         if (rootCanvas != null) canvasRect = rootCanvas.transform as RectTransform;
         worldCamera = Camera.main;
         buildingManager = BuildingManager.EnsureInstance();
         npcManager = NpcManager.EnsureInstance();
+        ConfigurePanelLayer();
         ConfigurePanelSkin();
         ConfigureFloatingPanel();
         EnsureBuildControls();
@@ -165,6 +168,17 @@ public sealed class LandInfoPanel : MonoBehaviour
         EnsureProductionControls();
         ApplyPanelSkinToControls();
         panel.SetActive(false);
+    }
+
+    private void ConfigurePanelLayer()
+    {
+        if (rootCanvas == null || panel == rootCanvas.gameObject) return;
+
+        if (!panel.TryGetComponent(out Canvas canvas)) canvas = panel.AddComponent<Canvas>();
+        canvas.overrideSorting = true;
+        canvas.sortingLayerID = rootCanvas.sortingLayerID;
+        canvas.sortingOrder = ArchiveSortingOrder;
+        if (!panel.TryGetComponent<GraphicRaycaster>(out _)) panel.AddComponent<GraphicRaycaster>();
     }
 
     public void Show(LandSlotController slot)

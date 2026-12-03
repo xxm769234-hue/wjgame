@@ -9,8 +9,10 @@ using LegacyText = UnityEngine.UI.Text;
 [DisallowMultipleComponent]
 public sealed class InventoryPanelView : MonoBehaviour
 {
-    public const int GridColumns = 7;
-    public const int GridVisibleRows = 4;
+    public const int GridColumns = 5;
+    public const int GridVisibleRows = 3;
+    internal const float GridCellSize = 150f;
+    internal static readonly Vector2 GridSpacing = new Vector2(20f, 24f);
 
     [SerializeField, HideInInspector] private int schemaVersion;
 
@@ -129,7 +131,9 @@ public sealed class InventoryPanelView : MonoBehaviour
     [SerializeField] private Color categorySelectedTextColor = Color.white;
 
     public int SlotCount => slots == null ? 0 : slots.Length;
+    internal float GridScrollOffset => slotContent != null ? slotContent.anchoredPosition.y : 0f;
     public int SchemaVersion => schemaVersion;
+    internal RectTransform PanelRect => panelRect;
 
     private void Awake()
     {
@@ -217,7 +221,7 @@ public sealed class InventoryPanelView : MonoBehaviour
         return rows * GridColumns;
     }
 
-    public int PrepareSlotGrid(int itemCount)
+    public int PrepareSlotGrid(int itemCount, float? restoredScrollOffset = null)
     {
         if (slotTemplate == null && !InitializeSlotGrid()) return 0;
 
@@ -226,6 +230,7 @@ public sealed class InventoryPanelView : MonoBehaviour
         {
             InventorySlotView slot = Instantiate(slotTemplate, slotContent, false);
             slot.name = "InventoryRuntimeSlot_" + runtimeSlots.Count.ToString("00");
+            slot.ApplyGridLayout();
             slot.ShowEmpty();
             runtimeSlots.Add(slot);
         }
@@ -235,14 +240,10 @@ public sealed class InventoryPanelView : MonoBehaviour
             slots[slotIndex].gameObject.SetActive(slotIndex < requiredCount);
         }
 
-        slotGrid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
-        slotGrid.constraintCount = GridColumns;
-        slotGrid.startCorner = GridLayoutGroup.Corner.UpperLeft;
-        slotGrid.startAxis = GridLayoutGroup.Axis.Horizontal;
         float rowStride = slotGrid.cellSize.y + slotGrid.spacing.y;
         float viewportHeight = slotGrid.padding.vertical + GridVisibleRows * rowStride - slotGrid.spacing.y;
         float contentHeight = slotGrid.padding.vertical + (requiredCount / GridColumns) * rowStride - slotGrid.spacing.y;
-        float scrollOffset = slotContent.anchoredPosition.y;
+        float scrollOffset = restoredScrollOffset ?? GridScrollOffset;
         slotScroll.viewport.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, viewportHeight);
         slotContent.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, contentHeight);
         LayoutRebuilder.ForceRebuildLayoutImmediate(slotContent);
@@ -274,10 +275,14 @@ public sealed class InventoryPanelView : MonoBehaviour
         if (slotGrid == null)
         {
             slotGrid = slotContent.gameObject.AddComponent<GridLayoutGroup>();
-            RectTransform templateRect = template.transform as RectTransform;
-            slotGrid.cellSize = templateRect.rect.size;
-            slotGrid.spacing = new Vector2(12f, 12f);
         }
+        slotGrid.cellSize = Vector2.one * GridCellSize;
+        slotGrid.spacing = GridSpacing;
+        slotGrid.childAlignment = TextAnchor.UpperCenter;
+        slotGrid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+        slotGrid.constraintCount = GridColumns;
+        slotGrid.startCorner = GridLayoutGroup.Corner.UpperLeft;
+        slotGrid.startAxis = GridLayoutGroup.Axis.Horizontal;
         ContentSizeFitter fitter = slotContent.GetComponent<ContentSizeFitter>();
         if (fitter != null) fitter.enabled = false;
 
@@ -289,9 +294,11 @@ public sealed class InventoryPanelView : MonoBehaviour
         RectTransform viewport = viewportObject.GetComponent<RectTransform>();
         viewport.SetParent(contentParent, false);
         viewport.SetSiblingIndex(slotContent.GetSiblingIndex());
-        viewport.anchorMin = viewport.anchorMax = viewport.pivot = new Vector2(0f, 1f);
-        viewport.anchoredPosition = new Vector2(topLeft.x - contentParent.rect.xMin, topLeft.y - contentParent.rect.yMax);
-        viewport.sizeDelta = slotContent.rect.size;
+        viewport.anchorMin = new Vector2(0f, 1f);
+        viewport.anchorMax = new Vector2(1f, 1f);
+        viewport.pivot = new Vector2(0.5f, 1f);
+        viewport.anchoredPosition = new Vector2(0f, topLeft.y - contentParent.rect.yMax);
+        viewport.sizeDelta = new Vector2(0f, slotContent.rect.height);
         Image hitArea = viewportObject.GetComponent<Image>();
         hitArea.color = Color.clear;
         hitArea.raycastTarget = true;
@@ -657,6 +664,69 @@ public sealed class InventoryPanelView : MonoBehaviour
         }
     }
 
+    internal void ApplyShopLayout(RectTransform shopPanel, Button firstCategory, Button secondCategory)
+    {
+        if (panelRect == null || panelRect.rect.width <= 0f || panelRect.rect.height <= 0f) return;
+
+        Rect shopBounds = HomePageBookLayout.BoundsInViewport(shopPanel, (RectTransform)shopPanel.parent);
+        Rect shopRoot = ((RectTransform)shopPanel.parent).rect;
+        var scale = new Vector2(shopBounds.width / panelRect.rect.width, shopBounds.height / panelRect.rect.height);
+        Vector2 topLeft = new Vector2(0f, 1f);
+        panelRect.anchorMin = panelRect.anchorMax = panelRect.pivot = topLeft;
+        panelRect.anchoredPosition = new Vector2(shopBounds.xMin - shopRoot.xMin, shopBounds.yMax - shopRoot.yMax);
+        panelRect.localScale = new Vector3(scale.x, scale.y, 1f);
+
+        if (sideActions == null) return;
+        foreach (SideActionControl action in sideActions)
+        {
+            if (action?.Button == null || action.Button.transform.parent != panelRect) continue;
+            bool selected = action.Id == "warehouse";
+            Button source = selected ? firstCategory : secondCategory;
+            if (source == null) continue;
+
+            Rect categoryBounds = HomePageBookLayout.BoundsInViewport((RectTransform)source.transform, shopPanel);
+            var buttonRect = (RectTransform)action.Button.transform;
+            buttonRect.anchorMin = buttonRect.anchorMax = buttonRect.pivot = topLeft;
+            buttonRect.anchoredPosition = new Vector2(buttonRect.anchoredPosition.x, (categoryBounds.yMax - shopPanel.rect.yMax) / scale.y);
+            buttonRect.sizeDelta = categoryBounds.size;
+            buttonRect.localScale = new Vector3(1f / scale.x, 1f / scale.y, 1f);
+
+            if (action.Background != null && source.targetGraphic is Image categoryImage)
+            {
+                SpriteState sprites = source.spriteState;
+                action.Background.sprite = (selected ? sprites.selectedSprite : sprites.disabledSprite) ?? categoryImage.sprite;
+                action.Background.color = categoryImage.color;
+                action.Background.type = categoryImage.type;
+                action.Background.preserveAspect = categoryImage.preserveAspect;
+                action.Button.colors = source.colors;
+                action.Button.spriteState = sprites;
+                action.Button.transition = source.transition;
+            }
+
+            Transform icon = buttonRect.Find("Icon");
+            if (icon != null) icon.gameObject.SetActive(false);
+            TMP_Text categoryLabel = source.GetComponentInChildren<TMP_Text>(true);
+            if (action.Label == null || categoryLabel == null) continue;
+
+            TMP_Text label = action.Label;
+            label.font = categoryLabel.font;
+            label.fontSharedMaterial = categoryLabel.fontSharedMaterial;
+            label.fontStyle = categoryLabel.fontStyle;
+            label.fontSize = categoryLabel.fontSize;
+            label.enableAutoSizing = categoryLabel.enableAutoSizing;
+            label.color = categoryLabel.color;
+            label.alignment = categoryLabel.alignment;
+            label.margin = categoryLabel.margin;
+            RectTransform labelRect = label.rectTransform;
+            RectTransform sourceRect = categoryLabel.rectTransform;
+            labelRect.anchorMin = sourceRect.anchorMin;
+            labelRect.anchorMax = sourceRect.anchorMax;
+            labelRect.pivot = sourceRect.pivot;
+            labelRect.sizeDelta = sourceRect.sizeDelta;
+            labelRect.anchoredPosition = sourceRect.anchoredPosition;
+        }
+    }
+
     public void BindSideActions(
         UnityAction warehouseAction,
         UnityAction storeAction)
@@ -923,6 +993,7 @@ public sealed class InventoryPanelView : MonoBehaviour
 
     private void EnsureResourceDetailPanel()
     {
+        const float detailWidth = 330f;
         if (detailRoot == null)
         {
             GameObject root = new GameObject("InventoryResourceDetail", typeof(RectTransform), typeof(Image));
@@ -932,30 +1003,30 @@ public sealed class InventoryPanelView : MonoBehaviour
             detailRoot.anchorMax = new Vector2(0f, 1f);
             detailRoot.pivot = new Vector2(0f, 1f);
             detailRoot.anchoredPosition = new Vector2(1340f, -108f);
-            detailRoot.sizeDelta = new Vector2(350f, 672f);
+            detailRoot.sizeDelta = new Vector2(detailWidth, 672f);
             root.GetComponent<Image>().color = new Color(0.30f, 0.15f, 0.05f, 0.96f);
         }
 
-        float widthChange = 360f - detailRoot.rect.width;
+        float widthChange = detailWidth - detailRoot.rect.width;
         if (Mathf.Abs(widthChange) > 0.01f)
         {
-            detailRoot.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, 360f);
+            detailRoot.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, detailWidth);
             detailRoot.anchoredPosition += Vector2.right * widthChange * detailRoot.pivot.x;
         }
 
-        detailNameText = EnsureDetailText(detailNameText, "InventoryDetailName", "资源详情", 26, TextAlignmentOptions.Left);
-        detailTypeText = EnsureDetailText(detailTypeText, "InventoryDetailType", "物品", 17, TextAlignmentOptions.Left);
-        detailQuantityText = EnsureDetailText(detailQuantityText, "InventoryDetailQuantity", "数量  0", 19, TextAlignmentOptions.Left);
-        detailDescriptionText = EnsureDetailText(detailDescriptionText, "InventoryDetailDescription", "点击物品查看详情", 16, TextAlignmentOptions.TopLeft);
-        ConfigureDetailHeading(detailNameText, 18f, 25f);
+        detailNameText = EnsureDetailText(detailNameText, "InventoryDetailName", "资源详情", 30, TextAlignmentOptions.Left);
+        detailTypeText = EnsureDetailText(detailTypeText, "InventoryDetailType", "物品", 23, TextAlignmentOptions.Left);
+        detailQuantityText = EnsureDetailText(detailQuantityText, "InventoryDetailQuantity", "数量  0", 24, TextAlignmentOptions.Left);
+        detailDescriptionText = EnsureDetailText(detailDescriptionText, "InventoryDetailDescription", "点击物品查看详情", 22, TextAlignmentOptions.TopLeft);
+        ConfigureDetailHeading(detailNameText, 21f, 30f);
         detailNameText.enableWordWrapping = true;
         detailNameText.maxVisibleLines = 2;
-        ConfigureDetailHeading(detailTypeText, 14f, 18f);
-        ConfigureDetailHeading(detailQuantityText, 15f, 19f);
+        ConfigureDetailHeading(detailTypeText, 17f, 23f);
+        ConfigureDetailHeading(detailQuantityText, 18f, 24f);
         EnsureDetailDescriptionScroll();
-        SetDetailTextRegion(detailNameText.rectTransform, 24f, 24f, 22f, 54f);
-        SetDetailTextRegion(detailTypeText.rectTransform, 24f, 24f, 112f, 32f);
-        SetDetailTextRegion(detailQuantityText.rectTransform, 24f, 24f, 180f, 32f);
+        SetDetailTextRegion(detailNameText.rectTransform, 24f, 24f, 20f, 54f);
+        SetDetailTextRegion(detailTypeText.rectTransform, 24f, 24f, 106f, 42f);
+        SetDetailTextRegion(detailQuantityText.rectTransform, 24f, 24f, 174f, 44f);
         if (detailDescriptionScroll != null)
         {
             RectTransform viewport = detailDescriptionScroll.viewport;
@@ -965,7 +1036,7 @@ public sealed class InventoryPanelView : MonoBehaviour
             viewport.offsetMax = new Vector2(-24f, -254f);
         }
         TMP_Text scrollHint = detailRoot.Find("InventoryDetailScrollHint")?.GetComponent<TMP_Text>();
-        scrollHint = EnsureDetailText(scrollHint, "InventoryDetailScrollHint", "上下滑动查看说明", 16f, TextAlignmentOptions.Center);
+        scrollHint = EnsureDetailText(scrollHint, "InventoryDetailScrollHint", "上下滑动查看说明", 18f, TextAlignmentOptions.Center);
         scrollHint.color = new Color(0.44f, 0.34f, 0.25f, 1f);
         scrollHint.enableWordWrapping = false;
         scrollHint.rectTransform.anchorMin = new Vector2(0f, 0f);
@@ -974,6 +1045,8 @@ public sealed class InventoryPanelView : MonoBehaviour
         scrollHint.rectTransform.offsetMin = new Vector2(24f, 101f);
         scrollHint.rectTransform.offsetMax = new Vector2(-24f, 129f);
         LoginCanvasStyle.ApplyDialogButton(contextSellButton, true);
+        ConfigureDetailHeading(contextSellButton != null ? contextSellButton.GetComponentInChildren<TMP_Text>(true) : null, 17f, 20f);
+        ConfigureDetailHeading(organizeButton != null ? organizeButton.GetComponentInChildren<TMP_Text>(true) : null, 17f, 20f);
     }
 
     private static void SetDetailTextRegion(RectTransform rect, float left, float right, float top, float height)
@@ -988,6 +1061,7 @@ public sealed class InventoryPanelView : MonoBehaviour
     private static void ConfigureDetailHeading(TMP_Text text, float minimum, float maximum)
     {
         if (text == null) return;
+        text.fontSize = maximum;
         text.enableAutoSizing = true;
         text.fontSizeMin = minimum;
         text.fontSizeMax = maximum;
@@ -1021,7 +1095,7 @@ public sealed class InventoryPanelView : MonoBehaviour
         content.localScale = Vector3.one;
         content.localRotation = Quaternion.identity;
         detailDescriptionText.enableAutoSizing = false;
-        detailDescriptionText.fontSize = 18f;
+        detailDescriptionText.fontSize = 22f;
         detailDescriptionText.color = new Color(0.29f, 0.22f, 0.16f, 1f);
         detailDescriptionText.fontStyle = FontStyles.Normal;
         detailDescriptionText.characterSpacing = 0f;

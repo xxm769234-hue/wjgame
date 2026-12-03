@@ -58,6 +58,7 @@ public partial class HomePageUI : MonoBehaviour
     private GameObject inventoryInputBlockerObject;
     private GameObject settingsPanelObject;
     private InventoryPanelView inventoryPanelView;
+    private ScrollRect generatedInventoryScroll;
     private AnnouncementPanelView announcementPanelView;
     private HomePageScenePanels scenePanels;
     private string activeTaskCategory = "daily";
@@ -1744,10 +1745,7 @@ public partial class HomePageUI : MonoBehaviour
         AddTaskCategoryButton(sidebar.transform, "growth", "成长任务", new Vector2(16f, -232f), category == "growth");
         AddTaskCategoryButton(sidebar.transform, "activity", "活动任务", new Vector2(16f, -336f), category == "activity");
 
-        for (int i = 0; i < tasks.Length; i++)
-        {
-            AddTaskRow(panel.transform, tasks[i], i, new Vector2(258f, -184f - i * 131f));
-        }
+        BuildFallbackTaskRows(panel.transform, tasks);
 
         Image footer = CreateImage("TaskFooter", panel.transform, new Color(0.54f, 0.28f, 0.12f, 0.90f));
         SetRect(footer.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(258f, -718f), new Vector2(1092f, 42f));
@@ -1774,7 +1772,39 @@ public partial class HomePageUI : MonoBehaviour
         }
     }
 
-    private void AddTaskRow(Transform parent, TaskDisplayItem task, int index, Vector2 position)
+    private void BuildFallbackTaskRows(Transform parent, TaskDisplayItem[] tasks)
+    {
+        Vector2 viewportSize = new Vector2(1092f, 534f);
+        Vector2 topLeft = TopLeftAnchor();
+        Image viewport = CreateImage("TaskRowsViewport", parent, Color.clear);
+        SetRect(viewport.rectTransform, topLeft, topLeft, topLeft, new Vector2(258f, -184f), viewportSize);
+        viewport.gameObject.AddComponent<RectMask2D>();
+
+        float rowHeight = GetTaskRowHeight(viewportSize.y);
+        float rowStride = rowHeight + taskRowSpacing;
+        float contentHeight = Mathf.Max(viewportSize.y, tasks.Length * rowStride - taskRowSpacing);
+        RectTransform content = (RectTransform)new GameObject("TaskRowsContent", typeof(RectTransform)).transform;
+        content.SetParent(viewport.transform, false);
+        SetRect(content, topLeft, topLeft, topLeft, Vector2.zero, new Vector2(viewportSize.x, contentHeight));
+
+        const float baseRowHeight = 138f;
+        float scale = rowHeight / baseRowHeight;
+        Vector2 rowSize = new Vector2(viewportSize.x / scale, baseRowHeight);
+        for (int index = 0; index < tasks.Length; index++)
+        {
+            AddTaskRow(content, tasks[index], index, new Vector2(0f, -index * rowStride), rowSize, scale);
+        }
+
+        ScrollRect scroll = viewport.gameObject.AddComponent<ScrollRect>();
+        scroll.viewport = viewport.rectTransform;
+        scroll.content = content;
+        scroll.horizontal = false;
+        scroll.movementType = ScrollRect.MovementType.Clamped;
+        scroll.scrollSensitivity = 28f;
+        ConfigureTaskScroll(scroll, tasks.Length);
+    }
+
+    private void AddTaskRow(Transform parent, TaskDisplayItem task, int index, Vector2 position, Vector2 size, float scale)
     {
         bool claimed = IsTaskClaimed(task);
         Color rowColor = claimed
@@ -1785,15 +1815,12 @@ public partial class HomePageUI : MonoBehaviour
                     ? new Color(1f, 0.93f, 0.76f, 1f)
                     : new Color(0.96f, 0.86f, 0.66f, 1f);
 
-        Image rowShadow = CreateImage("TaskRowShadow_" + task.id, parent, new Color(0.26f, 0.12f, 0.05f, 0.24f));
-        SetRect(rowShadow.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), position + new Vector2(5f, -6f), new Vector2(1092f, 118f));
-        rowShadow.raycastTarget = false;
-
         Image row = CreateImage("TaskRow_" + task.id, parent, rowColor);
-        SetRect(row.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), position, new Vector2(1092f, 118f));
+        SetRect(row.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), position, size);
+        row.rectTransform.localScale = new Vector3(scale, scale, 1f);
 
         Image accent = CreateImage("TaskRowAccent", row.transform, task.IsComplete ? new Color(0.35f, 0.58f, 0.23f, 1f) : new Color(0.82f, 0.35f, 0.16f, 1f));
-        SetRect(accent.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), Vector2.zero, new Vector2(9f, 118f));
+        SetRect(accent.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), Vector2.zero, new Vector2(9f, size.y));
         accent.raycastTarget = false;
 
         Text taskTitle = CreateMailText("TaskItemTitle", row.transform, task.title, 22, FontStyle.Bold, new Color(0.30f, 0.13f, 0.06f, 1f), TextAnchor.MiddleLeft);
@@ -1805,7 +1832,7 @@ public partial class HomePageUI : MonoBehaviour
         Text progressTitle = CreateMailText("TaskProgressTitle", row.transform, task.IsComplete ? "任务完成" : "任务进度", 16, FontStyle.Bold, new Color(0.40f, 0.22f, 0.10f, 1f), TextAnchor.MiddleCenter);
         SetRect(progressTitle.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(494f, -15f), new Vector2(190f, 24f));
 
-        Image progressBg = CreateImage("TaskProgressBg", row.transform, new Color(0.34f, 0.20f, 0.11f, 0.65f));
+        Image progressBg = CreateImage("TaskProgressBackground", row.transform, new Color(0.34f, 0.20f, 0.11f, 0.65f));
         SetRect(progressBg.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(494f, -49f), new Vector2(190f, 18f));
         float progressRatio = Mathf.Clamp01(task.current / (float)Mathf.Max(1, task.target));
         Image progressFill = CreateImage("TaskProgressFill", row.transform, task.IsComplete ? new Color(0.42f, 0.70f, 0.23f, 1f) : new Color(0.95f, 0.58f, 0.18f, 1f));
@@ -1843,6 +1870,10 @@ public partial class HomePageUI : MonoBehaviour
         {
             actionButton.interactable = false;
         }
+
+        ConfigureTaskRowPresentation(row.transform, null);
+        RectTransform fillRect = progressFill.rectTransform;
+        fillRect.sizeDelta = new Vector2(fillRect.sizeDelta.x * progressRatio, fillRect.sizeDelta.y);
     }
 
     private void AddTaskRewardIcon(Transform parent, string rewardKey, Vector2 position, Vector2 size)
@@ -2067,6 +2098,8 @@ public partial class HomePageUI : MonoBehaviour
 
         int ownedCount = GetOwnedInventoryCount();
         int unlockedSlots = Mathf.Max(GetInventoryUnlockedSlots(), Mathf.Min(InventoryCapacity, visibleItems.Count));
+        float scrollOffset = inventoryPanelView != null ? inventoryPanelView.GridScrollOffset
+            : generatedInventoryScroll != null ? generatedInventoryScroll.content.anchoredPosition.y : 0f;
 
         HideSystemMailPanel();
         HideSignPanel();
@@ -2090,7 +2123,8 @@ public partial class HomePageUI : MonoBehaviour
             EnsureInventoryInputBlocker(mainPageTransform);
             inventoryPanelView = Instantiate(inventoryPrefab, mainPageTransform, false);
             inventoryPanelObject = inventoryPanelView.gameObject;
-            ConfigureInventoryPrefab(inventoryPanelView, visibleItems, selectedIndex, ownedCount, unlockedSlots);
+            MatchInventoryToShop(inventoryPanelView);
+            ConfigureInventoryPrefab(inventoryPanelView, visibleItems, selectedIndex, ownedCount, unlockedSlots, scrollOffset);
             SetStatus(inventoryStatusMessage);
             return;
         }
@@ -2151,11 +2185,13 @@ public partial class HomePageUI : MonoBehaviour
         Text gridTitle = CreateMailText("InventoryGridTitle", panel.transform, "物品栏", 22, FontStyle.Bold, new Color(0.42f, 0.19f, 0.05f, 1f), TextAnchor.MiddleLeft);
         SetRect(gridTitle.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(286f, -120f), new Vector2(260f, 34f));
 
-        Vector2 slotStart = new Vector2(16f, -38f);
-        Vector2 slotSize = new Vector2(106f, 106f);
+        Vector2 slotSize = Vector2.one * InventoryPanelView.GridCellSize;
+        Vector2 stride = slotSize + InventoryPanelView.GridSpacing;
+        float gridWidth = slotSize.x + (InventoryColumns - 1) * stride.x;
+        Vector2 slotStart = new Vector2((gridPaper.rectTransform.rect.width - gridWidth) * 0.5f, -38f);
         int generatedSlotCount = InventoryPanelView.GetRequiredSlotCount(visibleItems.Count);
-        float viewportHeight = -slotStart.y * 2f + slotSize.y + (InventoryPanelView.GridVisibleRows - 1) * 118f;
-        float contentHeight = -slotStart.y * 2f + slotSize.y + (generatedSlotCount / InventoryColumns - 1) * 118f;
+        float viewportHeight = -slotStart.y * 2f + slotSize.y + (InventoryPanelView.GridVisibleRows - 1) * stride.y;
+        float contentHeight = -slotStart.y * 2f + slotSize.y + (generatedSlotCount / InventoryColumns - 1) * stride.y;
         gridPaper.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, viewportHeight);
         gridPaper.raycastTarget = true;
         gridPaper.gameObject.AddComponent<RectMask2D>();
@@ -2163,21 +2199,22 @@ public partial class HomePageUI : MonoBehaviour
         itemContent.anchorMin = new Vector2(0f, 1f);
         itemContent.anchorMax = new Vector2(1f, 1f);
         itemContent.pivot = new Vector2(0f, 1f);
-        itemContent.anchoredPosition = Vector2.zero;
+        itemContent.anchoredPosition = new Vector2(0f, Mathf.Clamp(scrollOffset, 0f, contentHeight - viewportHeight));
         itemContent.sizeDelta = new Vector2(0f, contentHeight);
         ScrollRect itemScroll = gridPaper.gameObject.AddComponent<ScrollRect>();
+        generatedInventoryScroll = itemScroll;
         itemScroll.viewport = gridPaper.rectTransform;
         itemScroll.content = itemContent;
         itemScroll.horizontal = false;
         itemScroll.vertical = visibleItems.Count > InventoryColumns * InventoryPanelView.GridVisibleRows;
         itemScroll.enabled = itemScroll.vertical;
         itemScroll.movementType = ScrollRect.MovementType.Clamped;
-        itemScroll.scrollSensitivity = 118f;
+        itemScroll.scrollSensitivity = stride.y;
         for (int slotIndex = 0; slotIndex < generatedSlotCount; slotIndex++)
         {
             int row = slotIndex / InventoryColumns;
             int column = slotIndex % InventoryColumns;
-            Vector2 position = slotStart + new Vector2(column * 118f, -row * 118f);
+            Vector2 position = slotStart + new Vector2(column * stride.x, -row * stride.y);
             InventoryItemResponse item = slotIndex < visibleItems.Count ? visibleItems[slotIndex] : null;
             AddInventorySlot(itemParent.transform, item, slotIndex, position, slotSize, false);
         }
@@ -2186,12 +2223,8 @@ public partial class HomePageUI : MonoBehaviour
         AddInventorySideAction(panel.transform, new Vector2(50f, -234f), "仓库", "仓", true, null);
         AddInventorySideAction(panel.transform, new Vector2(50f, -414f), "商店", "店", false, ShowShopContent);
 
-        selectedIndex = FindFilteredInventoryIndex(visibleItems, selectedInventoryItemKey);
         if (selectedIndex >= 0)
         {
-            int row = selectedIndex / InventoryColumns;
-            int column = selectedIndex % InventoryColumns;
-            Vector2 selectedPosition = slotStart + new Vector2(column * 118f, -row * 118f);
             AddInventoryDetail(panel.transform, visibleItems[selectedIndex]);
         }
 
@@ -2203,7 +2236,8 @@ public partial class HomePageUI : MonoBehaviour
         List<InventoryItemResponse> visibleItems,
         int selectedIndex,
         int ownedCount,
-        int unlockedSlots)
+        int unlockedSlots,
+        float? restoredScrollOffset = null)
     {
         view.SetMode(inventoryServerBacked);
         view.SetSidebarHint(GetInventorySidebarHint());
@@ -2211,7 +2245,7 @@ public partial class HomePageUI : MonoBehaviour
         view.SetResourceValue("Diamond", GetInventoryResourceValue("Crystal"));
         view.SetResourceIcon("Gold", view.ResolveIcon("gold", "金币", "gold"));
         view.SetResourceIcon("Diamond", view.ResolveIcon("diamond", "钻石", "diamond"));
-        int slotCount = view.PrepareSlotGrid(visibleItems.Count);
+        int slotCount = view.PrepareSlotGrid(visibleItems.Count, restoredScrollOffset);
         view.SetCounts(ownedCount, visibleItems.Count, slotCount, slotCount);
         view.SetStatus(inventoryStatusMessage);
         view.SetEmptyVisible(false);
@@ -2746,10 +2780,11 @@ public partial class HomePageUI : MonoBehaviour
 
         string itemKey = GetInventoryItemKey(item);
         slot.onClick.AddListener(() => SelectInventoryItem(itemKey));
-        AddInventoryItemIcon(slot.transform, item, new Vector2(19f, -12f), new Vector2(68f, 68f), slotIndex);
+        float scale = size.x / 106f;
+        AddInventoryItemIcon(slot.transform, item, new Vector2(19f, -12f) * scale, new Vector2(68f, 68f) * scale, slotIndex);
 
         Text quantity = CreateMailText("InventoryQuantity", slot.transform, item.quantity.ToString(), 16, FontStyle.Bold, new Color(0.35f, 0.15f, 0.04f, 1f), TextAnchor.MiddleRight);
-        SetRect(quantity.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(54f, -84f), new Vector2(42f, 22f));
+        InventorySlotView.ApplyQuantityLayout(quantity);
 
         if (itemKey == selectedInventoryItemKey)
         {
@@ -2897,24 +2932,24 @@ public partial class HomePageUI : MonoBehaviour
     private void AddInventoryDetail(Transform parent, InventoryItemResponse item)
     {
         Image detail = CreateImage("InventoryResourceDetail", parent, new Color(0.30f, 0.15f, 0.05f, 0.96f));
-        SetRect(detail.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(1225f, -108f), new Vector2(300f, 672f));
+        SetRect(detail.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(1342f, -108f), new Vector2(330f, 672f));
 
-        Text name = CreateMailText("InventoryDetailName", detail.transform, item.name ?? "物品", 25, FontStyle.Bold, new Color(1f, 0.90f, 0.66f, 1f), TextAnchor.MiddleLeft);
-        SetRect(name.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(32f, -34f), new Vector2(244f, 40f));
+        Text name = CreateMailText("InventoryDetailName", detail.transform, item.name ?? "物品", 30, FontStyle.Bold, new Color(1f, 0.90f, 0.66f, 1f), TextAnchor.MiddleLeft);
+        SetRect(name.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(24f, -34f), new Vector2(282f, 54f));
 
-        Text type = CreateMailText("InventoryDetailType", detail.transform, GetInventoryTypeLabel(item), 16, FontStyle.Normal, new Color(1f, 0.78f, 0.45f, 1f), TextAnchor.MiddleLeft);
-        SetRect(type.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(32f, -148f), new Vector2(244f, 28f));
+        Text type = CreateMailText("InventoryDetailType", detail.transform, GetInventoryTypeLabel(item), 23, FontStyle.Normal, new Color(1f, 0.78f, 0.45f, 1f), TextAnchor.MiddleLeft);
+        SetRect(type.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(24f, -142f), new Vector2(282f, 42f));
 
-        Text quantity = CreateMailText("InventoryDetailQuantity", detail.transform, $"数量  {item.quantity}", 19, FontStyle.Bold, new Color(1f, 0.90f, 0.66f, 1f), TextAnchor.MiddleLeft);
-        SetRect(quantity.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(36f, -222f), new Vector2(244f, 32f));
+        Text quantity = CreateMailText("InventoryDetailQuantity", detail.transform, $"数量  {item.quantity}", 24, FontStyle.Bold, new Color(1f, 0.90f, 0.66f, 1f), TextAnchor.MiddleLeft);
+        SetRect(quantity.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(24f, -214f), new Vector2(282f, 44f));
 
-        Text description = CreateMailText("InventoryDetailDescription", detail.transform, item.description ?? "暂无物品说明", 15, FontStyle.Normal, new Color(1f, 0.84f, 0.60f, 0.94f), TextAnchor.UpperLeft);
-        SetRect(description.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(32f, -304f), new Vector2(244f, 210f));
+        Text description = CreateMailText("InventoryDetailDescription", detail.transform, item.description ?? "暂无物品说明", 22, FontStyle.Normal, new Color(1f, 0.84f, 0.60f, 0.94f), TextAnchor.UpperLeft);
+        SetRect(description.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(24f, -294f), new Vector2(282f, 230f));
 
         Button sell = CreateButton(detail.transform, "InventorySellAction", "出售", new Color(0.91f, 0.37f, 0.13f, 1f), Color.white);
         sell.onClick.AddListener(SellSelectedInventoryItem);
         SetRect(sell.GetComponent<RectTransform>(), TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(32f, -540f), new Vector2(236f, 52f));
-        ConfigureClearButtonLabel(sell, 16);
+        ConfigureClearButtonLabel(sell, 20);
     }
 
     private string GetInventoryActionLabel(InventoryItemResponse item)
@@ -4430,6 +4465,7 @@ public partial class HomePageUI : MonoBehaviour
 
     private void HideInventoryPanel()
     {
+        generatedInventoryScroll = null;
         HideResourceSaleDialog();
         HideInventoryInputBlocker();
         if (HideRegisteredScenePanel(HomePageScenePanelType.Inventory, ref inventoryPanelObject))

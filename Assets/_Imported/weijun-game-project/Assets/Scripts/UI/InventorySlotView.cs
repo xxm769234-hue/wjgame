@@ -42,6 +42,25 @@ public sealed class InventorySlotView : MonoBehaviour
         ResetState();
     }
 
+    internal void ApplyGridLayout()
+    {
+        if (itemIconImage != null)
+        {
+            RectTransform icon = itemIconImage.rectTransform;
+            icon.anchorMin = new Vector2(0.15f, 0.25f);
+            icon.anchorMax = new Vector2(0.85f, 0.93f);
+            icon.offsetMin = icon.offsetMax = Vector2.zero;
+        }
+
+        if (selectedImage != null)
+        {
+            RectTransform selection = selectedImage.rectTransform;
+            selection.anchorMin = Vector2.zero;
+            selection.anchorMax = Vector2.one;
+            selection.offsetMin = selection.offsetMax = Vector2.zero;
+        }
+    }
+
     public void SetSlotImages(Sprite normalSprite, Sprite selectedSprite)
     {
     }
@@ -240,16 +259,23 @@ public sealed class InventorySlotView : MonoBehaviour
             fallbackText.overflowMode = TextOverflowModes.Ellipsis;
             fallbackText.raycastTarget = false;
         }
-        if (quantityText != null)
-        {
-            quantityText.enableAutoSizing = true;
-            quantityText.fontSizeMin = 10f;
-            quantityText.fontSizeMax = 16f;
-            quantityText.enableWordWrapping = false;
-            quantityText.overflowMode = TextOverflowModes.Ellipsis;
-            quantityText.alignment = TextAlignmentOptions.MidlineRight;
-            quantityText.raycastTarget = false;
-        }
+        if (quantityText != null) ApplyQuantityLayout(quantityText);
+    }
+
+    internal static void ApplyQuantityLayout(TMP_Text quantity)
+    {
+        RectTransform label = quantity.rectTransform;
+        label.anchorMin = new Vector2(0.08f, 0.06f);
+        label.anchorMax = new Vector2(0.92f, 0.25f);
+        label.offsetMin = label.offsetMax = Vector2.zero;
+        quantity.fontSize = 22f;
+        quantity.enableAutoSizing = true;
+        quantity.fontSizeMin = 12f;
+        quantity.fontSizeMax = 22f;
+        quantity.enableWordWrapping = false;
+        quantity.overflowMode = TextOverflowModes.Ellipsis;
+        quantity.alignment = TextAlignmentOptions.MidlineRight;
+        quantity.raycastTarget = false;
     }
 
     private static TextAlignmentOptions ConvertAlignment(TextAnchor alignment)

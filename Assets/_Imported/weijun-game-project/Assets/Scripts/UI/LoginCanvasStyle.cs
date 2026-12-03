@@ -7,6 +7,7 @@ public sealed class LoginCanvasStyle : MonoBehaviour
     private static Sprite dialogPaperSprite;
     private static Sprite dialogPrimarySprite;
     private static Sprite dialogSecondarySprite;
+    private static Sprite legalDocumentSprite;
     private static Sprite consentBoxSprite;
     private static Sprite checkmarkSprite;
     private static Sprite dialogCloseSprite;
@@ -216,6 +217,31 @@ public sealed class LoginCanvasStyle : MonoBehaviour
         }
         Transform oldShadow = button.transform.parent.Find(button.name + "Shadow");
         if (oldShadow != null) oldShadow.gameObject.SetActive(false);
+    }
+
+    public static void ApplyLegalDocumentButton(Button button)
+    {
+        ApplyDialogButton(button, false);
+        if (button == null || !(button.targetGraphic is Image image)) return;
+        if (legalDocumentSprite == null)
+            legalDocumentSprite = Resources.Load<Sprite>("UI/SummonBook/Wallet");
+        if (legalDocumentSprite != null)
+        {
+            image.sprite = legalDocumentSprite;
+            image.overrideSprite = null;
+            image.type = Image.Type.Sliced;
+            image.pixelsPerUnitMultiplier = 3f;
+        }
+        foreach (TMPro.TMP_Text label in button.GetComponentsInChildren<TMPro.TMP_Text>(true))
+        {
+            label.color = new Color32(237, 195, 138, 255);
+            label.fontStyle = TMPro.FontStyles.Normal;
+            label.fontSize = 17f;
+            label.enableAutoSizing = false;
+            label.enableWordWrapping = false;
+            label.alignment = TMPro.TextAlignmentOptions.Center;
+            label.margin = new Vector4(12f, 0f, 12f, 0f);
+        }
     }
 
     public static void ApplyDialogInput(InputField input)
