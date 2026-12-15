@@ -57,26 +57,17 @@ public sealed class BattleAnimationCatalog : ScriptableObject
         public Vector2 offset;
         public Animation[] animations;
 
-        public bool IsEnemy => !string.IsNullOrEmpty(key) &&
+        public bool IsBoss => !string.IsNullOrEmpty(key) &&
+            (key.StartsWith("Boss", StringComparison.Ordinal) || key.StartsWith("enemy_boss_", StringComparison.Ordinal));
+
+        public bool IsEnemy => IsBoss || !string.IsNullOrEmpty(key) &&
             (key.StartsWith("Elite", StringComparison.Ordinal) || key.StartsWith("Minor", StringComparison.Ordinal));
 
         public BattleAnimationSequence Resolve(BattleAnimationAction action, string skillKey = null, int variantSeed = 0, bool? enemyTargets = null, int allyCount = 0)
         {
             if (animations == null) return null;
-            string normalizedSkill = Normalize(skillKey);
-            if (!string.IsNullOrEmpty(normalizedSkill))
-            {
-                BattleAnimationSequence exact = FindBySkill(action, normalizedSkill);
-                if (exact != null) return exact;
-                // 服务端技能名带角色后缀（如「粉碎打击·岑岳」）：全名匹配不到时，去掉「·角色名」再按技能本名匹配一次，
-                // 避免一律退回到按名字哈希随机挑动画（两个技能可能挑到同一段，看起来像只有一个技能）
-                int suffix = normalizedSkill.IndexOf('·');
-                if (suffix > 0)
-                {
-                    BattleAnimationSequence byBaseName = FindBySkill(action, normalizedSkill.Substring(0, suffix));
-                    if (byBaseName != null) return byBaseName;
-                }
-            }
+            BattleAnimationSequence exact = ResolveNamed(action, skillKey);
+            if (exact != null) return exact;
             int count = 0;
             foreach (Animation animation in animations)
                 if (animation != null && !animation.archived && animation.action == action) count++;
@@ -125,6 +116,18 @@ public sealed class BattleAnimationCatalog : ScriptableObject
             if (animations == null) return;
             foreach (Animation animation in animations)
                 if (animation != null && !animation.archived) animation.BeginLoad();
+        }
+
+        public BattleAnimationSequence ResolveNamed(BattleAnimationAction action, string skillKey)
+        {
+            string normalizedSkill = Normalize(skillKey);
+            if (animations == null || string.IsNullOrEmpty(normalizedSkill)) return null;
+            BattleAnimationSequence exact = FindBySkill(action, normalizedSkill);
+            if (exact != null) return exact;
+            int separator = normalizedSkill.IndexOf('·');
+            if (separator <= 0) return null;
+            return FindBySkill(action, normalizedSkill.Substring(0, separator))
+                ?? FindBySkill(action, normalizedSkill.Substring(separator + 1));
         }
 
         private BattleAnimationSequence FindBySkill(BattleAnimationAction action, string normalizedSkill)

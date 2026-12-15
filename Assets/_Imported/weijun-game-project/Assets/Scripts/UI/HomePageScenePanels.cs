@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 [DisallowMultipleComponent]
@@ -6,11 +7,20 @@ public sealed class HomePageScenePanels : MonoBehaviour
 {
     [SerializeField] private HomePageScenePanel[] panels = Array.Empty<HomePageScenePanel>();
     [SerializeField, HideInInspector] private int schemaVersion;
+    private readonly Dictionary<HomePageScenePanelType, HomePageScenePanel> loadedPanels = new Dictionary<HomePageScenePanelType, HomePageScenePanel>();
 
     public int SchemaVersion => schemaVersion;
 
+    public static string DeferredResource(HomePageScenePanelType type) => "HomePanelsDeferred/" + type;
+
+    public void RegisterLoaded(HomePageScenePanel panel)
+    {
+        loadedPanels[panel.PanelType] = panel;
+    }
+
     public HomePageScenePanel Get(HomePageScenePanelType type)
     {
+        if (loadedPanels.TryGetValue(type, out HomePageScenePanel loaded) && loaded != null) return loaded;
         if (panels == null)
         {
             return null;
@@ -29,6 +39,8 @@ public sealed class HomePageScenePanels : MonoBehaviour
 
     public void HideAll()
     {
+        foreach (HomePageScenePanel panel in loadedPanels.Values)
+            if (panel != null) panel.SetVisible(false);
         if (panels == null)
         {
             return;

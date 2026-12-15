@@ -1,0 +1,721 @@
+fileFormatVersion: 2
+guid: 14190249799658b9834ba40eff9d435d
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 100
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Idle_0033
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 881
+        width: 345
+        height: 325
+      alignment: 9
+      pivot:
+        x: 0.4940790397752665
+        y: 0.11163811896605413
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90a0e35f4cb85ceca7ed864c6ede623c
+      internalID: 21300066
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Idle_0034
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 880
+        width: 334
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.4953810440792424
+        y: 0.11743064007352022
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f533e37872f52e2b5248d68f22d824c
+      internalID: 21300068
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Idle_0035
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 881
+        width: 325
+        height: 325
+      alignment: 9
+      pivot:
+        x: 0.4967915960691291
+        y: 0.11779196511990031
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39c6a7fc90255ddd9e79100d3250cb5d
+      internalID: 21300070
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Idle_0036
+      rect:
+        serializedVersion: 2
+        x: 1018
+        y: 882
+        width: 318
+        height: 324
+      alignment: 9
+      pivot:
+        x: 0.4951486437813426
+        y: 0.11815552056780121
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56f7e9fabd3855cc992af1a38b49136b
+      internalID: 21300072
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Idle_0037
+      rect:
+        serializedVersion: 2
+        x: 1340
+        y: 890
+        width: 312
+        height: 316
+      alignment: 9
+      pivot:
+        x: 0.4950553484694454
+        y: 0.09899490083534046
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c1d22dcbedf54029efe73dd5dc20fec
+      internalID: 21300074
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Idle_0038
+      rect:
+        serializedVersion: 2
+        x: 1656
+        y: 899
+        width: 308
+        height: 307
+      alignment: 9
+      pivot:
+        x: 0.49499113221580177
+        y: 0.07583839955689775
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fb430cc7b425008942a723e69666124
+      internalID: 21300076
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Idle_0039
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 579
+        width: 304
+        height: 297
+      alignment: 9
+      pivot:
+        x: 0.4982146997449571
+        y: 0.048088850720429566
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a8efe4e7e4859fc968c8db80a31e411
+      internalID: 21300078
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Idle_0040
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 584
+        width: 302
+        height: 292
+      alignment: 9
+      pivot:
+        x: 0.4982028765644601
+        y: 0.03178900227386161
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0aaf39577b30520985bb03ace3131645
+      internalID: 21300080
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Idle_0041
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 586
+        width: 300
+        height: 290
+      alignment: 9
+      pivot:
+        x: 0.4981908957415565
+        y: 0.02511168504816408
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14a3c33175735810a2f844bdf0f1e1c3
+      internalID: 21300082
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Idle_0042
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 589
+        width: 299
+        height: 287
+      alignment: 9
+      pivot:
+        x: 0.4998570860283176
+        y: 0.01840553541452128
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bf83d0e7e485a4b8fa5d722c45955f4
+      internalID: 21300084
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Idle_0043
+      rect:
+        serializedVersion: 2
+        x: 1223
+        y: 590
+        width: 297
+        height: 286
+      alignment: 9
+      pivot:
+        x: 0.49985612364466986
+        y: 0.014973386936949606
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8dd99cfecf0553281723dd546a2891a
+      internalID: 21300086
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Idle_0044
+      rect:
+        serializedVersion: 2
+        x: 1524
+        y: 591
+        width: 297
+        height: 285
+      alignment: 9
+      pivot:
+        x: 0.49985612364466986
+        y: 0.01151715320690383
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cbb80ec9c5355f88fec4169c3c223e9
+      internalID: 21300088
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Idle_0045
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 291
+        width: 297
+        height: 284
+      alignment: 9
+      pivot:
+        x: 0.49985612364466986
+        y: 0.008036579802702781
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 536261fdfa72502bbfc34afb7d987b3a
+      internalID: 21300090
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Idle_0046
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 291
+        width: 297
+        height: 284
+      alignment: 9
+      pivot:
+        x: 0.49985612364466986
+        y: 0.008036579802702781
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44b202d3fa165e0c9c168aad376f4b35
+      internalID: 21300092
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Idle_0047
+      rect:
+        serializedVersion: 2
+        x: 604
+        y: 291
+        width: 297
+        height: 284
+      alignment: 9
+      pivot:
+        x: 0.49985612364466986
+        y: 0.008036579802702781
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 264d96c624455a029c86ccbd7d6c9200
+      internalID: 21300094
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Idle_0048
+      rect:
+        serializedVersion: 2
+        x: 905
+        y: 291
+        width: 297
+        height: 284
+      alignment: 9
+      pivot:
+        x: 0.49985612364466986
+        y: 0.008036579802702781
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b65b2b9e90da5acb8748f1231149eb85
+      internalID: 21300096
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Idle_0049
+      rect:
+        serializedVersion: 2
+        x: 1206
+        y: 291
+        width: 297
+        height: 284
+      alignment: 9
+      pivot:
+        x: 0.49985612364466986
+        y: 0.008036579802702781
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a725f0390e4560db4985ea51193ca4a
+      internalID: 21300098
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Idle_0050
+      rect:
+        serializedVersion: 2
+        x: 1507
+        y: 291
+        width: 297
+        height: 284
+      alignment: 9
+      pivot:
+        x: 0.49985612364466986
+        y: 0.008036579802702781
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5d35c790d6b5a579b5552df48dcc166
+      internalID: 21300100
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Idle_0051
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 3
+        width: 297
+        height: 284
+      alignment: 9
+      pivot:
+        x: 0.49985612364466986
+        y: 0.008036579802702781
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ce4095c747d588ca51eb10b0855896e
+      internalID: 21300102
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Idle_0052
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 3
+        width: 297
+        height: 284
+      alignment: 9
+      pivot:
+        x: 0.49985612364466986
+        y: 0.008036579802702781
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58ace9dc8a585f669cd5598d8ca7b7ec
+      internalID: 21300104
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Idle_0053
+      rect:
+        serializedVersion: 2
+        x: 604
+        y: 3
+        width: 297
+        height: 284
+      alignment: 9
+      pivot:
+        x: 0.49985612364466986
+        y: 0.008036579802702781
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a14619c96b057f4ae75c4cb7befbaf9
+      internalID: 21300106
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 7a76f8786fed522784e1b9eb9ddaef2e
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      enemy_boss_dragon_Idle_0033: 21300066
+      enemy_boss_dragon_Idle_0034: 21300068
+      enemy_boss_dragon_Idle_0035: 21300070
+      enemy_boss_dragon_Idle_0036: 21300072
+      enemy_boss_dragon_Idle_0037: 21300074
+      enemy_boss_dragon_Idle_0038: 21300076
+      enemy_boss_dragon_Idle_0039: 21300078
+      enemy_boss_dragon_Idle_0040: 21300080
+      enemy_boss_dragon_Idle_0041: 21300082
+      enemy_boss_dragon_Idle_0042: 21300084
+      enemy_boss_dragon_Idle_0043: 21300086
+      enemy_boss_dragon_Idle_0044: 21300088
+      enemy_boss_dragon_Idle_0045: 21300090
+      enemy_boss_dragon_Idle_0046: 21300092
+      enemy_boss_dragon_Idle_0047: 21300094
+      enemy_boss_dragon_Idle_0048: 21300096
+      enemy_boss_dragon_Idle_0049: 21300098
+      enemy_boss_dragon_Idle_0050: 21300100
+      enemy_boss_dragon_Idle_0051: 21300102
+      enemy_boss_dragon_Idle_0052: 21300104
+      enemy_boss_dragon_Idle_0053: 21300106
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

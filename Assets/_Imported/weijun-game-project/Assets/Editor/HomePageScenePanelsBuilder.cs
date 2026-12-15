@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System.IO;
+using System.Linq;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -12,6 +14,49 @@ using LegacyText = UnityEngine.UI.Text;
 
 public static class HomePageScenePanelsBuilder
 {
+    public static void PrepareDeferredPanels()
+    {
+        if (!File.Exists("ProjectSettings/ContentStaging.json"))
+            throw new UnityEditor.Build.BuildFailedException("Deferred UI export requires an isolated content build project.");
+
+        Scene scene = SceneManager.GetSceneByPath(HomeScenePath);
+        bool opened = !scene.IsValid() || !scene.isLoaded;
+        if (opened) scene = EditorSceneManager.OpenScene(HomeScenePath, OpenSceneMode.Additive);
+        try
+        {
+            HomePageScenePanels registry = scene.GetRootGameObjects()
+                .SelectMany(root => root.GetComponentsInChildren<HomePageScenePanels>(true)).Single();
+            HomePageScenePanel shop = registry.Get(HomePageScenePanelType.Shop);
+            HomePageScenePanel inventory = registry.Get(HomePageScenePanelType.Inventory);
+            string assetDirectory = "Assets/_Project/Resources/HomePanelsDeferred";
+            if (shop == null && inventory == null
+                && AssetDatabase.LoadAssetAtPath<GameObject>(assetDirectory + "/Shop.prefab") != null
+                && AssetDatabase.LoadAssetAtPath<GameObject>(assetDirectory + "/Inventory.prefab") != null) return;
+            if (shop == null || inventory == null
+                || !(shop.FindTransform("ShopPanel") is RectTransform shopSurface)
+                || inventory.GetComponentInChildren<InventoryPanelView>(true) == null)
+                throw new UnityEditor.Build.BuildFailedException("Home scene is missing the shop or inventory panel.");
+
+            inventory.GetComponentInChildren<InventoryPanelView>(true).ApplyShopLayout(shopSurface,
+                shop.FindButton("ShopCategory_gold"), shop.FindButton("ShopCategory_diamond"));
+            Directory.CreateDirectory(assetDirectory);
+            foreach (HomePageScenePanel panel in new[] { shop, inventory })
+            {
+                panel.SetVisible(false);
+                string path = "Assets/_Project/Resources/" + HomePageScenePanels.DeferredResource(panel.PanelType) + ".prefab";
+                PrefabUtility.SaveAsPrefabAsset(panel.gameObject, path, out bool saved);
+                if (!saved) throw new UnityEditor.Build.BuildFailedException("Failed to export " + path);
+                Object.DestroyImmediate(panel.gameObject);
+            }
+            if (!EditorSceneManager.SaveScene(scene))
+                throw new UnityEditor.Build.BuildFailedException("Failed to save staged home scene.");
+        }
+        finally
+        {
+            if (opened) EditorSceneManager.CloseScene(scene, true);
+        }
+    }
+
     private const string HomeScenePath = "Assets/_Project/Scenes/HomeScene.unity";
     private const string CanvasName = "HomePanelsCanvas";
     private const string InventoryPrefabPath = "Assets/Resources/UI/InventoryPanel.prefab";
@@ -42,7 +87,34 @@ public static class HomePageScenePanelsBuilder
         "LEGENDARY:weapon", "LEGENDARY:helmet", "LEGENDARY:armor", "LEGENDARY:boots", "LEGENDARY:gloves",
         "short_sword", "starter_sword", "\u77ed\u5251", "\u65b0\u624b\u77ed\u5251",
         "helmet", "starter_helmet", "\u5934\u76d4", "\u65b0\u624b\u5934\u76d4",
-        "armor", "starter_armor", "\u94e0\u7532", "\u65b0\u624b\u94e0\u7532"
+        "armor", "starter_armor", "\u94e0\u7532", "\u65b0\u624b\u94e0\u7532",
+        "starter_gloves",
+        "starter_boots",
+        "equipment/iron_weapon",
+        "equipment/iron_helmet",
+        "equipment/iron_armor",
+        "equipment/iron_gloves",
+        "equipment/iron_boots",
+        "equipment/silver_weapon",
+        "equipment/silver_helmet",
+        "equipment/silver_armor",
+        "equipment/silver_gloves",
+        "equipment/silver_boots",
+        "equipment/amethyst_weapon",
+        "equipment/amethyst_helmet",
+        "equipment/amethyst_armor",
+        "equipment/amethyst_gloves",
+        "equipment/amethyst_boots",
+        "equipment/yaoyan_weapon",
+        "equipment/yaoyan_helmet",
+        "equipment/yaoyan_armor",
+        "equipment/yaoyan_gloves",
+        "equipment/yaoyan_boots",
+        "equipment/xinglan_weapon",
+        "equipment/xinglan_helmet",
+        "equipment/xinglan_armor",
+        "equipment/xinglan_gloves",
+        "equipment/xinglan_boots",
     };
     private static readonly string[] EquipmentIconBindingPaths =
     {
@@ -82,7 +154,34 @@ public static class HomePageScenePanelsBuilder
         "Assets/_Project/Art/UI/装备图标/普通级/胸甲.png",
         "Assets/_Project/Art/UI/装备图标/普通级/胸甲.png",
         "Assets/_Project/Art/UI/装备图标/普通级/胸甲.png",
-        "Assets/_Project/Art/UI/装备图标/普通级/胸甲.png"
+        "Assets/_Project/Art/UI/装备图标/普通级/胸甲.png",
+        "Assets/_Project/Art/UI/装备图标/普通级/手套.png",
+        "Assets/_Project/Art/UI/装备图标/普通级/鞋子.png",
+        "Assets/_Project/Art/UI/装备图标/优秀级/武器2.png",
+        "Assets/_Project/Art/UI/装备图标/优秀级/头盔.png",
+        "Assets/_Project/Art/UI/装备图标/优秀级/护甲.png",
+        "Assets/_Project/Art/UI/装备图标/优秀级/手套.png",
+        "Assets/_Project/Art/UI/装备图标/优秀级/鞋子.png",
+        "Assets/_Project/Art/UI/装备图标/稀有级/武器.png",
+        "Assets/_Project/Art/UI/装备图标/稀有级/头盔.png",
+        "Assets/_Project/Art/UI/装备图标/稀有级/护甲.png",
+        "Assets/_Project/Art/UI/装备图标/稀有级/手套.png",
+        "Assets/_Project/Art/UI/装备图标/稀有级/鞋子.png",
+        "Assets/_Project/Art/UI/装备图标/史诗级/单手剑.png",
+        "Assets/_Project/Art/UI/装备图标/史诗级/头盔.png",
+        "Assets/_Project/Art/UI/装备图标/史诗级/护甲.png",
+        "Assets/_Project/Art/UI/装备图标/史诗级/手套.png",
+        "Assets/_Project/Art/UI/装备图标/史诗级/鞋子.png",
+        "Assets/_Project/Art/UI/装备图标/传说级/橙金/单手剑.png",
+        "Assets/_Project/Art/UI/装备图标/传说级/橙金/头盔.png",
+        "Assets/_Project/Art/UI/装备图标/传说级/橙金/胸甲.png",
+        "Assets/_Project/Art/UI/装备图标/传说级/橙金/手套.png",
+        "Assets/_Project/Art/UI/装备图标/传说级/橙金/鞋子.png",
+        "Assets/_Project/Art/UI/装备图标/传说级/青金/武器.png",
+        "Assets/_Project/Art/UI/装备图标/传说级/青金/头冠.png",
+        "Assets/_Project/Art/UI/装备图标/传说级/青金/胸甲.png",
+        "Assets/_Project/Art/UI/装备图标/传说级/青金/手套.png",
+        "Assets/_Project/Art/UI/装备图标/传说级/青金/鞋子.png",
     };
 
     private static Font defaultFont;
@@ -3603,8 +3702,6 @@ public static class HomePageScenePanelsBuilder
         SetTopLeft(header.rectTransform, new Vector2(24f, -24f), new Vector2(1452f, 78f));
         Text title = CreateText("EquipmentTitle", panel.transform, "装备大厅", 38, FontStyle.Bold, Color.white, TextAnchor.MiddleLeft);
         SetTopLeft(title.rectTransform, new Vector2(58f, -34f), new Vector2(250f, 54f));
-        Text mode = CreateText("EquipmentModeText", panel.transform, "账号库存 · 可穿戴", 18, FontStyle.Bold, new Color(0.94f, 0.90f, 1f, 0.90f), TextAnchor.MiddleLeft);
-        SetTopLeft(mode.rectTransform, new Vector2(330f, -45f), new Vector2(280f, 32f));
         Button close = CreateButton("EquipmentCloseButton", panel.transform, "X", new Color(0.90f, 0.30f, 0.25f, 1f), Color.white, 24);
         SetTopLeft(close.GetComponent<RectTransform>(), new Vector2(1408f, -36f), new Vector2(50f, 50f));
 

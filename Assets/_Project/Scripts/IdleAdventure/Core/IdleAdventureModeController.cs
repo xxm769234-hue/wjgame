@@ -126,6 +126,12 @@ public sealed class IdleAdventureModeController : MonoBehaviour
     private Button pauseButton;
     private TextMeshProUGUI pauseButtonText;
     private TextMeshProUGUI battleWalletText;
+    private Image bossHealthFrame;
+    private Image bossHealthFill;
+    private Image bossHealthPortrait;
+    private string bossHealthPortraitKey;
+    private TextMeshProUGUI bossHealthName;
+    private TextMeshProUGUI bossHealthAmount;
     private IdleAdventureAfkRewardPanel afkRewardPanel;
     private bool interfaceBuildInProgress;
     private bool staminaRequestPending;
@@ -174,6 +180,7 @@ public sealed class IdleAdventureModeController : MonoBehaviour
     private int backendReferenceDataStage;
     private IdleAdventureStageEnemiesResponse backendEnemyPreview;
     private IdleAdventureStageRewardResponse[] backendStageRewards = new IdleAdventureStageRewardResponse[0];
+    private IdleAdventureSkillDefinitionResponse[] backendBattleSkills;
     private int backendStatePlayerId;
     private string backendStateToken = string.Empty;
     private bool backendStateIdentityInitialized;
@@ -655,6 +662,7 @@ public sealed class IdleAdventureModeController : MonoBehaviour
         backendReferenceDataStage = 0;
         backendEnemyPreview = null;
         backendStageRewards = new IdleAdventureStageRewardResponse[0];
+        backendBattleSkills = null;
 
         StopFormationRealtimeConnection();
         formationRealtimeEventIds.Clear();
@@ -2070,10 +2078,20 @@ public sealed class IdleAdventureModeController : MonoBehaviour
         return view;
     }
 
-    private static void ConfigureBattleSlot(IdleAdventureActorView view, bool friendlySide, int index, bool soloEnemy = false, bool largeEnemy = false)
+    private static void ConfigureBattleSlot(IdleAdventureActorView view, bool friendlySide, int index, bool soloEnemy = false,
+        bool largeEnemy = false, int bossSlot = -1)
     {
         if (view == null) return;
         Vector2 foot = BattleSlotAnchor(friendlySide, index, soloEnemy, largeEnemy);
+        if (bossSlot >= 0)
+        {
+            if (index == bossSlot) foot = new Vector2(.77f, .35f);
+            else
+            {
+                foot.x = IsFrontColumnSlot(index) ? .61f : .91f;
+                foot.y = .29f - GetFormationRow(index) * .10f;
+            }
+        }
         RectTransform slot = view.Root;
         slot.anchorMin = slot.anchorMax = foot;
         slot.pivot = new Vector2(0.5f, 0f);
@@ -3395,18 +3413,7 @@ public sealed class IdleAdventureModeController : MonoBehaviour
         }
         else
         {
-            BattleAnimationCatalog.Entry appearance = null;
-            if (backendEnemyPreview != null && backendEnemyPreview.slots != null)
-            {
-                foreach (IdleAdventureEnemySlotResponse slot in backendEnemyPreview.slots)
-                {
-                    IdleAdventureEnemyResponse enemy = slot != null ? slot.enemy : null;
-                    if (enemy == null || enemy.ResolvedDefinitionId != state.definition_id) continue;
-                    appearance = BattleActorAnimation.FindEnemyEntry(state.definition_id, enemy.ResolvedModelKey, enemy.ResolvedCombatantKey, enemy.icon, enemy.ResolvedCombatantName);
-                    if (appearance != null) break;
-                }
-            }
-            if (appearance == null) appearance = BattleActorAnimation.FindEnemyEntry(state.definition_id, state.combatant_name);
+            BattleAnimationCatalog.Entry appearance = ResolveBackendEnemyAppearance(state, backendEnemyPreview, stage);
             combatant.SetAppearanceKey(appearance != null ? appearance.key : string.Empty);
         }
         List<IdleAdventureBattleBuff> buffs = ConvertBackendBuffs(state.active_buffs);
@@ -3423,6 +3430,26 @@ public sealed class IdleAdventureModeController : MonoBehaviour
             state.slot_index,
             ParseAttribute(state.attribute_type),
             buffs);
+    }
+
+    private static BattleAnimationCatalog.Entry ResolveBackendEnemyAppearance(
+        IdleAdventureCombatantStateResponse state, IdleAdventureStageEnemiesResponse preview, int stage)
+    {
+        BattleAnimationCatalog.Entry appearance = BattleAnimationCatalog.Find(state.model_key);
+        if (appearance != null && appearance.IsEnemy) return appearance;
+
+        if (state.definition_id > 0 && (preview?.stage == stage || preview?.stage == 0) && preview.slots != null)
+        {
+            foreach (IdleAdventureEnemySlotResponse slot in preview.slots)
+            {
+                IdleAdventureEnemyResponse enemy = slot?.enemy;
+                if (enemy == null || enemy.ResolvedDefinitionId != state.definition_id) continue;
+                return BattleActorAnimation.FindEnemyEntry(state.definition_id, enemy.ResolvedModelKey,
+                    state.combatant_key, enemy.ResolvedCombatantKey, enemy.icon, state.combatant_name, enemy.ResolvedCombatantName);
+            }
+        }
+
+        return BattleActorAnimation.FindEnemyEntry(state.definition_id, state.combatant_key, state.combatant_name);
     }
 
     private void ApplyBackendBuffTargetState(IdleAdventureCombatantStateResponse state, string requestedSide)
@@ -4551,6 +4578,8 @@ public sealed class IdleAdventureModeController : MonoBehaviour
             backendStageRewards = referenceData.stage_rewards;
         }
 
+        if (referenceData.skills != null) backendBattleSkills = referenceData.skills;
+
         if (referenceData.stage_enemies != null)
         {
             backendEnemyPreview = referenceData.stage_enemies;
@@ -5331,7 +5360,8 @@ public sealed class IdleAdventureModeController : MonoBehaviour
                 continue;
             }
 
-            IdleAdventureCombatant visualTarget = affectedTargets.Length > 0 ? affectedTargets[0] : null;
+            IdleAdventureCombatant visualTarget = damagedTargets.Length > 0 ? damagedTargets[0]
+                : affectedTargets.Length > 0 ? affectedTargets[0] : null;
             if (visualTarget == null)
             {
                 Debug.LogWarning($"Backend action has no visible target, attack animation will still play: actor={action.actor_runtime_id}, target={action.target_runtime_id}, order={action.action_order}.", this);
@@ -5365,14 +5395,14 @@ public sealed class IdleAdventureModeController : MonoBehaviour
 
             BattleAnimationAction animationAction = ResolveBackendAnimationAction(action);
             BattleDamagePlan damagePlan = BuildDamagePlan(action, attacker);
-            string skillKey = !string.IsNullOrEmpty(action.skill_name) ? action.skill_name : action.skill_id > 0 ? action.skill_id.ToString() : null;
+            string skillKey = ResolveBackendSkillKey(action);
             try
             {
                 yield return AnimateCombatAction(attacker, visualTarget, animationAction, skillKey, action.action_order + action.round, direction, damagedTargets.Length > 0, () =>
                 {
                     if (!IsCurrentBackendPlayback(presentationVersion, playbackSessionKey)) return;
                     ApplyBackendActionResults(action);
-                }, affectedTargets, damagedTargets, damagePlan);
+                }, affectedTargets, damagedTargets, damagePlan, action.skill_name);
             }
             finally
             {
@@ -5935,7 +5965,9 @@ public sealed class IdleAdventureModeController : MonoBehaviour
         if (enemyCountText != null) enemyCountText.text = $"{DeployedCount(enemies)}/{MaxPartySize} 个单位";
 
         RefreshPartyViews(friendlies, friendlyViews);
-        RefreshPartyViews(enemies, enemyViews);
+        int bossSlot = FindBossSlot();
+        RefreshPartyViews(enemies, enemyViews, bossSlot);
+        RefreshBossHealthBar(bossSlot >= 0 ? enemies[bossSlot] : null);
         if (logText != null) logText.text = FrontendTextLocalization.Normalize(string.Join("\n", battleLog.ToArray()));
     }
 
@@ -5944,7 +5976,75 @@ public sealed class IdleAdventureModeController : MonoBehaviour
         if (battleWalletText != null) battleWalletText.text = PlayerPrefs.HasKey("Gold") ? PlayerPrefs.GetInt("Gold").ToString("N0") : "—";
     }
 
-    private void RefreshPartyViews(List<IdleAdventureCombatant> party, IdleAdventureActorView[] views)
+    private int FindBossSlot()
+    {
+        int defeatedBoss = -1;
+        for (int index = 0; index < enemies.Count; index++)
+        {
+            IdleAdventureCombatant enemy = enemies[index];
+            if (enemy == null || BattleAnimationCatalog.Find(enemy.AppearanceKey, enemy.CombatantName)?.IsBoss != true) continue;
+            if (!enemy.IsDefeated) return index;
+            if (defeatedBoss < 0) defeatedBoss = index;
+        }
+        return defeatedBoss;
+    }
+
+    private void RefreshBossHealthBar(IdleAdventureCombatant boss)
+    {
+        if (boss == null)
+        {
+            if (bossHealthFrame != null) bossHealthFrame.gameObject.SetActive(false);
+            return;
+        }
+
+        if (bossHealthFrame == null)
+        {
+            RectTransform header = stageText != null ? stageText.rectTransform.parent as RectTransform : null;
+            if (header == null) return;
+            bossHealthFrame = EnsureImage("Boss Health Frame", header, Color.white);
+            Anchor(bossHealthFrame.rectTransform, new Vector2(.298f, 1f), new Vector2(.631f, 1f),
+                new Vector2(0f, -100f), Vector2.zero);
+            bossHealthPortrait = EnsureImage("Boss Portrait", bossHealthFrame.transform, Color.white);
+            bossHealthPortrait.preserveAspect = true;
+            Anchor(bossHealthPortrait.rectTransform, new Vector2(.027f, .133f), new Vector2(.149f, .867f),
+                Vector2.zero, Vector2.zero);
+            bossHealthPortraitKey = null;
+            bossHealthFill = EnsureImage("Boss Health Fill", bossHealthFrame.transform, new Color32(231, 66, 61, 255));
+            Anchor(bossHealthFill.rectTransform, new Vector2(.162f, .36f), new Vector2(.864f, .64f), Vector2.zero, Vector2.zero);
+            bossHealthFill.type = Image.Type.Filled;
+            bossHealthFill.fillMethod = Image.FillMethod.Horizontal;
+
+            bossHealthName = CreateText("Boss Name", bossHealthFrame.transform, string.Empty, 23f, FontStyles.Bold, TextAlignmentOptions.Center);
+            Anchor(bossHealthName.rectTransform, new Vector2(.16f, .66f), new Vector2(.87f, .96f), Vector2.zero, Vector2.zero);
+            ConfigureBattleText(bossHealthName, false, 18f, 25f);
+            bossHealthName.color = new Color32(255, 233, 174, 255);
+            bossHealthAmount = CreateText("Boss HP", bossHealthFrame.transform, string.Empty, 20f, FontStyles.Bold, TextAlignmentOptions.Center);
+            Anchor(bossHealthAmount.rectTransform, new Vector2(.16f, .35f), new Vector2(.87f, .65f), Vector2.zero, Vector2.zero);
+            ConfigureBattleText(bossHealthAmount, false, 16f, 21f);
+        }
+
+        if (bossHealthFrame.sprite == null) bossHealthFrame.sprite = GameContent.Load<Sprite>("UI/BattleBookHud/HealthFrame");
+        if (bossHealthFill.sprite == null)
+        {
+            bossHealthFill.sprite = GameContent.Load<Sprite>("UI/BattleBookHud/EnemyFill");
+            if (bossHealthFill.sprite != null) bossHealthFill.color = Color.white;
+        }
+        bossHealthFrame.gameObject.SetActive(true);
+        string portraitKey = BattleAnimationCatalog.Find(boss.AppearanceKey, boss.CombatantName)?.key;
+        if (bossHealthPortraitKey != portraitKey)
+        {
+            bossHealthPortraitKey = portraitKey;
+            bossHealthPortrait.sprite = null;
+        }
+        if (bossHealthPortrait.sprite == null && !string.IsNullOrEmpty(portraitKey))
+            bossHealthPortrait.sprite = GameContent.Load<Sprite>("UI/BattleBookHud/Boss_" + portraitKey);
+        bossHealthPortrait.enabled = bossHealthPortrait.sprite != null;
+        bossHealthFill.fillAmount = (float)boss.CurrentHealth / Mathf.Max(1, boss.MaxHealth);
+        bossHealthName.text = FrontendTextLocalization.Normalize(boss.CombatantName);
+        bossHealthAmount.text = $"{boss.CurrentHealth:N0} / {boss.MaxHealth:N0}";
+    }
+
+    private void RefreshPartyViews(List<IdleAdventureCombatant> party, IdleAdventureActorView[] views, int bossSlot = -1)
     {
         bool soloEnemy = views == enemyViews && ResolveSoloEnemyLayout(party);
         for (int i = 0; i < MaxPartySize; i++)
@@ -5954,9 +6054,9 @@ public sealed class IdleAdventureModeController : MonoBehaviour
             {
                 BattleAnimationCatalog.Entry appearance = soloEnemy && combatant != null
                     ? BattleActorAnimation.FindEnemyEntry(combatant.AppearanceKey, combatant.CombatantName) : null;
-                ConfigureBattleSlot(views[i], views == friendlyViews, i, soloEnemy, appearance != null && appearance.visualScale > 1.5f);
+                ConfigureBattleSlot(views[i], views == friendlyViews, i, soloEnemy, appearance != null && appearance.visualScale > 1.5f, bossSlot);
                 views[i].SetPauseQuery(() => paused);
-                views[i].Apply(combatant);
+                views[i].Apply(combatant, i == bossSlot);
             }
         }
     }
@@ -6186,21 +6286,35 @@ public sealed class IdleAdventureModeController : MonoBehaviour
         return true;
     }
 
+    private string ResolveBackendSkillKey(IdleAdventureBattleActionResponse action)
+    {
+        if (action.skill_id > 0 && backendBattleSkills != null)
+        {
+            foreach (IdleAdventureSkillDefinitionResponse skill in backendBattleSkills)
+                if (skill?.ResolvedSkillId == action.skill_id && !string.IsNullOrEmpty(skill.ResolvedSkillKey))
+                    return skill.ResolvedSkillKey;
+        }
+        return !string.IsNullOrEmpty(action.skill_name) ? action.skill_name : action.skill_id > 0 ? action.skill_id.ToString() : null;
+    }
+
     private static BattleAnimationAction ResolveBackendAnimationAction(IdleAdventureBattleActionResponse action)
     {
         string actionType = action.action_type ?? string.Empty;
+        bool hasDamage = BattleActionContract.HasDamage(action);
+        bool hasSkill = action.skill_id > 0 || !string.IsNullOrEmpty(action.skill_name);
+        if (hasDamage && hasSkill) return BattleAnimationAction.SkillAttack;
         if (BattleActionContract.IsBenefit(action) || actionType.IndexOf("BUFF", StringComparison.OrdinalIgnoreCase) >= 0 || actionType.IndexOf("HEAL", StringComparison.OrdinalIgnoreCase) >= 0)
             return BattleAnimationAction.Buff;
         if (actionType.IndexOf("NORMAL", StringComparison.OrdinalIgnoreCase) >= 0 || actionType.IndexOf("BASIC", StringComparison.OrdinalIgnoreCase) >= 0 || string.Equals(actionType, "ATTACK", StringComparison.OrdinalIgnoreCase))
             return BattleAnimationAction.NormalAttack;
-        if (!BattleActionContract.HasDamage(action) && action.applied_buffs != null && action.applied_buffs.Length > 0)
+        if (!hasDamage && action.applied_buffs != null && action.applied_buffs.Length > 0)
             return BattleAnimationAction.Buff;
-        if (actionType.IndexOf("SKILL", StringComparison.OrdinalIgnoreCase) >= 0 || action.skill_id > 0 || !string.IsNullOrEmpty(action.skill_name))
+        if (actionType.IndexOf("SKILL", StringComparison.OrdinalIgnoreCase) >= 0 || hasSkill)
             return BattleAnimationAction.SkillAttack;
         return BattleAnimationAction.NormalAttack;
     }
 
-    private IEnumerator AnimateCombatAction(IdleAdventureCombatant attacker, IdleAdventureCombatant target, BattleAnimationAction action, string skillKey, int variantSeed, float direction, bool damaging, Action applyGameplay, IdleAdventureCombatant[] affectedTargets = null, IdleAdventureCombatant[] damagedTargets = null, BattleDamagePlan damagePlan = null)
+    private IEnumerator AnimateCombatAction(IdleAdventureCombatant attacker, IdleAdventureCombatant target, BattleAnimationAction action, string skillKey, int variantSeed, float direction, bool damaging, Action applyGameplay, IdleAdventureCombatant[] affectedTargets = null, IdleAdventureCombatant[] damagedTargets = null, BattleDamagePlan damagePlan = null, string skillName = null)
     {
         IdleAdventureActorView attackerView = GetView(attacker);
         IdleAdventureActorView targetView = GetView(target);
@@ -6218,7 +6332,7 @@ public sealed class IdleAdventureModeController : MonoBehaviour
         bool hasEnemyTarget = Array.Exists(recipients, recipient => recipient != null && recipient.IsFriendly != attacker.IsFriendly);
         bool? enemyTargets = hasAlliedTarget == hasEnemyTarget ? (bool?)null : hasEnemyTarget;
         BattleAnimationSequence selected = player != null ? player.Resolve(action, skillKey, variantSeed, enemyTargets,
-            enemyTargets == false ? recipients.Length : 0) : null;
+            enemyTargets == false ? recipients.Length : 0, skillName) : null;
         BattleActionEffects effects = selected != null ? player.GetComponent<BattleActionEffects>() : null;
         IdleAdventureCombatant[] hitRecipients = damagedTargets ?? (damaging ? recipients : Array.Empty<IdleAdventureCombatant>());
         BattleActionImpactGate impactGate = new BattleActionImpactGate(selected != null && selected.impactFrames != null ? selected.impactFrames.Length : 0);

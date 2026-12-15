@@ -1,4 +1,6 @@
 using System;
+using System.Collections;
+using System.Globalization;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -27,10 +29,12 @@ public partial class HomePageUI
             && serverCardDrawPool.version == draw.poolVersion ? serverCardDrawPool.cards : null;
         foreach (CardDrawResultResponse result in draw.results ?? Array.Empty<CardDrawResultResponse>())
         {
-            if (result == null || result.duplicateNpcConverted) continue;
-            string type = (result.grantedRewardType ?? "").Trim().ToUpperInvariant();
+            if (result == null) continue;
+            CardDrawCardResponse card = FindWinningCard(result.winningSlot, draw.cards)
+                ?? FindWinningCard(result.winningSlot, previousCards);
+            string type = (card?.rewardType ?? result.configuredRewardType ?? result.grantedRewardType ?? "").Trim().ToUpperInvariant();
             if (type != "NPC" && type != "EQUIPMENT") continue;
-            string quality = GrantedSummonQuality(result, draw.cards, previousCards);
+            string quality = card?.rewardQuality ?? result.configuredRewardQuality ?? result.rewardQuality ?? result.grantedRewardQuality;
             switch ((quality ?? "").Trim().ToUpperInvariant())
             {
                 case "LEGENDARY": case "SSR": case "GOLD": case "LUXURY": case "传说": case "金色": return "Legendary";
@@ -40,58 +44,59 @@ public partial class HomePageUI
         return epic ? "Epic" : "Blue";
     }
 
-    private string GrantedSummonQuality(CardDrawResultResponse result, CardDrawCardResponse[] cards, CardDrawCardResponse[] previousCards)
+    private static CardDrawCardResponse FindWinningCard(int slot, CardDrawCardResponse[] cards)
     {
-        if (!string.IsNullOrWhiteSpace(result.grantedRewardQuality)) return result.grantedRewardQuality;
-        bool sameReward = !result.duplicateNpcConverted
-            && (string.IsNullOrWhiteSpace(result.configuredRewardType) || string.Equals(result.configuredRewardType,result.grantedRewardType,StringComparison.OrdinalIgnoreCase))
-            && (string.IsNullOrWhiteSpace(result.configuredRewardKey) || string.IsNullOrWhiteSpace(result.grantedRewardKey) || string.Equals(result.configuredRewardKey,result.grantedRewardKey,StringComparison.OrdinalIgnoreCase))
-            && (result.configuredAssetId <= 0 || result.grantedAssetId <= 0 || result.configuredAssetId == result.grantedAssetId);
-        if (sameReward)
-        {
-            if (!string.IsNullOrWhiteSpace(result.rewardQuality)) return result.rewardQuality;
-            if (!string.IsNullOrWhiteSpace(result.configuredRewardQuality)) return result.configuredRewardQuality;
-        }
-        return WinningCardQuality(result,cards) ?? WinningCardQuality(result,previousCards) ?? OwnedSummonQuality(result);
+        return cards == null || slot <= 0 ? null : Array.Find(cards, card => card != null && card.slotNo == slot);
     }
 
-    private static string WinningCardQuality(CardDrawResultResponse result, CardDrawCardResponse[] cards)
+    private IEnumerator AnimateWinningSummonSlots(Transform root, CardDrawData draw)
     {
-        if (cards == null || result.winningSlot <= 0) return null;
-        foreach (var card in cards)
-        {
-            if (card == null || card.slotNo != result.winningSlot) continue;
-            if (!string.Equals(result.grantedRewardType,card.rewardType,StringComparison.OrdinalIgnoreCase)) continue;
-            if (!string.IsNullOrEmpty(result.grantedRewardKey) && !string.IsNullOrEmpty(card.rewardKey)
-                && !string.Equals(result.grantedRewardKey, card.rewardKey, StringComparison.OrdinalIgnoreCase)) continue;
-            if (result.grantedAssetId > 0 && card.rewardAssetId > 0 && result.grantedAssetId != card.rewardAssetId) continue;
-            if (!string.IsNullOrWhiteSpace(card.rewardQuality)) return card.rewardQuality;
-        }
-        return null;
-    }
+        RectTransform content = FindSceneComponent<RectTransform>(root, "LotteryPrizeContent");
+        RectTransform viewport = FindSceneComponent<RectTransform>(root, "LotteryPrizeViewport");
+        ScrollRect scroll = viewport != null ? viewport.GetComponentInParent<ScrollRect>() : null;
+        if (content == null || scroll == null) yield break;
 
-    private string OwnedSummonQuality(CardDrawResultResponse result)
-    {
-        string type = (result.grantedRewardType ?? "").Trim().ToUpperInvariant();
-        string key = result.grantedRewardKey;
-        long id = result.grantedAssetId;
-        if (type == "NPC")
+        if (draw.cards != null && draw.cards.Length > 0)
         {
-            foreach (var npc in serverPlayerNpcs)
-                if (npc != null && (id > 0 && npc.npcId == id || !string.IsNullOrEmpty(key) && key == npc.npcCode))
-                    return npc.quality;
-            return null;
+            ConfigureLotteryPrizeRail(root, draw.cards);
+            LayoutSummonPreviewRail(content, draw.cards);
+            yield return null;
         }
-        if (type != "ITEM" && type != "EQUIPMENT") return null;
-        var items = type == "ITEM" ? currentInventoryItems : serverEquipmentWarehouse;
-        foreach (var item in items)
+        else if (serverCardDrawPool == null || serverCardDrawPool.version != draw.poolVersion
+            || !string.Equals(serverCardDrawPool.poolCode, draw.poolCode, StringComparison.OrdinalIgnoreCase))
+            yield break;
+        LayoutRebuilder.ForceRebuildLayoutImmediate(content);
+        scroll.StopMovement();
+        scroll.horizontalNormalizedPosition = Mathf.Clamp01(scroll.horizontalNormalizedPosition);
+        foreach (CardDrawResultResponse result in OrderCardDrawResults(draw.results))
         {
-            if (item == null) continue;
-            string itemKey = type == "ITEM" ? item.itemKey : item.equipmentKey;
-            long assetId = type == "ITEM" ? item.itemId : item.equipmentId;
-            if (id > 0 && id == assetId || !string.IsNullOrEmpty(key) && key == itemKey) return item.quality;
+            if (!root.gameObject.activeInHierarchy) yield break;
+            if (result == null || result.winningSlot <= 0) continue;
+            RectTransform winner = content.Find("RuntimeLotteryPrizeCard_" + result.winningSlot) as RectTransform;
+            if (winner == null || !winner.gameObject.activeSelf) continue;
+            Rect rail = HomePageBookLayout.BoundsInViewport(content, viewport);
+            Rect card = HomePageBookLayout.BoundsInViewport(winner, viewport);
+            float overflow = rail.width - viewport.rect.width;
+            float target = overflow > 0f ? Mathf.Clamp01((card.center.x - rail.xMin - viewport.rect.width * .5f) / overflow) : 0f;
+            Image pulse = BookIllustration(winner, "Winning Pulse", null, 0f, 0f, 1f, 1f);
+            pulse.transform.SetAsLastSibling();
+            float start = scroll.horizontalNormalizedPosition;
+            for (float elapsed = 0f; elapsed < .24f; elapsed += Time.unscaledDeltaTime)
+            {
+                if (pulse == null) yield break;
+                if (!root.gameObject.activeInHierarchy)
+                {
+                    Destroy(pulse.gameObject);
+                    yield break;
+                }
+                float progress = elapsed / .24f;
+                scroll.horizontalNormalizedPosition = Mathf.SmoothStep(start, target, Mathf.Min(1f, progress * 2f));
+                pulse.color = new Color(1f, .77f, .26f, Mathf.Sin(Mathf.PI * progress) * .65f);
+                yield return null;
+            }
+            scroll.horizontalNormalizedPosition = target;
+            Destroy(pulse.gameObject);
         }
-        return null;
     }
 
     private static string SummonPoolPath(string code) => "/card-draw/pools/" + Uri.EscapeDataString(code);
@@ -301,8 +306,7 @@ public partial class HomePageUI
         if (featured.enabled) FitSummonArt(featured.rectTransform,featured.sprite.rect.width / featured.sprite.rect.height);
         featured.preserveAspect = true;
         stage.enabled = featured.enabled;
-        TMP_Text featuredName = EnsurePresentationCaption(showcase,"Featured Name", choice != null ? choice.rewardName : "");
-        featuredName.text = choice != null ? choice.rewardName : "";
+        TMP_Text featuredName = EnsurePresentationCaption(showcase,"Featured Name", choice != null ? GetCardDrawCardName(choice) : "");
         Image nameplate = BookIllustration(showcase,"Featured Nameplate","Tab",.342f,.053f,.658f,.112f);
         nameplate.gameObject.SetActive(choice != null);
         BookArea(featuredName.transform,.349f,.055f,.651f,.11f);
@@ -363,6 +367,11 @@ public partial class HomePageUI
         BookLabel(status,21,new Color32(255,244,221,255));
         status.outlineColor = new Color32(67,36,24,255);
         status.outlineWidth = .2f;
+        string pity = GetSummonPityText(serverCardDrawPool);
+        TMP_Text pityLabel = EnsurePresentationCaption(panel, "LotteryPityProgress", pity);
+        pityLabel.gameObject.SetActive(!string.IsNullOrEmpty(pity));
+        BookArea(pityLabel.transform,.57f,.105f,.965f,.155f);
+        BookLabel(pityLabel,21,SummonInk);
         Transform broadcast = FindSceneTransform(root,"LotteryRareBroadcast");
         if (broadcast != null)
         {
@@ -548,7 +557,7 @@ public partial class HomePageUI
     private static void StyleSummonPaper(Transform overlay, string cardName)
     {
         Image shade = overlay.GetComponent<Image>();
-        shade.color = new Color32(40, 27, 36, 173);
+        shade.color = HomePageScenePanel.DialogBackdropColor;
         shade.raycastTarget = true;
         Image sheet = overlay.Find(cardName).GetComponent<Image>();
         BookArea(sheet.transform, .105f, .035f, .895f, .965f);
@@ -572,17 +581,48 @@ public partial class HomePageUI
         return label;
     }
 
-    private void StyleSummonPoolList(Transform overlay, string poolName)
+    private static string FormatSummonProbability(double probability)
+    {
+        double percent = probability * 100d;
+        return percent > 0d && percent < .0001d ? "<0.0001%" : percent.ToString("0.####", CultureInfo.InvariantCulture) + "%";
+    }
+
+    private static string GetSummonPityText(CardDrawPoolData pool)
+    {
+        return pool != null && pool.pityThreshold > 0
+            ? $"保底进度 {pool.pityCount}/{pool.pityThreshold} · 还需 {pool.pityRemaining} 抽" : string.Empty;
+    }
+
+    private string GetSummonQualityProbabilities(CardDrawPoolData pool)
+    {
+        if (viewingLimitedSummon || pool.qualityProbabilities == null) return string.Empty;
+        var labels = new System.Collections.Generic.List<string>();
+        foreach (CardDrawQualityProbability entry in pool.qualityProbabilities)
+        {
+            if (entry != null && !string.IsNullOrWhiteSpace(entry.quality))
+                labels.Add(FormatRoleQualityForDisplay(entry.quality) + " " + FormatSummonProbability(entry.probability));
+        }
+        return string.Join("　", labels);
+    }
+
+    private void StyleSummonPoolList(Transform overlay, CardDrawPoolData pool)
     {
         StyleSummonPaper(overlay, "LotteryPoolCard");
         Transform page = overlay.Find("LotteryPoolCard");
         TMP_Text title = SummonText(page,"LotteryPoolTitle",36,.10f,.775f,.70f,.885f,TextAlignmentOptions.MidlineLeft);
-        title.text = string.IsNullOrWhiteSpace(poolName) ? "奖池详情" : poolName;
+        title.text = string.IsNullOrWhiteSpace(pool.name) ? "奖池详情" : pool.name;
         title.fontStyle = FontStyles.Bold;
         Button close = FindSceneComponent<Button>(page,"LotteryPoolCloseButton");
         BookArea(close.transform,.763f,.795f,.877f,.867f);
         BookButton(close,"Tab",22);
-        Image headings = BookIllustration(page,"Pool Columns",null,.09f,.675f,.91f,.745f);
+        string probabilities = GetSummonQualityProbabilities(pool);
+        bool showQuality = !string.IsNullOrEmpty(probabilities);
+        TMP_Text qualityOdds = EnsurePresentationCaption(page,"LotteryPoolQualityProbabilities",probabilities);
+        qualityOdds.gameObject.SetActive(showQuality);
+        BookArea(qualityOdds.transform,.09f,.710f,.91f,.775f);
+        BookLabel(qualityOdds,23,SummonInk);
+        float headerBottom = showQuality ? .63f : .675f;
+        Image headings = BookIllustration(page,"Pool Columns",null,.09f,headerBottom,.91f,headerBottom + .07f);
         headings.color = Color.clear;
         TMP_Text note = FindSceneComponent<TMP_Text>(page,"LotteryPoolNote");
         note.transform.SetParent(headings.transform,false);
@@ -593,7 +633,7 @@ public partial class HomePageUI
         SummonText(headings.transform,"Count Column",22,.60f,0,.755f,1,TextAlignmentOptions.MidlineRight);
         SummonText(headings.transform,"Odds Column",22,.76f,0,.9634f,1,TextAlignmentOptions.MidlineRight);
         ScrollRect scroll = FindSceneComponent<ScrollRect>(page,"LotteryPoolViewport");
-        BookArea(scroll.viewport,.09f,.12f,.91f,.67f);
+        BookArea(scroll.viewport,.09f,.12f,.91f,headerBottom - .005f);
         scroll.viewport.GetComponent<Image>().color = Color.clear;
         scroll.movementType = ScrollRect.MovementType.Clamped;
         RectTransform content = scroll.content;
@@ -616,12 +656,12 @@ public partial class HomePageUI
         art.enabled = art.sprite != null;
         art.preserveAspect = true;
         TMP_Text name = SummonText(row,"LotteryPoolRowName",24,.085f,.08f,.585f,.92f,TextAlignmentOptions.MidlineLeft);
-        name.text = string.IsNullOrWhiteSpace(card.rewardName) ? GetRewardCategoryLabel(card.rewardType) : card.rewardName;
+        string displayName = GetCardDrawCardName(card);
+        name.text = string.IsNullOrWhiteSpace(displayName) ? GetRewardCategoryLabel(card.rewardType) : displayName;
         SummonText(row,"LotteryPoolRowAmount",22,.60f,.08f,.755f,.92f,TextAlignmentOptions.MidlineRight).text =
             "×" + card.rewardAmount.ToString("N0");
-        float chance = card.probability * 100f;
         SummonText(row,"LotteryPoolRowProbability",23,.76f,.08f,.9634f,.92f,TextAlignmentOptions.MidlineRight).text =
-            chance > 0 && chance < .0001f ? "<0.0001%" : chance.ToString("0.####") + "%";
+            FormatSummonProbability(card.probability);
     }
 
     private Transform PrepareSummonRewards(Transform overlay, Transform original, int count)
@@ -667,8 +707,6 @@ public partial class HomePageUI
     private void StyleSummonResult(Transform row, CardDrawResultResponse result, Image icon)
     {
         string quality = result.grantedRewardQuality;
-        if (string.IsNullOrWhiteSpace(quality) && !result.duplicateNpcConverted)
-            quality = string.IsNullOrWhiteSpace(result.rewardQuality) ? result.configuredRewardQuality : result.rewardQuality;
         Image frame = row.GetComponent<Image>();
         BookSkin(frame,SummonFrame(quality));
         frame.preserveAspect = false;

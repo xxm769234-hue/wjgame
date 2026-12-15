@@ -14,7 +14,7 @@ public partial class HomePageUI
     private void ConfigureEquipmentBreakthroughPresentation(Transform root)
     {
         Image overlay = root.GetComponent<Image>();
-        if (overlay != null) overlay.color = new Color(.118f, .098f, .082f, .78f);
+        if (overlay != null) overlay.color = HomePageScenePanel.DialogBackdropColor;
         Image body = FindSceneComponent<Image>(root, "BreakthroughBody");
         if (body == null) return;
         ApplyBreakthroughArtwork(body, "01_书屿工坊_面板底板", false);

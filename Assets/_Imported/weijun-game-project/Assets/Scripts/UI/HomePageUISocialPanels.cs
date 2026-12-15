@@ -89,14 +89,14 @@ public partial class HomePageUI
         SetSceneText(root, "ProfileIdentifier", $"玩家ID  {identifier}");
         SetSceneText(root, "ProfileAccount", $"登录账号  {(string.IsNullOrEmpty(username) ? "未设置" : username)}");
         SetSceneText(root, "ProfileLevel", $"领主等级  Lv.{PlayerPrefs.GetInt("PlayerLv", 1)}");
+        ConfigureProfileLayout(root);
         RefreshProfileResourceSummary(root);
         SetSceneText(root, "ProfileSignStat", $"签到天数\n{PlayerPrefs.GetInt("DailySignDays", 0)} 天");
         SetSceneText(root, "ProfileFriendStat", $"好友数量\n{v37Friends.Count} 人");
         SetSceneText(root, "ProfileGrowthTitle", "旅途概览");
         SetSceneObjectActive(root, "ProfileSyncText", false);
         SetSceneText(root, "ProfileStatus", status);
-        SetSceneText(root, "ProfileExperienceText", BuildProfileExperienceText(isAuthenticated));
-        SetSceneText(root, "ProfileAccountStatusText", BuildProfileAccountStatusText(isAuthenticated));
+        RefreshProfileDetails(root, isAuthenticated);
         SetSceneText(root, "ProfileNicknameHint", BuildProfileNicknameHint());
         ConfigureProfileAvatarControls(root, isAuthenticated, nickname);
 
@@ -139,7 +139,7 @@ public partial class HomePageUI
             saveButton.interactable = nicknameInput != null && (profileNicknameEditing
                 ? canEditNickname
                 : isAuthenticated && !profileRefreshRunning && !profileNicknameSaving && !profileNicknamePolicyLoading);
-            SetSceneButtonText(saveButton, profileNicknameSaving ? "保存中..." : profileNicknameEditing ? "保存昵称" : "编辑昵称");
+            SetSceneButtonText(saveButton, profileNicknameSaving ? "保存中..." : profileNicknameEditing ? "保存昵称" : "编辑资料");
             BindSceneButton(saveButton, () =>
             {
                 if (profileNicknameEditing) TrySaveProfileNickname(root);
@@ -166,7 +166,7 @@ public partial class HomePageUI
         }
         BindSceneButton(cancellationButton, () => HandleProfileCancellation(root));
         Button copyButton = FindSceneComponent<Button>(root, "ProfileCopyIdButton");
-        SetSceneButtonText(copyButton, "复制玩家ID");
+        SetSceneButtonText(copyButton, "复制");
         BindSceneButton(copyButton, () => CopyProfileIdentifier(root));
         BindSceneButton(FindSceneComponent<Button>(root, "ProfileCloseButton"), HideAccountProfilePanel);
     }
@@ -246,55 +246,146 @@ public partial class HomePageUI
         }
     }
 
+    private void ConfigureProfileLayout(Transform root)
+    {
+        Transform panel = FindSceneTransform(root, "ProfilePanel");
+        if (panel == null) return;
+
+        PlaceReadableRect(panel, "ProfileIdentityCard", 218f, 173f, 1000f, 193f);
+        PlaceReadableRect(panel, "ProfileAvatarBackground", 0f, 0f, 146f, 146f);
+        PlaceReadableRect(panel, "ProfileLevel", 0f, 151f, 146f, 31f);
+        PlaceReadableRect(panel, "ProfileNicknameLabel", 213f, 52f, 126f, 40f);
+        PlaceReadableRect(panel, "ProfileNicknameInput", 213f, 52f, 126f, 40f);
+        PlaceReadableRect(panel, "ProfileNicknameHint", 213f, 92f, 426f, 27f);
+        PlaceReadableRect(panel, "ProfileSaveNicknameButton", 345f, 60f, 115f, 33f);
+        PlaceReadableRect(panel, "ProfileIdentifier", 735f, 52f, 205f, 40f);
+        PlaceReadableRect(panel, "ProfileCopyIdButton", 950f, 58f, 50f, 28f);
+        PlaceReadableRect(panel, "ProfileDetailsCard", 430f, 297f, 815f, 89f);
+        PlaceReadableRect(panel, "ProfileFooterDivider", 401f, 387f, 916f, 2f);
+        PlaceReadableRect(panel, "ProfileVitalBar", 283f, 405f, 913f, 114f);
+        PlaceReadableRect(panel, "ProfileSignStat", 290f, 548f, 446f, 98f);
+        PlaceReadableRect(panel, "ProfileFriendStat", 750f, 548f, 336f, 98f);
+        PlaceReadableRect(panel, "ProfileStatus", 365f, 652f, 760f, 36f);
+        PlaceReadableRect(panel, "ProfileSwitchLoginButton", 503f, 698f, 150f, 76f);
+        PlaceReadableRect(panel, "ProfileCancelAccountButton", 847f, 698f, 150f, 76f);
+        SetSceneObjectActive(panel, "ProfileGrowthTitle", false);
+        SetSceneObjectActive(panel, "ProfileExploreStatCard", false);
+
+        TMP_Text identifier = FindSceneComponent<TMP_Text>(panel, "ProfileIdentifier");
+        if (identifier != null)
+        {
+            identifier.fontSizeMin = 11f;
+            identifier.fontSizeMax = 22f;
+            float width = Mathf.Clamp(Mathf.Ceil(identifier.GetPreferredValues(identifier.text).x), 80f, 205f);
+            PlaceReadableRect(panel, "ProfileIdentifier", 735f, 52f, width, 40f);
+            PlaceReadableRect(panel, "ProfileCopyIdButton", 745f + width, 58f, 50f, 28f);
+        }
+        TMP_Text level = FindSceneComponent<TMP_Text>(panel, "ProfileLevel");
+        if (level != null)
+        {
+            level.alignment = TextAlignmentOptions.Center;
+            level.fontSizeMin = 13f;
+            level.fontSizeMax = 22f;
+        }
+        ConfigureReadableButtonLabel(panel, "ProfileCopyIdButton", 17f);
+
+        // The viewport refresh must start from the positions just assigned by the profile layout.
+        HomePageScenePanel scenePanel = panel.GetComponentInParent<HomePageScenePanel>();
+        if (scenePanel != null)
+        {
+            foreach (string name in new[] { "ProfileAvatarBackground", "ProfileNicknameInput",
+                "ProfileSaveNicknameButton", "ProfileCopyIdButton", "ProfileSwitchLoginButton", "ProfileCancelAccountButton" })
+            {
+                RectTransform control = FindSceneComponent<RectTransform>(panel, name);
+                if (control != null) scenePanel.RememberControlPosition(control);
+            }
+        }
+
+        foreach (string name in new[] { "ProfileSignStat", "ProfileFriendStat" })
+        {
+            TMP_Text stat = FindSceneComponent<TMP_Text>(panel, name);
+            if (stat == null) continue;
+
+            Image card = EnsureProfileCard(stat.transform.parent, name + "Background");
+            SetRect(card.rectTransform, stat.rectTransform.anchorMin, stat.rectTransform.anchorMax,
+                stat.rectTransform.pivot, stat.rectTransform.anchoredPosition, stat.rectTransform.sizeDelta);
+            card.transform.SetSiblingIndex(Mathf.Min(card.transform.GetSiblingIndex(), stat.transform.GetSiblingIndex()));
+            stat.alignment = TextAlignmentOptions.Center;
+            stat.fontSizeMax = 26f;
+        }
+    }
+
+    private Image EnsureProfileCard(Transform parent, string name)
+    {
+        Image card = parent.Find(name)?.GetComponent<Image>();
+        if (card != null) return card;
+
+        card = CreateImage(name, parent, new Color32(204, 170, 138, 58));
+        card.sprite = GameContent.Load<Sprite>("IdleAdventureUI/RoundedPanel");
+        card.type = card.sprite != null ? Image.Type.Sliced : Image.Type.Simple;
+        card.raycastTarget = false;
+        return card;
+    }
+
     private void RefreshProfileResourceSummary(Transform root)
     {
         TMP_Text template = FindSceneComponent<TMP_Text>(root, "ProfileVital");
         if (template == null) return;
         template.gameObject.SetActive(false);
 
-        SetProfileBalance(template, 0, "金币", PlayerPrefs.GetInt("Gold"));
-        SetProfileBalance(template, 1, "万能彩墨", PlayerPrefs.GetInt("Crystal"));
-        SetProfileBalance(template, 2, "体力", serverStaminaLoaded ? GetHomeStamina() : (int?)null);
+        SetProfileBalance(template, 0, "金币", "金币", PlayerPrefs.GetInt("Gold"));
+        SetProfileBalance(template, 1, "体力", "体力", serverStaminaLoaded ? GetHomeStamina() : (int?)null);
+        SetProfileBalance(template, 2, "万能彩墨", "彩墨", PlayerPrefs.GetInt("Crystal"));
     }
 
-    private void SetProfileBalance(TMP_Text template, int column, string resourceName, int? amount)
+    private void SetProfileBalance(TMP_Text template, int column, string resourceName, string caption, int? amount)
     {
         Transform bar = template.transform.parent;
         string itemName = "ProfileBalance_" + resourceName;
-        Transform item = bar.Find(itemName);
-        TMP_Text label;
-        if (item == null)
-        {
-            label = Instantiate(template, bar, false);
-            label.name = itemName;
-            RectTransform rect = label.rectTransform;
-            rect.anchorMin = new Vector2(column / 3f, 0f);
-            rect.anchorMax = new Vector2((column + 1) / 3f, 1f);
-            rect.offsetMin = new Vector2(30f, 0f);
-            rect.offsetMax = new Vector2(-4f, 0f);
-            label.margin = Vector4.zero;
-            label.alignment = TextAlignmentOptions.MidlineLeft;
-            label.enableWordWrapping = false;
-            label.enableAutoSizing = true;
-            label.fontSizeMin = 11f;
-            label.fontSizeMax = 22f;
-            label.raycastTarget = false;
+        Image card = EnsureProfileCard(bar, itemName + "Card");
+        PlaceReadableRect(bar, card.name, column * 308f, 0f, 297f, 114f);
 
-            Image icon = CreateImage("Icon", rect, Color.white);
+        Image icon = card.transform.Find("Icon")?.GetComponent<Image>();
+        if (icon == null)
+        {
+            icon = CreateImage("Icon", card.transform, Color.white);
             icon.sprite = LoadNewbieSignResourceSprite(GetResourceIconAssetPath(resourceName));
             icon.preserveAspect = true;
             icon.raycastTarget = false;
-            icon.enabled = icon.sprite != null;
-            SetRect(icon.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f),
-                new Vector2(1f, 0.5f), new Vector2(-3f, 0f), new Vector2(26f, 26f));
-            label.gameObject.SetActive(true);
-        }
-        else
-        {
-            label = item.GetComponent<TMP_Text>();
+            PlaceReadableRect(card.transform, icon.name, 49f, 26f, 59f, 59f);
         }
 
-        label.text = amount.HasValue ? amount.Value.ToString(CultureInfo.InvariantCulture) : "—";
+        TMP_Text title = EnsurePresentationCaption(card.transform, "ResourceName", caption);
+        ConfigureProfileBalanceLabel(title, template, 19f, 28f, 24f, PresentationSecondaryInk);
+
+        string value = amount.HasValue ? amount.Value.ToString(CultureInfo.InvariantCulture) : "—";
+        TMP_Text quantity = EnsurePresentationCaption(card.transform, "ResourceAmount", value);
+        ConfigureProfileBalanceLabel(quantity, template, 51f, 46f, 31f, PresentationInk);
+    }
+
+    private void ConfigureProfileBalanceLabel(TMP_Text label, TMP_Text template, float top, float height,
+        float fontSize, Color color)
+    {
+        // The authored profile font is already available when the home scene is loaded.
+        if (template.font != null)
+        {
+            label.font = template.font;
+            label.fontSharedMaterial = template.fontSharedMaterial;
+        }
+
+        label.gameObject.SetActive(true);
+        label.enabled = true;
+        SetRect(label.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f),
+            new Vector2(126f, -top), new Vector2(156f, height));
+        label.margin = Vector4.zero;
+        label.enableWordWrapping = false;
+        label.enableAutoSizing = false;
+        label.fontSize = fontSize;
+        label.fontStyle = FontStyles.Bold;
+        label.alignment = TextAlignmentOptions.MidlineLeft;
+        label.overflowMode = TextOverflowModes.Overflow;
+        label.color = color;
+        label.raycastTarget = false;
     }
 
     private static TextAlignmentOptions ConvertProfileTextAlignment(TextAnchor alignment)
@@ -732,58 +823,67 @@ public partial class HomePageUI
             ? "注销处理中" : "待确认";
     }
 
-    private string BuildProfileExperienceText(bool isAuthenticated)
+    private void RefreshProfileDetails(Transform root, bool isAuthenticated)
     {
-        if (!isAuthenticated)
-        {
-            return "经验详情\n请登录账号后查看";
-        }
+        Transform details = FindSceneTransform(root, "ProfileDetailsCard");
+        if (details == null) return;
+        SetSceneObjectActive(details, "ProfileExperienceText", false);
 
-        long totalExperience = 0;
-        long.TryParse(
-            PlayerPrefs.GetString("PlayerTotalExperience", "0"),
-            NumberStyles.Integer,
-            CultureInfo.InvariantCulture,
-            out totalExperience);
+        // Use the same art as the experience bar next to the home-page avatar.
+        EnsureBookAvatarSummaryControls();
+        Sprite trackSprite = bookAvatarExperienceBackground != null ? bookAvatarExperienceBackground.sprite : null;
+        Sprite fillSprite = bookAvatarExperienceFill != null ? bookAvatarExperienceFill.sprite : null;
+        const float barWidth = 642f;
+        const float barTop = 0f;
+        const float barHeight = 47f;
+
+        Image track = FindSceneComponent<Image>(details, "ProfileExperienceTrack")
+            ?? CreateImage("ProfileExperienceTrack", details, Color.white);
+        track.sprite = trackSprite;
+        track.color = trackSprite != null ? Color.white : new Color32(114, 89, 65, 255);
+        track.raycastTarget = false;
+        PlaceReadableRect(details, track.name, 0f, barTop, barWidth, barHeight);
+
+        Image fill = FindSceneComponent<Image>(track.transform, "Fill")
+            ?? CreateImage("Fill", track.transform, Color.white);
+        fill.sprite = fillSprite;
+        fill.color = fillSprite != null ? Color.white : new Color32(158, 72, 31, 255);
+        fill.raycastTarget = false;
+        fill.type = fillSprite != null ? Image.Type.Filled : Image.Type.Simple;
+        fill.fillMethod = Image.FillMethod.Horizontal;
+        fill.fillOrigin = (int)Image.OriginHorizontal.Left;
 
         int currentExperience = Mathf.Max(0, PlayerPrefs.GetInt("PlayerCurrentLevelExperience", 0));
         int requiredExperience = Mathf.Max(0, PlayerPrefs.GetInt("PlayerRequiredExperience", 0));
-        bool maxLevel = PlayerPrefs.GetInt("PlayerMaxLevel", 0) == 1;
-        if (maxLevel)
+        bool maxLevel = isAuthenticated && PlayerPrefs.GetInt("PlayerMaxLevel", 0) == 1;
+        bool hasProgress = isAuthenticated && requiredExperience > 0;
+        float progress = maxLevel ? 1f : hasProgress ? Mathf.Clamp01(currentExperience / (float)requiredExperience) : 0f;
+        fill.fillAmount = progress;
+        fill.enabled = progress > 0f;
+        if (trackSprite != null && fillSprite != null)
         {
-            return "经验详情\n总经验：" + totalExperience.ToString("N0", CultureInfo.InvariantCulture) + "\n当前等级已达上限";
+            // Keep the orange sprite inside the rounded blue frame at any fill amount.
+            Vector2 inset = new Vector2(16f, 7f);
+            fill.rectTransform.anchorMin = Vector2.zero;
+            fill.rectTransform.anchorMax = Vector2.one;
+            fill.rectTransform.offsetMin = inset;
+            fill.rectTransform.offsetMax = -inset;
+        }
+        else
+        {
+            SetRect(fill.rectTransform, Vector2.zero, new Vector2(fillSprite != null ? 1f : progress, 1f),
+                Vector2.zero, Vector2.zero, Vector2.zero);
         }
 
-        if (requiredExperience > 0)
-        {
-            int progressBps = Mathf.Clamp(PlayerPrefs.GetInt("PlayerExperienceProgressBps", 0), 0, 10000);
-            int remainingExperience = Mathf.Max(0, requiredExperience - currentExperience);
-            return "经验详情\n总经验：" + totalExperience.ToString("N0", CultureInfo.InvariantCulture)
-                + "\n本级经验：" + currentExperience + "/" + requiredExperience
-                + "  " + (progressBps / 100f).ToString("0.0", CultureInfo.InvariantCulture) + "%"
-                + "，升级还需：" + remainingExperience;
-        }
+        SetSceneObjectActive(track.transform, "ProfileExperienceAmount", false);
 
-        return "经验详情\n总经验：" + totalExperience.ToString("N0", CultureInfo.InvariantCulture)
-            + "\n本级经验：" + currentExperience;
-    }
+        string progressText = hasProgress && !maxLevel ? $"经验值 {currentExperience}/{requiredExperience}"
+            : maxLevel ? "当前等级已达上限" : isAuthenticated ? "经验进度暂不可用" : "登录后查看经验";
+        TMP_Text remaining = EnsurePresentationCaption(details, "ProfileExperienceRemaining", progressText);
+        PlaceReadableRect(details, remaining.name, 0f, barHeight + 3f, barWidth, 27f);
+        ConfigurePresentationLabel(remaining, 20f, false);
 
-    private string BuildProfileAccountStatusText(bool isAuthenticated)
-    {
-        if (!isAuthenticated)
-        {
-            return "账号状态\n未登录";
-        }
-
-        string accountStatus = profileCancellationStatus != null
-            && !string.IsNullOrEmpty(profileCancellationStatus.accountStatus)
-            ? profileCancellationStatus.accountStatus
-            : PlayerPrefs.GetString("AccountStatus", "UNKNOWN");
-        bool managementOnly = PlayerPrefs.GetInt("AccountManagementOnly", 0) == 1;
-        bool economyFrozen = PlayerPrefs.GetInt("PlayerEconomyFrozen", 0) == 1;
-        string mode = managementOnly ? "\n仅可进行账号管理" : string.Empty;
-        string economy = economyFrozen ? "\n交易状态：受限" : string.Empty;
-        return "账号状态\n" + FrontendTextLocalization.DisplayStatus(accountStatus) + mode + economy;
+        SetSceneObjectActive(details, "ProfileAccountStatusText", false);
     }
 
     private void SaveProfileAccountStatus(string accountStatus)

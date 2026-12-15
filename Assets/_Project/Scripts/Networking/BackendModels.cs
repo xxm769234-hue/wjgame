@@ -1225,6 +1225,8 @@ public sealed class IdleAdventureCombatantStateResponse
     public string runtime_id;
     public long definition_id;
     public string combatant_name;
+    public string combatant_key;
+    public string model_key;
     public string side;
     public int slot_index;
     public long max_health;

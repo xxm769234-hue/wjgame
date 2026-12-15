@@ -434,13 +434,17 @@ public partial class HomePageUI
         bool canSubmit = (activeResourceSalePendingRetry || matchesLiveLimits)
             && !resourceSaleSubmissionBlocked;
 
+        string status = resourceSaleQuoteStatus;
+        if (string.IsNullOrWhiteSpace(status) && resourceSaleOptions != null)
+            status = $"报价版本 {resourceSaleOptions.configRevision}，额度日期 {resourceSaleOptions.usageDate}";
+
         resourceSaleDialogView.ShowQuote(
             sourceName,
             $"每批消耗 {FormatResourceSaleQuantity(option.sourceQuantityPerLot)} {sourceName}，兑换 {FormatResourceSaleQuantity(option.targetQuantityPerLot)} {targetName}",
             limits,
             FormatResourceSaleQuantity(activeResourceSaleLotCount),
             summary,
-            resourceSaleQuoteStatus,
+            status,
             activeResourceSalePendingRetry ? "重试原请求" : "确认出售",
             activeResourceSaleLotCount > minimumLots,
             hasAvailableLots && activeResourceSaleLotCount < maximumLots,
@@ -454,7 +458,8 @@ public partial class HomePageUI
             RefreshActiveResourceSaleQuote,
             ConfirmActiveResourceSale,
             HideResourceSaleDialog,
-            option.sourceItemIcon);
+            option.sourceItemIcon,
+            inventoryPanelView?.ResolveIcon(option.sourceItemKey, sourceName, option.sourceItemIcon));
     }
 
     private void ShowActiveResourceSaleQuote()
@@ -502,7 +507,7 @@ public partial class HomePageUI
 
         activeResourceSaleLotCount = nextLots;
         activeResourceSalePendingRetry = false;
-        resourceSaleQuoteStatus = "请确认本次出售数量与所得金币";
+        resourceSaleQuoteStatus = string.Empty;
         ClearPendingResourceSaleIntent();
         RenderResourceSaleQuote(false);
     }

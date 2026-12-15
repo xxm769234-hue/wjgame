@@ -1,0 +1,1253 @@
+fileFormatVersion: 2
+guid: 92e71077873454d29130a5524140cff2
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 100
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: enemy_boss_whale_AbyssPressureEffect_0000
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1899
+        width: 3
+        height: 3
+      alignment: 9
+      pivot:
+        x: 0.3333333333333333
+        y: 0.6666666666666667
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 502db5a188645571bf62d1d20cce5401
+      internalID: 21300000
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AbyssPressureEffect_0001
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 1899
+        width: 3
+        height: 3
+      alignment: 9
+      pivot:
+        x: 0.3333333333333333
+        y: 0.6666666666666667
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c57bbfc07fe554788db69f1ef9f9a2f4
+      internalID: 21300002
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AbyssPressureEffect_0002
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 1899
+        width: 3
+        height: 3
+      alignment: 9
+      pivot:
+        x: 0.3333333333333333
+        y: 0.6666666666666667
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17af4707cd6a53deb820713d2e9262b7
+      internalID: 21300004
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AbyssPressureEffect_0003
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 1762
+        width: 315
+        height: 140
+      alignment: 9
+      pivot:
+        x: 0.49523809523809526
+        y: 0.014285714285714235
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 696c65d5a47a5ab59a0b9edddf1b60b6
+      internalID: 21300006
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AbyssPressureEffect_0004
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 1632
+        width: 358
+        height: 270
+      alignment: 9
+      pivot:
+        x: 0.5139664804469274
+        y: 0.4666666666666667
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ace9742a4d6a56fb80d5234465af97a7
+      internalID: 21300008
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AbyssPressureEffect_0005
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 1611
+        width: 393
+        height: 291
+      alignment: 9
+      pivot:
+        x: 0.5190839694656488
+        y: 0.4948453608247423
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8760fc1f1075c9fb1364fd1c49c0a59
+      internalID: 21300010
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AbyssPressureEffect_0006
+      rect:
+        serializedVersion: 2
+        x: 1101
+        y: 1611
+        width: 393
+        height: 291
+      alignment: 9
+      pivot:
+        x: 0.5190839694656488
+        y: 0.4948453608247423
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c07f9fe250454b5a9798557a69ff414
+      internalID: 21300012
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AbyssPressureEffect_0007
+      rect:
+        serializedVersion: 2
+        x: 1498
+        y: 1610
+        width: 395
+        height: 292
+      alignment: 9
+      pivot:
+        x: 0.5164556962025316
+        y: 0.4965753424657534
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 227cd8a9e11c567d9bdbb7e861995ae5
+      internalID: 21300014
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AbyssPressureEffect_0008
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1314
+        width: 395
+        height: 292
+      alignment: 9
+      pivot:
+        x: 0.5164556962025316
+        y: 0.4965753424657534
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01c179ee119a56d6903f1f2b139add9d
+      internalID: 21300016
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AbyssPressureEffect_0009
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 1316
+        width: 396
+        height: 290
+      alignment: 9
+      pivot:
+        x: 0.5126262626262627
+        y: 0.5
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cd8e97a7d755072adebcfeb01ee5997
+      internalID: 21300018
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AbyssPressureEffect_0010
+      rect:
+        serializedVersion: 2
+        x: 801
+        y: 1318
+        width: 399
+        height: 288
+      alignment: 9
+      pivot:
+        x: 0.5137844611528822
+        y: 0.5034722222222222
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6070c4d9da545f09b5a1ac6e069d10d8
+      internalID: 21300020
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AbyssPressureEffect_0011
+      rect:
+        serializedVersion: 2
+        x: 1204
+        y: 1318
+        width: 399
+        height: 288
+      alignment: 9
+      pivot:
+        x: 0.5137844611528822
+        y: 0.5034722222222222
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb24950cefa1529b93bcd43c33dc6404
+      internalID: 21300022
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AbyssPressureEffect_0012
+      rect:
+        serializedVersion: 2
+        x: 1607
+        y: 1316
+        width: 398
+        height: 290
+      alignment: 9
+      pivot:
+        x: 0.5150753768844221
+        y: 0.5
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 661df23a107151fa81f99c57105e3c47
+      internalID: 21300024
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AbyssPressureEffect_0013
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1020
+        width: 397
+        height: 290
+      alignment: 9
+      pivot:
+        x: 0.5163727959697733
+        y: 0.5
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df1aa2df4eb35b61871bec4ed1d3cd9f
+      internalID: 21300026
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AbyssPressureEffect_0014
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 1020
+        width: 397
+        height: 290
+      alignment: 9
+      pivot:
+        x: 0.5163727959697733
+        y: 0.5
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f615809e77ac57ecaf4fbfa2cfb3a816
+      internalID: 21300028
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AbyssPressureEffect_0015
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 1021
+        width: 397
+        height: 289
+      alignment: 9
+      pivot:
+        x: 0.5163727959697733
+        y: 0.5017301038062284
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31be1a2641b95ff980403d61960f8bb5
+      internalID: 21300030
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AbyssPressureEffect_0016
+      rect:
+        serializedVersion: 2
+        x: 1205
+        y: 1029
+        width: 397
+        height: 281
+      alignment: 9
+      pivot:
+        x: 0.5163727959697733
+        y: 0.5160142348754448
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9924174c5ad65206b36b4ef8ea35067f
+      internalID: 21300032
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AbyssPressureEffect_0017
+      rect:
+        serializedVersion: 2
+        x: 1606
+        y: 1029
+        width: 397
+        height: 281
+      alignment: 9
+      pivot:
+        x: 0.5163727959697733
+        y: 0.5160142348754448
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc7e2d7bf55e5e5a82cbc1fe38997942
+      internalID: 21300034
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AbyssPressureEffect_0018
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 734
+        width: 397
+        height: 282
+      alignment: 9
+      pivot:
+        x: 0.5163727959697733
+        y: 0.5141843971631206
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f5f9b1bb2685dc68eb0e83f98e569c6
+      internalID: 21300036
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AbyssPressureEffect_0019
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 733
+        width: 397
+        height: 283
+      alignment: 9
+      pivot:
+        x: 0.5163727959697733
+        y: 0.5123674911660777
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5287a7cd0ff45d9a9b376697b1d8cb48
+      internalID: 21300038
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AbyssPressureEffect_0020
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 733
+        width: 397
+        height: 283
+      alignment: 9
+      pivot:
+        x: 0.5163727959697733
+        y: 0.5123674911660777
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a485a4921665815b92babcf308c866e
+      internalID: 21300040
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AbyssPressureEffect_0021
+      rect:
+        serializedVersion: 2
+        x: 1205
+        y: 735
+        width: 397
+        height: 281
+      alignment: 9
+      pivot:
+        x: 0.5163727959697733
+        y: 0.5160142348754448
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 033a200181fb5e7ca52e36d5c62abbb5
+      internalID: 21300042
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AbyssPressureEffect_0022
+      rect:
+        serializedVersion: 2
+        x: 1606
+        y: 740
+        width: 397
+        height: 276
+      alignment: 9
+      pivot:
+        x: 0.5163727959697733
+        y: 0.5253623188405797
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 644a188a014c59009e441c0eb5de16b3
+      internalID: 21300044
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AbyssPressureEffect_0023
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 460
+        width: 397
+        height: 269
+      alignment: 9
+      pivot:
+        x: 0.5163727959697733
+        y: 0.5390334572490707
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a734149b47dd5f21b0f1418e4d0c7fa0
+      internalID: 21300046
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AbyssPressureEffect_0024
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 479
+        width: 397
+        height: 250
+      alignment: 9
+      pivot:
+        x: 0.5163727959697733
+        y: 0.5800000000000001
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81dd5bdce8d458e694271640d36fe768
+      internalID: 21300048
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AbyssPressureEffect_0025
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 500
+        width: 397
+        height: 229
+      alignment: 9
+      pivot:
+        x: 0.5163727959697733
+        y: 0.6331877729257642
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8494e61c607957a1bafee1dccfdff5f0
+      internalID: 21300050
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AbyssPressureEffect_0026
+      rect:
+        serializedVersion: 2
+        x: 1205
+        y: 530
+        width: 397
+        height: 199
+      alignment: 9
+      pivot:
+        x: 0.5163727959697733
+        y: 0.728643216080402
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99198b533c7b53789d181e1a06739c4e
+      internalID: 21300052
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AbyssPressureEffect_0027
+      rect:
+        serializedVersion: 2
+        x: 1606
+        y: 569
+        width: 412
+        height: 160
+      alignment: 9
+      pivot:
+        x: 0.5388349514563107
+        y: 0.90625
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0cde7e73b4d5916aaf6031b840559d8
+      internalID: 21300054
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AbyssPressureEffect_0028
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 310
+        width: 428
+        height: 146
+      alignment: 9
+      pivot:
+        x: 0.5210280373831776
+        y: 0.9931506849315068
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d39f20a1e4355bb082028df80ca0fc26
+      internalID: 21300056
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AbyssPressureEffect_0029
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 308
+        width: 455
+        height: 148
+      alignment: 9
+      pivot:
+        x: 0.5274725274725275
+        y: 0.9932432432432432
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 149e472ddc625cf7a102d16cb79dc19d
+      internalID: 21300058
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AbyssPressureEffect_0030
+      rect:
+        serializedVersion: 2
+        x: 893
+        y: 308
+        width: 458
+        height: 148
+      alignment: 9
+      pivot:
+        x: 0.519650655021834
+        y: 0.9932432432432432
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b83a975e88065e968383d4294c0ab91d
+      internalID: 21300060
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AbyssPressureEffect_0031
+      rect:
+        serializedVersion: 2
+        x: 1355
+        y: 308
+        width: 459
+        height: 148
+      alignment: 9
+      pivot:
+        x: 0.5119825708061002
+        y: 0.9932432432432432
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2db32c0d8fcb50bbbae08176fe1e6228
+      internalID: 21300062
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AbyssPressureEffect_0032
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 156
+        width: 463
+        height: 148
+      alignment: 9
+      pivot:
+        x: 0.509719222462203
+        y: 0.9932432432432432
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 747fb6d1286456ac8ed9c66dbaa60c71
+      internalID: 21300064
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AbyssPressureEffect_0033
+      rect:
+        serializedVersion: 2
+        x: 469
+        y: 156
+        width: 467
+        height: 148
+      alignment: 9
+      pivot:
+        x: 0.5074946466809421
+        y: 0.9932432432432432
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 901b17c8ff27556e9a19b483b2ad6024
+      internalID: 21300066
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AbyssPressureEffect_0034
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 156
+        width: 472
+        height: 148
+      alignment: 9
+      pivot:
+        x: 0.5063559322033898
+        y: 0.9932432432432432
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79965dee0d845b4b9173a2a832c76a38
+      internalID: 21300068
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AbyssPressureEffect_0035
+      rect:
+        serializedVersion: 2
+        x: 1416
+        y: 157
+        width: 474
+        height: 147
+      alignment: 9
+      pivot:
+        x: 0.5063291139240507
+        y: 0.9931972789115646
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74fe39b0374c59a7a54589c39d86ede6
+      internalID: 21300070
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AbyssPressureEffect_0036
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 5
+        width: 476
+        height: 147
+      alignment: 9
+      pivot:
+        x: 0.5021008403361344
+        y: 0.9931972789115646
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9296a2f399185e8da409c45b48321925
+      internalID: 21300072
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AbyssPressureEffect_0037
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 5
+        width: 478
+        height: 147
+      alignment: 9
+      pivot:
+        x: 0.5
+        y: 0.9931972789115646
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a99b85f243aa58bca1cae8ddf18be1e0
+      internalID: 21300074
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AbyssPressureEffect_0038
+      rect:
+        serializedVersion: 2
+        x: 964
+        y: 5
+        width: 480
+        height: 147
+      alignment: 9
+      pivot:
+        x: 0.5
+        y: 0.9931972789115646
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b81df17247e0575b97c41d8b0f50b062
+      internalID: 21300076
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AbyssPressureEffect_0039
+      rect:
+        serializedVersion: 2
+        x: 1448
+        y: 5
+        width: 480
+        height: 147
+      alignment: 9
+      pivot:
+        x: 0.5
+        y: 0.9931972789115646
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13d4ee4e249b5154b14a9494c743fa90
+      internalID: 21300078
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 652e38b652295aedbd36ca50763685c4
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      enemy_boss_whale_AbyssPressureEffect_0000: 21300000
+      enemy_boss_whale_AbyssPressureEffect_0001: 21300002
+      enemy_boss_whale_AbyssPressureEffect_0002: 21300004
+      enemy_boss_whale_AbyssPressureEffect_0003: 21300006
+      enemy_boss_whale_AbyssPressureEffect_0004: 21300008
+      enemy_boss_whale_AbyssPressureEffect_0005: 21300010
+      enemy_boss_whale_AbyssPressureEffect_0006: 21300012
+      enemy_boss_whale_AbyssPressureEffect_0007: 21300014
+      enemy_boss_whale_AbyssPressureEffect_0008: 21300016
+      enemy_boss_whale_AbyssPressureEffect_0009: 21300018
+      enemy_boss_whale_AbyssPressureEffect_0010: 21300020
+      enemy_boss_whale_AbyssPressureEffect_0011: 21300022
+      enemy_boss_whale_AbyssPressureEffect_0012: 21300024
+      enemy_boss_whale_AbyssPressureEffect_0013: 21300026
+      enemy_boss_whale_AbyssPressureEffect_0014: 21300028
+      enemy_boss_whale_AbyssPressureEffect_0015: 21300030
+      enemy_boss_whale_AbyssPressureEffect_0016: 21300032
+      enemy_boss_whale_AbyssPressureEffect_0017: 21300034
+      enemy_boss_whale_AbyssPressureEffect_0018: 21300036
+      enemy_boss_whale_AbyssPressureEffect_0019: 21300038
+      enemy_boss_whale_AbyssPressureEffect_0020: 21300040
+      enemy_boss_whale_AbyssPressureEffect_0021: 21300042
+      enemy_boss_whale_AbyssPressureEffect_0022: 21300044
+      enemy_boss_whale_AbyssPressureEffect_0023: 21300046
+      enemy_boss_whale_AbyssPressureEffect_0024: 21300048
+      enemy_boss_whale_AbyssPressureEffect_0025: 21300050
+      enemy_boss_whale_AbyssPressureEffect_0026: 21300052
+      enemy_boss_whale_AbyssPressureEffect_0027: 21300054
+      enemy_boss_whale_AbyssPressureEffect_0028: 21300056
+      enemy_boss_whale_AbyssPressureEffect_0029: 21300058
+      enemy_boss_whale_AbyssPressureEffect_0030: 21300060
+      enemy_boss_whale_AbyssPressureEffect_0031: 21300062
+      enemy_boss_whale_AbyssPressureEffect_0032: 21300064
+      enemy_boss_whale_AbyssPressureEffect_0033: 21300066
+      enemy_boss_whale_AbyssPressureEffect_0034: 21300068
+      enemy_boss_whale_AbyssPressureEffect_0035: 21300070
+      enemy_boss_whale_AbyssPressureEffect_0036: 21300072
+      enemy_boss_whale_AbyssPressureEffect_0037: 21300074
+      enemy_boss_whale_AbyssPressureEffect_0038: 21300076
+      enemy_boss_whale_AbyssPressureEffect_0039: 21300078
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

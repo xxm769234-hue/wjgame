@@ -17,7 +17,10 @@ public partial class HomePageUI
         else if (panel.PanelType == HomePageScenePanelType.Role)
             ConfigureRoleStatsPresentation(root);
         else if (panel.PanelType == HomePageScenePanelType.Shop)
-            ConfigureShopPagingPresentation(root);
+        {
+            ConfigureShopQuantityPresentation(root);
+            ConfigureShopHistoryLink(root);
+        }
         else if (panel.PanelType == HomePageScenePanelType.Lottery)
             ConfigureLotteryPresentation(root);
         else if (panel.PanelType == HomePageScenePanelType.Task)
@@ -98,34 +101,65 @@ public partial class HomePageUI
         }
     }
 
-    private static void ConfigureShopPagingPresentation(Transform root)
+    private void ConfigureShopQuantityPresentation(Transform root)
     {
-        Button previous = FindSceneComponent<Button>(root, "ShopPreviousButton");
-        Button next = FindSceneComponent<Button>(root, "ShopNextButton");
-        ConfigureShopPageButton(previous, "上一页", -274f);
-        ConfigureShopPageButton(next, "下一页", -100f);
-        TMP_Text page = FindSceneComponent<TMP_Text>(root, "ShopPageText");
-        if (page == null) return;
-        PositionShopPageControl(page.rectTransform, -204f, 62f);
-        ConfigurePresentationLabel(page, 19f, true);
-        page.alignment = TextAlignmentOptions.Center;
+        PlaceReadableRect(root, "ShopPurchaseBox", 425f, 132f, 300f, 215f);
+        Transform purchaseBox = FindSceneTransform(root, "ShopPurchaseBox");
+        if (purchaseBox == null) return;
+
+        PlaceReadableRect(purchaseBox, "Count", 16f, 168f, 68f, 40f);
+        PlaceReadableRect(purchaseBox, "ShopLotCountText", 152f, 168f, 74f, 40f);
+        ConfigureShopQuantityButton(purchaseBox, "ShopLotDecreaseButton", 86f, "-", 4.4f);
+        ConfigureShopQuantityButton(purchaseBox, "ShopLotIncreaseButton", 228f, "+", 1.9f);
     }
 
-    private static void ConfigureShopPageButton(Button button, string caption, float right)
+    private void ConfigureShopQuantityButton(Transform purchaseBox, string name, float left, string symbol, float glyphOffset)
     {
+        Button button = FindSceneComponent<Button>(purchaseBox, name);
         if (button == null) return;
-        PositionShopPageControl(button.transform as RectTransform, right, 96f);
-        SetSceneButtonText(button, caption);
-        ApplyPresentationButton(button, false, 21f);
+
+        PlaceReadableRect(purchaseBox, name, left, 168f, 64f, 40f);
+        TMP_Text label = button.GetComponentInChildren<TMP_Text>(true);
+        if (label == null) return;
+
+        Stretch(label.rectTransform);
+        label.rectTransform.anchoredPosition = Vector2.up * glyphOffset;
+        label.text = symbol;
+        label.enableAutoSizing = false;
+        label.enableWordWrapping = false;
+        label.overflowMode = TextOverflowModes.Overflow;
+        label.alignment = TextAlignmentOptions.Center;
+        label.fontSize = 28f;
+        label.fontStyle = FontStyles.Bold;
+        label.color = Color.white;
+        label.margin = Vector4.zero;
+        label.raycastTarget = false;
     }
 
-    private static void PositionShopPageControl(RectTransform rectangle, float right, float width)
+    private void ConfigureShopHistoryLink(Transform root)
     {
-        if (rectangle == null) return;
-        rectangle.anchorMin = rectangle.anchorMax = new Vector2(1f, 0f);
-        rectangle.pivot = new Vector2(1f, 0f);
-        rectangle.anchoredPosition = new Vector2(right, 32f);
-        rectangle.sizeDelta = new Vector2(width, 44f);
+        Button button = FindSceneComponent<Button>(root, "ShopBuyCrystalButton");
+        if (button == null) return;
+
+        TMP_Text label = button.GetComponentInChildren<TMP_Text>(true);
+        Image background = button.GetComponent<Image>();
+        if (label == null || background == null) return;
+
+        background.sprite = null;
+        background.overrideSprite = null;
+        background.color = Color.clear;
+        background.raycastTarget = true;
+        button.targetGraphic = label;
+        button.transition = Selectable.Transition.ColorTint;
+        Stretch(label.rectTransform);
+        label.text = "购买记录";
+        label.enableAutoSizing = false;
+        label.enableWordWrapping = false;
+        label.fontSize = 25f;
+        label.fontStyle = FontStyles.Underline;
+        label.color = new Color32(52, 43, 36, 255);
+        label.alignment = TextAlignmentOptions.Center;
+        label.raycastTarget = false;
     }
 
     private static void ConfigureSettingsTogglePresentation(Toggle toggle, bool audible)
@@ -167,7 +201,7 @@ public partial class HomePageUI
         caption.alignment = TextAlignmentOptions.Center;
     }
 
-    private void ConfigureEquipmentPresentation(Transform root)
+    private void ConfigureEquipmentPresentation(Transform root, bool resetCostScroll = false)
     {
         if (root == null) return;
         SetSceneObjectActive(root, "EquipmentSelection", false);
@@ -178,7 +212,9 @@ public partial class HomePageUI
         float height = card.rect.height;
         float innerWidth = width - 48f;
         float columnWidth = (innerWidth - 14f) * .5f;
-        float actionTop = height - 148f;
+        float actionTop = height - 126f;
+        PlaceReadableRect(card, "EquipmentDetailEmptyTitle", 24f, 190f, innerWidth, 48f);
+        PlaceReadableRect(card, "EquipmentDetailEmptyHint", 24f, 248f, innerWidth, 34f);
         Image surface = card.GetComponent<Image>();
         if (surface != null)
         {
@@ -196,10 +232,10 @@ public partial class HomePageUI
             }
         }
 
-        PlaceReadableRect(content, "EquipmentDetailIconBackground", 24f, 24f, 88f, 88f);
-        PlaceReadableRect(content, "EquipmentDetailName", 128f, 24f, width - 152f, 56f);
-        PlaceReadableRect(content, "EquipmentDetailType", 128f, 86f, width - 152f, 28f);
-        ConfigurePresentationLabel(FindSceneComponent<TMP_Text>(content, "EquipmentDetailName"), 26f, true, true);
+        PlaceReadableRect(content, "EquipmentDetailIconBackground", 24f, 18f, 76f, 76f);
+        PlaceReadableRect(content, "EquipmentDetailName", 114f, 19f, width - 138f, 48f);
+        PlaceReadableRect(content, "EquipmentDetailType", 114f, 70f, width - 138f, 26f);
+        ConfigurePresentationLabel(FindSceneComponent<TMP_Text>(content, "EquipmentDetailName"), 24f, true, true);
         ConfigurePresentationLabel(FindSceneComponent<TMP_Text>(content, "EquipmentDetailType"), 18f, false);
 
         string[] statistics = { "Attack", "Defense", "Health", "Speed" };
@@ -209,14 +245,14 @@ public partial class HomePageUI
             Transform chip = FindSceneTransform(content, statistic + "Chip");
             if (chip == null) continue;
             PlaceReadableRect(content, statistic + "Chip", 24f + (index % 2) * (columnWidth + 14f),
-                132f + (index / 2) * 44f, columnWidth, 38f);
-            PlaceReadableRect(chip, statistic + "Mark", 0f, 3f, 28f, 30f);
-            PlaceReadableRect(chip, statistic, 36f, 0f, columnWidth - 36f, 38f);
+                104f + (index / 2) * 37f, columnWidth, 34f);
+            PlaceReadableRect(chip, statistic + "Mark", 0f, 2f, 26f, 28f);
+            PlaceReadableRect(chip, statistic, 34f, 0f, columnWidth - 34f, 34f);
             ConfigurePresentationLabel(FindSceneComponent<TMP_Text>(chip, statistic), 20f, false);
         }
 
-        PlaceReadableRect(content, "EquipmentDescriptionCard", 24f, 228f, innerWidth, 62f);
-        PlaceReadableRect(content, "EquipmentDetailDescription", 0f, 0f, innerWidth, 62f);
+        PlaceReadableRect(content, "EquipmentDescriptionCard", 24f, 181f, innerWidth, 45f);
+        PlaceReadableRect(content, "EquipmentDetailDescription", 0f, 0f, innerWidth, 45f);
         TMP_Text description = FindSceneComponent<TMP_Text>(content, "EquipmentDetailDescription");
         if (description != null)
         {
@@ -225,36 +261,53 @@ public partial class HomePageUI
             description.lineSpacing = 3f;
         }
 
-        PlaceReadableRect(content, "EquipmentUpgradePreviewViewport", 24f, 306f, innerWidth, 60f);
+        const float costTop = 230f;
+        float statusTop = actionTop - 58f;
+        float costHeight = statusTop - costTop - 6f;
+        PlaceReadableRect(content, "EquipmentUpgradePreviewViewport", 24f, costTop, innerWidth, costHeight);
         TMP_Text preview = FindSceneComponent<TMP_Text>(content, "EquipmentDetailUpgradePreview");
-        if (preview != null)
+        ScrollRect costScroll = FindSceneComponent<ScrollRect>(content, "EquipmentUpgradePreviewViewport");
+        if (preview != null && costScroll != null)
         {
-            preview.rectTransform.anchorMin = new Vector2(0f, 1f);
-            preview.rectTransform.anchorMax = new Vector2(1f, 1f);
-            preview.rectTransform.pivot = new Vector2(0f, 1f);
-            preview.rectTransform.anchoredPosition = Vector2.zero;
-            preview.rectTransform.sizeDelta = new Vector2(-8f, preview.rectTransform.sizeDelta.y);
+            RectTransform textRect = preview.rectTransform;
+            textRect.anchorMin = new Vector2(0f, 1f);
+            textRect.anchorMax = new Vector2(1f, 1f);
+            textRect.pivot = new Vector2(0f, 1f);
+            textRect.sizeDelta = new Vector2(-4f, textRect.sizeDelta.y);
             preview.enableAutoSizing = false;
             preview.fontSize = 18f;
             preview.enableWordWrapping = true;
+            preview.alignment = TextAlignmentOptions.TopLeft;
+            preview.overflowMode = TextOverflowModes.Overflow;
+            preview.margin = Vector4.zero;
             preview.color = PresentationInk;
             preview.raycastTarget = false;
+            costScroll.movementType = ScrollRect.MovementType.Clamped;
+            LayoutRebuilder.ForceRebuildLayoutImmediate(textRect);
+            costScroll.vertical = textRect.rect.height > costScroll.viewport.rect.height + .5f;
+            if (resetCostScroll || !costScroll.vertical)
+            {
+                costScroll.StopMovement();
+                textRect.anchoredPosition = Vector2.zero;
+            }
         }
-        PlaceReadableRect(content, "EquipmentDetailStatus", 24f, 378f, innerWidth, Mathf.Max(34f, actionTop - 390f));
-        ConfigurePresentationLabel(FindSceneComponent<TMP_Text>(content, "EquipmentDetailStatus"), 17f, false, true);
+        PlaceReadableRect(content, "EquipmentDetailStatus", 24f, statusTop, innerWidth, 52f);
+        TMP_Text status = FindSceneComponent<TMP_Text>(content, "EquipmentDetailStatus");
+        ConfigurePresentationLabel(status, 17f, false, true);
+        if (status != null) status.maxVisibleLines = 3;
 
         ConfigureEquipmentAction(content, "EquipmentActionButton", 24f, actionTop, columnWidth, false);
         ConfigureEquipmentAction(content, "EquipmentLockButton", 38f + columnWidth, actionTop, columnWidth, false);
-        ConfigureEquipmentAction(content, "EquipmentUpgradeButton", 24f, actionTop + 62f, columnWidth, false);
-        ConfigureEquipmentAction(content, "EquipmentAutoUpgradeButton", 38f + columnWidth, actionTop + 62f, columnWidth, true);
+        ConfigureEquipmentAction(content, "EquipmentUpgradeButton", 24f, actionTop + 56f, columnWidth, false);
+        ConfigureEquipmentAction(content, "EquipmentAutoUpgradeButton", 38f + columnWidth, actionTop + 56f, columnWidth, true);
     }
 
     private static void ConfigureEquipmentAction(Transform root, string name, float left, float top, float width, bool primary)
     {
         Button button = FindSceneComponent<Button>(root, name);
         if (button == null) return;
-        PlaceReadableRect(root, name, left, top, width, 52f);
-        ApplyPresentationButton(button, primary, 23f);
+        PlaceReadableRect(root, name, left, top, width, 46f);
+        ApplyPresentationButton(button, primary, 21f);
     }
 
     private void ConfigureTaskRowPresentation(Transform row, TaskDisplayItem task)
@@ -279,8 +332,24 @@ public partial class HomePageUI
         float rightLeft = width * .67f;
         float rightWidth = width - rightLeft - 32f;
         PlaceReadableRect(row, "TaskItemTitle", 28f, 14f, leftWidth, 32f);
-        PlaceReadableRect(row, "TaskItemDescription", 28f, 51f, leftWidth, 26f);
-        PlaceReadableRect(row, "TaskReward", 28f, 89f, leftWidth, 32f);
+        const float descriptionTop = 48f;
+        float descriptionHeight = 26f;
+        TMP_Text description = FindSceneComponent<TMP_Text>(row, "TaskItemDescription");
+        if (description != null)
+        {
+            ConfigurePresentationLabel(description, 18f, false, true);
+            description.enableAutoSizing = false;
+            description.fontSize = 18f;
+            description.alignment = TextAlignmentOptions.TopLeft;
+            description.maxVisibleLines = int.MaxValue;
+            description.overflowMode = TextOverflowModes.Overflow;
+            description.margin = Vector4.zero;
+            descriptionHeight = Mathf.Max(descriptionHeight, Mathf.Ceil(description.GetPreferredValues(description.text, leftWidth, 0f).y));
+        }
+        PlaceReadableRect(row, "TaskItemDescription", 28f, descriptionTop, leftWidth, descriptionHeight);
+        float rewardTop = Mathf.Max(89f, descriptionTop + descriptionHeight + 8f);
+        PlaceReadableRect(row, "TaskReward", 28f, rewardTop, leftWidth, 32f);
+        rectangle.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, Mathf.Max(rectangle.rect.height, rewardTop + 44f));
         Transform reward = FindSceneTransform(row, "TaskReward");
         Image rewardIcon = FindSceneComponent<Image>(row, "TaskRewardIcon");
         if (rewardIcon == null && reward != null)
@@ -293,11 +362,17 @@ public partial class HomePageUI
         if (rewardFallback != null) rewardFallback.alignment = TextAlignmentOptions.Center;
         SetSceneObjectActive(row, "TaskProgressTitle", false);
         PlaceReadableRect(row, "TaskProgressValue", rightLeft, 14f, rightWidth, 28f);
-        PlaceReadableRect(row, "TaskProgressBackground", rightLeft, 47f, rightWidth, 12f);
-        PlaceReadableRect(row, "TaskProgressFill", rightLeft + 2f, 49f, rightWidth - 4f, 8f);
+        Image track = FindSceneComponent<Image>(row, "TaskProgressBackground");
+        Image fill = FindSceneComponent<Image>(row, "TaskProgressFill");
+        float trackWidth = Mathf.Min(rightWidth, 184f);
+        float trackLeft = width - 32f - trackWidth;
+        float trackHeight = track != null && track.sprite != null ? trackWidth * track.sprite.rect.height / track.sprite.rect.width : 20f;
+        float fillWidth = trackWidth - 4f;
+        float fillHeight = fill != null && fill.sprite != null ? fillWidth * fill.sprite.rect.height / fill.sprite.rect.width : trackHeight - 4f;
+        PlaceReadableRect(row, "TaskProgressBackground", trackLeft, 46f, trackWidth, trackHeight);
+        PlaceReadableRect(row, "TaskProgressFill", trackLeft + 2f, 46f + (trackHeight - fillHeight) * .5f, fillWidth, fillHeight);
         PlaceReadableRect(row, "TaskActionButton", width - 220f, 73f, 188f, 48f);
         ConfigurePresentationLabel(FindSceneComponent<TMP_Text>(row, "TaskItemTitle"), 24f, true);
-        ConfigurePresentationLabel(FindSceneComponent<TMP_Text>(row, "TaskItemDescription"), 18f, false);
         ConfigurePresentationLabel(FindSceneComponent<TMP_Text>(row, "TaskRewardText"), 20f, true);
         TMP_Text progress = FindSceneComponent<TMP_Text>(row, "TaskProgressValue");
         ConfigurePresentationLabel(progress, 20f, true);

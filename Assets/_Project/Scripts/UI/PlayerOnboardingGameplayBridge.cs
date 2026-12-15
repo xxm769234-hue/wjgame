@@ -84,6 +84,17 @@ public sealed class PlayerOnboardingGameplayBridge : MonoBehaviour
         return controller != null && controller.IsOnboardingBattlePresentationActive;
     }
 
+    [Preserve]
+    public static bool OpenBuildingReminderTarget(long buildingConfigId, int playerId, string token)
+    {
+        if (!IsSessionCurrent(playerId, token) || BackendGameService.Instance.IsConnecting
+            || MapManager.Instance == null || LandInfoPanel.Instance == null || BuildingManager.Instance == null)
+            return false;
+
+        LandInfoPanel.Instance.OpenBuildingReminder(buildingConfigId);
+        return true;
+    }
+
     public static void NotifyBusinessSucceeded()
     {
         if (notifyBusinessSucceeded == null)

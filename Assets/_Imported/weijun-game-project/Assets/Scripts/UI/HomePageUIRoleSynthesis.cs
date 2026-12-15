@@ -49,7 +49,7 @@ public partial class HomePageUI
         CloseSynthesisPanel();
         synthesisNpcId = npcId;
         var root = rolePanelObject.GetComponent<HomePageScenePanel>().PanelRoot;
-        Image shade = CreateImage("Role Synthesis",root,new Color32(40,27,36,178));
+        Image shade = CreateImage("Role Synthesis", root, HomePageScenePanel.DialogBackdropColor);
         synthesisOverlay = shade.gameObject;
         shade.raycastTarget = true;
         BookArea(shade.transform,0,0,1,1);

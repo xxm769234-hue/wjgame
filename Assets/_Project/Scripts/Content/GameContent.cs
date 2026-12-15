@@ -184,6 +184,12 @@ public static class GameContent
         return request;
     }
 
+    public static bool HasRemoteAsset(string key)
+    {
+        Initialize();
+        return settings.enabled && Assets.ContainsKey(key + "|object");
+    }
+
     private static IEnumerator LoadAsset(string key, Type type, string pendingKey, ContentRequest request)
     {
         yield return null;
@@ -480,18 +486,30 @@ public static class GameContent
         if (failure == null && version != navigationVersion) failure = "Navigation cancelled.";
         if (failure == null)
         {
-            if (version == navigationVersion) Runner.ShowScenePreparation();
+            Runner.ShowScenePreparation();
+            yield return null;
+        }
+        if (failure == null && version != navigationVersion) failure = "Navigation cancelled.";
+        if (failure == null)
+        {
             AsyncOperation operation = SceneManager.LoadSceneAsync(scene.path, mode);
             while (!operation.isDone)
             {
                 request.progress = .95f + .05f * Mathf.Clamp01(operation.progress / .9f);
+                if (version == navigationVersion) Runner.Progress = request.progress;
                 yield return null;
             }
             Scene loaded = SceneManager.GetSceneByPath(scene.path);
-            if (loaded.IsValid() && loaded.isLoaded)
+            if (loaded.IsValid() && loaded.isLoaded && (mode != LoadSceneMode.Single || SceneManager.GetActiveScene() == loaded))
             {
                 if (ScenePins.TryGetValue(loaded.handle, out List<BundleState> previous)) Unpin(previous);
                 ScenePins[loaded.handle] = pinned;
+                request.progress = 1f;
+                if (version == navigationVersion)
+                {
+                    Runner.Progress = 1f;
+                    yield return null;
+                }
             }
             else failure = "Scene activation failed: " + name;
         }

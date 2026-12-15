@@ -1,0 +1,777 @@
+fileFormatVersion: 2
+guid: b979eebf42a953aeba85aa9af37d74b8
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 100
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: enemy_boss_whale_StarCoreBlast_0031
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1243
+        width: 387
+        height: 295
+      alignment: 9
+      pivot:
+        x: 0.44822580194868644
+        y: 0.0064423235148921565
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 790d0627d54d5bf8841e97a07370686c
+      internalID: 21300062
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_StarCoreBlast_0032
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 1244
+        width: 389
+        height: 294
+      alignment: 9
+      pivot:
+        x: 0.445921299110904
+        y: 0.006464236179908767
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46214a5bb50459acb7e987eac086fcec
+      internalID: 21300064
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_StarCoreBlast_0033
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 1244
+        width: 390
+        height: 294
+      alignment: 9
+      pivot:
+        x: 0.44477791116446574
+        y: 0.006464236179908767
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02333195c6ac5e0a8d4ece7ea427941b
+      internalID: 21300066
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_StarCoreBlast_0034
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 1244
+        width: 390
+        height: 294
+      alignment: 9
+      pivot:
+        x: 0.44477791116446574
+        y: 0.006464236179908767
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f6668ba33bf53beb6fd3a5de460ddb9
+      internalID: 21300068
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_StarCoreBlast_0035
+      rect:
+        serializedVersion: 2
+        x: 1574
+        y: 1244
+        width: 390
+        height: 294
+      alignment: 9
+      pivot:
+        x: 0.44477791116446574
+        y: 0.006464236179908767
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb5ef18983ed5049962cd7781f0f57d7
+      internalID: 21300070
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_StarCoreBlast_0036
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 945
+        width: 390
+        height: 294
+      alignment: 9
+      pivot:
+        x: 0.44477791116446574
+        y: 0.006464236179908767
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3f55edf694e54699498714a40a04464
+      internalID: 21300072
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_StarCoreBlast_0037
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 945
+        width: 390
+        height: 294
+      alignment: 9
+      pivot:
+        x: 0.44477791116446574
+        y: 0.006464236179908767
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0c78483421f5fa69f750e2496d5ae9e
+      internalID: 21300074
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_StarCoreBlast_0038
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 945
+        width: 390
+        height: 294
+      alignment: 9
+      pivot:
+        x: 0.44477791116446574
+        y: 0.006464236179908767
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91b6c4162f235b71a2ba34d69c503d95
+      internalID: 21300076
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_StarCoreBlast_0039
+      rect:
+        serializedVersion: 2
+        x: 1184
+        y: 945
+        width: 390
+        height: 294
+      alignment: 9
+      pivot:
+        x: 0.44477791116446574
+        y: 0.006464236179908767
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f28d25ac99435279898cf01e88d7df90
+      internalID: 21300078
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_StarCoreBlast_0040
+      rect:
+        serializedVersion: 2
+        x: 1578
+        y: 945
+        width: 390
+        height: 294
+      alignment: 9
+      pivot:
+        x: 0.44477791116446574
+        y: 0.006464236179908767
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2b2c38de8fd55cd964e81fe6319cda6
+      internalID: 21300080
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_StarCoreBlast_0041
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 646
+        width: 390
+        height: 295
+      alignment: 9
+      pivot:
+        x: 0.44477791116446574
+        y: 0.0064423235148921565
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: faa6270ef1a95739bb6b63c022c0629b
+      internalID: 21300082
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_StarCoreBlast_0042
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 645
+        width: 390
+        height: 296
+      alignment: 9
+      pivot:
+        x: 0.44477791116446574
+        y: 0.006420558908422858
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e08efadf171053f18dcb1bbdf96c0ef4
+      internalID: 21300084
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_StarCoreBlast_0043
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 641
+        width: 388
+        height: 300
+      alignment: 9
+      pivot:
+        x: 0.4470705808096434
+        y: 0.006334951456310578
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9be89ba2fce5a8bb3f13e9b93552283
+      internalID: 21300086
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_StarCoreBlast_0044
+      rect:
+        serializedVersion: 2
+        x: 1182
+        y: 635
+        width: 385
+        height: 306
+      alignment: 9
+      pivot:
+        x: 0.4505542476730952
+        y: 0.006210736721873111
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0adff586814f53d2bbf04d99ffd915b5
+      internalID: 21300088
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_StarCoreBlast_0045
+      rect:
+        serializedVersion: 2
+        x: 1571
+        y: 627
+        width: 382
+        height: 314
+      alignment: 9
+      pivot:
+        x: 0.4540926318171247
+        y: 0.006052501391379583
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e774013f51f65f95bc507bd6212e7888
+      internalID: 21300090
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_StarCoreBlast_0046
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 303
+        width: 378
+        height: 320
+      alignment: 9
+      pivot:
+        x: 0.45889784485222657
+        y: 0.0059390169902912016
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38cac718348f5cf384d8bbcb36b9a94b
+      internalID: 21300092
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_StarCoreBlast_0047
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 301
+        width: 369
+        height: 322
+      alignment: 9
+      pivot:
+        x: 0.459250366813392
+        y: 0.005902128686003705
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b0cae2d38ca574e82cb4194f1699bb7
+      internalID: 21300094
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_StarCoreBlast_0048
+      rect:
+        serializedVersion: 2
+        x: 757
+        y: 303
+        width: 354
+        height: 320
+      alignment: 9
+      pivot:
+        x: 0.46741069309079564
+        y: 0.0059390169902912016
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44847a14c6b9568ea825779ca30995a0
+      internalID: 21300096
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_StarCoreBlast_0049
+      rect:
+        serializedVersion: 2
+        x: 1115
+        y: 309
+        width: 331
+        height: 314
+      alignment: 9
+      pivot:
+        x: 0.48478364155329806
+        y: 0.006052501391379583
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b3bb88a88975a5b9c2ce1526840cf71
+      internalID: 21300098
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_StarCoreBlast_0050
+      rect:
+        serializedVersion: 2
+        x: 1450
+        y: 317
+        width: 320
+        height: 306
+      alignment: 9
+      pivot:
+        x: 0.49832307923169267
+        y: 0.006210736721873111
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b80ef22f48a57cb823862e53cb3d8be
+      internalID: 21300100
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_StarCoreBlast_0051
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 318
+        height: 295
+      alignment: 9
+      pivot:
+        x: 0.5014571866482442
+        y: 0.0064423235148921565
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d8cdb88e87f52069b95bde1cc863562
+      internalID: 21300102
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_StarCoreBlast_0052
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 9
+        width: 319
+        height: 288
+      alignment: 9
+      pivot:
+        x: 0.49988522054589857
+        y: 0.010071129989212446
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1eed6a3be1ca5acda3f2737be3ee86fa
+      internalID: 21300104
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_StarCoreBlast_0053
+      rect:
+        serializedVersion: 2
+        x: 647
+        y: 12
+        width: 319
+        height: 285
+      alignment: 9
+      pivot:
+        x: 0.49988522054589857
+        y: 0.010177141883835672
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2f9960453da5594a1bc7dc733f92673
+      internalID: 21300106
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5b8013fe9a17511a822480725bd8640a
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      enemy_boss_whale_StarCoreBlast_0031: 21300062
+      enemy_boss_whale_StarCoreBlast_0032: 21300064
+      enemy_boss_whale_StarCoreBlast_0033: 21300066
+      enemy_boss_whale_StarCoreBlast_0034: 21300068
+      enemy_boss_whale_StarCoreBlast_0035: 21300070
+      enemy_boss_whale_StarCoreBlast_0036: 21300072
+      enemy_boss_whale_StarCoreBlast_0037: 21300074
+      enemy_boss_whale_StarCoreBlast_0038: 21300076
+      enemy_boss_whale_StarCoreBlast_0039: 21300078
+      enemy_boss_whale_StarCoreBlast_0040: 21300080
+      enemy_boss_whale_StarCoreBlast_0041: 21300082
+      enemy_boss_whale_StarCoreBlast_0042: 21300084
+      enemy_boss_whale_StarCoreBlast_0043: 21300086
+      enemy_boss_whale_StarCoreBlast_0044: 21300088
+      enemy_boss_whale_StarCoreBlast_0045: 21300090
+      enemy_boss_whale_StarCoreBlast_0046: 21300092
+      enemy_boss_whale_StarCoreBlast_0047: 21300094
+      enemy_boss_whale_StarCoreBlast_0048: 21300096
+      enemy_boss_whale_StarCoreBlast_0049: 21300098
+      enemy_boss_whale_StarCoreBlast_0050: 21300100
+      enemy_boss_whale_StarCoreBlast_0051: 21300102
+      enemy_boss_whale_StarCoreBlast_0052: 21300104
+      enemy_boss_whale_StarCoreBlast_0053: 21300106
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

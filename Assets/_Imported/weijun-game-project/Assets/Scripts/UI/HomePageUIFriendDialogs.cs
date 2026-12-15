@@ -132,7 +132,7 @@ public partial class HomePageUI
         if (paperTemplate == null || textTemplate == null || actionTemplate == null || cancelTemplate == null) return false;
 
         Image overlay = CreateFriendDialogImage(null, root, "FriendRequestsOverlay", Vector2.zero, Vector2.zero);
-        overlay.color = new Color(0f, 0f, 0f, 0.55f);
+        overlay.color = HomePageScenePanel.DialogBackdropColor;
         overlay.rectTransform.anchorMin = Vector2.zero;
         overlay.rectTransform.anchorMax = Vector2.one;
         overlay.rectTransform.offsetMin = overlay.rectTransform.offsetMax = Vector2.zero;

@@ -249,7 +249,7 @@ public sealed class IdleAdventureActorView : MonoBehaviour
         emptyText = emptyLabel;
     }
 
-    public void Apply(IdleAdventureCombatant combatant)
+    public void Apply(IdleAdventureCombatant combatant, bool useTopHealthBar = false)
     {
         if (!HasViewBindings) return;
 
@@ -258,7 +258,7 @@ public sealed class IdleAdventureActorView : MonoBehaviour
         if (!hasCombatant) CancelAnimation();
         root.gameObject.SetActive(hasCombatant);
         actorRoot.gameObject.SetActive(visibleCombatant || battleAnimation != null && battleAnimation.IsPlayingDeath);
-        healthFill.transform.parent.gameObject.SetActive(visibleCombatant);
+        healthFill.transform.parent.gameObject.SetActive(visibleCombatant && !useTopHealthBar);
         nameText.gameObject.SetActive(false);
         buffIconRow.gameObject.SetActive(visibleCombatant);
         emptyText.gameObject.SetActive(false);

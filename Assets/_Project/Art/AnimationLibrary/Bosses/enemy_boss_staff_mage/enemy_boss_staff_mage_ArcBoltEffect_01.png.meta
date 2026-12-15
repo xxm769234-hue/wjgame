@@ -1,0 +1,1645 @@
+fileFormatVersion: 2
+guid: 6b4c0046c3695bdbae0cb841f8e0d67c
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 100
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0000
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1667
+        width: 3
+        height: 3
+      alignment: 9
+      pivot:
+        x: 0.3333333333333333
+        y: 0.6666666666666667
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28b1464011fd55faa71ac19b48697d3c
+      internalID: 21300000
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0001
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 1667
+        width: 3
+        height: 3
+      alignment: 9
+      pivot:
+        x: 0.3333333333333333
+        y: 0.6666666666666667
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ebb437999b558ca98c7ed882d17d793
+      internalID: 21300002
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0002
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 1667
+        width: 3
+        height: 3
+      alignment: 9
+      pivot:
+        x: 0.3333333333333333
+        y: 0.6666666666666667
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6917c5697b05c1ab38035d9f7386c7d
+      internalID: 21300004
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0003
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 1667
+        width: 3
+        height: 3
+      alignment: 9
+      pivot:
+        x: 0.3333333333333333
+        y: 0.6666666666666667
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 811b6051ceae5f089ab641e6d62820ef
+      internalID: 21300006
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0004
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 1664
+        width: 68
+        height: 6
+      alignment: 9
+      pivot:
+        x: 0.9705882352941176
+        y: 0.5
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f544e91dfc855d39ee77dc27edcafb2
+      internalID: 21300008
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0005
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 1656
+        width: 73
+        height: 14
+      alignment: 9
+      pivot:
+        x: 0.9726027397260274
+        y: 0.5
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 300cf95859ed5dc690f7b2dba5ed3d1b
+      internalID: 21300010
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0006
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 1633
+        width: 84
+        height: 37
+      alignment: 9
+      pivot:
+        x: 0.9761904761904762
+        y: 0.4864864864864865
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a78b2828168e5084ad2fabbfd026a994
+      internalID: 21300012
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0007
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 1612
+        width: 95
+        height: 58
+      alignment: 9
+      pivot:
+        x: 0.9789473684210527
+        y: 0.48275862068965514
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac85ffe06448567aa837d534cb6c1892
+      internalID: 21300014
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0008
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 1611
+        width: 97
+        height: 59
+      alignment: 9
+      pivot:
+        x: 0.979381443298969
+        y: 0.47457627118644063
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77fb9e911a8a531cb179944168c21fdf
+      internalID: 21300016
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0009
+      rect:
+        serializedVersion: 2
+        x: 467
+        y: 1601
+        width: 100
+        height: 69
+      alignment: 9
+      pivot:
+        x: 0.98
+        y: 0.49275362318840576
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09e11588f6cd534497f4ed730e5b09fc
+      internalID: 21300018
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0010
+      rect:
+        serializedVersion: 2
+        x: 571
+        y: 1597
+        width: 102
+        height: 73
+      alignment: 9
+      pivot:
+        x: 0.9803921568627451
+        y: 0.4931506849315068
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92233fd75c6558afa964fe65a9bf8c5c
+      internalID: 21300020
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0011
+      rect:
+        serializedVersion: 2
+        x: 677
+        y: 1595
+        width: 104
+        height: 75
+      alignment: 9
+      pivot:
+        x: 0.9807692307692307
+        y: 0.48
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ae9ed4bf5605f11a8611116e9e5870d
+      internalID: 21300022
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0012
+      rect:
+        serializedVersion: 2
+        x: 785
+        y: 1593
+        width: 105
+        height: 77
+      alignment: 9
+      pivot:
+        x: 0.9714285714285714
+        y: 0.4675324675324676
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c60f7efbb165545a14be4a16150e906
+      internalID: 21300024
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0013
+      rect:
+        serializedVersion: 2
+        x: 894
+        y: 1589
+        width: 134
+        height: 81
+      alignment: 9
+      pivot:
+        x: 0.7835820895522388
+        y: 0.4814814814814815
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f208b5fd8ed51c3a3b634cd2f3b74bc
+      internalID: 21300026
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0014
+      rect:
+        serializedVersion: 2
+        x: 1032
+        y: 1583
+        width: 176
+        height: 87
+      alignment: 9
+      pivot:
+        x: 0.5909090909090909
+        y: 0.49425287356321834
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b12415a8cd7554f3b1cc8cfc53442e48
+      internalID: 21300028
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0015
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 1583
+        width: 216
+        height: 87
+      alignment: 9
+      pivot:
+        x: 0.4675925925925926
+        y: 0.48275862068965514
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4ffe1de937c5473b26be348bd038ad1
+      internalID: 21300030
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0016
+      rect:
+        serializedVersion: 2
+        x: 1432
+        y: 1583
+        width: 275
+        height: 87
+      alignment: 9
+      pivot:
+        x: 0.37454545454545457
+        y: 0.49425287356321834
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d74fb8c99835dce92cd81e64803dc88
+      internalID: 21300032
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0017
+      rect:
+        serializedVersion: 2
+        x: 1711
+        y: 1579
+        width: 329
+        height: 91
+      alignment: 9
+      pivot:
+        x: 0.3130699088145897
+        y: 0.5054945054945055
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60debd171c3e56a5bf8e3eabd673c3ba
+      internalID: 21300034
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0018
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1485
+        width: 344
+        height: 90
+      alignment: 9
+      pivot:
+        x: 0.3023255813953488
+        y: 0.48888888888888893
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29cfad09e2e35fb8a244132431fcdfe6
+      internalID: 21300036
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0019
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 1482
+        width: 345
+        height: 93
+      alignment: 9
+      pivot:
+        x: 0.30434782608695654
+        y: 0.4946236559139785
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 744e4ed8177955d2b28a9fe0aceb9227
+      internalID: 21300038
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0020
+      rect:
+        serializedVersion: 2
+        x: 699
+        y: 1481
+        width: 346
+        height: 94
+      alignment: 9
+      pivot:
+        x: 0.3063583815028902
+        y: 0.5
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60f4900dcc285078bcbc75fdcaac52a8
+      internalID: 21300040
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0021
+      rect:
+        serializedVersion: 2
+        x: 1049
+        y: 1483
+        width: 345
+        height: 92
+      alignment: 9
+      pivot:
+        x: 0.30434782608695654
+        y: 0.48913043478260865
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5d4c06546ff5dda9a77d2d6c3934ad9
+      internalID: 21300042
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0022
+      rect:
+        serializedVersion: 2
+        x: 1398
+        y: 1483
+        width: 345
+        height: 92
+      alignment: 9
+      pivot:
+        x: 0.30434782608695654
+        y: 0.48913043478260865
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70bcdffb039857a387d95d7c9865bbd2
+      internalID: 21300044
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0023
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1386
+        width: 345
+        height: 91
+      alignment: 9
+      pivot:
+        x: 0.30434782608695654
+        y: 0.4945054945054945
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1157df18f6685099a1cc19cd5e3428e5
+      internalID: 21300046
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0024
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 1387
+        width: 344
+        height: 90
+      alignment: 9
+      pivot:
+        x: 0.3023255813953488
+        y: 0.48888888888888893
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e26395452e65f779429d4bc61fd1655
+      internalID: 21300048
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0025
+      rect:
+        serializedVersion: 2
+        x: 699
+        y: 1388
+        width: 344
+        height: 89
+      alignment: 9
+      pivot:
+        x: 0.3023255813953488
+        y: 0.4831460674157303
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6a909c3df505dc399f9ae6268f8dbb6
+      internalID: 21300050
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0026
+      rect:
+        serializedVersion: 2
+        x: 1047
+        y: 1382
+        width: 345
+        height: 95
+      alignment: 9
+      pivot:
+        x: 0.30434782608695654
+        y: 0.49473684210526314
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7581473554559bda437ff4a05f95a68
+      internalID: 21300052
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0027
+      rect:
+        serializedVersion: 2
+        x: 1396
+        y: 1388
+        width: 343
+        height: 89
+      alignment: 9
+      pivot:
+        x: 0.30029154518950435
+        y: 0.4831460674157303
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d23274bd3115ca28f5874e3bd3b9424
+      internalID: 21300054
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0028
+      rect:
+        serializedVersion: 2
+        x: 1743
+        y: 1396
+        width: 288
+        height: 81
+      alignment: 9
+      pivot:
+        x: 0.3472222222222222
+        y: 0.49382716049382713
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d707f7eaf5fc5cad868929629834b54f
+      internalID: 21300056
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0029
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1305
+        width: 189
+        height: 73
+      alignment: 9
+      pivot:
+        x: 0.5079365079365079
+        y: 0.4931506849315068
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17743040e6a456598bf8e21ec9b27d80
+      internalID: 21300058
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0030
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 1321
+        width: 92
+        height: 57
+      alignment: 9
+      pivot:
+        x: 0.9782608695652174
+        y: 0.4736842105263158
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2c5cba06e4b506c860d0b5aae28a4aa
+      internalID: 21300060
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0031
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 1324
+        width: 92
+        height: 54
+      alignment: 9
+      pivot:
+        x: 0.9782608695652174
+        y: 0.4814814814814815
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2550eedd6fc35191a5e520c57610fad9
+      internalID: 21300062
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0032
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 1321
+        width: 96
+        height: 57
+      alignment: 9
+      pivot:
+        x: 0.9791666666666666
+        y: 0.49122807017543857
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efc2818c42ca5ca08d5aaef5523edebc
+      internalID: 21300064
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0033
+      rect:
+        serializedVersion: 2
+        x: 487
+        y: 1190
+        width: 196
+        height: 188
+      alignment: 9
+      pivot:
+        x: 0.8112244897959183
+        y: 0.48404255319148937
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3503b15664a252b2964f7d3b14c5193e
+      internalID: 21300066
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0034
+      rect:
+        serializedVersion: 2
+        x: 687
+        y: 1103
+        width: 283
+        height: 275
+      alignment: 9
+      pivot:
+        x: 0.7137809187279152
+        y: 0.4945454545454545
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a76a5a9b010158b6b241603be8ffd734
+      internalID: 21300068
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0035
+      rect:
+        serializedVersion: 2
+        x: 974
+        y: 1077
+        width: 309
+        height: 301
+      alignment: 9
+      pivot:
+        x: 0.6957928802588996
+        y: 0.4950166112956811
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76c8c5212f94511199396b54d87c45a1
+      internalID: 21300070
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0036
+      rect:
+        serializedVersion: 2
+        x: 1287
+        y: 1061
+        width: 328
+        height: 317
+      alignment: 9
+      pivot:
+        x: 0.6859756097560976
+        y: 0.48895899053627756
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6138c22dfc905beb907af765f2081863
+      internalID: 21300072
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0037
+      rect:
+        serializedVersion: 2
+        x: 1619
+        y: 1047
+        width: 338
+        height: 331
+      alignment: 9
+      pivot:
+        x: 0.6804733727810651
+        y: 0.49244712990936557
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 496733cf8c0b57bab8fc3cb468eb388e
+      internalID: 21300074
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0038
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 705
+        width: 346
+        height: 338
+      alignment: 9
+      pivot:
+        x: 0.6763005780346821
+        y: 0.49112426035502954
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf994bca89fd542a839629496d949de4
+      internalID: 21300076
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0039
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 701
+        width: 350
+        height: 342
+      alignment: 9
+      pivot:
+        x: 0.6685714285714286
+        y: 0.4970760233918129
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e24cdd6b2175aefa4de3f8734c065d6
+      internalID: 21300078
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0040
+      rect:
+        serializedVersion: 2
+        x: 706
+        y: 699
+        width: 354
+        height: 344
+      alignment: 9
+      pivot:
+        x: 0.6666666666666666
+        y: 0.5
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fb8ae129b1c5e4284d86ad3e6e95b05
+      internalID: 21300080
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0041
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 699
+        width: 358
+        height: 344
+      alignment: 9
+      pivot:
+        x: 0.664804469273743
+        y: 0.5
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b328b9d5c05a576595d4a8723c5746d6
+      internalID: 21300082
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0042
+      rect:
+        serializedVersion: 2
+        x: 1426
+        y: 699
+        width: 360
+        height: 344
+      alignment: 9
+      pivot:
+        x: 0.6638888888888889
+        y: 0.5
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7121a01f3f26526ab862c0ed6cab722f
+      internalID: 21300084
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0043
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 351
+        width: 362
+        height: 344
+      alignment: 9
+      pivot:
+        x: 0.6629834254143646
+        y: 0.5
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe5cdb089b1d56ae9d2786c5546a52a0
+      internalID: 21300086
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0044
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 351
+        width: 362
+        height: 344
+      alignment: 9
+      pivot:
+        x: 0.6629834254143646
+        y: 0.5
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 419174563450500db7379ff428eb3132
+      internalID: 21300088
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0045
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 351
+        width: 362
+        height: 344
+      alignment: 9
+      pivot:
+        x: 0.6629834254143646
+        y: 0.5
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df7f9f36acbb53ebadf0738898cbe0f3
+      internalID: 21300090
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0046
+      rect:
+        serializedVersion: 2
+        x: 1100
+        y: 351
+        width: 362
+        height: 344
+      alignment: 9
+      pivot:
+        x: 0.6629834254143646
+        y: 0.5
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 740a7513dc6f56279499237d82bc2757
+      internalID: 21300092
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0047
+      rect:
+        serializedVersion: 2
+        x: 1466
+        y: 351
+        width: 362
+        height: 344
+      alignment: 9
+      pivot:
+        x: 0.6629834254143646
+        y: 0.5
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a1f5c589f07565f9752f21f62b74707
+      internalID: 21300094
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0048
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 3
+        width: 362
+        height: 344
+      alignment: 9
+      pivot:
+        x: 0.6629834254143646
+        y: 0.5
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b62963def9f05fe58ab7c56e832a4c82
+      internalID: 21300096
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0049
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 3
+        width: 362
+        height: 344
+      alignment: 9
+      pivot:
+        x: 0.6629834254143646
+        y: 0.5
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bba717698f5e5ddc85dc05096f52e387
+      internalID: 21300098
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0050
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 14
+        width: 362
+        height: 333
+      alignment: 9
+      pivot:
+        x: 0.6629834254143646
+        y: 0.5165165165165165
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b858be1239a25ebca5b8e5b46b410d62
+      internalID: 21300100
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0051
+      rect:
+        serializedVersion: 2
+        x: 1100
+        y: 14
+        width: 330
+        height: 333
+      alignment: 9
+      pivot:
+        x: 0.6303030303030303
+        y: 0.5165165165165165
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74dbbc023d045198945bff73ed2f7f9a
+      internalID: 21300102
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0052
+      rect:
+        serializedVersion: 2
+        x: 1434
+        y: 89
+        width: 257
+        height: 258
+      alignment: 9
+      pivot:
+        x: 0.708171206225681
+        y: 0.6627906976744187
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a81cc4c80f054be84573e67e8e06126
+      internalID: 21300104
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcBoltEffect_0053
+      rect:
+        serializedVersion: 2
+        x: 1695
+        y: 344
+        width: 3
+        height: 3
+      alignment: 9
+      pivot:
+        x: 0.3333333333333333
+        y: 0.6666666666666667
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffc56151c6a158b29b3b5640fd540db1
+      internalID: 21300106
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 78463f607db85c2cbf5b6fa11a2f9cf7
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      enemy_boss_staff_mage_ArcBoltEffect_0000: 21300000
+      enemy_boss_staff_mage_ArcBoltEffect_0001: 21300002
+      enemy_boss_staff_mage_ArcBoltEffect_0002: 21300004
+      enemy_boss_staff_mage_ArcBoltEffect_0003: 21300006
+      enemy_boss_staff_mage_ArcBoltEffect_0004: 21300008
+      enemy_boss_staff_mage_ArcBoltEffect_0005: 21300010
+      enemy_boss_staff_mage_ArcBoltEffect_0006: 21300012
+      enemy_boss_staff_mage_ArcBoltEffect_0007: 21300014
+      enemy_boss_staff_mage_ArcBoltEffect_0008: 21300016
+      enemy_boss_staff_mage_ArcBoltEffect_0009: 21300018
+      enemy_boss_staff_mage_ArcBoltEffect_0010: 21300020
+      enemy_boss_staff_mage_ArcBoltEffect_0011: 21300022
+      enemy_boss_staff_mage_ArcBoltEffect_0012: 21300024
+      enemy_boss_staff_mage_ArcBoltEffect_0013: 21300026
+      enemy_boss_staff_mage_ArcBoltEffect_0014: 21300028
+      enemy_boss_staff_mage_ArcBoltEffect_0015: 21300030
+      enemy_boss_staff_mage_ArcBoltEffect_0016: 21300032
+      enemy_boss_staff_mage_ArcBoltEffect_0017: 21300034
+      enemy_boss_staff_mage_ArcBoltEffect_0018: 21300036
+      enemy_boss_staff_mage_ArcBoltEffect_0019: 21300038
+      enemy_boss_staff_mage_ArcBoltEffect_0020: 21300040
+      enemy_boss_staff_mage_ArcBoltEffect_0021: 21300042
+      enemy_boss_staff_mage_ArcBoltEffect_0022: 21300044
+      enemy_boss_staff_mage_ArcBoltEffect_0023: 21300046
+      enemy_boss_staff_mage_ArcBoltEffect_0024: 21300048
+      enemy_boss_staff_mage_ArcBoltEffect_0025: 21300050
+      enemy_boss_staff_mage_ArcBoltEffect_0026: 21300052
+      enemy_boss_staff_mage_ArcBoltEffect_0027: 21300054
+      enemy_boss_staff_mage_ArcBoltEffect_0028: 21300056
+      enemy_boss_staff_mage_ArcBoltEffect_0029: 21300058
+      enemy_boss_staff_mage_ArcBoltEffect_0030: 21300060
+      enemy_boss_staff_mage_ArcBoltEffect_0031: 21300062
+      enemy_boss_staff_mage_ArcBoltEffect_0032: 21300064
+      enemy_boss_staff_mage_ArcBoltEffect_0033: 21300066
+      enemy_boss_staff_mage_ArcBoltEffect_0034: 21300068
+      enemy_boss_staff_mage_ArcBoltEffect_0035: 21300070
+      enemy_boss_staff_mage_ArcBoltEffect_0036: 21300072
+      enemy_boss_staff_mage_ArcBoltEffect_0037: 21300074
+      enemy_boss_staff_mage_ArcBoltEffect_0038: 21300076
+      enemy_boss_staff_mage_ArcBoltEffect_0039: 21300078
+      enemy_boss_staff_mage_ArcBoltEffect_0040: 21300080
+      enemy_boss_staff_mage_ArcBoltEffect_0041: 21300082
+      enemy_boss_staff_mage_ArcBoltEffect_0042: 21300084
+      enemy_boss_staff_mage_ArcBoltEffect_0043: 21300086
+      enemy_boss_staff_mage_ArcBoltEffect_0044: 21300088
+      enemy_boss_staff_mage_ArcBoltEffect_0045: 21300090
+      enemy_boss_staff_mage_ArcBoltEffect_0046: 21300092
+      enemy_boss_staff_mage_ArcBoltEffect_0047: 21300094
+      enemy_boss_staff_mage_ArcBoltEffect_0048: 21300096
+      enemy_boss_staff_mage_ArcBoltEffect_0049: 21300098
+      enemy_boss_staff_mage_ArcBoltEffect_0050: 21300100
+      enemy_boss_staff_mage_ArcBoltEffect_0051: 21300102
+      enemy_boss_staff_mage_ArcBoltEffect_0052: 21300104
+      enemy_boss_staff_mage_ArcBoltEffect_0053: 21300106
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

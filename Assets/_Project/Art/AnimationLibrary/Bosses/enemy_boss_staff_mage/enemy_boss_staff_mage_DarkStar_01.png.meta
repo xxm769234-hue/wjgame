@@ -1,0 +1,1085 @@
+fileFormatVersion: 2
+guid: ee8ce1076a4b51c2beaf9ee9bbc6f614
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 100
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_DarkStar_0000
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1672
+        width: 258
+        height: 282
+      alignment: 9
+      pivot:
+        x: 0.5028315656319937
+        y: 0.007092198581560294
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9faf56c7e4875b85a01c4a233f526372
+      internalID: 21300000
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_DarkStar_0001
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 1672
+        width: 258
+        height: 282
+      alignment: 9
+      pivot:
+        x: 0.5028315656319937
+        y: 0.007092198581560294
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2371b7dc7b48593a8127fa037c06d3bb
+      internalID: 21300002
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_DarkStar_0002
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 1672
+        width: 265
+        height: 282
+      alignment: 9
+      pivot:
+        x: 0.5159643167285071
+        y: 0.007092198581560294
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45d1a083b8c657e9a20cea248f4ae43d
+      internalID: 21300004
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_DarkStar_0003
+      rect:
+        serializedVersion: 2
+        x: 795
+        y: 1672
+        width: 305
+        height: 282
+      alignment: 9
+      pivot:
+        x: 0.5794444063378832
+        y: 0.007092198581560294
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f98238f829b5fb5bdaa9f3032921f8d
+      internalID: 21300006
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_DarkStar_0004
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 1673
+        width: 349
+        height: 281
+      alignment: 9
+      pivot:
+        x: 0.6324657419285226
+        y: 0.007117437722419906
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25a0f4d0709052aaa943bdb7235c632b
+      internalID: 21300008
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_DarkStar_0005
+      rect:
+        serializedVersion: 2
+        x: 1457
+        y: 1678
+        width: 379
+        height: 276
+      alignment: 9
+      pivot:
+        x: 0.661558163411753
+        y: 0.007246376811594235
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fab264a3724254cf8692d2e3389b1570
+      internalID: 21300010
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_DarkStar_0006
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1393
+        width: 389
+        height: 275
+      alignment: 9
+      pivot:
+        x: 0.6702584676942271
+        y: 0.0072727272727273196
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d0d9b4599225ff5abc8d64a75bfcd36
+      internalID: 21300012
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_DarkStar_0007
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 1393
+        width: 423
+        height: 275
+      alignment: 9
+      pivot:
+        x: 0.6967625152081663
+        y: 0.0072727272727273196
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7eb65a38275a57139783692a4b0971c7
+      internalID: 21300014
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_DarkStar_0008
+      rect:
+        serializedVersion: 2
+        x: 822
+        y: 1395
+        width: 428
+        height: 273
+      alignment: 9
+      pivot:
+        x: 0.7003050091893794
+        y: 0.0073260073260073
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd1b37fa677856bfb4a43caecd6dc966
+      internalID: 21300016
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_DarkStar_0009
+      rect:
+        serializedVersion: 2
+        x: 1254
+        y: 1395
+        width: 433
+        height: 273
+      alignment: 9
+      pivot:
+        x: 0.703765690376569
+        y: 0.0073260073260073
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54e81d320f005f1783adb7b847105d10
+      internalID: 21300018
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_DarkStar_0010
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1115
+        width: 433
+        height: 274
+      alignment: 9
+      pivot:
+        x: 0.703765690376569
+        y: 0.007299270072992692
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59955044efe755d6a3df9a95c76f37f0
+      internalID: 21300020
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_DarkStar_0011
+      rect:
+        serializedVersion: 2
+        x: 439
+        y: 1115
+        width: 433
+        height: 274
+      alignment: 9
+      pivot:
+        x: 0.703765690376569
+        y: 0.007299270072992692
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8db5ed4be1a50c8be5c1e99df87f5cd
+      internalID: 21300022
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_DarkStar_0012
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 1115
+        width: 422
+        height: 274
+      alignment: 9
+      pivot:
+        x: 0.6960439429693231
+        y: 0.007299270072992692
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14cd78f9e4905ab6baa9f431cebcb010
+      internalID: 21300024
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_DarkStar_0013
+      rect:
+        serializedVersion: 2
+        x: 1302
+        y: 1115
+        width: 398
+        height: 274
+      alignment: 9
+      pivot:
+        x: 0.6777149345051617
+        y: 0.007299270072992692
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aae7c8ecc0c456479fa88fefdfce7536
+      internalID: 21300026
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_DarkStar_0014
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 837
+        width: 392
+        height: 274
+      alignment: 9
+      pivot:
+        x: 0.6727819998292204
+        y: 0.007299270072992692
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 425c663c0a5c53e49d19ae46a66758dc
+      internalID: 21300028
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_DarkStar_0015
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 838
+        width: 391
+        height: 273
+      alignment: 9
+      pivot:
+        x: 0.6719451251484767
+        y: 0.0073260073260073
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1019395961745b23abc55c82674bd56c
+      internalID: 21300030
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_DarkStar_0016
+      rect:
+        serializedVersion: 2
+        x: 793
+        y: 838
+        width: 391
+        height: 273
+      alignment: 9
+      pivot:
+        x: 0.6719451251484767
+        y: 0.0073260073260073
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 633535f148e6591f9072cf1f0907c80e
+      internalID: 21300032
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_DarkStar_0017
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 837
+        width: 391
+        height: 274
+      alignment: 9
+      pivot:
+        x: 0.6719451251484767
+        y: 0.007299270072992692
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8ee15eadf4354eb88d1ee946bfd3373
+      internalID: 21300034
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_DarkStar_0018
+      rect:
+        serializedVersion: 2
+        x: 1583
+        y: 837
+        width: 391
+        height: 274
+      alignment: 9
+      pivot:
+        x: 0.6719451251484767
+        y: 0.007299270072992692
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2e861e9863553b8afc4ecd7cc410932
+      internalID: 21300036
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_DarkStar_0019
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 559
+        width: 392
+        height: 274
+      alignment: 9
+      pivot:
+        x: 0.6727819998292204
+        y: 0.007299270072992692
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbb6eca922305fc5ad762309ef01aa76
+      internalID: 21300038
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_DarkStar_0020
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 560
+        width: 392
+        height: 273
+      alignment: 9
+      pivot:
+        x: 0.6727819998292204
+        y: 0.0073260073260073
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aaa904ddb5055a32bf79805aa61e1e76
+      internalID: 21300040
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_DarkStar_0021
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 560
+        width: 392
+        height: 273
+      alignment: 9
+      pivot:
+        x: 0.6727819998292204
+        y: 0.0073260073260073
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1276faed9cb58bba851b1e3260e0542
+      internalID: 21300042
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_DarkStar_0022
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 559
+        width: 391
+        height: 274
+      alignment: 9
+      pivot:
+        x: 0.6719451251484767
+        y: 0.007299270072992692
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4d9f45bc7c85edc9f42dae8534e1573
+      internalID: 21300044
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_DarkStar_0023
+      rect:
+        serializedVersion: 2
+        x: 1585
+        y: 559
+        width: 392
+        height: 274
+      alignment: 9
+      pivot:
+        x: 0.6727819998292204
+        y: 0.007299270072992692
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5e537263c515e609f6cc4a9855e1127
+      internalID: 21300046
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_DarkStar_0024
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 282
+        width: 392
+        height: 273
+      alignment: 9
+      pivot:
+        x: 0.6727819998292204
+        y: 0.0073260073260073
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cf13ec4114e5bf79ae8050307cf984e
+      internalID: 21300048
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_DarkStar_0025
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 282
+        width: 392
+        height: 273
+      alignment: 9
+      pivot:
+        x: 0.6727819998292204
+        y: 0.0073260073260073
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d8b3afd393d5afab33a2cfae334cb04
+      internalID: 21300050
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_DarkStar_0026
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 282
+        width: 391
+        height: 273
+      alignment: 9
+      pivot:
+        x: 0.6719451251484767
+        y: 0.0073260073260073
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 120d1ef1ccfd5c6692ee00cff890d6a2
+      internalID: 21300052
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_DarkStar_0027
+      rect:
+        serializedVersion: 2
+        x: 1189
+        y: 282
+        width: 391
+        height: 273
+      alignment: 9
+      pivot:
+        x: 0.6719451251484767
+        y: 0.0073260073260073
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b140aa28cfa560e922795ddff951370
+      internalID: 21300054
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_DarkStar_0028
+      rect:
+        serializedVersion: 2
+        x: 1584
+        y: 282
+        width: 391
+        height: 273
+      alignment: 9
+      pivot:
+        x: 0.6719451251484767
+        y: 0.0073260073260073
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18379d3dc0b55984b673d19235f85b31
+      internalID: 21300056
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_DarkStar_0029
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 5
+        width: 391
+        height: 273
+      alignment: 9
+      pivot:
+        x: 0.6719451251484767
+        y: 0.0073260073260073
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c8e4791db1550cfa5bf01e5cf92258b
+      internalID: 21300058
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_DarkStar_0030
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 5
+        width: 391
+        height: 273
+      alignment: 9
+      pivot:
+        x: 0.6719451251484767
+        y: 0.0073260073260073
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09916bfe2e8b5ae5afc31cc399877553
+      internalID: 21300060
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_DarkStar_0031
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 5
+        width: 391
+        height: 273
+      alignment: 9
+      pivot:
+        x: 0.6719451251484767
+        y: 0.0073260073260073
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 149902292a4c586aa8842d1803bdc863
+      internalID: 21300062
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_DarkStar_0032
+      rect:
+        serializedVersion: 2
+        x: 1187
+        y: 5
+        width: 391
+        height: 273
+      alignment: 9
+      pivot:
+        x: 0.6719451251484767
+        y: 0.0073260073260073
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb1c6131df24554eaf8aba9f6e7ef580
+      internalID: 21300064
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_DarkStar_0033
+      rect:
+        serializedVersion: 2
+        x: 1582
+        y: 5
+        width: 391
+        height: 273
+      alignment: 9
+      pivot:
+        x: 0.6719451251484767
+        y: 0.0073260073260073
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6641777c8a3a5d75b64178789089e093
+      internalID: 21300066
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 401763183c1e5dfd88ba53723b653d81
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      enemy_boss_staff_mage_DarkStar_0000: 21300000
+      enemy_boss_staff_mage_DarkStar_0001: 21300002
+      enemy_boss_staff_mage_DarkStar_0002: 21300004
+      enemy_boss_staff_mage_DarkStar_0003: 21300006
+      enemy_boss_staff_mage_DarkStar_0004: 21300008
+      enemy_boss_staff_mage_DarkStar_0005: 21300010
+      enemy_boss_staff_mage_DarkStar_0006: 21300012
+      enemy_boss_staff_mage_DarkStar_0007: 21300014
+      enemy_boss_staff_mage_DarkStar_0008: 21300016
+      enemy_boss_staff_mage_DarkStar_0009: 21300018
+      enemy_boss_staff_mage_DarkStar_0010: 21300020
+      enemy_boss_staff_mage_DarkStar_0011: 21300022
+      enemy_boss_staff_mage_DarkStar_0012: 21300024
+      enemy_boss_staff_mage_DarkStar_0013: 21300026
+      enemy_boss_staff_mage_DarkStar_0014: 21300028
+      enemy_boss_staff_mage_DarkStar_0015: 21300030
+      enemy_boss_staff_mage_DarkStar_0016: 21300032
+      enemy_boss_staff_mage_DarkStar_0017: 21300034
+      enemy_boss_staff_mage_DarkStar_0018: 21300036
+      enemy_boss_staff_mage_DarkStar_0019: 21300038
+      enemy_boss_staff_mage_DarkStar_0020: 21300040
+      enemy_boss_staff_mage_DarkStar_0021: 21300042
+      enemy_boss_staff_mage_DarkStar_0022: 21300044
+      enemy_boss_staff_mage_DarkStar_0023: 21300046
+      enemy_boss_staff_mage_DarkStar_0024: 21300048
+      enemy_boss_staff_mage_DarkStar_0025: 21300050
+      enemy_boss_staff_mage_DarkStar_0026: 21300052
+      enemy_boss_staff_mage_DarkStar_0027: 21300054
+      enemy_boss_staff_mage_DarkStar_0028: 21300056
+      enemy_boss_staff_mage_DarkStar_0029: 21300058
+      enemy_boss_staff_mage_DarkStar_0030: 21300060
+      enemy_boss_staff_mage_DarkStar_0031: 21300062
+      enemy_boss_staff_mage_DarkStar_0032: 21300064
+      enemy_boss_staff_mage_DarkStar_0033: 21300066
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

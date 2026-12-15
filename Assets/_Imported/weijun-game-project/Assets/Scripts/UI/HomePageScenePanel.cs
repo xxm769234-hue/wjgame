@@ -25,10 +25,14 @@ public enum HomePageScenePanelType
 [DisallowMultipleComponent]
 public sealed class HomePageScenePanel : MonoBehaviour
 {
+    internal static readonly Color DialogBackdropColor = new Color(.22f, .17f, .12f, .26f);
+    private const string DialogBackdropName = "ViewportBackdrop";
+
     [SerializeField] private HomePageScenePanelType panelType;
     [SerializeField] private RectTransform panelRoot;
     private Rect lastViewport;
     private float nextLayoutCheck;
+    private bool childrenChanged;
     private readonly Dictionary<RectTransform, Vector2> controlPositions = new Dictionary<RectTransform, Vector2>();
 
     public HomePageScenePanelType PanelType => panelType;
@@ -82,14 +86,26 @@ public sealed class HomePageScenePanel : MonoBehaviour
         if (visible) RefreshLayout();
     }
 
+    internal void RememberControlPosition(RectTransform control)
+    {
+        controlPositions[control] = control.anchoredPosition;
+    }
+
     private void LateUpdate()
     {
         RectTransform viewport = transform.parent as RectTransform;
-        if (viewport != null && (viewport.rect != lastViewport || Time.unscaledTime >= nextLayoutCheck)) RefreshLayout();
+        if (viewport != null && (childrenChanged || viewport.rect != lastViewport || Time.unscaledTime >= nextLayoutCheck))
+            RefreshLayout();
+    }
+
+    private void OnTransformChildrenChanged()
+    {
+        childrenChanged = true;
     }
 
     private void RefreshLayout()
     {
+        childrenChanged = false;
         ApplyViewport(HomePageBookLayout.GetSafeArea(), WeChatPlatformBridge.GetHomeCapsule());
         nextLayoutCheck = Time.unscaledTime + 0.5f;
     }
@@ -102,6 +118,7 @@ public sealed class HomePageScenePanel : MonoBehaviour
         if (panelType == HomePageScenePanelType.Lottery && root.Find("LotteryBackground") is RectTransform background)
         {
             ApplySummonViewport(root, viewport, background, safe, capsule);
+            ApplyDialogBackdrops(viewport);
             lastViewport = viewport.rect;
             return;
         }
@@ -110,6 +127,10 @@ public sealed class HomePageScenePanel : MonoBehaviour
         root.sizeDelta = HomePageBookLayout.DesignSize;
         root.localScale = Vector3.one;
         root.anchoredPosition = Vector2.zero;
+        RectTransform equipmentOverlay = panelType == HomePageScenePanelType.Role
+            ? root.Find("RoleEquipmentOverlay") as RectTransform : null;
+        RectTransform growthOverlay = panelType == HomePageScenePanelType.Role
+            ? root.Find("RoleGrowthOverlay") as RectTransform : null;
         bool found = false;
         Rect bounds = Rect.zero;
         foreach (Transform child in root)
@@ -118,7 +139,8 @@ public sealed class HomePageScenePanel : MonoBehaviour
             if (panelType == HomePageScenePanelType.Inventory && child.TryGetComponent(out InventoryPanelView inventory)
                 && inventory.PanelRect != null)
                 rectangle = inventory.PanelRect;
-            if (rectangle == null || child.name == "Dimmer" || !child.gameObject.activeSelf
+            if (rectangle == null || IsDialogOverlay(child.name)
+                || child.name == "Dimmer" || !child.gameObject.activeSelf
                 || rectangle.rect.width <= 1f || rectangle.rect.height <= 1f) continue;
             Rect area = HomePageBookLayout.BoundsInViewport(rectangle, root);
             bounds = found ? Rect.MinMaxRect(Mathf.Min(bounds.xMin, area.xMin), Mathf.Min(bounds.yMin, area.yMin),
@@ -144,15 +166,113 @@ public sealed class HomePageScenePanel : MonoBehaviour
                 if (displayed.yMin + offset >= available.yMin) root.anchoredPosition += new Vector2(0f, offset);
             }
         }
-        RectTransform dimmer = root.Find("Dimmer") as RectTransform;
-        if (dimmer != null)
-        {
-            dimmer.anchorMin = dimmer.anchorMax = dimmer.pivot = new Vector2(.5f, .5f);
-            dimmer.sizeDelta = viewport.rect.size / scale;
-            dimmer.anchoredPosition = -root.anchoredPosition / scale;
-        }
-        HomePageBookLayout.KeepControlsVisible(root, viewport, safe, capsule, controlPositions);
+        StretchToViewport(root.Find("Dimmer") as RectTransform, root, viewport, scale);
+        Vector2 dialogCenter = (available.center - viewport.rect.center) / scale;
+        PositionRoleOverlay(equipmentOverlay, "RoleEquipmentCard", root, viewport, scale, dialogCenter);
+        RectTransform growthCard = PositionRoleOverlay(growthOverlay, "RoleGrowthCard", root, viewport, scale, dialogCenter);
+        ResourceSaleDialogView saleDialog = panelType == HomePageScenePanelType.Inventory
+            ? GetComponentInChildren<ResourceSaleDialogView>()
+            : null;
+        if (saleDialog != null) saleDialog.FitToCanvas();
+        HomePageBookLayout.KeepControlsVisible(root, viewport, safe, capsule, controlPositions,
+            saleDialog != null ? saleDialog.transform : growthCard);
+        ApplyDialogBackdrops(viewport);
         lastViewport = viewport.rect;
+    }
+
+    private bool IsDialogOverlay(string objectName)
+    {
+        switch (panelType)
+        {
+            case HomePageScenePanelType.DailySign:
+            case HomePageScenePanelType.NewbieSign:
+                return objectName == "SignMakeupConfirmation";
+            case HomePageScenePanelType.Friends:
+                return objectName == "FriendSearchOverlay" || objectName == "FriendRequestsOverlay";
+            case HomePageScenePanelType.AccountProfile:
+                return objectName == "ProfileAvatarPickerPanel";
+            case HomePageScenePanelType.Role:
+                return objectName == "RoleEquipmentOverlay" || objectName == "RoleGrowthOverlay"
+                    || objectName == "Role Synthesis";
+            case HomePageScenePanelType.Equipment:
+                return objectName == "EquipmentBreakthroughPanel";
+            case HomePageScenePanelType.Lottery:
+                return objectName == "LotteryPoolPanel" || objectName == "LotteryRewardConfirmPanel";
+            default:
+                return false;
+        }
+    }
+
+    private void ApplyDialogBackdrops(RectTransform viewport)
+    {
+        Canvas canvas = GetComponentInParent<Canvas>();
+        if (canvas != null && canvas.rootCanvas.transform is RectTransform canvasRect && canvasRect.rect.width > 0f)
+            viewport = canvasRect;
+
+        if (panelType == HomePageScenePanelType.Shop)
+        {
+            FitShopBlocker(PanelRoot.Find("ShopPanel/ShopDetailBlocker"), viewport);
+            FitShopBlocker(PanelRoot.Find("ShopPanel/CoinShopHistoryBlocker"), viewport);
+        }
+
+        foreach (Transform child in PanelRoot)
+        {
+            if (!IsDialogOverlay(child.name) || !child.TryGetComponent(out Image shade)) continue;
+
+            Image backdrop = child.Find(DialogBackdropName)?.GetComponent<Image>();
+            if (backdrop == null)
+            {
+                var backdropObject = new GameObject(DialogBackdropName, typeof(RectTransform), typeof(Image));
+                backdropObject.layer = child.gameObject.layer;
+                backdropObject.transform.SetParent(child, false);
+                backdropObject.transform.SetAsFirstSibling();
+                backdrop = backdropObject.GetComponent<Image>();
+                if (child.TryGetComponent(out Button button) && button.targetGraphic == shade)
+                {
+                    button.targetGraphic = backdrop;
+                    button.transition = Selectable.Transition.None;
+                }
+            }
+
+            shade.enabled = false;
+            FitBackdrop(backdrop, viewport);
+        }
+    }
+
+    private static void FitShopBlocker(Transform blocker, RectTransform viewport)
+    {
+        if (blocker != null && blocker.TryGetComponent(out Image image))
+            FitBackdrop(image, viewport);
+    }
+
+    private static void FitBackdrop(Image shade, RectTransform viewport)
+    {
+        RectTransform rectangle = shade.rectTransform;
+        RectTransform parent = (RectTransform)rectangle.parent;
+        Rect bounds = HomePageBookLayout.BoundsInViewport(viewport, parent);
+        rectangle.anchorMin = rectangle.anchorMax = rectangle.pivot = new Vector2(.5f, .5f);
+        rectangle.sizeDelta = bounds.size;
+        rectangle.anchoredPosition = bounds.center - parent.rect.center;
+        shade.color = DialogBackdropColor;
+        shade.raycastTarget = true;
+    }
+
+    private static RectTransform PositionRoleOverlay(RectTransform overlay, string cardName, RectTransform root,
+        RectTransform viewport, float scale, Vector2 dialogCenter)
+    {
+        if (overlay == null) return null;
+        StretchToViewport(overlay, root, viewport, scale);
+        RectTransform card = overlay.Find(cardName) as RectTransform;
+        if (card != null) card.anchoredPosition = dialogCenter;
+        return card;
+    }
+
+    private static void StretchToViewport(RectTransform backdrop, RectTransform root, RectTransform viewport, float scale)
+    {
+        if (backdrop == null) return;
+        backdrop.anchorMin = backdrop.anchorMax = backdrop.pivot = new Vector2(.5f, .5f);
+        backdrop.sizeDelta = viewport.rect.size / scale;
+        backdrop.anchoredPosition = -root.anchoredPosition / scale;
     }
 
     private static void ApplySummonViewport(RectTransform root, RectTransform viewport, RectTransform background, Rect safe, Rect capsule)

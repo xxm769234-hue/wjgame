@@ -1,0 +1,581 @@
+fileFormatVersion: 2
+guid: 29eb59ac743956c094282ce1c438cf83
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 100
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcRingEffect_0023
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1458
+        width: 460
+        height: 472
+      alignment: 9
+      pivot:
+        x: 0.5010869565217392
+        y: 0.4915254237288136
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b7363e176c4536590b2d9a03b2216a9
+      internalID: 21300046
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcRingEffect_0024
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 1460
+        width: 456
+        height: 470
+      alignment: 9
+      pivot:
+        x: 0.5032894736842105
+        y: 0.5042553191489362
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19cf5d6a15645c0d8ad5fc9b46dcd81b
+      internalID: 21300048
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcRingEffect_0025
+      rect:
+        serializedVersion: 2
+        x: 926
+        y: 1458
+        width: 463
+        height: 472
+      alignment: 9
+      pivot:
+        x: 0.5021598272138229
+        y: 0.5021186440677966
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e82097414bc51e6b38363db3126abba
+      internalID: 21300050
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcRingEffect_0026
+      rect:
+        serializedVersion: 2
+        x: 1393
+        y: 1452
+        width: 464
+        height: 478
+      alignment: 9
+      pivot:
+        x: 0.5010775862068966
+        y: 0.497907949790795
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 861665ea88ac5ce4898beccd01baf79e
+      internalID: 21300052
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcRingEffect_0027
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 969
+        width: 462
+        height: 479
+      alignment: 9
+      pivot:
+        x: 0.4967532467532468
+        y: 0.4989561586638831
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9edad37419ec502386af35fa2af9529d
+      internalID: 21300054
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcRingEffect_0028
+      rect:
+        serializedVersion: 2
+        x: 468
+        y: 978
+        width: 453
+        height: 470
+      alignment: 9
+      pivot:
+        x: 0.4977924944812362
+        y: 0.5063829787234042
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0e55302c09a566faf86cfd611ed2880
+      internalID: 21300056
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcRingEffect_0029
+      rect:
+        serializedVersion: 2
+        x: 925
+        y: 976
+        width: 456
+        height: 472
+      alignment: 9
+      pivot:
+        x: 0.5054824561403509
+        y: 0.5021186440677966
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d399e06daa7b5426a7886794d697c89e
+      internalID: 21300058
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcRingEffect_0030
+      rect:
+        serializedVersion: 2
+        x: 1385
+        y: 970
+        width: 461
+        height: 478
+      alignment: 9
+      pivot:
+        x: 0.5043383947939263
+        y: 0.502092050209205
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27137e68c53c5861b1d8a9a6447acfc9
+      internalID: 21300060
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcRingEffect_0031
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 485
+        width: 461
+        height: 480
+      alignment: 9
+      pivot:
+        x: 0.5043383947939263
+        y: 0.5
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8d0ad5b373f59dd84e3a72c8fc9b7c4
+      internalID: 21300062
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcRingEffect_0032
+      rect:
+        serializedVersion: 2
+        x: 467
+        y: 485
+        width: 462
+        height: 480
+      alignment: 9
+      pivot:
+        x: 0.5032467532467533
+        y: 0.5
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d89d9e431acf500a91fccf92c7b4a907
+      internalID: 21300064
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcRingEffect_0033
+      rect:
+        serializedVersion: 2
+        x: 933
+        y: 490
+        width: 459
+        height: 475
+      alignment: 9
+      pivot:
+        x: 0.5021786492374728
+        y: 0.49473684210526314
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1039945855885394a47a5b24c2046f9c
+      internalID: 21300066
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcRingEffect_0034
+      rect:
+        serializedVersion: 2
+        x: 1396
+        y: 499
+        width: 453
+        height: 466
+      alignment: 9
+      pivot:
+        x: 0.5
+        y: 0.5064377682403434
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 909ef989dde45ee982e2f4ba8c5c0754
+      internalID: 21300068
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcRingEffect_0035
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 7
+        width: 468
+        height: 474
+      alignment: 9
+      pivot:
+        x: 0.5032051282051282
+        y: 0.5021097046413502
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d933cb6aa4b356808c7bcc06b08ab6b0
+      internalID: 21300070
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcRingEffect_0036
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 3
+        width: 464
+        height: 478
+      alignment: 9
+      pivot:
+        x: 0.5010775862068966
+        y: 0.497907949790795
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2e939d42d46506f903939caf6f72c3d
+      internalID: 21300072
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcRingEffect_0037
+      rect:
+        serializedVersion: 2
+        x: 942
+        y: 5
+        width: 464
+        height: 476
+      alignment: 9
+      pivot:
+        x: 0.5032327586206896
+        y: 0.4957983193277311
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81f2e6e422905eeca693e6963863044f
+      internalID: 21300074
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcRingEffect_0038
+      rect:
+        serializedVersion: 2
+        x: 1410
+        y: 10
+        width: 453
+        height: 471
+      alignment: 9
+      pivot:
+        x: 0.5022075055187638
+        y: 0.49469214437367304
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3c1e93423c150b695622612d49bd01f
+      internalID: 21300076
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5b12f28bfb4b5fc6ad0935b668cd078f
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      enemy_boss_staff_mage_ArcRingEffect_0023: 21300046
+      enemy_boss_staff_mage_ArcRingEffect_0024: 21300048
+      enemy_boss_staff_mage_ArcRingEffect_0025: 21300050
+      enemy_boss_staff_mage_ArcRingEffect_0026: 21300052
+      enemy_boss_staff_mage_ArcRingEffect_0027: 21300054
+      enemy_boss_staff_mage_ArcRingEffect_0028: 21300056
+      enemy_boss_staff_mage_ArcRingEffect_0029: 21300058
+      enemy_boss_staff_mage_ArcRingEffect_0030: 21300060
+      enemy_boss_staff_mage_ArcRingEffect_0031: 21300062
+      enemy_boss_staff_mage_ArcRingEffect_0032: 21300064
+      enemy_boss_staff_mage_ArcRingEffect_0033: 21300066
+      enemy_boss_staff_mage_ArcRingEffect_0034: 21300068
+      enemy_boss_staff_mage_ArcRingEffect_0035: 21300070
+      enemy_boss_staff_mage_ArcRingEffect_0036: 21300072
+      enemy_boss_staff_mage_ArcRingEffect_0037: 21300074
+      enemy_boss_staff_mage_ArcRingEffect_0038: 21300076
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

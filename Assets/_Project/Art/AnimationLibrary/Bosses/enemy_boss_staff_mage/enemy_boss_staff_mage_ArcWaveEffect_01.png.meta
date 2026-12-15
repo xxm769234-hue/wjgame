@@ -1,0 +1,1421 @@
+fileFormatVersion: 2
+guid: 543351723d3e5fd8aa0fdeb803f49c97
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 100
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0000
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1751
+        width: 3
+        height: 3
+      alignment: 9
+      pivot:
+        x: 0.3333333333333333
+        y: 0.5
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2ee5185713f598cbed866b486fc2b90
+      internalID: 21300000
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0001
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 1751
+        width: 3
+        height: 3
+      alignment: 9
+      pivot:
+        x: 0.3333333333333333
+        y: 0.5
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ad0e51b7a28560aac1ef4744b078de4
+      internalID: 21300002
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0002
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 1720
+        width: 191
+        height: 34
+      alignment: 9
+      pivot:
+        x: 0.005235602094240838
+        y: 0.5441176470588236
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fd842b4b5bb5fe0ac3eda4b4bafa7bf
+      internalID: 21300004
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0003
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 1688
+        width: 202
+        height: 66
+      alignment: 9
+      pivot:
+        x: 0.0049504950495049506
+        y: 0.5075757575757576
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3219485b2e3f5c0a829bcfbcf9a47536
+      internalID: 21300006
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0004
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 1649
+        width: 219
+        height: 105
+      alignment: 9
+      pivot:
+        x: 0.0045662100456621
+        y: 0.5380952380952381
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 724aa21f62895f8a80631f364fb29872
+      internalID: 21300008
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0005
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 1641
+        width: 221
+        height: 113
+      alignment: 9
+      pivot:
+        x: 0.004524886877828055
+        y: 0.5442477876106195
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ee12c976ec450c69218e48a34f648e4
+      internalID: 21300010
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0006
+      rect:
+        serializedVersion: 2
+        x: 865
+        y: 1638
+        width: 222
+        height: 116
+      alignment: 9
+      pivot:
+        x: 0.0045045045045045045
+        y: 0.5646551724137931
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc9851de146b54fdb6df5fda06db9248
+      internalID: 21300012
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0007
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 1663
+        width: 217
+        height: 91
+      alignment: 9
+      pivot:
+        x: 0.004608294930875576
+        y: 0.478021978021978
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c1a716b9f6b5501a3a89ec6400e3ba4
+      internalID: 21300014
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0008
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 1663
+        width: 221
+        height: 91
+      alignment: 9
+      pivot:
+        x: 0.004524886877828055
+        y: 0.46703296703296704
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d86bece055a52328e976d30828fdd43
+      internalID: 21300016
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0009
+      rect:
+        serializedVersion: 2
+        x: 1537
+        y: 1646
+        width: 237
+        height: 108
+      alignment: 9
+      pivot:
+        x: 0.004219409282700422
+        y: 0.5416666666666667
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d96da76364d351dcb0352eaf95ea414b
+      internalID: 21300018
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0010
+      rect:
+        serializedVersion: 2
+        x: 1778
+        y: 1637
+        width: 241
+        height: 117
+      alignment: 9
+      pivot:
+        x: 0.004149377593360996
+        y: 0.5085470085470085
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2142fb9d4df759f0bb817cdd1048d3fd
+      internalID: 21300020
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0011
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1503
+        width: 220
+        height: 130
+      alignment: 9
+      pivot:
+        x: 0.004545454545454545
+        y: 0.4807692307692307
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 707a10aaae7f5a11adcb1e984e363a05
+      internalID: 21300022
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0012
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 1491
+        width: 221
+        height: 142
+      alignment: 9
+      pivot:
+        x: 0.004524886877828055
+        y: 0.4823943661971831
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95b2f57b42195ffd96cfe67eaeec6087
+      internalID: 21300024
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0013
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 1471
+        width: 220
+        height: 162
+      alignment: 9
+      pivot:
+        x: 0.004545454545454545
+        y: 0.48456790123456794
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a70ddb10b75051ba9dac3b5b8ea71785
+      internalID: 21300026
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0014
+      rect:
+        serializedVersion: 2
+        x: 675
+        y: 1457
+        width: 221
+        height: 176
+      alignment: 9
+      pivot:
+        x: 0.004524886877828055
+        y: 0.4914772727272727
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2922a6950925aa3a7c95ab63fad0bdd
+      internalID: 21300028
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0015
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 1445
+        width: 223
+        height: 188
+      alignment: 9
+      pivot:
+        x: 0.004484304932735426
+        y: 0.49734042553191493
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7174a548297755868cb87a842ba84678
+      internalID: 21300030
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0016
+      rect:
+        serializedVersion: 2
+        x: 1127
+        y: 1430
+        width: 224
+        height: 203
+      alignment: 9
+      pivot:
+        x: 0.004464285714285714
+        y: 0.5
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd373b6df85a54f5a6f4e65d97d845f7
+      internalID: 21300032
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0017
+      rect:
+        serializedVersion: 2
+        x: 1355
+        y: 1411
+        width: 214
+        height: 222
+      alignment: 9
+      pivot:
+        x: 0.004672897196261682
+        y: 0.4797297297297297
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2340fa1ce19b56b0b350e52fbc978497
+      internalID: 21300034
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0018
+      rect:
+        serializedVersion: 2
+        x: 1573
+        y: 1398
+        width: 213
+        height: 235
+      alignment: 9
+      pivot:
+        x: 0.004694835680751174
+        y: 0.4957446808510638
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a94a52e41295dab9e905f5e3b4b4bcf
+      internalID: 21300036
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0019
+      rect:
+        serializedVersion: 2
+        x: 1790
+        y: 1387
+        width: 213
+        height: 246
+      alignment: 9
+      pivot:
+        x: 0.004694835680751174
+        y: 0.48983739837398377
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4247839e90a52bda04af7dad2681c26
+      internalID: 21300038
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0020
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1125
+        width: 211
+        height: 258
+      alignment: 9
+      pivot:
+        x: 0.004739336492890996
+        y: 0.501937984496124
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bd112b8d3795076957db3cd19360fa2
+      internalID: 21300040
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0021
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 1108
+        width: 211
+        height: 275
+      alignment: 9
+      pivot:
+        x: 0.004739336492890996
+        y: 0.48909090909090913
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aee2bd8fb680594dbd3bd5742fb5a3ac
+      internalID: 21300042
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0022
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 1107
+        width: 211
+        height: 276
+      alignment: 9
+      pivot:
+        x: 0.004739336492890996
+        y: 0.5054347826086957
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 924f82d588cf512a9efbfc71e563d730
+      internalID: 21300044
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0023
+      rect:
+        serializedVersion: 2
+        x: 647
+        y: 1092
+        width: 214
+        height: 291
+      alignment: 9
+      pivot:
+        x: 0.004672897196261682
+        y: 0.506872852233677
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19855d0463165a98baa24ee4e11d80f0
+      internalID: 21300046
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0024
+      rect:
+        serializedVersion: 2
+        x: 865
+        y: 1086
+        width: 221
+        height: 297
+      alignment: 9
+      pivot:
+        x: 0.03167420814479638
+        y: 0.4932659932659933
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de76353449e352e5be44147a47bd2973
+      internalID: 21300048
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0025
+      rect:
+        serializedVersion: 2
+        x: 1090
+        y: 1071
+        width: 222
+        height: 312
+      alignment: 9
+      pivot:
+        x: 0.036036036036036036
+        y: 0.4823717948717948
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d652d5e9f47852d084fc9a4ed5a06963
+      internalID: 21300050
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0026
+      rect:
+        serializedVersion: 2
+        x: 1316
+        y: 1067
+        width: 230
+        height: 316
+      alignment: 9
+      pivot:
+        x: 0.06956521739130435
+        y: 0.514240506329114
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 673c4ba4c3605c63bcb7c3ce5f337de5
+      internalID: 21300052
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0027
+      rect:
+        serializedVersion: 2
+        x: 1550
+        y: 1079
+        width: 240
+        height: 304
+      alignment: 9
+      pivot:
+        x: 0.1125
+        y: 0.4950657894736842
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aab880726fc55217b6cf175df6d1ecab
+      internalID: 21300054
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0028
+      rect:
+        serializedVersion: 2
+        x: 1794
+        y: 1069
+        width: 244
+        height: 314
+      alignment: 9
+      pivot:
+        x: 0.13114754098360656
+        y: 0.5079617834394905
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0956c060443d5436bc3cde9cc26c5c9e
+      internalID: 21300056
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0029
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 753
+        width: 258
+        height: 310
+      alignment: 9
+      pivot:
+        x: 0.16666666666666666
+        y: 0.49838709677419357
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1d00e3374a45a6e852f7ee86b7784b4
+      internalID: 21300058
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0030
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 749
+        width: 264
+        height: 314
+      alignment: 9
+      pivot:
+        x: 0.1893939393939394
+        y: 0.48566878980891715
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e370841e38a5aac9fdbb556b0593a9c
+      internalID: 21300060
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0031
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 742
+        width: 274
+        height: 321
+      alignment: 9
+      pivot:
+        x: 0.2116788321167883
+        y: 0.4968847352024922
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 199c820568aa5662ab6db6bd7636158d
+      internalID: 21300062
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0032
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 733
+        width: 284
+        height: 330
+      alignment: 9
+      pivot:
+        x: 0.23591549295774647
+        y: 0.5166666666666666
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e696863e607c576483962da8dc93d1b2
+      internalID: 21300064
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0033
+      rect:
+        serializedVersion: 2
+        x: 1098
+        y: 732
+        width: 298
+        height: 331
+      alignment: 9
+      pivot:
+        x: 0.2684563758389262
+        y: 0.5
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eba4af9c8d3d50b486e3ce582ffbb380
+      internalID: 21300066
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0034
+      rect:
+        serializedVersion: 2
+        x: 1400
+        y: 738
+        width: 302
+        height: 325
+      alignment: 9
+      pivot:
+        x: 0.2847682119205298
+        y: 0.5030769230769231
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae49747ac8b15007b4a0bfa08a9935aa
+      internalID: 21300068
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0035
+      rect:
+        serializedVersion: 2
+        x: 1706
+        y: 722
+        width: 308
+        height: 341
+      alignment: 9
+      pivot:
+        x: 0.30194805194805197
+        y: 0.4736070381231672
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4829ec0155f581c8b14cd688eb3aa3e
+      internalID: 21300070
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0036
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 381
+        width: 326
+        height: 337
+      alignment: 9
+      pivot:
+        x: 0.3312883435582822
+        y: 0.4910979228486647
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f6a5dce368551b69a77ad3d0f745536
+      internalID: 21300072
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0037
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 378
+        width: 330
+        height: 340
+      alignment: 9
+      pivot:
+        x: 0.3393939393939394
+        y: 0.5044117647058823
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d88f7fffba81566396818efc0bccd6d3
+      internalID: 21300074
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0038
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 362
+        width: 346
+        height: 356
+      alignment: 9
+      pivot:
+        x: 0.3670520231213873
+        y: 0.5042134831460674
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b19ed5e2d2f258e995d725126d121c77
+      internalID: 21300076
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0039
+      rect:
+        serializedVersion: 2
+        x: 1016
+        y: 370
+        width: 347
+        height: 348
+      alignment: 9
+      pivot:
+        x: 0.3573487031700288
+        y: 0.49856321839080464
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23a0ba708adf568daad679d50a8f0cf6
+      internalID: 21300078
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0040
+      rect:
+        serializedVersion: 2
+        x: 1367
+        y: 366
+        width: 358
+        height: 352
+      alignment: 9
+      pivot:
+        x: 0.3715083798882682
+        y: 0.4985795454545454
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4fbe5f35e7f55308f23e58748618452
+      internalID: 21300080
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0041
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 7
+        width: 374
+        height: 351
+      alignment: 9
+      pivot:
+        x: 0.393048128342246
+        y: 0.5113960113960114
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0d22aa299925895a8213f1ffb0a2477
+      internalID: 21300082
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0042
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 4
+        width: 364
+        height: 354
+      alignment: 9
+      pivot:
+        x: 0.4258241758241758
+        y: 0.5042372881355932
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 085ebd8ae6855c629dbb81a542babe7a
+      internalID: 21300084
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0043
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 8
+        width: 370
+        height: 350
+      alignment: 9
+      pivot:
+        x: 0.43783783783783786
+        y: 0.49
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8dcc81a655650f3a38b37e7c8712020
+      internalID: 21300086
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0044
+      rect:
+        serializedVersion: 2
+        x: 1122
+        y: 4
+        width: 379
+        height: 354
+      alignment: 9
+      pivot:
+        x: 0.45910290237467016
+        y: 0.5014124293785311
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ade30bc8b3785cdba4c1ce52ea6e8bb6
+      internalID: 21300088
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_ArcWaveEffect_0045
+      rect:
+        serializedVersion: 2
+        x: 1505
+        y: 8
+        width: 390
+        height: 350
+      alignment: 9
+      pivot:
+        x: 0.4794871794871795
+        y: 0.49857142857142855
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 463b233dbaf2586da1161d4da6579836
+      internalID: 21300090
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 4440dcf49a225eb3afb3bfc52b251eec
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      enemy_boss_staff_mage_ArcWaveEffect_0000: 21300000
+      enemy_boss_staff_mage_ArcWaveEffect_0001: 21300002
+      enemy_boss_staff_mage_ArcWaveEffect_0002: 21300004
+      enemy_boss_staff_mage_ArcWaveEffect_0003: 21300006
+      enemy_boss_staff_mage_ArcWaveEffect_0004: 21300008
+      enemy_boss_staff_mage_ArcWaveEffect_0005: 21300010
+      enemy_boss_staff_mage_ArcWaveEffect_0006: 21300012
+      enemy_boss_staff_mage_ArcWaveEffect_0007: 21300014
+      enemy_boss_staff_mage_ArcWaveEffect_0008: 21300016
+      enemy_boss_staff_mage_ArcWaveEffect_0009: 21300018
+      enemy_boss_staff_mage_ArcWaveEffect_0010: 21300020
+      enemy_boss_staff_mage_ArcWaveEffect_0011: 21300022
+      enemy_boss_staff_mage_ArcWaveEffect_0012: 21300024
+      enemy_boss_staff_mage_ArcWaveEffect_0013: 21300026
+      enemy_boss_staff_mage_ArcWaveEffect_0014: 21300028
+      enemy_boss_staff_mage_ArcWaveEffect_0015: 21300030
+      enemy_boss_staff_mage_ArcWaveEffect_0016: 21300032
+      enemy_boss_staff_mage_ArcWaveEffect_0017: 21300034
+      enemy_boss_staff_mage_ArcWaveEffect_0018: 21300036
+      enemy_boss_staff_mage_ArcWaveEffect_0019: 21300038
+      enemy_boss_staff_mage_ArcWaveEffect_0020: 21300040
+      enemy_boss_staff_mage_ArcWaveEffect_0021: 21300042
+      enemy_boss_staff_mage_ArcWaveEffect_0022: 21300044
+      enemy_boss_staff_mage_ArcWaveEffect_0023: 21300046
+      enemy_boss_staff_mage_ArcWaveEffect_0024: 21300048
+      enemy_boss_staff_mage_ArcWaveEffect_0025: 21300050
+      enemy_boss_staff_mage_ArcWaveEffect_0026: 21300052
+      enemy_boss_staff_mage_ArcWaveEffect_0027: 21300054
+      enemy_boss_staff_mage_ArcWaveEffect_0028: 21300056
+      enemy_boss_staff_mage_ArcWaveEffect_0029: 21300058
+      enemy_boss_staff_mage_ArcWaveEffect_0030: 21300060
+      enemy_boss_staff_mage_ArcWaveEffect_0031: 21300062
+      enemy_boss_staff_mage_ArcWaveEffect_0032: 21300064
+      enemy_boss_staff_mage_ArcWaveEffect_0033: 21300066
+      enemy_boss_staff_mage_ArcWaveEffect_0034: 21300068
+      enemy_boss_staff_mage_ArcWaveEffect_0035: 21300070
+      enemy_boss_staff_mage_ArcWaveEffect_0036: 21300072
+      enemy_boss_staff_mage_ArcWaveEffect_0037: 21300074
+      enemy_boss_staff_mage_ArcWaveEffect_0038: 21300076
+      enemy_boss_staff_mage_ArcWaveEffect_0039: 21300078
+      enemy_boss_staff_mage_ArcWaveEffect_0040: 21300080
+      enemy_boss_staff_mage_ArcWaveEffect_0041: 21300082
+      enemy_boss_staff_mage_ArcWaveEffect_0042: 21300084
+      enemy_boss_staff_mage_ArcWaveEffect_0043: 21300086
+      enemy_boss_staff_mage_ArcWaveEffect_0044: 21300088
+      enemy_boss_staff_mage_ArcWaveEffect_0045: 21300090
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

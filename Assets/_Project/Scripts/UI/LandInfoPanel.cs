@@ -50,6 +50,51 @@ public sealed class LandInfoPanel : MonoBehaviour
 
     public bool IsShowing(LandSlotController slot) => slot != null && current == slot && panel != null && panel.activeInHierarchy;
 
+    public void OpenBuildingReminder(long buildingConfigId)
+    {
+        if (panel == null || panelRect == null) return;
+        if (buildingManager == null) buildingManager = BuildingManager.EnsureInstance();
+        BuildingConfig target = null;
+        foreach (BuildingConfig config in buildingManager.AvailableBuildings)
+            if (config != null && config.buildingId == buildingConfigId) { target = config; break; }
+
+        LandSlotController chosen = null;
+        foreach (LandSlotController slot in FindObjectsOfType<LandSlotController>())
+        {
+            if (!slot.IsUnlocked || !slot.IsBuilt || !slot.HasRemotePlayerLandId || slot.HasBuilding) continue;
+            if (target != null && !slot.AllowsBuildingType(target)) continue;
+            if (chosen == null || slot.SlotId < chosen.SlotId) chosen = slot;
+        }
+
+        if (chosen != null)
+        {
+            Show(chosen);
+            ShowBuildingList();
+        }
+        else
+        {
+            // Browse the same catalog when there is no compatible vacant plot.
+            Hide();
+            panel.SetActive(true);
+            panelRect.SetAsLastSibling();
+            panelRect.anchoredPosition = Vector2.zero;
+            shownFrame = Time.frameCount;
+            ShowBuildingList(browseOnly: true);
+        }
+
+        if (target == null || !onboardingBuildingButtons.TryGetValue(target.buildingId, out Button item)
+            || buildingListPanel == null) return;
+        ScrollRect scroll = buildingListPanel.GetComponent<ScrollRect>();
+        if (scroll == null || scroll.viewport == null || scroll.content == null) return;
+        Rect view = scroll.viewport.rect;
+        Bounds contentBounds = RectTransformUtility.CalculateRelativeRectTransformBounds(scroll.viewport, scroll.content);
+        Bounds itemBounds = RectTransformUtility.CalculateRelativeRectTransformBounds(scroll.viewport, item.transform);
+        float overflow = contentBounds.size.y - view.height;
+        scroll.StopMovement();
+        if (overflow > 0f)
+            scroll.verticalNormalizedPosition = Mathf.Clamp01(1f - (contentBounds.max.y - itemBounds.center.y - view.height * .5f) / overflow);
+    }
+
     [SerializeField] private GameObject panel;
     [SerializeField] private Vector2 panelSize = new Vector2(700f, 400f);
     [SerializeField] private Vector2 panelOffset = new Vector2(380f, 40f);
@@ -594,7 +639,7 @@ public sealed class LandInfoPanel : MonoBehaviour
         ShowBuildingList();
     }
 
-    private void ShowBuildingList()
+    private void ShowBuildingList(bool browseOnly = false)
     {
         if (buildingManager == null) buildingManager = BuildingManager.EnsureInstance();
         EnsureBuildControls();
@@ -615,13 +660,14 @@ public sealed class LandInfoPanel : MonoBehaviour
         {
             BuildingConfig config = buildings[i];
             if (config == null) continue;
-            if (current == null || !current.AllowsBuildingType(config))
+            if (!browseOnly && (current == null || !current.AllowsBuildingType(config)))
             {
                 if (logButtonClicks) Debug.Log($"LandInfoPanel hidden incompatible building item: {config.buildingName} type={config.buildingType} requiredLand={config.requiredLandType}", this);
                 continue;
             }
 
-            bool canBuild = buildingManager.CanBuildOnSlot(current, config, out string disabledReason);
+            string disabledReason = "请先选择可建造的地块";
+            bool canBuild = !browseOnly && buildingManager.CanBuildOnSlot(current, config, out disabledReason);
             visibleCount++;
             Button itemButton = CreateBuildingOption(config, visibleCount, canBuild, disabledReason);
             onboardingBuildingButtons[config.buildingId] = itemButton;
@@ -630,6 +676,8 @@ public sealed class LandInfoPanel : MonoBehaviour
 
         buildingListPanel.gameObject.SetActive(true);
         buildingListPanel.SetAsLastSibling();
+        TMP_Text listHint = buildingListPanel.Find("List Scroll Hint")?.GetComponent<TMP_Text>();
+        SetText(listHint, browseOnly ? "上下滑动查看 · 前往空地块建造" : "上下滑动查看 · 点击条目选择");
         Canvas.ForceUpdateCanvases();
         buildingListPanel.GetComponent<ScrollRect>().verticalNormalizedPosition = 1f;
     }
@@ -1620,7 +1668,11 @@ public sealed class LandInfoPanel : MonoBehaviour
         SetText(heading, title);
         Button dismiss = CreateTextButton("Close List", list, string.Empty,
             new Vector2(list.sizeDelta.x * 0.5f - 29f, list.sizeDelta.y * 0.5f - 27f), new Vector2(25f, 25f), 14f,
-            () => list.gameObject.SetActive(false));
+            () =>
+            {
+                if (!npc && current == null) Hide();
+                else list.gameObject.SetActive(false);
+            });
         Image dismissImage = dismiss.GetComponent<Image>();
         dismissImage.sprite = GetPanelSkinSprite("Close");
         dismissImage.color = Color.white;

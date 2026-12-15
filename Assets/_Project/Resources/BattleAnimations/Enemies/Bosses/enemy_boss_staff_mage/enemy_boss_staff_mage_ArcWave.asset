@@ -1,0 +1,100 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2f55ee33e8e3374b901744e6748bcf7, type: 3}
+  m_Name: enemy_boss_staff_mage_ArcWave
+  m_EditorClassIdentifier: ''
+  sequenceId: enemy_boss_staff_mage_ArcWave
+  sourceFolder: Temp/boss_import/staff-wave-original.mp4
+  action: 3
+  frameRate: 12
+  playbackDuration: 2.45
+  loop: 0
+  frames:
+  - {fileID: 21300000, guid: 5a927c42d63e5461b8f24a34fb323575, type: 3}
+  - {fileID: 21300002, guid: 5a927c42d63e5461b8f24a34fb323575, type: 3}
+  - {fileID: 21300004, guid: 5a927c42d63e5461b8f24a34fb323575, type: 3}
+  - {fileID: 21300006, guid: 5a927c42d63e5461b8f24a34fb323575, type: 3}
+  - {fileID: 21300008, guid: 5a927c42d63e5461b8f24a34fb323575, type: 3}
+  - {fileID: 21300010, guid: 5a927c42d63e5461b8f24a34fb323575, type: 3}
+  - {fileID: 21300012, guid: 5a927c42d63e5461b8f24a34fb323575, type: 3}
+  - {fileID: 21300014, guid: 5a927c42d63e5461b8f24a34fb323575, type: 3}
+  - {fileID: 21300016, guid: 5a927c42d63e5461b8f24a34fb323575, type: 3}
+  - {fileID: 21300018, guid: 5a927c42d63e5461b8f24a34fb323575, type: 3}
+  - {fileID: 21300020, guid: 5a927c42d63e5461b8f24a34fb323575, type: 3}
+  - {fileID: 21300022, guid: 5a927c42d63e5461b8f24a34fb323575, type: 3}
+  - {fileID: 21300024, guid: 5a927c42d63e5461b8f24a34fb323575, type: 3}
+  - {fileID: 21300026, guid: 5a927c42d63e5461b8f24a34fb323575, type: 3}
+  - {fileID: 21300028, guid: 5a927c42d63e5461b8f24a34fb323575, type: 3}
+  - {fileID: 21300030, guid: 5a927c42d63e5461b8f24a34fb323575, type: 3}
+  - {fileID: 21300032, guid: 5a927c42d63e5461b8f24a34fb323575, type: 3}
+  - {fileID: 21300034, guid: 5a927c42d63e5461b8f24a34fb323575, type: 3}
+  - {fileID: 21300036, guid: 5a927c42d63e5461b8f24a34fb323575, type: 3}
+  - {fileID: 21300038, guid: 5a927c42d63e5461b8f24a34fb323575, type: 3}
+  - {fileID: 21300040, guid: 5a927c42d63e5461b8f24a34fb323575, type: 3}
+  - {fileID: 21300042, guid: 5a927c42d63e5461b8f24a34fb323575, type: 3}
+  - {fileID: 21300044, guid: 5a927c42d63e5461b8f24a34fb323575, type: 3}
+  - {fileID: 21300046, guid: 5a927c42d63e5461b8f24a34fb323575, type: 3}
+  - {fileID: 21300048, guid: 5a927c42d63e5461b8f24a34fb323575, type: 3}
+  - {fileID: 21300050, guid: 5a927c42d63e5461b8f24a34fb323575, type: 3}
+  - {fileID: 21300052, guid: 5a927c42d63e5461b8f24a34fb323575, type: 3}
+  - {fileID: 21300054, guid: 5a927c42d63e5461b8f24a34fb323575, type: 3}
+  - {fileID: 21300056, guid: 5a927c42d63e5461b8f24a34fb323575, type: 3}
+  - {fileID: 21300058, guid: 5a927c42d63e5461b8f24a34fb323575, type: 3}
+  - {fileID: 21300060, guid: 22caca8ed554518c83896f1e02463d37, type: 3}
+  - {fileID: 21300062, guid: 22caca8ed554518c83896f1e02463d37, type: 3}
+  - {fileID: 21300064, guid: 22caca8ed554518c83896f1e02463d37, type: 3}
+  - {fileID: 21300066, guid: 22caca8ed554518c83896f1e02463d37, type: 3}
+  - {fileID: 21300068, guid: 22caca8ed554518c83896f1e02463d37, type: 3}
+  - {fileID: 21300070, guid: 22caca8ed554518c83896f1e02463d37, type: 3}
+  - {fileID: 21300072, guid: 22caca8ed554518c83896f1e02463d37, type: 3}
+  - {fileID: 21300074, guid: 22caca8ed554518c83896f1e02463d37, type: 3}
+  - {fileID: 21300076, guid: 22caca8ed554518c83896f1e02463d37, type: 3}
+  - {fileID: 21300078, guid: 22caca8ed554518c83896f1e02463d37, type: 3}
+  - {fileID: 21300080, guid: 22caca8ed554518c83896f1e02463d37, type: 3}
+  - {fileID: 21300082, guid: 22caca8ed554518c83896f1e02463d37, type: 3}
+  - {fileID: 21300084, guid: 22caca8ed554518c83896f1e02463d37, type: 3}
+  - {fileID: 21300086, guid: 22caca8ed554518c83896f1e02463d37, type: 3}
+  - {fileID: 21300088, guid: 22caca8ed554518c83896f1e02463d37, type: 3}
+  - {fileID: 21300090, guid: 22caca8ed554518c83896f1e02463d37, type: 3}
+  - {fileID: 21300092, guid: 22caca8ed554518c83896f1e02463d37, type: 3}
+  - {fileID: 21300094, guid: 22caca8ed554518c83896f1e02463d37, type: 3}
+  - {fileID: 21300096, guid: 22caca8ed554518c83896f1e02463d37, type: 3}
+  - {fileID: 21300098, guid: 22caca8ed554518c83896f1e02463d37, type: 3}
+  - {fileID: 21300100, guid: 22caca8ed554518c83896f1e02463d37, type: 3}
+  - {fileID: 21300102, guid: 22caca8ed554518c83896f1e02463d37, type: 3}
+  - {fileID: 21300104, guid: 22caca8ed554518c83896f1e02463d37, type: 3}
+  - {fileID: 21300106, guid: 22caca8ed554518c83896f1e02463d37, type: 3}
+  targetsEnemy: 1
+  impactFrames:
+  - 17
+  impactFeedback:
+  - {fileID: 11400000, guid: eea0bf56c83e52759783cc6c39250bb2, type: 2}
+  effects:
+  - effect: {fileID: 11400000, guid: b058394801c9524a88fe7caac881fb9d, type: 2}
+    placement: 1
+    sortWithCombatants: 1
+    startFrame: 0
+    launchFrame: 8
+    contactFrame: 17
+    endFrame: 54
+    firstEffectFrame: 0
+    launchEffectFrame: 8
+    contactEffectFrame: 17
+    impactIndex: 0
+    width: 3.8
+    opacity: 1
+    sourceOffset:
+      x: -0.45
+      y: 0.66
+    formationCoverage:
+      x: 1
+      y: 1

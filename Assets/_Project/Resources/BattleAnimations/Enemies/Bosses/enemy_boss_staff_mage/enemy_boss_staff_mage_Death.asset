@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2f55ee33e8e3374b901744e6748bcf7, type: 3}
+  m_Name: enemy_boss_staff_mage_Death
+  m_EditorClassIdentifier: ''
+  sequenceId: enemy_boss_staff_mage_Death
+  sourceFolder: Assets/_Project/Art/Characters/boss/BOOS法杖（定）/死亡动画
+  action: 6
+  frameRate: 12
+  playbackDuration: 2.7
+  loop: 0
+  frames:
+  - {fileID: 21300000, guid: aeaabce82b015a8abc4fcee4f8a72d24, type: 3}
+  - {fileID: 21300002, guid: aeaabce82b015a8abc4fcee4f8a72d24, type: 3}
+  - {fileID: 21300004, guid: aeaabce82b015a8abc4fcee4f8a72d24, type: 3}
+  - {fileID: 21300006, guid: aeaabce82b015a8abc4fcee4f8a72d24, type: 3}
+  - {fileID: 21300008, guid: aeaabce82b015a8abc4fcee4f8a72d24, type: 3}
+  - {fileID: 21300010, guid: aeaabce82b015a8abc4fcee4f8a72d24, type: 3}
+  - {fileID: 21300012, guid: aeaabce82b015a8abc4fcee4f8a72d24, type: 3}
+  - {fileID: 21300014, guid: aeaabce82b015a8abc4fcee4f8a72d24, type: 3}
+  - {fileID: 21300016, guid: aeaabce82b015a8abc4fcee4f8a72d24, type: 3}
+  - {fileID: 21300018, guid: aeaabce82b015a8abc4fcee4f8a72d24, type: 3}
+  - {fileID: 21300020, guid: aeaabce82b015a8abc4fcee4f8a72d24, type: 3}
+  - {fileID: 21300022, guid: aeaabce82b015a8abc4fcee4f8a72d24, type: 3}
+  - {fileID: 21300024, guid: aeaabce82b015a8abc4fcee4f8a72d24, type: 3}
+  - {fileID: 21300026, guid: aeaabce82b015a8abc4fcee4f8a72d24, type: 3}
+  - {fileID: 21300028, guid: aeaabce82b015a8abc4fcee4f8a72d24, type: 3}
+  - {fileID: 21300030, guid: aeaabce82b015a8abc4fcee4f8a72d24, type: 3}
+  - {fileID: 21300032, guid: aeaabce82b015a8abc4fcee4f8a72d24, type: 3}
+  - {fileID: 21300034, guid: aeaabce82b015a8abc4fcee4f8a72d24, type: 3}
+  - {fileID: 21300036, guid: aeaabce82b015a8abc4fcee4f8a72d24, type: 3}
+  - {fileID: 21300038, guid: aeaabce82b015a8abc4fcee4f8a72d24, type: 3}
+  - {fileID: 21300040, guid: aeaabce82b015a8abc4fcee4f8a72d24, type: 3}
+  - {fileID: 21300042, guid: aeaabce82b015a8abc4fcee4f8a72d24, type: 3}
+  - {fileID: 21300044, guid: aeaabce82b015a8abc4fcee4f8a72d24, type: 3}
+  - {fileID: 21300046, guid: aeaabce82b015a8abc4fcee4f8a72d24, type: 3}
+  - {fileID: 21300048, guid: aeaabce82b015a8abc4fcee4f8a72d24, type: 3}
+  - {fileID: 21300050, guid: aeaabce82b015a8abc4fcee4f8a72d24, type: 3}
+  - {fileID: 21300052, guid: aeaabce82b015a8abc4fcee4f8a72d24, type: 3}
+  - {fileID: 21300054, guid: aeaabce82b015a8abc4fcee4f8a72d24, type: 3}
+  - {fileID: 21300056, guid: aeaabce82b015a8abc4fcee4f8a72d24, type: 3}
+  - {fileID: 21300058, guid: aeaabce82b015a8abc4fcee4f8a72d24, type: 3}
+  - {fileID: 21300060, guid: aeaabce82b015a8abc4fcee4f8a72d24, type: 3}
+  - {fileID: 21300062, guid: aeaabce82b015a8abc4fcee4f8a72d24, type: 3}
+  - {fileID: 21300064, guid: aeaabce82b015a8abc4fcee4f8a72d24, type: 3}
+  - {fileID: 21300066, guid: aeaabce82b015a8abc4fcee4f8a72d24, type: 3}
+  - {fileID: 21300068, guid: aeaabce82b015a8abc4fcee4f8a72d24, type: 3}
+  - {fileID: 21300070, guid: aeaabce82b015a8abc4fcee4f8a72d24, type: 3}
+  - {fileID: 21300072, guid: aeaabce82b015a8abc4fcee4f8a72d24, type: 3}

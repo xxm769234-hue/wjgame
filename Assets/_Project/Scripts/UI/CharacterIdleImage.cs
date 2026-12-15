@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -12,6 +13,8 @@ public sealed class CharacterIdleImage : MonoBehaviour
 
     private Image target;
     private CharacterIdleSequence sequence;
+    private ContentRequest previewRequest;
+    private Action previewReady;
     private Sprite[] croppedFrames;
     private Vector2? originalPreviewPosition;
     private Vector3 originalPreviewScale;
@@ -48,23 +51,55 @@ public sealed class CharacterIdleImage : MonoBehaviour
     }
 
     [UnityEngine.Scripting.Preserve]
-    public static bool TryApplyRolePreview(Image image, string starterGender, string[] keys)
+    public static bool TryApplyRolePreview(Image image, string starterGender, string[] keys, Action onReady)
     {
         if (image == null) return false;
 
         string resource = CharacterAppearanceCatalog.Find(keys)?.roleIdleResource;
         if (resource == FemaleStarterIdle && starterGender == "MALE")
             resource = MaleStarterIdle;
-        CharacterIdleSequence animation = !string.IsNullOrEmpty(resource)
-            ? GameContent.Load<CharacterIdleSequence>(resource)
-            : null;
-        if (animation == null || animation.FrameCount == 0 || animation.FrameAt(0) == null)
+        if (string.IsNullOrEmpty(resource))
         {
             Stop(image);
             return false;
         }
 
+        CharacterIdleSequence animation = GameContent.Load<CharacterIdleSequence>(resource);
+        if (animation != null) return ApplyRoleSequence(image, animation);
+
+        ContentRequest request = GameContent.LoadAsync<CharacterIdleSequence>(resource);
+        CharacterIdleImage pending = image.GetComponent<CharacterIdleImage>();
+        if (pending != null && pending.previewRequest == request)
+        {
+            pending.previewReady = onReady;
+            return false;
+        }
+        Stop(image);
+        if (pending == null) pending = image.gameObject.AddComponent<CharacterIdleImage>();
+        pending.previewRequest = request;
+        pending.previewReady = onReady;
+        request.completed += result =>
+        {
+            if (pending == null || pending.previewRequest != result) return;
+            Action ready = pending.previewReady;
+            pending.previewRequest = null;
+            pending.previewReady = null;
+            if (image != null && image.gameObject.activeInHierarchy
+                && result.asset is CharacterIdleSequence loaded && ApplyRoleSequence(image, loaded)) ready?.Invoke();
+        };
+        return false;
+    }
+
+    private static bool ApplyRoleSequence(Image image, CharacterIdleSequence animation)
+    {
+        if (animation.FrameCount == 0 || animation.FrameAt(0) == null)
+        {
+            Stop(image);
+            return false;
+        }
         CharacterIdleImage player = Play(image, animation);
+        player.previewRequest = null;
+        player.previewReady = null;
         image.type = Image.Type.Simple;
         image.preserveAspect = true;
         player.AlignRolePreview(image.sprite.rect.size);
@@ -96,6 +131,8 @@ public sealed class CharacterIdleImage : MonoBehaviour
         if (image == null) return;
         CharacterIdleImage player = image.GetComponent<CharacterIdleImage>();
         if (player == null) return;
+        player.previewRequest = null;
+        player.previewReady = null;
         player.enabled = false;
         player.BattlePlayback = null;
         player.RestorePreviewTransform();

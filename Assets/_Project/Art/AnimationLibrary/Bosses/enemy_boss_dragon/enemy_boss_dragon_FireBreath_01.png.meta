@@ -1,0 +1,1001 @@
+fileFormatVersion: 2
+guid: b9cd167af9c457d5aca15b172bb4c79a
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 100
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: enemy_boss_dragon_FireBreath_0000
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1763
+        width: 297
+        height: 283
+      alignment: 9
+      pivot:
+        x: 0.500629040585844
+        y: 0.004658082876679792
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 152c7f26e2fd57a8ad394eae9722d23e
+      internalID: 21300000
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_FireBreath_0001
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 1763
+        width: 297
+        height: 283
+      alignment: 9
+      pivot:
+        x: 0.500629040585844
+        y: 0.004658082876679792
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2aaa8cf12f945b14bec5f9c8383484d5
+      internalID: 21300002
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_FireBreath_0002
+      rect:
+        serializedVersion: 2
+        x: 604
+        y: 1762
+        width: 298
+        height: 284
+      alignment: 9
+      pivot:
+        x: 0.5056604867583747
+        y: 0.01168393469753648
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 651678f83457543eb37731f3dbce21c5
+      internalID: 21300004
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_FireBreath_0003
+      rect:
+        serializedVersion: 2
+        x: 906
+        y: 1760
+        width: 302
+        height: 286
+      alignment: 9
+      pivot:
+        x: 0.5155192882582639
+        y: 0.03258124983951183
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07efe5d5512f51d0a0ae1dd825cbda6d
+      internalID: 21300006
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_FireBreath_0004
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 1754
+        width: 310
+        height: 292
+      alignment: 9
+      pivot:
+        x: 0.5344736292064377
+        y: 0.0558843748428095
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4c068022a605967aa0f2a3fd6845acd
+      internalID: 21300008
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_FireBreath_0005
+      rect:
+        serializedVersion: 2
+        x: 1526
+        y: 1742
+        width: 331
+        height: 304
+      alignment: 9
+      pivot:
+        x: 0.5428604986525549
+        y: 0.07670472846743548
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3920427138da57aebdadbf1769af6559
+      internalID: 21300010
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_FireBreath_0006
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1418
+        width: 360
+        height: 320
+      alignment: 9
+      pivot:
+        x: 0.5380189584833214
+        y: 0.11036949204406366
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55e8baab0855547ca4ce5138e21e4443
+      internalID: 21300012
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_FireBreath_0007
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 1414
+        width: 372
+        height: 324
+      alignment: 9
+      pivot:
+        x: 0.5367925404677303
+        y: 0.11517974522870489
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8a3b12aa3b65c938b3dbd3a8468ea46
+      internalID: 21300014
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_FireBreath_0008
+      rect:
+        serializedVersion: 2
+        x: 742
+        y: 1410
+        width: 376
+        height: 328
+      alignment: 9
+      pivot:
+        x: 0.5364011304627545
+        y: 0.12292145565274504
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f2458138c235be895647f30fe6637b6
+      internalID: 21300016
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_FireBreath_0009
+      rect:
+        serializedVersion: 2
+        x: 1122
+        y: 1403
+        width: 382
+        height: 335
+      alignment: 9
+      pivot:
+        x: 0.5384471860052242
+        y: 0.13826339538537424
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87b64270159b5121aff967be37338870
+      internalID: 21300018
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_FireBreath_0010
+      rect:
+        serializedVersion: 2
+        x: 1508
+        y: 1396
+        width: 387
+        height: 342
+      alignment: 9
+      pivot:
+        x: 0.5366584626718235
+        y: 0.15297730249736952
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64cd7492eb875e10ad9fc2cc6bd5f749
+      internalID: 21300020
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_FireBreath_0011
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1049
+        width: 390
+        height: 343
+      alignment: 9
+      pivot:
+        x: 0.537658525779476
+        y: 0.1525313045309049
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97748c68a25253249641e7651321a521
+      internalID: 21300022
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_FireBreath_0012
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 1044
+        width: 393
+        height: 348
+      alignment: 9
+      pivot:
+        x: 0.5386433207480806
+        y: 0.16183401567270217
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28ee34e96be25bfda37028a1b7c78ddf
+      internalID: 21300024
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_FireBreath_0013
+      rect:
+        serializedVersion: 2
+        x: 793
+        y: 1046
+        width: 395
+        height: 346
+      alignment: 9
+      pivot:
+        x: 0.538447658364546
+        y: 0.15698912558988543
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdb048e25e415c13ac2a5b5ff92181e0
+      internalID: 21300026
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_FireBreath_0014
+      rect:
+        serializedVersion: 2
+        x: 1192
+        y: 1050
+        width: 397
+        height: 342
+      alignment: 9
+      pivot:
+        x: 0.5382539673904173
+        y: 0.1500533258891824
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc7cc1ed26305b9c9213834d84b45973
+      internalID: 21300028
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_FireBreath_0015
+      rect:
+        serializedVersion: 2
+        x: 1593
+        y: 1050
+        width: 399
+        height: 342
+      alignment: 9
+      pivot:
+        x: 0.5380622181804403
+        y: 0.1471293492809952
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76b666a1e33d5bf78a49bd958f99e303
+      internalID: 21300030
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_FireBreath_0016
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 698
+        width: 400
+        height: 342
+      alignment: 9
+      pivot:
+        x: 0.5367170626349892
+        y: 0.1471293492809952
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8da594d90027503fb52dfa8fd9bbc140
+      internalID: 21300032
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_FireBreath_0017
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 697
+        width: 400
+        height: 343
+      alignment: 9
+      pivot:
+        x: 0.5367170626349892
+        y: 0.1496158526358612
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be108dfc48f152d8bc63e46f5af1165f
+      internalID: 21300034
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_FireBreath_0018
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 697
+        width: 400
+        height: 343
+      alignment: 9
+      pivot:
+        x: 0.5367170626349892
+        y: 0.1496158526358612
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 040b56be19595a5583f9ed1e3a1a7a50
+      internalID: 21300036
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_FireBreath_0019
+      rect:
+        serializedVersion: 2
+        x: 1214
+        y: 697
+        width: 400
+        height: 343
+      alignment: 9
+      pivot:
+        x: 0.5367170626349892
+        y: 0.1496158526358612
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be819709ae9e544181d3a181688b5bf3
+      internalID: 21300038
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_FireBreath_0020
+      rect:
+        serializedVersion: 2
+        x: 1618
+        y: 697
+        width: 400
+        height: 343
+      alignment: 9
+      pivot:
+        x: 0.5367170626349892
+        y: 0.1496158526358612
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76f41057a49c5b09b15200fa8379e2c0
+      internalID: 21300040
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_FireBreath_0021
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 351
+        width: 400
+        height: 342
+      alignment: 9
+      pivot:
+        x: 0.5367170626349892
+        y: 0.1471293492809952
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 154371cf6de1548d9bb333555c9e3fcd
+      internalID: 21300042
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_FireBreath_0022
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 350
+        width: 400
+        height: 343
+      alignment: 9
+      pivot:
+        x: 0.5367170626349892
+        y: 0.1496158526358612
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b33c438f19b5cb9a47d7878dac12733
+      internalID: 21300044
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_FireBreath_0023
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 350
+        width: 400
+        height: 343
+      alignment: 9
+      pivot:
+        x: 0.5367170626349892
+        y: 0.1496158526358612
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8b27628e65f597480716809dabd8f11
+      internalID: 21300046
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_FireBreath_0024
+      rect:
+        serializedVersion: 2
+        x: 1214
+        y: 350
+        width: 400
+        height: 343
+      alignment: 9
+      pivot:
+        x: 0.5367170626349892
+        y: 0.1496158526358612
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bfa14d9eb205297bd40f013d8b13702
+      internalID: 21300048
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_FireBreath_0025
+      rect:
+        serializedVersion: 2
+        x: 1618
+        y: 350
+        width: 400
+        height: 343
+      alignment: 9
+      pivot:
+        x: 0.5367170626349892
+        y: 0.1496158526358612
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b59699695d65b8c9cdd83a771a920c1
+      internalID: 21300050
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_FireBreath_0026
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 3
+        width: 400
+        height: 343
+      alignment: 9
+      pivot:
+        x: 0.5367170626349892
+        y: 0.1496158526358612
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc5eeba1a865503fbbd8b23f6f28c043
+      internalID: 21300052
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_FireBreath_0027
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 3
+        width: 400
+        height: 343
+      alignment: 9
+      pivot:
+        x: 0.5367170626349892
+        y: 0.1496158526358612
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c92a87890344559f9fb96ba6c9e81396
+      internalID: 21300054
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_FireBreath_0028
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 3
+        width: 400
+        height: 343
+      alignment: 9
+      pivot:
+        x: 0.5367170626349892
+        y: 0.1496158526358612
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 617813dab9bd5b0fbfaa75ac79aaf21e
+      internalID: 21300056
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_FireBreath_0029
+      rect:
+        serializedVersion: 2
+        x: 1214
+        y: 3
+        width: 400
+        height: 343
+      alignment: 9
+      pivot:
+        x: 0.5367170626349892
+        y: 0.1496158526358612
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50e1d9d479ee5c39b89f23df0841c299
+      internalID: 21300058
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_FireBreath_0030
+      rect:
+        serializedVersion: 2
+        x: 1618
+        y: 3
+        width: 400
+        height: 343
+      alignment: 9
+      pivot:
+        x: 0.5367170626349892
+        y: 0.1496158526358612
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0b8aab5d19854f088dcdc2464988b05
+      internalID: 21300060
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 6eae2ec1563c56cd998c0a4ba957cdee
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      enemy_boss_dragon_FireBreath_0000: 21300000
+      enemy_boss_dragon_FireBreath_0001: 21300002
+      enemy_boss_dragon_FireBreath_0002: 21300004
+      enemy_boss_dragon_FireBreath_0003: 21300006
+      enemy_boss_dragon_FireBreath_0004: 21300008
+      enemy_boss_dragon_FireBreath_0005: 21300010
+      enemy_boss_dragon_FireBreath_0006: 21300012
+      enemy_boss_dragon_FireBreath_0007: 21300014
+      enemy_boss_dragon_FireBreath_0008: 21300016
+      enemy_boss_dragon_FireBreath_0009: 21300018
+      enemy_boss_dragon_FireBreath_0010: 21300020
+      enemy_boss_dragon_FireBreath_0011: 21300022
+      enemy_boss_dragon_FireBreath_0012: 21300024
+      enemy_boss_dragon_FireBreath_0013: 21300026
+      enemy_boss_dragon_FireBreath_0014: 21300028
+      enemy_boss_dragon_FireBreath_0015: 21300030
+      enemy_boss_dragon_FireBreath_0016: 21300032
+      enemy_boss_dragon_FireBreath_0017: 21300034
+      enemy_boss_dragon_FireBreath_0018: 21300036
+      enemy_boss_dragon_FireBreath_0019: 21300038
+      enemy_boss_dragon_FireBreath_0020: 21300040
+      enemy_boss_dragon_FireBreath_0021: 21300042
+      enemy_boss_dragon_FireBreath_0022: 21300044
+      enemy_boss_dragon_FireBreath_0023: 21300046
+      enemy_boss_dragon_FireBreath_0024: 21300048
+      enemy_boss_dragon_FireBreath_0025: 21300050
+      enemy_boss_dragon_FireBreath_0026: 21300052
+      enemy_boss_dragon_FireBreath_0027: 21300054
+      enemy_boss_dragon_FireBreath_0028: 21300056
+      enemy_boss_dragon_FireBreath_0029: 21300058
+      enemy_boss_dragon_FireBreath_0030: 21300060
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

@@ -1,0 +1,100 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2f55ee33e8e3374b901744e6748bcf7, type: 3}
+  m_Name: enemy_boss_staff_mage_ArcRing
+  m_EditorClassIdentifier: ''
+  sequenceId: enemy_boss_staff_mage_ArcRing
+  sourceFolder: Assets/_Project/Art/Characters/boss/BOOS法杖（定）/动作层4
+  action: 3
+  frameRate: 12
+  playbackDuration: 2.45
+  loop: 0
+  frames:
+  - {fileID: 21300000, guid: 055eeb30496458b284d27567fd06ff96, type: 3}
+  - {fileID: 21300002, guid: 055eeb30496458b284d27567fd06ff96, type: 3}
+  - {fileID: 21300004, guid: 055eeb30496458b284d27567fd06ff96, type: 3}
+  - {fileID: 21300006, guid: 055eeb30496458b284d27567fd06ff96, type: 3}
+  - {fileID: 21300008, guid: 055eeb30496458b284d27567fd06ff96, type: 3}
+  - {fileID: 21300010, guid: 055eeb30496458b284d27567fd06ff96, type: 3}
+  - {fileID: 21300012, guid: 055eeb30496458b284d27567fd06ff96, type: 3}
+  - {fileID: 21300014, guid: 055eeb30496458b284d27567fd06ff96, type: 3}
+  - {fileID: 21300016, guid: 055eeb30496458b284d27567fd06ff96, type: 3}
+  - {fileID: 21300018, guid: 055eeb30496458b284d27567fd06ff96, type: 3}
+  - {fileID: 21300020, guid: 055eeb30496458b284d27567fd06ff96, type: 3}
+  - {fileID: 21300022, guid: 055eeb30496458b284d27567fd06ff96, type: 3}
+  - {fileID: 21300024, guid: 055eeb30496458b284d27567fd06ff96, type: 3}
+  - {fileID: 21300026, guid: 055eeb30496458b284d27567fd06ff96, type: 3}
+  - {fileID: 21300028, guid: 055eeb30496458b284d27567fd06ff96, type: 3}
+  - {fileID: 21300030, guid: 055eeb30496458b284d27567fd06ff96, type: 3}
+  - {fileID: 21300032, guid: 055eeb30496458b284d27567fd06ff96, type: 3}
+  - {fileID: 21300034, guid: 055eeb30496458b284d27567fd06ff96, type: 3}
+  - {fileID: 21300036, guid: 055eeb30496458b284d27567fd06ff96, type: 3}
+  - {fileID: 21300038, guid: 055eeb30496458b284d27567fd06ff96, type: 3}
+  - {fileID: 21300040, guid: 055eeb30496458b284d27567fd06ff96, type: 3}
+  - {fileID: 21300042, guid: 055eeb30496458b284d27567fd06ff96, type: 3}
+  - {fileID: 21300044, guid: 055eeb30496458b284d27567fd06ff96, type: 3}
+  - {fileID: 21300046, guid: 055eeb30496458b284d27567fd06ff96, type: 3}
+  - {fileID: 21300048, guid: 055eeb30496458b284d27567fd06ff96, type: 3}
+  - {fileID: 21300050, guid: 055eeb30496458b284d27567fd06ff96, type: 3}
+  - {fileID: 21300052, guid: 588c0cf397ad5d7facb26f3eaf6b3539, type: 3}
+  - {fileID: 21300054, guid: 588c0cf397ad5d7facb26f3eaf6b3539, type: 3}
+  - {fileID: 21300056, guid: 588c0cf397ad5d7facb26f3eaf6b3539, type: 3}
+  - {fileID: 21300058, guid: 588c0cf397ad5d7facb26f3eaf6b3539, type: 3}
+  - {fileID: 21300060, guid: 588c0cf397ad5d7facb26f3eaf6b3539, type: 3}
+  - {fileID: 21300062, guid: 588c0cf397ad5d7facb26f3eaf6b3539, type: 3}
+  - {fileID: 21300064, guid: 588c0cf397ad5d7facb26f3eaf6b3539, type: 3}
+  - {fileID: 21300066, guid: 588c0cf397ad5d7facb26f3eaf6b3539, type: 3}
+  - {fileID: 21300068, guid: 588c0cf397ad5d7facb26f3eaf6b3539, type: 3}
+  - {fileID: 21300070, guid: 588c0cf397ad5d7facb26f3eaf6b3539, type: 3}
+  - {fileID: 21300072, guid: 588c0cf397ad5d7facb26f3eaf6b3539, type: 3}
+  - {fileID: 21300074, guid: 588c0cf397ad5d7facb26f3eaf6b3539, type: 3}
+  - {fileID: 21300076, guid: 588c0cf397ad5d7facb26f3eaf6b3539, type: 3}
+  - {fileID: 21300078, guid: 588c0cf397ad5d7facb26f3eaf6b3539, type: 3}
+  - {fileID: 21300080, guid: 588c0cf397ad5d7facb26f3eaf6b3539, type: 3}
+  - {fileID: 21300082, guid: 588c0cf397ad5d7facb26f3eaf6b3539, type: 3}
+  - {fileID: 21300084, guid: 588c0cf397ad5d7facb26f3eaf6b3539, type: 3}
+  - {fileID: 21300086, guid: 588c0cf397ad5d7facb26f3eaf6b3539, type: 3}
+  - {fileID: 21300088, guid: 588c0cf397ad5d7facb26f3eaf6b3539, type: 3}
+  - {fileID: 21300090, guid: 588c0cf397ad5d7facb26f3eaf6b3539, type: 3}
+  - {fileID: 21300092, guid: 588c0cf397ad5d7facb26f3eaf6b3539, type: 3}
+  - {fileID: 21300094, guid: 588c0cf397ad5d7facb26f3eaf6b3539, type: 3}
+  - {fileID: 21300096, guid: 588c0cf397ad5d7facb26f3eaf6b3539, type: 3}
+  - {fileID: 21300098, guid: 588c0cf397ad5d7facb26f3eaf6b3539, type: 3}
+  - {fileID: 21300100, guid: 588c0cf397ad5d7facb26f3eaf6b3539, type: 3}
+  - {fileID: 21300102, guid: 588c0cf397ad5d7facb26f3eaf6b3539, type: 3}
+  - {fileID: 21300104, guid: 588c0cf397ad5d7facb26f3eaf6b3539, type: 3}
+  - {fileID: 21300106, guid: 588c0cf397ad5d7facb26f3eaf6b3539, type: 3}
+  targetsEnemy: 1
+  impactFrames:
+  - 16
+  impactFeedback:
+  - {fileID: 11400000, guid: eea0bf56c83e52759783cc6c39250bb2, type: 2}
+  effects:
+  - effect: {fileID: 11400000, guid: 04de4f93852c5e27ace85ed53d42db74, type: 2}
+    placement: 0
+    sortWithCombatants: 1
+    startFrame: 0
+    launchFrame: 0
+    contactFrame: 16
+    endFrame: 54
+    firstEffectFrame: 0
+    launchEffectFrame: 0
+    contactEffectFrame: 16
+    impactIndex: 0
+    width: 3.8
+    opacity: 1
+    sourceOffset:
+      x: 0.45
+      y: 0.66
+    formationCoverage:
+      x: 1
+      y: 1

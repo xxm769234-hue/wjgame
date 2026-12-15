@@ -17,22 +17,14 @@ public partial class HomePageUI
                 PlaceReadableRect(root, "ShopDetailReward", 170f, 178f, 220f, 32f);
                 PlaceReadableRect(root, "ShopDetailDescription", 70f, 220f, 320f, 110f);
                 PlaceReadableRect(root, "ShopDetailPrice", 70f, 337f, 320f, 30f);
-                PlaceReadableRect(root, "ShopPurchaseBox", 425f, 132f, 300f, 215f);
                 PlaceReadableRect(root, "ShopPurchaseTitle", 16f, 12f, 268f, 30f);
                 PlaceReadableRect(root, "ShopPurchaseSummary", 16f, 48f, 268f, 32f);
                 PlaceReadableRect(root, "ShopOwnedCount", 16f, 84f, 268f, 30f);
                 PlaceReadableRect(root, "ShopStorageModeText", 16f, 118f, 268f, 42f);
-                PlaceReadableRect(root, "Count", 16f, 173f, 82f, 30f);
-                PlaceReadableRect(root, "ShopLotDecreaseButton", 102f, 172f, 32f, 30f);
-                PlaceReadableRect(root, "ShopLotCountText", 138f, 172f, 102f, 30f);
-                PlaceReadableRect(root, "ShopLotIncreaseButton", 244f, 172f, 32f, 30f);
                 SetSceneObjectActive(root, "ShopDetailDescription", true);
             }
             else if (panel.PanelType == HomePageScenePanelType.AccountProfile)
             {
-                string[] columns = { "ProfileExperienceText", "ProfileAccountStatusText" };
-                for (int index = 0; index < columns.Length; index++)
-                    PlaceReadableRect(root, columns[index], index * 275f, 0f, 255f, 100f);
                 ResizeReadableRect(root, "ProfileIdentifier", 222f, 38f);
                 ResizeReadableRect(root, "ProfileSignStat", 200f, 70f);
                 ResizeReadableRect(root, "ProfileFriendStat", 200f, 70f);
@@ -89,7 +81,6 @@ public partial class HomePageUI
                         }
                     }
                 }
-                PlaceReadableRect(root, "EquipmentModeText", 190f, 170f, 330f, 30f);
                 PlaceReadableRect(root, "EquipmentDetailDescription", 10f, 0f, 424f, 84f);
             }
             else if (panel.PanelType == HomePageScenePanelType.Task)
@@ -113,7 +104,7 @@ public partial class HomePageUI
                 {
                     PlaceReadableRect(details, "ActivityName", 30f, 0f, 960f, 54f);
                     PlaceReadableRect(details, "Data", 30f, 60f, 960f, 36f);
-                    PlaceReadableRect(details, "Explain", 30f, 100f, 960f, 90f);
+                    PlaceReadableRect(details, "Explain", 6f, 100f, 1010f, 274f);
                 }
                 PositionActivityArrow(root, "ActivityRewardPreviousButton", -58f);
                 PositionActivityArrow(root, "ActivityRewardNextButton", 58f);
@@ -184,10 +175,11 @@ public partial class HomePageUI
         {
             label.enableWordWrapping = true;
             label.enableAutoSizing = false;
-            label.fontSize = 16f;
-            label.color = new Color(.30f, .21f, .16f, 1f);
+            label.fontSize = 20f;
+            label.fontStyle |= FontStyles.Bold;
+            label.color = Color.black;
             label.alignment = TextAlignmentOptions.Top;
-            label.maxVisibleLines = 3;
+            label.maxVisibleLines = 2;
             label.overflowMode = TextOverflowModes.Ellipsis;
             return;
         }
@@ -335,8 +327,9 @@ public partial class HomePageUI
                     && label.transform.parent.GetComponent<Button>() != null;
                 label.enableWordWrapping = false;
                 label.enableAutoSizing = false;
-                label.fontSize = activityTab ? 20f : 36f;
-                label.color = new Color(.30f, .21f, .16f, 1f);
+                label.fontSize = activityTab ? 28f : 36f;
+                label.color = activityTab ? Color.white : new Color(.30f, .21f, .16f, 1f);
+                if (activityTab) label.fontStyle |= FontStyles.Bold;
                 label.overflowMode = TextOverflowModes.Ellipsis;
                 break;
             case "ProfileSignStat":
@@ -382,10 +375,6 @@ public partial class HomePageUI
                 label.overflowMode = TextOverflowModes.Ellipsis;
                 label.alignment = TextAlignmentOptions.Center;
                 break;
-            case "ProfileExperienceText":
-            case "ProfileAccountStatusText":
-                EnsureReadableBodyScroll(label, 18f);
-                break;
             case "Explain":
                 label.color = new Color(.44f, .35f, .25f, 1f);
                 EnsureReadableBodyScroll(label, 22f);
@@ -405,8 +394,6 @@ public partial class HomePageUI
             case "TaskFooterText":
             case "EquipmentDetailType":
             case "EquipmentDetailStatus":
-            case "EquipmentModeText":
-                if (objectName == "EquipmentModeText") label.color = new Color(.34f, .21f, .12f, 1f);
                 label.enableWordWrapping = false;
                 label.enableAutoSizing = true;
                 label.fontSizeMin = 12f;

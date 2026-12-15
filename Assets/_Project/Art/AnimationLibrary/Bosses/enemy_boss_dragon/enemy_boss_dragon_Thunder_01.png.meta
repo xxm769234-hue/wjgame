@@ -1,0 +1,861 @@
+fileFormatVersion: 2
+guid: ccd7f48bda5d5dc6b0f740c5d2cc58ea
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 100
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Thunder_0000
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1542
+        width: 297
+        height: 284
+      alignment: 9
+      pivot:
+        x: 0.5012184459698272
+        y: 0.006250989080550773
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 372a35c89ad85b189ae47cd442fd3bd0
+      internalID: 21300000
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Thunder_0001
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 1541
+        width: 297
+        height: 285
+      alignment: 9
+      pivot:
+        x: 0.5012184459698272
+        y: 0.009737827715355807
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdda14b3a7815fb991742e37cd199941
+      internalID: 21300002
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Thunder_0002
+      rect:
+        serializedVersion: 2
+        x: 604
+        y: 1539
+        width: 300
+        height: 287
+      alignment: 9
+      pivot:
+        x: 0.5028729281767956
+        y: 0.016638609403750615
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d7befd6ac535fd5abc31666fe805e60
+      internalID: 21300004
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Thunder_0003
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 1534
+        width: 307
+        height: 292
+      alignment: 9
+      pivot:
+        x: 0.5109507441467058
+        y: 0.03347698937971377
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22bbd69bebb4545e8523be4ab7daac53
+      internalID: 21300006
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Thunder_0004
+      rect:
+        serializedVersion: 2
+        x: 1219
+        y: 1526
+        width: 319
+        height: 300
+      alignment: 9
+      pivot:
+        x: 0.5199431926427545
+        y: 0.0525842696629214
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01ad888add485b41bb82e1440a8d500a
+      internalID: 21300008
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Thunder_0005
+      rect:
+        serializedVersion: 2
+        x: 1542
+        y: 1519
+        width: 334
+        height: 307
+      alignment: 9
+      pivot:
+        x: 0.5295265821947266
+        y: 0.06441459576181241
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ad6a0dc6938533eb6913c820438c8d6
+      internalID: 21300010
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Thunder_0006
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1196
+        width: 353
+        height: 319
+      alignment: 9
+      pivot:
+        x: 0.5378523468924609
+        y: 0.09333943855447158
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3b5e02f9fa051b3acf9ac7e4a5af190
+      internalID: 21300012
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Thunder_0007
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 1187
+        width: 369
+        height: 328
+      alignment: 9
+      pivot:
+        x: 0.541631106918804
+        y: 0.11821731981364758
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8889359267e5e6ab7eae8391d48082b
+      internalID: 21300014
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Thunder_0008
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 1173
+        width: 382
+        height: 342
+      alignment: 9
+      pivot:
+        x: 0.5441410430707819
+        y: 0.13384585058151
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9815d554f5e5aa686488aea57c9f892
+      internalID: 21300016
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Thunder_0009
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 1163
+        width: 389
+        height: 352
+      alignment: 9
+      pivot:
+        x: 0.5472027723728501
+        y: 0.1414070480081716
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3745ba5e35e5914a76263be91836131
+      internalID: 21300018
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Thunder_0010
+      rect:
+        serializedVersion: 2
+        x: 1511
+        y: 1158
+        width: 391
+        height: 357
+      alignment: 9
+      pivot:
+        x: 0.5469613259668509
+        y: 0.14782991848424765
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b1e31d344e3539586b62e04ad353d03
+      internalID: 21300020
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Thunder_0011
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 792
+        width: 391
+        height: 362
+      alignment: 9
+      pivot:
+        x: 0.5469613259668509
+        y: 0.14578806878142658
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a20947811d7c5bef97166d09ffe53962
+      internalID: 21300022
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Thunder_0012
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 784
+        width: 391
+        height: 370
+      alignment: 9
+      pivot:
+        x: 0.5469613259668509
+        y: 0.14263589432128765
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a860365a6d675fe19ad7817ee263c703
+      internalID: 21300024
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Thunder_0013
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 779
+        width: 391
+        height: 375
+      alignment: 9
+      pivot:
+        x: 0.5469613259668509
+        y: 0.1407340823970038
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77fff75cdf6d5931a6fd6fc5941561b6
+      internalID: 21300026
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Thunder_0014
+      rect:
+        serializedVersion: 2
+        x: 1187
+        y: 775
+        width: 391
+        height: 379
+      alignment: 9
+      pivot:
+        x: 0.5469613259668509
+        y: 0.13924876226616467
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2be6113a8d95290ae865d7a7d0c7196
+      internalID: 21300028
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Thunder_0015
+      rect:
+        serializedVersion: 2
+        x: 1582
+        y: 772
+        width: 390
+        height: 382
+      alignment: 9
+      pivot:
+        x: 0.5483637909052274
+        y: 0.13815518559915296
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93af11407a0e5d3c82878cef06cbdd4c
+      internalID: 21300030
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Thunder_0016
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 386
+        width: 388
+        height: 382
+      alignment: 9
+      pivot:
+        x: 0.5486130887964915
+        y: 0.13553738455203246
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3aa69804bb8c550bafa75261b626784f
+      internalID: 21300032
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Thunder_0017
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 387
+        width: 387
+        height: 381
+      alignment: 9
+      pivot:
+        x: 0.5500306936771026
+        y: 0.1306437818868147
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 270de71b20d55e89812aa3bd06a9c905
+      internalID: 21300034
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Thunder_0018
+      rect:
+        serializedVersion: 2
+        x: 785
+        y: 386
+        width: 386
+        height: 382
+      alignment: 9
+      pivot:
+        x: 0.5488649700855924
+        y: 0.13030178245779167
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 746e79518b9d52b9891bd7961e9484e6
+      internalID: 21300036
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Thunder_0019
+      rect:
+        serializedVersion: 2
+        x: 1175
+        y: 387
+        width: 386
+        height: 381
+      alignment: 9
+      pivot:
+        x: 0.5488649700855924
+        y: 0.12801910997080423
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b79e483598a451e0a470b6d37ea63118
+      internalID: 21300038
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Thunder_0020
+      rect:
+        serializedVersion: 2
+        x: 1565
+        y: 388
+        width: 386
+        height: 380
+      alignment: 9
+      pivot:
+        x: 0.5488649700855924
+        y: 0.12572442341809587
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e0900e762d956dd899b3fcc76c02899
+      internalID: 21300040
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Thunder_0021
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 386
+        height: 380
+      alignment: 9
+      pivot:
+        x: 0.5488649700855924
+        y: 0.12572442341809587
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25c113042dce5a1e8e2324dfa7492d87
+      internalID: 21300042
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Thunder_0022
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 3
+        width: 384
+        height: 379
+      alignment: 9
+      pivot:
+        x: 0.5491194751381215
+        y: 0.12341762770152087
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbbdfc7eba5e5ac68a05a2d78d48dc37
+      internalID: 21300044
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Thunder_0023
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 3
+        width: 384
+        height: 379
+      alignment: 9
+      pivot:
+        x: 0.5491194751381215
+        y: 0.12341762770152087
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c178bb9893425e818cc6d7e2a5a9ab71
+      internalID: 21300046
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Thunder_0024
+      rect:
+        serializedVersion: 2
+        x: 1168
+        y: 4
+        width: 384
+        height: 378
+      alignment: 9
+      pivot:
+        x: 0.5491194751381215
+        y: 0.12109862671660432
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aff45243481d5f58a63bf8033e8524cd
+      internalID: 21300048
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_dragon_Thunder_0025
+      rect:
+        serializedVersion: 2
+        x: 1556
+        y: 4
+        width: 384
+        height: 378
+      alignment: 9
+      pivot:
+        x: 0.5491194751381215
+        y: 0.12109862671660432
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0de9f66da755d9d8b0f47edfd159dd0
+      internalID: 21300050
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: bd49a073fadd5e0689dbc7c08eb255a8
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      enemy_boss_dragon_Thunder_0000: 21300000
+      enemy_boss_dragon_Thunder_0001: 21300002
+      enemy_boss_dragon_Thunder_0002: 21300004
+      enemy_boss_dragon_Thunder_0003: 21300006
+      enemy_boss_dragon_Thunder_0004: 21300008
+      enemy_boss_dragon_Thunder_0005: 21300010
+      enemy_boss_dragon_Thunder_0006: 21300012
+      enemy_boss_dragon_Thunder_0007: 21300014
+      enemy_boss_dragon_Thunder_0008: 21300016
+      enemy_boss_dragon_Thunder_0009: 21300018
+      enemy_boss_dragon_Thunder_0010: 21300020
+      enemy_boss_dragon_Thunder_0011: 21300022
+      enemy_boss_dragon_Thunder_0012: 21300024
+      enemy_boss_dragon_Thunder_0013: 21300026
+      enemy_boss_dragon_Thunder_0014: 21300028
+      enemy_boss_dragon_Thunder_0015: 21300030
+      enemy_boss_dragon_Thunder_0016: 21300032
+      enemy_boss_dragon_Thunder_0017: 21300034
+      enemy_boss_dragon_Thunder_0018: 21300036
+      enemy_boss_dragon_Thunder_0019: 21300038
+      enemy_boss_dragon_Thunder_0020: 21300040
+      enemy_boss_dragon_Thunder_0021: 21300042
+      enemy_boss_dragon_Thunder_0022: 21300044
+      enemy_boss_dragon_Thunder_0023: 21300046
+      enemy_boss_dragon_Thunder_0024: 21300048
+      enemy_boss_dragon_Thunder_0025: 21300050
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

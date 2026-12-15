@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Networking;
@@ -24,7 +25,7 @@ public partial class HomePageUI
     private const int MaxRoleAcquisitionRouteTokenLength = 128;
 
     private GameObject rolePanelObject;
-    private static Func<Image, string, string[], bool> applyRoleIdlePreview;
+    private static Func<Image, string, string[], Action, bool> applyRoleIdlePreview;
     [SerializeField] private Sprite roleQualityWhiteBackground;
     [SerializeField] private Sprite roleQualityPurpleBackground;
     [SerializeField] private Sprite roleQualityRedBackground;
@@ -447,7 +448,7 @@ public partial class HomePageUI
             result.Add(new RoleDisplayEntry(entry, player, owned));
         }
 
-        return result;
+        return catalog ? result.OrderByDescending(entry => entry.owned && entry.player != null).ToList() : result;
     }
 
     private RoleDisplayEntry FindRoleDisplayEntry(int npcId)
@@ -876,8 +877,6 @@ public partial class HomePageUI
         SetSceneText(root, "RoleGrowthStatus", growthStatus);
         SetSceneText(root, "RoleEquipmentStatus", roleLoadoutLoading ? "正在读取已穿戴装备..."
             : string.IsNullOrEmpty(roleLoadoutError) ? string.Empty : "装备读取失败：" + roleLoadoutError);
-        ApplyPresentationButton(equipment, false, 23f);
-        ApplyPresentationButton(growth, true, 23f);
         ConfigureRoleActionPresentation(root);
     }
 
@@ -2401,35 +2400,48 @@ public partial class HomePageUI
     private void ConfigureRoleModel(Image image, TMP_Text fallback, RoleDisplayEntry entry)
     {
         if (image == null) return;
-        if (applyRoleIdlePreview == null)
-        {
-            var method = Type.GetType("CharacterIdleImage, Assembly-CSharp")?.GetMethod("TryApplyRolePreview");
-            if (method != null)
-                applyRoleIdlePreview = (Func<Image, string, string[], bool>)Delegate.CreateDelegate(
-                    typeof(Func<Image, string, string[], bool>), method);
-        }
-
         string[] modelKeys = GetRoleModelKeys(entry);
         string[] previewKeys = new string[modelKeys.Length + 2];
         previewKeys[0] = entry.catalog.npcId.ToString(CultureInfo.InvariantCulture);
         previewKeys[1] = entry.catalog.name;
         Array.Copy(modelKeys, 0, previewKeys, 2, modelKeys.Length);
-        if (applyRoleIdlePreview?.Invoke(image, starterGenderSnapshot?.gender, previewKeys) == true)
+        if (!TryShowRoleIdlePreview(image, fallback, previewKeys))
+            ApplyRoleIcon(image, fallback, entry.catalog.name, modelKeys, true);
+    }
+
+    private bool TryShowRoleIdlePreview(Image image, TMP_Text fallback, string[] keys)
+    {
+        if (image == null) return false;
+        if (applyRoleIdlePreview == null)
+        {
+            var method = Type.GetType("CharacterIdleImage, Assembly-CSharp")?.GetMethod("TryApplyRolePreview");
+            if (method != null)
+                applyRoleIdlePreview = (Func<Image, string, string[], Action, bool>)Delegate.CreateDelegate(
+                    typeof(Func<Image, string, string[], Action, bool>), method);
+        }
+
+        void ShowAnimation()
         {
             image.enabled = true;
             image.raycastTarget = false;
             if (fallback != null) fallback.gameObject.SetActive(false);
-            return;
         }
-
-        ApplyRoleIcon(image, fallback, entry.catalog.name, modelKeys, true);
+        if (applyRoleIdlePreview?.Invoke(image, starterGenderSnapshot?.gender, keys, ShowAnimation) != true)
+            return false;
+        ShowAnimation();
+        return true;
     }
 
     private static void ClearRoleModel(Transform root)
     {
         Image image = FindSceneComponent<Image>(root, "NPCModel");
+        ClearRoleIdlePreview(image);
+    }
+
+    private static void ClearRoleIdlePreview(Image image)
+    {
         if (image == null) return;
-        applyRoleIdlePreview?.Invoke(image, null, null);
+        applyRoleIdlePreview?.Invoke(image, null, null, null);
         image.enabled = false;
     }
 
@@ -3038,7 +3050,8 @@ public partial class HomePageUI
             return null;
         }
 
-        string[] keys = { equipment.icon, equipment.equipmentKey, equipment.name, equipment.modelKey };
+        if (!string.IsNullOrWhiteSpace(equipment.icon)) return ResolveEquipmentSprite(equipment.icon);
+        string[] keys = { equipment.equipmentKey, equipment.name, equipment.modelKey };
         for (int index = 0; index < keys.Length; index++)
         {
             Sprite sprite = ResolveEquipmentSprite(keys[index]);

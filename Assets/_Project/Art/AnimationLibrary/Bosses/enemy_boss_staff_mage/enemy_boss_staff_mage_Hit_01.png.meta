@@ -1,0 +1,693 @@
+fileFormatVersion: 2
+guid: 692bbf404230579c96d94aad9979c0e4
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 100
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_Hit_0000
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 878
+        width: 262
+        height: 284
+      alignment: 9
+      pivot:
+        x: 0.5004336290024816
+        y: 0.007165882159013814
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 687fc959f6725ff2aa1f9f3fe261edf7
+      internalID: 21300000
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_Hit_0001
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 888
+        width: 314
+        height: 274
+      alignment: 9
+      pivot:
+        x: 0.5131006713332809
+        y: 0.007427410704963222
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d97757f923f55d5890a6173dece5e83c
+      internalID: 21300002
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_Hit_0002
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 849
+        width: 349
+        height: 313
+      alignment: 9
+      pivot:
+        x: 0.4960275381050148
+        y: 0.006501950585175442
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b35e980009ba530e9b67e18ce655708c
+      internalID: 21300004
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_Hit_0003
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 849
+        width: 361
+        height: 313
+      alignment: 9
+      pivot:
+        x: 0.4850792542898897
+        y: 0.006501950585175442
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b44dca29ed3511092a4f378827a4614
+      internalID: 21300006
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_Hit_0004
+      rect:
+        serializedVersion: 2
+        x: 1304
+        y: 895
+        width: 360
+        height: 267
+      alignment: 9
+      pivot:
+        x: 0.4836489188851394
+        y: 0.007622136828314363
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d4fe5b76a925cbea75e23c4a561e6cd
+      internalID: 21300008
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_Hit_0005
+      rect:
+        serializedVersion: 2
+        x: 1668
+        y: 895
+        width: 360
+        height: 267
+      alignment: 9
+      pivot:
+        x: 0.4836489188851394
+        y: 0.007622136828314363
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93ed5ab061bd5882ae853b69b5e7ddde
+      internalID: 21300010
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_Hit_0006
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 578
+        width: 360
+        height: 267
+      alignment: 9
+      pivot:
+        x: 0.4836489188851394
+        y: 0.007622136828314363
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fde1d5e3bf5f5e0c97baef806d388eef
+      internalID: 21300012
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_Hit_0007
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 578
+        width: 358
+        height: 267
+      alignment: 9
+      pivot:
+        x: 0.4863508681526541
+        y: 0.007622136828314363
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b49e5fbfd1605f42a47f7c9c0fc6ddec
+      internalID: 21300014
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_Hit_0008
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 578
+        width: 336
+        height: 267
+      alignment: 9
+      pivot:
+        x: 0.5181952702340779
+        y: 0.007622136828314363
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf204c0bc62754098ce40b14d6648ac9
+      internalID: 21300016
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_Hit_0009
+      rect:
+        serializedVersion: 2
+        x: 1068
+        y: 578
+        width: 329
+        height: 267
+      alignment: 9
+      pivot:
+        x: 0.529220701515654
+        y: 0.007622136828314363
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db764c19a8845c7b90ac4b327c9ac127
+      internalID: 21300018
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_Hit_0010
+      rect:
+        serializedVersion: 2
+        x: 1401
+        y: 578
+        width: 331
+        height: 267
+      alignment: 9
+      pivot:
+        x: 0.52904414138565
+        y: 0.007622136828314363
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb5f0ca58e9c5a91b9b906032d313eac
+      internalID: 21300020
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_Hit_0011
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 308
+        width: 345
+        height: 266
+      alignment: 9
+      pivot:
+        x: 0.510474234198986
+        y: 0.007650791478044816
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8360a9a40095304a78d45355356537d
+      internalID: 21300022
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_Hit_0012
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 307
+        width: 330
+        height: 267
+      alignment: 9
+      pivot:
+        x: 0.5336776084807581
+        y: 0.007622136828314363
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ffc0d33e61250d79bc329bcc2f13af2
+      internalID: 21300024
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_Hit_0013
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 301
+        width: 307
+        height: 273
+      alignment: 9
+      pivot:
+        x: 0.5704026410379485
+        y: 0.007454617337582126
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec24cd6cfa5155caaa3c78251d7bbed6
+      internalID: 21300026
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_Hit_0014
+      rect:
+        serializedVersion: 2
+        x: 996
+        y: 296
+        width: 295
+        height: 278
+      alignment: 9
+      pivot:
+        x: 0.5664868162666108
+        y: 0.007320541486186771
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e54ae94fa885b8da8a369c40211c695
+      internalID: 21300028
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_Hit_0015
+      rect:
+        serializedVersion: 2
+        x: 1295
+        y: 292
+        width: 287
+        height: 282
+      alignment: 9
+      pivot:
+        x: 0.5404655428524396
+        y: 0.007216704018297548
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a20ee02498a53ae9a1644bf2eb86d96
+      internalID: 21300030
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_Hit_0016
+      rect:
+        serializedVersion: 2
+        x: 1586
+        y: 291
+        width: 274
+        height: 283
+      alignment: 9
+      pivot:
+        x: 0.5186628131337597
+        y: 0.007191203297384874
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa0cbcdb718e5dc986c35a5f6d83247a
+      internalID: 21300032
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_Hit_0017
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 3
+        width: 259
+        height: 284
+      alignment: 9
+      pivot:
+        x: 0.5023691536627419
+        y: 0.007165882159013814
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78352e52434c5eae8ca5ce84dded81d9
+      internalID: 21300034
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_Hit_0018
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 3
+        width: 254
+        height: 284
+      alignment: 9
+      pivot:
+        x: 0.4925732708608275
+        y: 0.007165882159013814
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e984ef4a6c5154c6b9198c96b4f8aad7
+      internalID: 21300036
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_staff_mage_Hit_0019
+      rect:
+        serializedVersion: 2
+        x: 523
+        y: 3
+        width: 262
+        height: 284
+      alignment: 9
+      pivot:
+        x: 0.5004336290024816
+        y: 0.007165882159013814
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc0ccfbadcb55f8abcbcaac2b437e118
+      internalID: 21300038
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 8c97b4e612be5efd8d4d91d5af9baae3
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      enemy_boss_staff_mage_Hit_0000: 21300000
+      enemy_boss_staff_mage_Hit_0001: 21300002
+      enemy_boss_staff_mage_Hit_0002: 21300004
+      enemy_boss_staff_mage_Hit_0003: 21300006
+      enemy_boss_staff_mage_Hit_0004: 21300008
+      enemy_boss_staff_mage_Hit_0005: 21300010
+      enemy_boss_staff_mage_Hit_0006: 21300012
+      enemy_boss_staff_mage_Hit_0007: 21300014
+      enemy_boss_staff_mage_Hit_0008: 21300016
+      enemy_boss_staff_mage_Hit_0009: 21300018
+      enemy_boss_staff_mage_Hit_0010: 21300020
+      enemy_boss_staff_mage_Hit_0011: 21300022
+      enemy_boss_staff_mage_Hit_0012: 21300024
+      enemy_boss_staff_mage_Hit_0013: 21300026
+      enemy_boss_staff_mage_Hit_0014: 21300028
+      enemy_boss_staff_mage_Hit_0015: 21300030
+      enemy_boss_staff_mage_Hit_0016: 21300032
+      enemy_boss_staff_mage_Hit_0017: 21300034
+      enemy_boss_staff_mage_Hit_0018: 21300036
+      enemy_boss_staff_mage_Hit_0019: 21300038
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

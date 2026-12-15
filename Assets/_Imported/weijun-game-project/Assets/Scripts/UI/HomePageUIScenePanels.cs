@@ -8,6 +8,8 @@ using Text = TMPro.TMP_Text;
 public partial class HomePageUI
 {
     private int lotterySceneFlipPhase;
+    private int deferredPanelVersion;
+    private HomePageScenePanelType? pendingDeferredPanel;
     private readonly HashSet<string> _missingMailRewardIcons = new HashSet<string>(StringComparer.Ordinal);
 
     private const int TaskVisibleRows = 3;
@@ -49,6 +51,7 @@ public partial class HomePageUI
 
     private HomePageScenePanel OpenRegisteredScenePanel(HomePageScenePanelType type, bool bringToFront)
     {
+        pendingDeferredPanel = null;
         HomePageScenePanel panel = GetRegisteredScenePanel(type);
         if (panel == null)
         {
@@ -60,6 +63,7 @@ public partial class HomePageUI
             HomePageScenePanel rolePanel = GetRegisteredScenePanel(HomePageScenePanelType.Role);
             if (rolePanel != null)
             {
+                ClearRoleModel(rolePanel.PanelRoot);
                 rolePanel.SetVisible(false);
             }
 
@@ -73,6 +77,35 @@ public partial class HomePageUI
         }
         ConfigurePanelPresentation(panel);
         return panel;
+    }
+
+    private bool DeferPanelOpen(HomePageScenePanelType type, string title, Action open)
+    {
+        if (GetRegisteredScenePanel(type) != null) return false;
+        string resource = HomePageScenePanels.DeferredResource(type);
+        if (!GameContent.HasRemoteAsset(resource) || scenePanels == null) return false;
+
+        pendingDeferredPanel = type;
+        int version = ++deferredPanelVersion;
+        SetStatus("正在加载" + title + "…");
+        ContentRequest request = GameContent.LoadAsync<HomePageScenePanel>(resource);
+        request.completed += result =>
+        {
+            if (this == null || !isActiveAndEnabled || scenePanels == null
+                || pendingDeferredPanel != type || deferredPanelVersion != version) return;
+
+            pendingDeferredPanel = null;
+            if (!(result.asset is HomePageScenePanel prefab) || prefab.PanelType != type)
+            {
+                SetLeftContent(title, title + "资源加载失败，请重新点击入口重试。", title + "加载失败");
+                return;
+            }
+            HomePageScenePanel panel = Instantiate(prefab, scenePanels.transform, false);
+            panel.SetVisible(false);
+            scenePanels.RegisterLoaded(panel);
+            open();
+        };
+        return true;
     }
 
     private bool HideRegisteredScenePanel(HomePageScenePanelType type, ref GameObject trackedObject)
@@ -153,7 +186,7 @@ public partial class HomePageUI
             }
 
             button.interactable = supported;
-            BindSceneButton(button, supported ? (Action)(() => ShowTaskPanel(categoryId, $"已切换到{categoryLabel}")) : null);
+            BindSceneButton(button, supported ? (Action)(() => ShowTaskPanel(categoryId, string.Empty)) : null);
         }
 
         RenderTaskSceneRows(root, tasks);
@@ -187,11 +220,9 @@ public partial class HomePageUI
         RectTransform viewport = taskScroll != null && taskScroll.viewport != null
             ? taskScroll.viewport : (RectTransform)content.parent;
         float rowHeight = GetTaskRowHeight(viewport.rect.height);
-        float rowStride = rowHeight + taskRowSpacing;
-        float rowScale = rowHeight / Mathf.Max(1f, _taskRowTemplate.rect.height);
+        float baseRowHeight = _taskRowTemplate.rect.height;
+        float rowScale = rowHeight / Mathf.Max(1f, baseRowHeight);
         float rowWidth = (viewport.rect.width - _taskRowTemplate.anchoredPosition.x) / rowScale;
-        float requiredHeight = tasks.Length > 0 ? tasks.Length * rowStride - taskRowSpacing : 0f;
-        content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, Mathf.Max(viewport.rect.height, requiredHeight));
 
         _taskRowTemplate.gameObject.SetActive(false);
         HideTaskRowsFrom(tasks.Length);
@@ -202,6 +233,7 @@ public partial class HomePageUI
             _taskRows.Add(row);
         }
 
+        float requiredHeight = 0f;
         for (int index = 0; index < _taskRows.Count; index++)
         {
             RectTransform row = _taskRows[index];
@@ -211,14 +243,17 @@ public partial class HomePageUI
             row.gameObject.SetActive(visible);
             if (!visible) continue;
 
-            row.anchoredPosition = _taskRowTemplate.anchoredPosition
-                - new Vector2(0f, index * rowStride);
+            if (index > 0) requiredHeight += taskRowSpacing;
+            row.anchoredPosition = _taskRowTemplate.anchoredPosition - new Vector2(0f, requiredHeight);
             row.localScale = new Vector3(rowScale, rowScale, 1f);
             row.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, rowWidth);
+            row.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, baseRowHeight);
             ConfigureTaskSceneRow(row, tasks[index], index);
+            requiredHeight += row.rect.height * rowScale;
         }
 
-        ConfigureTaskScroll(taskScroll, tasks.Length);
+        content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, Mathf.Max(viewport.rect.height, requiredHeight));
+        ConfigureTaskScroll(taskScroll, requiredHeight > viewport.rect.height + .01f);
     }
 
     private float GetTaskRowHeight(float viewportHeight)
@@ -226,7 +261,7 @@ public partial class HomePageUI
         return Mathf.Max(1f, (viewportHeight - (TaskVisibleRows - 1) * taskRowSpacing) / TaskVisibleRows);
     }
 
-    private static void ConfigureTaskScroll(ScrollRect taskScroll, int taskCount)
+    private static void ConfigureTaskScroll(ScrollRect taskScroll, bool hasOverflow)
     {
         if (taskScroll != null)
         {
@@ -238,7 +273,7 @@ public partial class HomePageUI
                 dragSurface = background;
             }
             dragSurface.raycastTarget = true;
-            taskScroll.vertical = taskCount > TaskVisibleRows;
+            taskScroll.vertical = hasOverflow;
             taskScroll.StopMovement();
             taskScroll.verticalNormalizedPosition = 1f;
         }
@@ -535,6 +570,56 @@ public partial class HomePageUI
         return true;
     }
 
+    private void ApplyActivityHeader(Transform activityRoot)
+    {
+        HomePageScenePanel daily = GetRegisteredScenePanel(HomePageScenePanelType.DailySign);
+        if (daily == null) return;
+
+        TMP_Text dailyTitle = FindSceneComponent<TMP_Text>(daily.PanelRoot, "DailySignTitle");
+        TMP_Text activityTitle = FindSceneComponent<TMP_Text>(activityRoot, "NewbieSignTitle");
+        if (dailyTitle == null || activityTitle == null) return;
+
+        RectTransform reference = dailyTitle.rectTransform;
+        RectTransform target = activityTitle.rectTransform;
+        RectTransform dailyParent = (RectTransform)reference.parent;
+        RectTransform activityParent = (RectTransform)target.parent;
+        Image dailyPlate = dailyParent.Find("FrameTop")?.GetComponent<Image>();
+        Image activityPlate = activityParent.Find("FrameTop")?.GetComponent<Image>();
+        if (dailyPlate != null && activityPlate != null)
+        {
+            CopyActivityHeaderRect(dailyPlate.rectTransform, activityPlate.rectTransform, dailyParent);
+            activityPlate.sprite = dailyPlate.sprite;
+            activityPlate.color = dailyPlate.color;
+        }
+
+        CopyActivityHeaderRect(reference, target, dailyParent);
+        activityTitle.font = dailyTitle.font;
+        activityTitle.fontSharedMaterial = dailyTitle.fontSharedMaterial;
+        activityTitle.fontSize = dailyTitle.fontSize;
+        activityTitle.fontSizeMin = dailyTitle.fontSizeMin;
+        activityTitle.fontSizeMax = dailyTitle.fontSizeMax;
+        activityTitle.enableAutoSizing = dailyTitle.enableAutoSizing;
+        activityTitle.fontStyle = dailyTitle.fontStyle;
+        activityTitle.alignment = dailyTitle.alignment;
+        activityTitle.color = dailyTitle.color;
+        activityTitle.margin = dailyTitle.margin;
+        activityTitle.characterSpacing = dailyTitle.characterSpacing;
+        activityTitle.text = "活动";
+    }
+
+    private static void CopyActivityHeaderRect(RectTransform reference, RectTransform target, RectTransform dailyParent)
+    {
+        Vector2 topCenter = new Vector2(.5f, 1f);
+        Vector2 sourceAnchorOffset = Vector2.Scale(
+            new Vector2(Mathf.Lerp(reference.anchorMin.x, reference.anchorMax.x, reference.pivot.x),
+                Mathf.Lerp(reference.anchorMin.y, reference.anchorMax.y, reference.pivot.y)) - topCenter,
+            dailyParent.rect.size);
+        target.anchorMin = target.anchorMax = topCenter;
+        target.pivot = reference.pivot;
+        target.sizeDelta = reference.rect.size;
+        target.anchoredPosition = reference.anchoredPosition + sourceAnchorOffset;
+    }
+
     private bool TryShowNewbieSignScenePanel(int signedDays, string status)
     {
         HomePageScenePanel panel = OpenRegisteredScenePanel(HomePageScenePanelType.NewbieSign);
@@ -546,9 +631,10 @@ public partial class HomePageUI
         signPanelObject = panel.gameObject;
         Transform root = panel.PanelRoot;
         BindSceneButton(FindSceneComponent<Button>(root, "NewbieSignCloseButton"), HideSignPanel);
+        ApplyActivityHeader(root);
         if (HasAuthSession())
         {
-            ConfigureServerSignScenePanel(root, "NEWBIE", status);
+            ConfigureServerSignScenePanel(root, serverSignPlanCode, status);
             return true;
         }
 

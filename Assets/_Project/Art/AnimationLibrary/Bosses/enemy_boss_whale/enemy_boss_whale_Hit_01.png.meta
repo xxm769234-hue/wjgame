@@ -1,0 +1,693 @@
+fileFormatVersion: 2
+guid: 885351ddab1757df832734837bca7b17
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 100
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: enemy_boss_whale_Hit_0000
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 877
+        width: 318
+        height: 285
+      alignment: 9
+      pivot:
+        x: 0.49981034187406703
+        y: 0.009034183396635864
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd18b1d70ffa5b89bcd5aed3269a33d8
+      internalID: 21300000
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_Hit_0001
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 884
+        width: 337
+        height: 278
+      alignment: 9
+      pivot:
+        x: 0.4152513018277546
+        y: 0.005664540532522411
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9de8395002a56de94865a6013289ef9
+      internalID: 21300002
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_Hit_0002
+      rect:
+        serializedVersion: 2
+        x: 665
+        y: 896
+        width: 343
+        height: 266
+      alignment: 9
+      pivot:
+        x: 0.3496783927578814
+        y: 0.005920083714440749
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 353b45b20c945974be1840cd13e04a13
+      internalID: 21300004
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_Hit_0003
+      rect:
+        serializedVersion: 2
+        x: 1012
+        y: 891
+        width: 355
+        height: 271
+      alignment: 9
+      pivot:
+        x: 0.31532306680550226
+        y: 0.00581085707764295
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49fd53f0c9dd596aa54e5db58e9872ea
+      internalID: 21300006
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_Hit_0004
+      rect:
+        serializedVersion: 2
+        x: 1371
+        y: 889
+        width: 358
+        height: 273
+      alignment: 9
+      pivot:
+        x: 0.3043008064691433
+        y: 0.005768286696121727
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2099393963045824851afd76f298d243
+      internalID: 21300008
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_Hit_0005
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 611
+        width: 356
+        height: 262
+      alignment: 9
+      pivot:
+        x: 0.30320137279762166
+        y: 0.006010466671913073
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2215b36071a5f319574b8fccd928e6e
+      internalID: 21300010
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_Hit_0006
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 607
+        width: 355
+        height: 266
+      alignment: 9
+      pivot:
+        x: 0.30968926398860086
+        y: 0.017198279203162525
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0994cff8408f5acea9e67ab0b7c3b26b
+      internalID: 21300012
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_Hit_0007
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 603
+        width: 371
+        height: 270
+      alignment: 9
+      pivot:
+        x: 0.32867840624246175
+        y: 0.020647193585337953
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d4502d093ad5200bb27947e5d5be293
+      internalID: 21300014
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_Hit_0008
+      rect:
+        serializedVersion: 2
+        x: 1096
+        y: 601
+        width: 386
+        height: 272
+      alignment: 9
+      pivot:
+        x: 0.3547660329428842
+        y: 0.020495375985445707
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94356351054b5c5397a4c0089fa8f4d1
+      internalID: 21300016
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_Hit_0009
+      rect:
+        serializedVersion: 2
+        x: 1486
+        y: 598
+        width: 399
+        height: 275
+      alignment: 9
+      pivot:
+        x: 0.3757886935236925
+        y: 0.020271790065604534
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6ecb0cfff325d0ca6744f9941a4b5b7
+      internalID: 21300018
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_Hit_0010
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 317
+        width: 407
+        height: 277
+      alignment: 9
+      pivot:
+        x: 0.38805820323330054
+        y: 0.020125423350329408
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8636ff7c1adc518cbe175317304d54bb
+      internalID: 21300020
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_Hit_0011
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 316
+        width: 394
+        height: 278
+      alignment: 9
+      pivot:
+        x: 0.405938296233384
+        y: 0.020053029741155526
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aabb7d73649e55899bd585e17f92f11e
+      internalID: 21300022
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_Hit_0012
+      rect:
+        serializedVersion: 2
+        x: 811
+        y: 316
+        width: 381
+        height: 278
+      alignment: 9
+      pivot:
+        x: 0.41978920922822394
+        y: 0.016455907438997275
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6182b55caa115992a5ff6692b51ea277
+      internalID: 21300024
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_Hit_0013
+      rect:
+        serializedVersion: 2
+        x: 1196
+        y: 326
+        width: 378
+        height: 268
+      alignment: 9
+      pivot:
+        x: 0.4231208696189241
+        y: 0.020801277119556816
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a95195148565f1bb567f2cf9fa8676f
+      internalID: 21300026
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_Hit_0014
+      rect:
+        serializedVersion: 2
+        x: 1578
+        y: 325
+        width: 383
+        height: 269
+      alignment: 9
+      pivot:
+        x: 0.4175970984750739
+        y: 0.020723948951826165
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fced39b658d45807b13f51c1bf38a4ed
+      internalID: 21300028
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_Hit_0015
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 22
+        width: 366
+        height: 290
+      alignment: 9
+      pivot:
+        x: 0.4369936850162659
+        y: 0.01922324920014218
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 327a979a20f059799bfcdd0709656bac
+      internalID: 21300030
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_Hit_0016
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 4
+        width: 328
+        height: 308
+      alignment: 9
+      pivot:
+        x: 0.4876210021827845
+        y: 0.014853059311822236
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca158b2cbb6a5e08960361b52b297623
+      internalID: 21300032
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_Hit_0017
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 8
+        width: 318
+        height: 304
+      alignment: 9
+      pivot:
+        x: 0.5029549959621173
+        y: 0.015048494302767224
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28780d1ef126514da8df7e1692acc517
+      internalID: 21300034
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_Hit_0018
+      rect:
+        serializedVersion: 2
+        x: 1026
+        y: 19
+        width: 318
+        height: 293
+      alignment: 9
+      pivot:
+        x: 0.5029549959621173
+        y: 0.012200485556454699
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cde1790b79d053ee8ffa3054517b330c
+      internalID: 21300036
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_Hit_0019
+      rect:
+        serializedVersion: 2
+        x: 1348
+        y: 26
+        width: 320
+        height: 286
+      alignment: 9
+      pivot:
+        x: 0.4998115272373541
+        y: 0.009002595342801567
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91dfdcc68e7654c0b886894dc19efd20
+      internalID: 21300038
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: ce2dc94ae98f5cfebdec050bd0f44f95
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      enemy_boss_whale_Hit_0000: 21300000
+      enemy_boss_whale_Hit_0001: 21300002
+      enemy_boss_whale_Hit_0002: 21300004
+      enemy_boss_whale_Hit_0003: 21300006
+      enemy_boss_whale_Hit_0004: 21300008
+      enemy_boss_whale_Hit_0005: 21300010
+      enemy_boss_whale_Hit_0006: 21300012
+      enemy_boss_whale_Hit_0007: 21300014
+      enemy_boss_whale_Hit_0008: 21300016
+      enemy_boss_whale_Hit_0009: 21300018
+      enemy_boss_whale_Hit_0010: 21300020
+      enemy_boss_whale_Hit_0011: 21300022
+      enemy_boss_whale_Hit_0012: 21300024
+      enemy_boss_whale_Hit_0013: 21300026
+      enemy_boss_whale_Hit_0014: 21300028
+      enemy_boss_whale_Hit_0015: 21300030
+      enemy_boss_whale_Hit_0016: 21300032
+      enemy_boss_whale_Hit_0017: 21300034
+      enemy_boss_whale_Hit_0018: 21300036
+      enemy_boss_whale_Hit_0019: 21300038
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

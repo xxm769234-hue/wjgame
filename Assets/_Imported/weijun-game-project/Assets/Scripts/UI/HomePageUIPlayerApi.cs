@@ -41,7 +41,6 @@ public partial class HomePageUI
     private CardDrawPoolData serverCardDrawPool;
     private bool serverCardDrawPoolRunning;
     private bool serverCardDrawRunning;
-    private int serverLotteryDisplayPage;
     private string serverLotteryStatus = string.Empty;
     private string serverLotteryRewardName = string.Empty;
     private int serverLotteryRewardAmount;
@@ -623,14 +622,7 @@ public partial class HomePageUI
         HomePageScenePanel panel = signPanelObject.GetComponent<HomePageScenePanel>();
         if (panel != null)
         {
-            if (panel.PanelType == HomePageScenePanelType.NewbieSign)
-            {
-                ConfigureActivitySignPanel(panel.PanelRoot, serverSignStatus);
-            }
-            else
-            {
-                ConfigureServerSignScenePanel(panel.PanelRoot, serverSignPlanCode, serverSignStatus);
-            }
+            ConfigureServerSignScenePanel(panel.PanelRoot, serverSignPlanCode, serverSignStatus);
         }
     }
 
@@ -709,15 +701,19 @@ public partial class HomePageUI
                 serverSignOverviewReady = true;
                 serverSignOverviewRunning = false;
                 SignInPlanResponse plan = FindServerSignPlan(serverSignPlanCode);
+                bool monthly = IsMonthlySignPlan(serverSignPlanCode);
+                if (!monthly && !IsActivitySignPlan(plan))
+                {
+                    plan = GetActivityPlan(0);
+                    serverSignPlanCode = plan?.planCode ?? string.Empty;
+                    _activitySignPage = 0;
+                }
                 if (plan == null)
                 {
+                    string unavailable = monthly ? "当前月度签到未开放" : "当前暂无可参加的活动";
                     serverSignStatus = !string.IsNullOrEmpty(resultStatus)
-                        ? resultStatus + "；当前签到计划未开放"
-                        : "当前签到计划未开放：" + serverSignPlanCode;
-                    Debug.LogWarning(
-                        "签到接口未返回请求的计划：requested=" + serverSignPlanCode
-                        + ", plans=" + FormatSignInPlanCodes(serverSignInOverview.plans),
-                        this);
+                        ? resultStatus + "；" + unavailable
+                        : unavailable;
                 }
                 else if (plan.days == null || plan.days.Length == 0)
                 {
@@ -746,7 +742,7 @@ public partial class HomePageUI
                 {
                     serverSignStatus = !string.IsNullOrEmpty(resultStatus) ? resultStatus : string.Empty;
                 }
-                if ((focusCurrentDay || serverSignFocusCurrentDay) && plan != null && IsMonthlySignPlan(serverSignPlanCode) && plan.currentDay > 0)
+                if ((focusCurrentDay || serverSignFocusCurrentDay) && plan != null && monthly && plan.currentDay > 0)
                 {
                     _dailySignFocusDay = plan.currentDay;
                 }
@@ -793,7 +789,7 @@ public partial class HomePageUI
         if (activityPlan)
         {
             ConfigureActivityTypeButtons(root);
-            ConfigureActivityDetails(root, plan);
+            ConfigureActivityDetails(root, plan, status);
         }
 
         if (plan == null)
@@ -1031,26 +1027,13 @@ public partial class HomePageUI
         return string.Equals(planCode, "MONTHLY", StringComparison.OrdinalIgnoreCase);
     }
 
-    private static string FormatSignInPlanCodes(SignInPlanResponse[] plans)
-    {
-        if (plans == null || plans.Length == 0) return "<empty>";
-        List<string> codes = new List<string>();
-        for (int index = 0; index < plans.Length; index++)
-        {
-            if (plans[index] != null && !string.IsNullOrWhiteSpace(plans[index].planCode))
-            {
-                codes.Add(plans[index].planCode);
-            }
-        }
-        return codes.Count == 0 ? "<empty>" : string.Join(",", codes.ToArray());
-    }
-
     private static bool IsLimitedActivitySignPlan(SignInPlanResponse plan)
     {
         return plan != null && !string.IsNullOrWhiteSpace(plan.planCode)
             && !string.Equals(plan.planCode, "NEWBIE", StringComparison.OrdinalIgnoreCase)
             && !string.Equals(plan.planCode, "MONTHLY", StringComparison.OrdinalIgnoreCase)
             && (!string.IsNullOrWhiteSpace(plan.activityCode)
+                || string.Equals(plan.planType, "EVENT_CALENDAR", StringComparison.OrdinalIgnoreCase)
                 || string.Equals(plan.planType, "ACTIVITY_WINDOW", StringComparison.OrdinalIgnoreCase)
                 || string.Equals(plan.planType, "ACTIVITY", StringComparison.OrdinalIgnoreCase));
     }
@@ -1059,18 +1042,6 @@ public partial class HomePageUI
     {
         return plan != null && (string.Equals(plan.planCode, "NEWBIE", StringComparison.OrdinalIgnoreCase)
             || IsLimitedActivitySignPlan(plan));
-    }
-
-    private void ConfigureActivitySignPanel(Transform root, string status)
-    {
-        SignInPlanResponse selected = FindServerSignPlan(serverSignPlanCode);
-        if (serverSignOverviewReady && !IsActivitySignPlan(selected))
-        {
-            selected = GetActivityPlan(0);
-            serverSignPlanCode = selected == null ? string.Empty : selected.planCode;
-            _activitySignPage = 0;
-        }
-        ConfigureServerSignScenePanel(root, serverSignPlanCode, status);
     }
 
     private List<Transform> PrepareActivitySignSceneCards(Transform root, int count)
@@ -1090,6 +1061,10 @@ public partial class HomePageUI
             return _activitySignCards;
         }
 
+        const float cardScale = 0.84f;
+        const float cardSpacing = 32f;
+        Vector2 cardSize = template.rect.size * cardScale;
+
         if (_activitySignCardParent != parentRect || _activitySignCardTemplate == null)
         {
             _activitySignCardParent = parentRect;
@@ -1101,15 +1076,19 @@ public partial class HomePageUI
                 Transform child = parent.GetChild(index);
                 if (child.name.StartsWith("NewbieSignCard", StringComparison.Ordinal))
                 {
+                    float left = _activitySignCards.Count * (cardSize.x + cardSpacing);
                     _activitySignCards.Add(child);
-                    _activitySignCardPositions.Add((child as RectTransform)?.anchoredPosition ?? Vector2.zero);
+                    _activitySignCardPositions.Add(new Vector2(left, 0f));
                 }
             }
-            if (_activitySignCardPositions.Count == 0)
-            {
-                _activitySignCardPositions.Add(template.anchoredPosition);
-            }
         }
+
+        Vector2 bottomRight = new Vector2(1f, 0f);
+        parentRect.anchorMin = parentRect.anchorMax = parentRect.pivot = bottomRight;
+        parentRect.anchoredPosition = new Vector2(65f, 30f);
+        parentRect.sizeDelta = new Vector2(_activitySignCardPositions.Count * (cardSize.x + cardSpacing) - cardSpacing,
+            cardSize.y + 12f);
+        parentRect.localScale = new Vector3(0.65f, 0.65f, 1f);
 
         while (_activitySignCards.Count < count)
         {
@@ -1118,23 +1097,10 @@ public partial class HomePageUI
             _activitySignCards.Add(card);
         }
 
-        for (int index = 0; index < _activitySignCards.Count; index++)
+        foreach (Transform card in _activitySignCards)
         {
-            Transform card = _activitySignCards[index];
             card.gameObject.SetActive(false);
-            RectTransform cardRect = card as RectTransform;
-            if (cardRect != null)
-            {
-                int positionIndex = Mathf.Min(index, _activitySignCardPositions.Count - 1);
-                Vector2 position = _activitySignCardPositions[positionIndex];
-                if (index >= _activitySignCardPositions.Count && _activitySignCardPositions.Count > 1)
-                {
-                    Vector2 first = _activitySignCardPositions[0];
-                    Vector2 second = _activitySignCardPositions[1];
-                    position = first + (second - first) * index;
-                }
-                cardRect.anchoredPosition = position;
-            }
+            card.localScale = new Vector3(cardScale, cardScale, 1f);
         }
 
         return _activitySignCards;
@@ -1163,7 +1129,7 @@ public partial class HomePageUI
         {
             for (int index = 0; index < plans.Length; index++)
             {
-                if (plans[index] != null && (plans[index].planCode == "NEWBIE" || IsLimitedActivitySignPlan(plans[index]))) activityCount++;
+                if (IsActivitySignPlan(plans[index])) activityCount++;
             }
         }
 
@@ -1187,8 +1153,27 @@ public partial class HomePageUI
             }
             SetSceneText(buttonObject, "ActivityName", GetActivityName(plan));
             Button button = buttonObject.GetComponent<Button>();
-            BindSceneButton(button, () => OpenServerSignIn(plan.planCode));
+            if (button == null) continue;
+
+            button.transition = Selectable.Transition.None;
+            bool selected = string.Equals(plan.planCode, serverSignPlanCode, StringComparison.OrdinalIgnoreCase);
+            if (button.targetGraphic is Image background)
+            {
+                background.overrideSprite = selected ? button.spriteState.selectedSprite : null;
+            }
+            BindSceneButton(button, () => SelectActivitySignPlan(plan.planCode));
         }
+    }
+
+    private void SelectActivitySignPlan(string planCode)
+    {
+        if (string.Equals(serverSignPlanCode, planCode, StringComparison.OrdinalIgnoreCase)
+            || serverSignOverviewRunning || serverSignMutationRunning || !HasAuthSession()) return;
+
+        serverSignPlanCode = planCode;
+        _activitySignPage = 0;
+        serverSignStatus = string.Empty;
+        RefreshServerSignInStatus();
     }
 
     private Transform FindOrCreateActivityTypeButton(Transform template, Transform parent, int number)
@@ -1207,21 +1192,33 @@ public partial class HomePageUI
         for (int index = 0; index < serverSignInOverview.plans.Length; index++)
         {
             SignInPlanResponse plan = serverSignInOverview.plans[index];
-            if (plan == null || !IsActivitySignPlan(plan)) continue;
+            if (!IsActivitySignPlan(plan)) continue;
             if (currentIndex++ == activityIndex) return plan;
         }
         return null;
     }
 
-    private void ConfigureActivityDetails(Transform root, SignInPlanResponse plan)
+    private void ConfigureActivityDetails(Transform root, SignInPlanResponse plan, string status)
     {
-        if (plan == null) return;
         Transform activityPanel = FindSceneTransform(root, "ActivityPanel");
         Transform detailRoot = activityPanel == null ? root : FindSceneTransform(activityPanel, "NewbieSignPanel");
         if (detailRoot == null) detailRoot = root;
-        SetSceneText(detailRoot, "ActivityName", GetActivityName(plan));
-        SetSceneText(detailRoot, "Data", FormatActivityDate(plan));
-        SetSceneText(detailRoot, "Explain", BuildActivityDescription(plan));
+        string title = plan == null
+            ? (string.IsNullOrWhiteSpace(status) ? "当前暂无可参加的活动" : status)
+            : GetActivityName(plan);
+        SetSceneText(detailRoot, "ActivityName", title);
+
+        string dates = FormatActivityDate(plan);
+        SetSceneText(detailRoot, "Data", dates);
+        SetSceneObjectActive(detailRoot, "Data", !string.IsNullOrWhiteSpace(dates));
+
+        string description = BuildActivityDescription(plan);
+        SetSceneText(detailRoot, "Explain", description);
+        SetSceneObjectActive(detailRoot, "Explain", !string.IsNullOrWhiteSpace(description));
+        TMP_Text descriptionLabel = FindSceneComponent<TMP_Text>(detailRoot, "Explain");
+        if (descriptionLabel != null) descriptionLabel.richText = false;
+        Text legacyDescriptionLabel = FindSceneComponent<Text>(detailRoot, "Explain");
+        if (legacyDescriptionLabel != null) legacyDescriptionLabel.supportRichText = false;
     }
 
     private static string GetActivityName(SignInPlanResponse plan)
@@ -1235,8 +1232,9 @@ public partial class HomePageUI
         if (plan == null) return string.Empty;
         string start = string.IsNullOrWhiteSpace(plan.activityStartTime) ? plan.startTime : plan.activityStartTime;
         string end = string.IsNullOrWhiteSpace(plan.activityEndTime) ? plan.endTime : plan.activityEndTime;
+        if (!string.IsNullOrWhiteSpace(plan.startsAt)) start = plan.startsAt;
+        if (!string.IsNullOrWhiteSpace(plan.expiresAt)) end = plan.expiresAt;
         if (string.IsNullOrEmpty(start) && string.Equals(plan.planCode, "NEWBIE", StringComparison.OrdinalIgnoreCase)) start = "首次登录";
-        if (string.IsNullOrEmpty(end)) end = plan.expiresAt;
         if (string.IsNullOrEmpty(start)) return end;
         if (string.IsNullOrEmpty(end)) return start;
         return start + " - " + end;
@@ -1245,6 +1243,8 @@ public partial class HomePageUI
     private static string BuildActivityDescription(SignInPlanResponse plan)
     {
         if (plan == null) return string.Empty;
+        if (!string.IsNullOrWhiteSpace(plan.planDescription)) return plan.planDescription;
+        if (string.Equals(plan.planType, "EVENT_CALENDAR", StringComparison.OrdinalIgnoreCase)) return string.Empty;
         if (!string.IsNullOrWhiteSpace(plan.activityDescription)) return plan.activityDescription;
         if (!string.IsNullOrWhiteSpace(plan.description)) return plan.description;
         if (string.Equals(plan.planCode, "NEWBIE", StringComparison.OrdinalIgnoreCase)) return "首次登录后连续签到领取新手奖励";
@@ -2206,7 +2206,6 @@ public partial class HomePageUI
         serverLotteryRewardName = string.Empty;
         serverLotteryRewardAmount = 0;
         serverLotteryHasResult = false;
-        serverLotteryDisplayPage = 0;
         ResetLotteryOverlayPanels();
         int ticketReadVersion = ++summonTicketReadVersion;
         SetSummonTicketBalance(null);
@@ -2277,9 +2276,11 @@ public partial class HomePageUI
                 yield break;
             }
             serverCardDrawPool = response.data;
+            if (serverCardDrawPool.cards != null)
+                Array.Sort(serverCardDrawPool.cards, (left, right) =>
+                    (left?.slotNo ?? int.MaxValue).CompareTo(right?.slotNo ?? int.MaxValue));
             currentDrawPath = viewingLimitedSummon ? path + "/draw" : "/card-draw/draw";
             serverCardDrawPoolRunning = false;
-            serverLotteryDisplayPage = 0;
             cardDrawRoutePoolMismatch = !string.IsNullOrEmpty(pendingCardDrawPoolCode)
                 && !string.Equals(pendingCardDrawPoolCode, response.data.poolCode, StringComparison.OrdinalIgnoreCase);
             serverLotteryStatus = cardDrawRoutePoolMismatch
@@ -2399,15 +2400,13 @@ public partial class HomePageUI
 
             string revealClip = ResolveSummonReveal(response.data);
             ClearCardDrawIntent(requestPlayerId);
-            serverCardDrawRunning = false;
-            if (response.data.cards != null && response.data.cards.Length > 0)
+            if (serverCardDrawPool != null && response.data.pityThreshold > 0
+                && string.Equals(serverCardDrawPool.poolCode, response.data.poolCode, StringComparison.OrdinalIgnoreCase)
+                && serverCardDrawPool.version == response.data.poolVersion)
             {
-                if (serverCardDrawPool == null)
-                {
-                    serverCardDrawPool = new CardDrawPoolData();
-                }
-                serverCardDrawPool.cards = response.data.cards;
-                serverCardDrawPool.cardCount = response.data.cardCount;
+                serverCardDrawPool.pityThreshold = response.data.pityThreshold;
+                serverCardDrawPool.pityCount = response.data.pityCount;
+                serverCardDrawPool.pityRemaining = response.data.pityRemaining;
             }
 
             if (!viewingLimitedSummon) PlayerPrefs.SetInt("Crystal", Mathf.Max(0, response.data.remainingDiamond));
@@ -2415,20 +2414,27 @@ public partial class HomePageUI
             RefreshHomeResourceMetrics();
 
             serverLotteryStatus = string.Empty;
-            serverLotteryHasResult = response.data.results != null && response.data.results.Length > 0;
+            CardDrawResultResponse first = response.data.results == null
+                ? null : Array.Find(response.data.results, result => result != null);
+            serverLotteryHasResult = first != null;
             if (serverLotteryHasResult)
             {
-                CardDrawResultResponse first = response.data.results[0];
                 serverLotteryRewardName = GetCardDrawResultName(first);
                 serverLotteryRewardAmount = first.grantedRewardAmount;
-                serverLotteryDisplayPage = Mathf.Max(0, (first.winningSlot - 1) / 3);
             }
 
-            ShowServerLotteryState();
-            if (serverLotteryHasResult && lotteryPanelObject != null && lotteryPanelObject.activeInHierarchy)
+            bool showReveal = serverLotteryHasResult && lotteryPanelObject != null && lotteryPanelObject.activeInHierarchy;
+            if (showReveal)
             {
-                PlaySummonReveal(revealClip, response.data);
+                ShowServerLotteryState(true);
+                HomePageScenePanel panel = lotteryPanelObject.GetComponent<HomePageScenePanel>();
+                Transform root = panel != null ? panel.PanelRoot : lotteryPanelObject.transform;
+                yield return AnimateWinningSummonSlots(root, response.data);
             }
+            serverCardDrawRunning = false;
+            if (requestPlayerId != GameSession.PlayerId || requestToken != GameSession.Token) yield break;
+            if (showReveal) PlaySummonReveal(revealClip, response.data);
+            else ShowServerLotteryState();
             StartCoroutine(RefreshCardDrawRewardState(response.data));
             PlayerOnboardingManager.NotifyBusinessSucceeded();
         }
@@ -2670,32 +2676,12 @@ public partial class HomePageUI
             return result.grantedRewardName;
         }
 
-        CardDrawCardResponse card = FindCardDrawCard(result.winningSlot);
-        if (card != null && !string.IsNullOrEmpty(card.rewardName)
-            && string.Equals(card.rewardKey, result.grantedRewardKey, StringComparison.OrdinalIgnoreCase))
-        {
-            return card.rewardName;
-        }
-
         return GetRewardDisplayName(result.grantedRewardType, result.grantedRewardKey);
     }
 
-    private CardDrawCardResponse FindCardDrawCard(int slotNo)
+    private static string GetCardDrawCardName(CardDrawCardResponse card)
     {
-        if (serverCardDrawPool == null || serverCardDrawPool.cards == null)
-        {
-            return null;
-        }
-
-        for (int i = 0; i < serverCardDrawPool.cards.Length; i++)
-        {
-            if (serverCardDrawPool.cards[i] != null && serverCardDrawPool.cards[i].slotNo == slotNo)
-            {
-                return serverCardDrawPool.cards[i];
-            }
-        }
-
-        return null;
+        return string.IsNullOrWhiteSpace(card.currentDisplayName) ? card.rewardName : card.currentDisplayName;
     }
 
     private CardDrawOptionResponse FindCardDrawOption(string optionCode)
@@ -2844,10 +2830,11 @@ public partial class HomePageUI
             GameObject cardObject = Instantiate(template.gameObject, content, false);
             cardObject.name = "RuntimeLotteryPrizeCard_" + cardData.slotNo;
             cardObject.SetActive(true);
-            SetSceneText(cardObject.transform, "LotteryPrizeCardName", string.IsNullOrEmpty(cardData.rewardName) ? "奖励" : cardData.rewardName);
+            string displayName = GetCardDrawCardName(cardData);
+            SetSceneText(cardObject.transform, "LotteryPrizeCardName", string.IsNullOrEmpty(displayName) ? "奖励" : displayName);
             SetSceneText(cardObject.transform, "LotteryPrizeCardAmount", $"x{Mathf.Max(0, cardData.rewardAmount)}");
             SetSceneText(cardObject.transform, "LotteryPrizeCardProbability", $"概率 {cardData.probability:P1}");
-            SetSceneText(cardObject.transform, "LotteryPrizeIconText", GetLotteryIconLabel(cardData.rewardName, cardData.rewardType));
+            SetSceneText(cardObject.transform, "LotteryPrizeIconText", GetLotteryIconLabel(displayName, cardData.rewardType));
             ConfigureSummonCard(cardObject.transform, cardData);
             Image icon = FindSceneComponent<Image>(cardObject.transform, "LotteryPrizeRewardImage");
             if (icon != null)
@@ -2860,7 +2847,7 @@ public partial class HomePageUI
                 pendingCardDrawHighlightNpcId > 0 && cardData.rewardAssetId == pendingCardDrawHighlightNpcId);
             if (pendingCardDrawHighlightNpcId > 0 && cardData.rewardAssetId == pendingCardDrawHighlightNpcId)
             {
-                SetSceneText(cardObject.transform, "LotteryPrizeCardName", "★ " + (string.IsNullOrEmpty(cardData.rewardName) ? "目标 NPC" : cardData.rewardName));
+                SetSceneText(cardObject.transform, "LotteryPrizeCardName", "★ " + (string.IsNullOrEmpty(displayName) ? "目标 NPC" : displayName));
             }
         }
     }
@@ -2874,13 +2861,15 @@ public partial class HomePageUI
             Sprite fragment = RoleFragmentArt.Resolve(card.rewardKey,card.rewardName,card.icon,card.rewardQuality,card.rewardCategory);
             if (fragment != null) return fragment;
         }
-        string[] keys = { card.icon, card.rewardKey, card.rewardName };
+        string[] keys = { card.icon, card.rewardKey, GetCardDrawCardName(card), card.rewardName };
         if (string.Equals(card.rewardType, "NPC", StringComparison.OrdinalIgnoreCase))
         {
             return ResolveSummonRoleArt(card,false);
         }
 
         bool equipment = string.Equals(card.rewardType, "EQUIPMENT", StringComparison.OrdinalIgnoreCase);
+        if (equipment && !string.IsNullOrWhiteSpace(card.icon))
+            return ResolveEquipmentSprite(card.icon);
         foreach (string key in keys)
         {
             if (string.IsNullOrWhiteSpace(key)) continue;
@@ -2933,7 +2922,7 @@ public partial class HomePageUI
         }
 
         CardDrawCardResponse[] cards = pool.cards ?? Array.Empty<CardDrawCardResponse>();
-        StyleSummonPoolList(poolPanel, pool.name);
+        StyleSummonPoolList(poolPanel, pool);
         for (int i = 0; i < cards.Length; i++)
         {
             CardDrawCardResponse cardData = cards[i];
@@ -3055,9 +3044,6 @@ public partial class HomePageUI
             rewardName = GetCardDrawResultName(result),
             icon = result.grantedRewardIcon
         });
-        if (icon.sprite == null && result.duplicateNpcConverted)
-            icon.sprite = ResolveSummonRoleArt(new CardDrawCardResponse { icon = result.configuredRewardIcon,
-                rewardKey = result.configuredRewardKey, rewardName = result.configuredRewardName, rewardAssetId = result.configuredAssetId },false);
         icon.type = Image.Type.Simple;
         icon.preserveAspect = true;
         icon.raycastTarget = false;
@@ -3705,6 +3691,7 @@ public partial class HomePageUI
         public int planVersion;
         public long minimumClientVersionCode;
         public string planName;
+        public string planDescription;
         public string planType;
         public string activityCode;
         public string activityName;
@@ -3719,6 +3706,7 @@ public partial class HomePageUI
         public int rewardWindowDays;
         public int currentDay;
         public int windowDays;
+        public string startsAt;
         public string expiresAt;
         public bool canClaim;
         public bool allowMakeup;
@@ -3846,6 +3834,18 @@ public partial class HomePageUI
         public string businessTime;
         public CardDrawCardResponse[] cards;
         public CardDrawOptionResponse[] options;
+        public CardDrawQualityProbability[] qualityProbabilities;
+        public int pityThreshold;
+        public int pityCount;
+        public int pityRemaining;
+    }
+
+    [Serializable]
+    private class CardDrawQualityProbability
+    {
+        public string quality;
+        public double probability;
+        public int rewardCount;
     }
 
     [Serializable]
@@ -3856,6 +3856,7 @@ public partial class HomePageUI
         public string rewardKey;
         public long rewardAssetId;
         public string rewardName;
+        public string currentDisplayName;
         public string icon;
         public string rewardCategory;
         public int rewardAmount;
@@ -3902,6 +3903,9 @@ public partial class HomePageUI
         public string businessTime;
         public CardDrawCardResponse[] cards;
         public CardDrawResultResponse[] results;
+        public int pityThreshold;
+        public int pityCount;
+        public int pityRemaining;
     }
 
     [Serializable]

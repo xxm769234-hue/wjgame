@@ -12,6 +12,13 @@ public partial class HomePageUI
     private bool onboardingWaitingForReward;
     private RectTransform starterSelectionPanel;
 
+    internal bool CanShowBuildingReminder => isActiveAndEnabled && !mapEntryRunning && !logoutRunning
+        && !HasActiveStarterSelection && !(summonReveal != null && summonReveal.isActiveAndEnabled)
+        && !(settingsPanelObject != null && settingsPanelObject.activeInHierarchy)
+        && (scenePanels == null || scenePanels.GetComponentInChildren<HomePageScenePanel>() == null);
+
+    internal void EnterTownFromBuildingReminder() => EnterArea("HOME");
+
     public RectTransform ResolveOnboardingRewardConfirmation()
     {
         return FindActiveOnboardingChild(GetRegisteredScenePanel(HomePageScenePanelType.Lottery), "LotteryRewardConfirmPanel");

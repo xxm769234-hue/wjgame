@@ -1514,6 +1514,7 @@ public partial class HomePageUI : MonoBehaviour
 
     private void ShowBagContent()
     {
+        if (DeferPanelOpen(HomePageScenePanelType.Inventory, "仓库", ShowBagContent)) return;
         MarkTaskProgress("TaskBagOpened");
         activeInventoryCategory = "all";
         selectedInventoryItemKey = string.Empty;
@@ -1703,9 +1704,14 @@ public partial class HomePageUI : MonoBehaviour
             return;
         }
 
-        Image shadow = CreateImage("TaskPanelShadow", mainPageTransform, new Color(0.10f, 0.05f, 0.02f, 0.48f));
-        SetRect(shadow.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(256f, -110f), new Vector2(1418f, 808f));
-        shadow.raycastTarget = false;
+        Image shadow = CreateImage("TaskPanelShadow", mainPageTransform, new Color(0.05f, 0.035f, 0.02f, 0.26f));
+        Canvas canvas = shadow.GetComponentInParent<Canvas>();
+        RectTransform page = (RectTransform)mainPageTransform;
+        Rect bounds = canvas != null && canvas.rootCanvas.transform is RectTransform viewport
+            ? HomePageBookLayout.BoundsInViewport(viewport, page) : page.rect;
+        Vector2 center = new Vector2(.5f, .5f);
+        SetRect(shadow.rectTransform, center, center, center, bounds.center - page.rect.center, bounds.size);
+        shadow.raycastTarget = true;
 
         Image panel = CreateImage("TaskPanel", mainPageTransform, new Color(0.42f, 0.22f, 0.10f, 1f));
         taskPanelObject = panel.gameObject;
@@ -1762,7 +1768,7 @@ public partial class HomePageUI : MonoBehaviour
         Button button = CreateButton(parent, "TaskCategory_" + category, label, buttonColor, labelColor);
         SetRect(button.GetComponent<RectTransform>(), TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), position, new Vector2(178f, 84f));
         ConfigureClearButtonLabel(button, 22);
-        button.onClick.AddListener(() => ShowTaskPanel(category, $"已切换到{label}"));
+        button.onClick.AddListener(() => ShowTaskPanel(category, string.Empty));
 
         if (selected)
         {
@@ -1781,19 +1787,20 @@ public partial class HomePageUI : MonoBehaviour
         viewport.gameObject.AddComponent<RectMask2D>();
 
         float rowHeight = GetTaskRowHeight(viewportSize.y);
-        float rowStride = rowHeight + taskRowSpacing;
-        float contentHeight = Mathf.Max(viewportSize.y, tasks.Length * rowStride - taskRowSpacing);
         RectTransform content = (RectTransform)new GameObject("TaskRowsContent", typeof(RectTransform)).transform;
         content.SetParent(viewport.transform, false);
-        SetRect(content, topLeft, topLeft, topLeft, Vector2.zero, new Vector2(viewportSize.x, contentHeight));
+        SetRect(content, topLeft, topLeft, topLeft, Vector2.zero, viewportSize);
 
         const float baseRowHeight = 138f;
         float scale = rowHeight / baseRowHeight;
         Vector2 rowSize = new Vector2(viewportSize.x / scale, baseRowHeight);
+        float contentHeight = 0f;
         for (int index = 0; index < tasks.Length; index++)
         {
-            AddTaskRow(content, tasks[index], index, new Vector2(0f, -index * rowStride), rowSize, scale);
+            if (index > 0) contentHeight += taskRowSpacing;
+            contentHeight += AddTaskRow(content, tasks[index], index, new Vector2(0f, -contentHeight), rowSize, scale);
         }
+        content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, Mathf.Max(viewportSize.y, contentHeight));
 
         ScrollRect scroll = viewport.gameObject.AddComponent<ScrollRect>();
         scroll.viewport = viewport.rectTransform;
@@ -1801,10 +1808,10 @@ public partial class HomePageUI : MonoBehaviour
         scroll.horizontal = false;
         scroll.movementType = ScrollRect.MovementType.Clamped;
         scroll.scrollSensitivity = 28f;
-        ConfigureTaskScroll(scroll, tasks.Length);
+        ConfigureTaskScroll(scroll, contentHeight > viewportSize.y + .01f);
     }
 
-    private void AddTaskRow(Transform parent, TaskDisplayItem task, int index, Vector2 position, Vector2 size, float scale)
+    private float AddTaskRow(Transform parent, TaskDisplayItem task, int index, Vector2 position, Vector2 size, float scale)
     {
         bool claimed = IsTaskClaimed(task);
         Color rowColor = claimed
@@ -1874,6 +1881,7 @@ public partial class HomePageUI : MonoBehaviour
         ConfigureTaskRowPresentation(row.transform, null);
         RectTransform fillRect = progressFill.rectTransform;
         fillRect.sizeDelta = new Vector2(fillRect.sizeDelta.x * progressRatio, fillRect.sizeDelta.y);
+        return row.rectTransform.rect.height * scale;
     }
 
     private void AddTaskRewardIcon(Transform parent, string rewardKey, Vector2 position, Vector2 size)
@@ -2271,7 +2279,9 @@ public partial class HomePageUI : MonoBehaviour
             }
 
             string itemKey = GetInventoryItemKey(item);
-            Sprite sprite = view.ResolveIcon(item.itemKey, item.name, item.icon, item.quality, item.itemType);
+            Sprite sprite = IsEquipmentItem(item) && !string.IsNullOrWhiteSpace(item.icon)
+                ? ResolveEquipmentSprite(item.icon)
+                : view.ResolveIcon(item.itemKey, item.name, item.icon, item.quality, item.itemType);
 
             string fallbackLabel = string.IsNullOrEmpty(item.name) ? "物" : item.name.Substring(0, 1);
             slot.ShowItem(
@@ -4465,6 +4475,7 @@ public partial class HomePageUI : MonoBehaviour
 
     private void HideInventoryPanel()
     {
+        if (pendingDeferredPanel == HomePageScenePanelType.Inventory) pendingDeferredPanel = null;
         generatedInventoryScroll = null;
         HideResourceSaleDialog();
         HideInventoryInputBlocker();

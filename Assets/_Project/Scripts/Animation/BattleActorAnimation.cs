@@ -71,7 +71,9 @@ public sealed class BattleActorAnimation : MonoBehaviour
     public bool Paused => isPaused != null && isPaused();
     public float PresentationScale => presentationCanvas != null
         ? Mathf.Min(presentationCanvas.rect.width / 1920f, presentationCanvas.rect.height / 1080f) : 1f;
-    public float BodyHeight => ReferenceBodyHeight * SideSizeMultiplier * PresentationScale * (entry != null ? entry.visualScale : 1f);
+    private bool IsWhaleBoss => !friendlyActor && entry?.key == "enemy_boss_whale";
+    public float BodyHeight => ReferenceBodyHeight * SideSizeMultiplier * PresentationScale
+        * (entry != null ? entry.visualScale : 1f) * (IsWhaleBoss ? 2.15f : entry?.IsBoss == true && !friendlyActor ? 1.75f : 1f);
     public float UnitsToPixels => BodyHeight / Mathf.Max(0.01f, entry != null ? entry.referenceBodyHeight : 3f);
     public BattleAnimationCatalog.Entry Appearance => entry;
     public float FacingSign => facingRight ? 1f : -1f;
@@ -176,10 +178,17 @@ public sealed class BattleActorAnimation : MonoBehaviour
         hitVisual.Bind(body, actorRoot, friendly ? null : this);
     }
 
-    public BattleAnimationSequence Resolve(BattleAnimationAction action, string skillKey, int variantSeed, bool? enemyTargets = null, int allyCount = 0)
+    public BattleAnimationSequence Resolve(BattleAnimationAction action, string skillKey, int variantSeed, bool? enemyTargets = null, int allyCount = 0, string skillName = null)
     {
         if (entry == null) return null;
-        BattleAnimationSequence selected = entry.Resolve(action, skillKey, variantSeed, action == BattleAnimationAction.Buff ? enemyTargets : null, allyCount);
+        BattleAnimationSequence Named(BattleAnimationAction kind) =>
+            entry.ResolveNamed(kind, skillKey) ?? entry.ResolveNamed(kind, skillName);
+        BattleAnimationSequence selected = Named(action);
+        if (selected == null && action == BattleAnimationAction.SkillAttack)
+            selected = Named(BattleAnimationAction.NormalAttack) ?? Named(BattleAnimationAction.Buff);
+        if (selected == null && action == BattleAnimationAction.Buff && enemyTargets == true)
+            selected = Named(BattleAnimationAction.SkillAttack) ?? Named(BattleAnimationAction.NormalAttack);
+        selected ??= entry.Resolve(action, null, variantSeed, action == BattleAnimationAction.Buff ? enemyTargets : null, allyCount);
         if (selected == null && action == BattleAnimationAction.SkillAttack)
             selected = entry.Resolve(BattleAnimationAction.Buff, skillKey, variantSeed, enemyTargets, allyCount);
         // 只对自己/友方生效的增益不借用普通攻击：攻击动作的剑气、投射物只会飞向敌方，
@@ -616,6 +625,7 @@ public sealed class BattleActorAnimation : MonoBehaviour
         body.rectTransform.anchorMax = new Vector2(0.5f, 0f);
         body.rectTransform.anchoredPosition = BaseBodyPosition + TailFootCorrection(time);
         AlignMeleeGround();
+        KeepWhaleInFrame(true);
         SampleMovementTrail(frame);
         renderedPresentationScale = PresentationScale;
         float sourceFrame = SourceFrame(sequence, time);
@@ -638,14 +648,32 @@ public sealed class BattleActorAnimation : MonoBehaviour
     {
         if (!IsBound || sequence == null || body.sprite == null) return;
         float scale = PresentationScale;
-        if (Mathf.Approximately(renderedPresentationScale, scale)) return;
+        if (Mathf.Approximately(renderedPresentationScale, scale))
+        {
+            KeepWhaleInFrame(feedback == null);
+            return;
+        }
         Vector2 footOffset = new Vector2(0f, -8f);
         Vector2 previousOffset = body.rectTransform.anchoredPosition - footOffset;
         SetSprite(body, body.sprite, UnitsToPixels, SourceMirror);
         body.rectTransform.anchoredPosition = footOffset + previousOffset * (scale / Mathf.Max(0.01f, renderedPresentationScale));
+        KeepWhaleInFrame(feedback == null);
         SampleMovementTrail(CurrentFrame);
         renderedPresentationScale = scale;
         if (effects != null) effects.Sample(CurrentSourceFrame);
+    }
+
+    private void KeepWhaleInFrame(bool alignToEdge = false)
+    {
+        if (!IsWhaleBoss || presentationCanvas == null) return;
+        RectTransform visual = body.rectTransform;
+        Rect rect = visual.rect;
+        float left = presentationCanvas.InverseTransformPoint(visual.TransformPoint(new Vector3(rect.xMin, 0f))).x;
+        float right = presentationCanvas.InverseTransformPoint(visual.TransformPoint(new Vector3(rect.xMax, 0f))).x;
+        float distance = presentationCanvas.rect.xMax - Mathf.Max(left, right);
+        if (!alignToEdge && distance >= 0f) return;
+        Vector3 correction = presentationCanvas.TransformVector(Vector3.right * distance);
+        visual.anchoredPosition += (Vector2)visual.parent.InverseTransformVector(correction);
     }
 
     internal Vector3 GroundShadowCenter() => GroundPosition(false);
@@ -723,7 +751,14 @@ public sealed class BattleActorAnimation : MonoBehaviour
                 : Mathf.Pow(1f - Mathf.Clamp01((feedbackElapsed - feedback.recoilAttack) / Mathf.Max(.001f, feedback.recoilReturn)), 2f);
         float scale = PresentationScale;
         float pixels = presentationCanvas != null ? presentationCanvas.rect.height / 720f : 1f;
+        if (IsWhaleBoss)
+        {
+            body.rectTransform.anchoredPosition = restPosition;
+            KeepWhaleInFrame(true);
+            restPosition = body.rectTransform.anchoredPosition;
+        }
         body.rectTransform.anchoredPosition = restPosition + feedbackDirection * (recoil * feedback.recoilPixels * pixels);
+        KeepWhaleInFrame();
         if (hitVisual != null) hitVisual.Show(feedback, feedbackElapsed, IsBound ? BodyHeight : body.rectTransform.rect.height,
             scale * contactEffectScale, contactDirection, !IsBound);
         float visualDuration = Mathf.Max(feedback.flashDuration + feedback.afterglowDuration, feedback.sparkDuration);

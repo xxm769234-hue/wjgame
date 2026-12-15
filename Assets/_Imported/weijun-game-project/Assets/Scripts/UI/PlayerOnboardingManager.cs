@@ -68,7 +68,7 @@ public static class PlayerOnboardingInputLock
 /// <summary>
 /// Owns the server-authoritative onboarding state and its reusable overlay.
 /// </summary>
-public sealed class PlayerOnboardingManager : MonoBehaviour
+public sealed partial class PlayerOnboardingManager : MonoBehaviour
 {
     private const string LaunchSceneName = "Launch";
     private const int SupportedContractVersion = 2;
@@ -363,6 +363,7 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
             deferredStepIdentity = null;
             recoveryDismissed = false;
             RefreshCurrent();
+            buildingReminderRefreshRequested = true;
         }
     }
 
@@ -373,6 +374,7 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
             deferredStepIdentity = null;
             recoveryDismissed = false;
             RefreshCurrent();
+            buildingReminderRefreshRequested = true;
         }
     }
 
@@ -422,6 +424,7 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         RefreshButtonTextContrast();
         if (snapshotPlayerId != GameSession.PlayerId || snapshotToken != GameSession.Token)
             RefreshCurrent();
+        UpdateBuildingReminders();
         if (currentSnapshot == null || messageMode || !IsSupportedStep(currentSnapshot.currentStep)) return;
         if (snoozedStepIdentity == StepIdentity(currentSnapshot)) return;
         bool suspended = IsGameplaySuspended(currentSnapshot.currentStep);
@@ -453,6 +456,7 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         nextNavigationTime = 0f;
         ResetTargetPresentation();
         RefreshCurrent();
+        buildingReminderRefreshRequested = true;
     }
 
     private IEnumerator RequestCurrentRoutine()
@@ -3106,6 +3110,8 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         public string arrowDirection;
         public string animation;
         public string optionCode;
+        public int triggerPlayerLevel;
+        public long buildingConfigId;
     }
 
     [Serializable]

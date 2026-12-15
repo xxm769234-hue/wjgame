@@ -1,0 +1,777 @@
+fileFormatVersion: 2
+guid: 92007161a6bf53bd86b3cbbd38f7d4e7
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 100
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: enemy_boss_whale_AtomicBreath_0031
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1285
+        width: 377
+        height: 317
+      alignment: 9
+      pivot:
+        x: 0.4414319062105328
+        y: 0.10625363859140824
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55a7bae3ab9a5a22b8b7314b2ca05ba7
+      internalID: 21300062
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AtomicBreath_0032
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 1284
+        width: 377
+        height: 318
+      alignment: 9
+      pivot:
+        x: 0.4414319062105328
+        y: 0.10591950765244151
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b891d3d0e10555c09db0395f77b523cb
+      internalID: 21300064
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AtomicBreath_0033
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 1283
+        width: 377
+        height: 319
+      alignment: 9
+      pivot:
+        x: 0.4414319062105328
+        y: 0.10558747157829595
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a92239c34f04556a84f2249f8d53fec0
+      internalID: 21300066
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AtomicBreath_0034
+      rect:
+        serializedVersion: 2
+        x: 1145
+        y: 1282
+        width: 377
+        height: 320
+      alignment: 9
+      pivot:
+        x: 0.4414319062105328
+        y: 0.10525751072961376
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26173035274359398aa975bbaa02875d
+      internalID: 21300068
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AtomicBreath_0035
+      rect:
+        serializedVersion: 2
+        x: 1526
+        y: 1281
+        width: 377
+        height: 321
+      alignment: 9
+      pivot:
+        x: 0.4414319062105328
+        y: 0.10492960571176446
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33432dbb5e905d42af49e092c25e56f0
+      internalID: 21300070
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AtomicBreath_0036
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 956
+        width: 377
+        height: 321
+      alignment: 9
+      pivot:
+        x: 0.4414319062105328
+        y: 0.10492960571176446
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ef0ed4c461e5fc39a10b18e38068d7d
+      internalID: 21300072
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AtomicBreath_0037
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 955
+        width: 377
+        height: 322
+      alignment: 9
+      pivot:
+        x: 0.4414319062105328
+        y: 0.10460373737104467
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8517a58e96265af399dab855605cc3bd
+      internalID: 21300074
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AtomicBreath_0038
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 954
+        width: 377
+        height: 323
+      alignment: 9
+      pivot:
+        x: 0.4414319062105328
+        y: 0.10427988679094857
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebe3fb5cd82d54d38a0a079aa67a11b4
+      internalID: 21300076
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AtomicBreath_0039
+      rect:
+        serializedVersion: 2
+        x: 1145
+        y: 953
+        width: 377
+        height: 324
+      alignment: 9
+      pivot:
+        x: 0.4414319062105328
+        y: 0.10395803528850744
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09ba5767decd5e609fc0b2fd0546e4b9
+      internalID: 21300078
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AtomicBreath_0040
+      rect:
+        serializedVersion: 2
+        x: 1526
+        y: 952
+        width: 376
+        height: 325
+      alignment: 9
+      pivot:
+        x: 0.43994635276960337
+        y: 0.10363816441069662
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59d15c0410e956f1bcddfe81cde9c123
+      internalID: 21300080
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AtomicBreath_0041
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 635
+        width: 376
+        height: 313
+      alignment: 9
+      pivot:
+        x: 0.43994635276960337
+        y: 0.10761151256701729
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d43802683775f51a0652c65b90cca66
+      internalID: 21300082
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AtomicBreath_0042
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 634
+        width: 376
+        height: 314
+      alignment: 9
+      pivot:
+        x: 0.43994635276960337
+        y: 0.10726880074355538
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3bf915035095798bb6ee91c6c57a581
+      internalID: 21300084
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AtomicBreath_0043
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 633
+        width: 376
+        height: 315
+      alignment: 9
+      pivot:
+        x: 0.43994635276960337
+        y: 0.10692826486817908
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5d23bbe07a95df5a0f4ade0fb86912c
+      internalID: 21300086
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AtomicBreath_0044
+      rect:
+        serializedVersion: 2
+        x: 1142
+        y: 632
+        width: 376
+        height: 316
+      alignment: 9
+      pivot:
+        x: 0.43994635276960337
+        y: 0.10658988428315319
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f565924828a451eaa747049885bf2cf9
+      internalID: 21300088
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AtomicBreath_0045
+      rect:
+        serializedVersion: 2
+        x: 1522
+        y: 631
+        width: 376
+        height: 317
+      alignment: 9
+      pivot:
+        x: 0.43994635276960337
+        y: 0.10625363859140824
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ff7d2ac9ddf592d96ab21d427581b8b
+      internalID: 21300090
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AtomicBreath_0046
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 310
+        width: 376
+        height: 317
+      alignment: 9
+      pivot:
+        x: 0.43994635276960337
+        y: 0.10625363859140824
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93366fd2aee4562eb627107a30f7db9e
+      internalID: 21300092
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AtomicBreath_0047
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 314
+        width: 377
+        height: 313
+      alignment: 9
+      pivot:
+        x: 0.4414319062105328
+        y: 0.10761151256701729
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51ed2e4703085bc2bd6b76bacb036d83
+      internalID: 21300094
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AtomicBreath_0048
+      rect:
+        serializedVersion: 2
+        x: 763
+        y: 314
+        width: 374
+        height: 313
+      alignment: 9
+      pivot:
+        x: 0.4449728038539328
+        y: 0.10122173620918973
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26dd67048ea757f49f6f773b272b157e
+      internalID: 21300096
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AtomicBreath_0049
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 316
+        width: 365
+        height: 311
+      alignment: 9
+      pivot:
+        x: 0.4559447360037558
+        y: 0.08258007534879874
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 238ae47954bd559a890c82935c1e2a44
+      internalID: 21300098
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AtomicBreath_0050
+      rect:
+        serializedVersion: 2
+        x: 1510
+        y: 319
+        width: 350
+        height: 308
+      alignment: 9
+      pivot:
+        x: 0.4640566532610596
+        y: 0.060657154004793545
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc956a654d6b51d586b04128d2d66c9d
+      internalID: 21300100
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AtomicBreath_0051
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 335
+        height: 304
+      alignment: 9
+      pivot:
+        x: 0.4758800854966294
+        y: 0.0351394849785408
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 351cff5461e15dce8e714681fd5fa965
+      internalID: 21300102
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AtomicBreath_0052
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 10
+        width: 325
+        height: 296
+      alignment: 9
+      pivot:
+        x: 0.4905225496657565
+        y: 0.015818930518501362
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e0b841d1a3e52e09bdf3a12ac2d1e5f
+      internalID: 21300104
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_boss_whale_AtomicBreath_0053
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 21
+        width: 319
+        height: 285
+      alignment: 9
+      pivot:
+        x: 0.4997486791265544
+        y: 0.009411941871847018
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bdf88c2b2c853e397bc7bc807ebf196
+      internalID: 21300106
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 8f7e68ff83e9593e980ba9a6dfdf2e62
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      enemy_boss_whale_AtomicBreath_0031: 21300062
+      enemy_boss_whale_AtomicBreath_0032: 21300064
+      enemy_boss_whale_AtomicBreath_0033: 21300066
+      enemy_boss_whale_AtomicBreath_0034: 21300068
+      enemy_boss_whale_AtomicBreath_0035: 21300070
+      enemy_boss_whale_AtomicBreath_0036: 21300072
+      enemy_boss_whale_AtomicBreath_0037: 21300074
+      enemy_boss_whale_AtomicBreath_0038: 21300076
+      enemy_boss_whale_AtomicBreath_0039: 21300078
+      enemy_boss_whale_AtomicBreath_0040: 21300080
+      enemy_boss_whale_AtomicBreath_0041: 21300082
+      enemy_boss_whale_AtomicBreath_0042: 21300084
+      enemy_boss_whale_AtomicBreath_0043: 21300086
+      enemy_boss_whale_AtomicBreath_0044: 21300088
+      enemy_boss_whale_AtomicBreath_0045: 21300090
+      enemy_boss_whale_AtomicBreath_0046: 21300092
+      enemy_boss_whale_AtomicBreath_0047: 21300094
+      enemy_boss_whale_AtomicBreath_0048: 21300096
+      enemy_boss_whale_AtomicBreath_0049: 21300098
+      enemy_boss_whale_AtomicBreath_0050: 21300100
+      enemy_boss_whale_AtomicBreath_0051: 21300102
+      enemy_boss_whale_AtomicBreath_0052: 21300104
+      enemy_boss_whale_AtomicBreath_0053: 21300106
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

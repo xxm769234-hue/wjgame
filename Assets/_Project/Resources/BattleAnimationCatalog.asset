@@ -628,12 +628,6 @@ MonoBehaviour:
     - 紫袍法师
     - 精英4
     - 精英怪4
-    - Whale
-    - boss_whale
-    - whale_boss
-    - boss鲸
-    - 鲸鱼
-    - 巨鲸
     sourceFacingRight: 0
     referenceBodyHeight: 3
     visualScale: 2.16
@@ -908,4 +902,203 @@ MonoBehaviour:
       action: 7
       resource: BattleAnimations/Enemies/MinorEnemies/MinorMoth/MinorMoth_Effect
       skillKeys: []
+      archived: 0
+  - key: enemy_boss_staff_mage
+    keys:
+    - 持杖法师
+    - BossStaffMage
+    - boss_staff_mage
+    - staff_mage
+    - enemy_staff_mage
+    - staff_mage_boss
+    - enemy_palace_warden
+    - 暗影殿主
+    sourceFacingRight: 0
+    referenceBodyHeight: 2.8
+    visualScale: 1.35
+    groundShadowSize:
+      x: 0.85
+      y: 0.16
+    groundShadowOffset:
+      x: 0
+      y: 0
+    groundShadowOpacity: 0.35
+    offset:
+      x: 0
+      y: 0
+    animations:
+    - id: enemy_boss_staff_mage_Idle
+      action: 0
+      resource: BattleAnimations/Enemies/Bosses/enemy_boss_staff_mage/enemy_boss_staff_mage_Idle
+      skillKeys: []
+      archived: 0
+    - id: enemy_boss_staff_mage_Hit
+      action: 5
+      resource: BattleAnimations/Enemies/Bosses/enemy_boss_staff_mage/enemy_boss_staff_mage_Hit
+      skillKeys: []
+      archived: 0
+    - id: enemy_boss_staff_mage_Death
+      action: 6
+      resource: BattleAnimations/Enemies/Bosses/enemy_boss_staff_mage/enemy_boss_staff_mage_Death
+      skillKeys: []
+      archived: 0
+    - id: enemy_boss_staff_mage_ArcBolt
+      action: 2
+      resource: BattleAnimations/Enemies/Bosses/enemy_boss_staff_mage/enemy_boss_staff_mage_ArcBolt
+      skillKeys:
+      - 奥术弹
+      - 奥术弹·持杖法师
+      - arc_bolt
+      archived: 0
+    - id: enemy_boss_staff_mage_ArcWave
+      action: 3
+      resource: BattleAnimations/Enemies/Bosses/enemy_boss_staff_mage/enemy_boss_staff_mage_ArcWave
+      skillKeys:
+      - 紫弧波
+      - 紫弧波·持杖法师
+      - arc_wave
+      - 暗影波
+      - 殿主·暗影波
+      - shadow_wave
+      - palace_warden_shadow_wave
+      archived: 0
+    - id: enemy_boss_staff_mage_DarkStar
+      action: 3
+      resource: BattleAnimations/Enemies/Bosses/enemy_boss_staff_mage/enemy_boss_staff_mage_DarkStar
+      skillKeys:
+      - 暗星
+      - 暗星·持杖法师
+      - dark_star
+      archived: 0
+    - id: enemy_boss_staff_mage_ArcRing
+      action: 3
+      resource: BattleAnimations/Enemies/Bosses/enemy_boss_staff_mage/enemy_boss_staff_mage_ArcRing
+      skillKeys:
+      - 奥术环
+      - 奥术环·持杖法师
+      - arc_ring
+      archived: 0
+  - key: enemy_boss_whale
+    keys:
+    - 鲸鱼
+    - BossWhale
+    - Whale
+    - boss_whale
+    - whale_boss
+    - boss鲸
+    - 巨鲸
+    - enemy_whale
+    sourceFacingRight: 0
+    referenceBodyHeight: 2.8
+    visualScale: 1.5
+    groundShadowSize:
+      x: 0.85
+      y: 0.16
+    groundShadowOffset:
+      x: 0
+      y: 0
+    groundShadowOpacity: 0.35
+    offset:
+      x: 0
+      y: 0
+    animations:
+    - id: enemy_boss_whale_Idle
+      action: 0
+      resource: BattleAnimations/Enemies/Bosses/enemy_boss_whale/enemy_boss_whale_Idle
+      skillKeys: []
+      archived: 0
+    - id: enemy_boss_whale_Hit
+      action: 5
+      resource: BattleAnimations/Enemies/Bosses/enemy_boss_whale/enemy_boss_whale_Hit
+      skillKeys: []
+      archived: 0
+    - id: enemy_boss_whale_Death
+      action: 6
+      resource: BattleAnimations/Enemies/Bosses/enemy_boss_whale/enemy_boss_whale_Death
+      skillKeys: []
+      archived: 0
+    - id: enemy_boss_whale_AtomicBreath
+      action: 2
+      resource: BattleAnimations/Enemies/Bosses/enemy_boss_whale/enemy_boss_whale_AtomicBreath
+      skillKeys:
+      - 原子吐息
+      - 原子吐息·鲸鱼
+      - atomic_breath
+      archived: 0
+    - id: enemy_boss_whale_StarCoreBlast
+      action: 3
+      resource: BattleAnimations/Enemies/Bosses/enemy_boss_whale/enemy_boss_whale_StarCoreBlast
+      skillKeys:
+      - 星核核爆
+      - 星核核爆·鲸鱼
+      - star_core_blast
+      archived: 0
+    - id: enemy_boss_whale_AbyssPressure
+      action: 3
+      resource: BattleAnimations/Enemies/Bosses/enemy_boss_whale/enemy_boss_whale_AbyssPressure
+      skillKeys:
+      - 星渊重压
+      - 星渊重压·鲸鱼
+      - abyss_pressure
+      archived: 0
+  - key: enemy_boss_dragon
+    keys:
+    - 龙
+    - BossDragon
+    - Dragon
+    - boss_dragon
+    - dragon_boss
+    - enemy_dragon
+    sourceFacingRight: 0
+    referenceBodyHeight: 2.8
+    visualScale: 1.5
+    groundShadowSize:
+      x: 0.85
+      y: 0.16
+    groundShadowOffset:
+      x: 0
+      y: 0
+    groundShadowOpacity: 0.35
+    offset:
+      x: 0
+      y: 0
+    animations:
+    - id: enemy_boss_dragon_Idle
+      action: 0
+      resource: BattleAnimations/Enemies/Bosses/enemy_boss_dragon/enemy_boss_dragon_Idle
+      skillKeys: []
+      archived: 0
+    - id: enemy_boss_dragon_Hit
+      action: 5
+      resource: BattleAnimations/Enemies/Bosses/enemy_boss_dragon/enemy_boss_dragon_Hit
+      skillKeys: []
+      archived: 0
+    - id: enemy_boss_dragon_Death
+      action: 6
+      resource: BattleAnimations/Enemies/Bosses/enemy_boss_dragon/enemy_boss_dragon_Death
+      skillKeys: []
+      archived: 0
+    - id: enemy_boss_dragon_Slash
+      action: 2
+      resource: BattleAnimations/Enemies/Bosses/enemy_boss_dragon/enemy_boss_dragon_Slash
+      skillKeys:
+      - 斩击
+      - 斩击·龙
+      - slash
+      archived: 0
+    - id: enemy_boss_dragon_FireBreath
+      action: 3
+      resource: BattleAnimations/Enemies/Bosses/enemy_boss_dragon/enemy_boss_dragon_FireBreath
+      skillKeys:
+      - 吐息
+      - 吐息·龙
+      - fire_breath
+      archived: 0
+    - id: enemy_boss_dragon_Thunder
+      action: 3
+      resource: BattleAnimations/Enemies/Bosses/enemy_boss_dragon/enemy_boss_dragon_Thunder
+      skillKeys:
+      - 雷电
+      - 雷电·龙
+      - thunder
       archived: 0

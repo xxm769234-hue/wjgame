@@ -63,7 +63,7 @@ public partial class HomePageUI
         overlayRect.anchorMin = Vector2.zero;
         overlayRect.anchorMax = Vector2.one;
         overlayRect.offsetMin = overlayRect.offsetMax = Vector2.zero;
-        overlay.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0.65f);
+        overlay.GetComponent<Image>().color = HomePageScenePanel.DialogBackdropColor;
         GameObject paper = new GameObject("FriendSearchPanel", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
         paper.layer = overlay.layer;
         paper.transform.SetParent(overlay.transform, false);
@@ -122,7 +122,7 @@ public partial class HomePageUI
         CopyFriendDialogImage(paper.GetComponent<Image>(), shop.GetComponent<Image>());
         SetFriendDialogRect(paper, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(800.36f, 450.775f));
         Image overlay = FindSceneComponent<Image>(root, "FriendSearchOverlay");
-        if (overlay != null) overlay.color = new Color(0f, 0f, 0f, 0.55f);
+        if (overlay != null) overlay.color = HomePageScenePanel.DialogBackdropColor;
         StyleFriendDialogButton(root, shop, "FriendSearchQueryButton", "ShopBuyGoldButton", new Vector2(220f, 105f));
         StyleFriendDialogButton(root, shop, "FriendSearchCloseButton", "ShopDetailCloseButton", new Vector2(-130f, -170f));
         StyleFriendDialogButton(root, shop, "FriendSearchActionButton", "ShopBuyGoldButton", new Vector2(120f, -170f));

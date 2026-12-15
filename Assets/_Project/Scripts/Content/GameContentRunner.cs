@@ -8,6 +8,7 @@ public sealed class GameContentRunner : MonoBehaviour
 {
     private GameObject panel;
     private TMP_Text label;
+    private RectTransform progressFill;
     private Button retry;
     private Button back;
     private Action retryAction;
@@ -32,6 +33,8 @@ public sealed class GameContentRunner : MonoBehaviour
         cacheStatusKnown = false;
         lastLabel = null;
         panel.SetActive(true);
+        progressFill.parent.gameObject.SetActive(true);
+        UpdateProgressBar();
         retry.gameObject.SetActive(false);
         back.gameObject.SetActive(false);
     }
@@ -45,6 +48,7 @@ public sealed class GameContentRunner : MonoBehaviour
     {
         ShowLoading();
         failed = true;
+        progressFill.parent.gameObject.SetActive(false);
         retryAction = retryLoad;
         label.text = "资源暂时无法加载，请检查网络后重试。";
         retry.gameObject.SetActive(true);
@@ -56,7 +60,8 @@ public sealed class GameContentRunner : MonoBehaviour
     {
         if (panel != null && panel.activeSelf && !failed)
         {
-            string text = preparingScene ? "资源已就绪，正在打开场景…"
+            UpdateProgressBar();
+            string text = preparingScene ? "正在打开场景…"
                 : cacheStatusKnown && missingBytes == 0 ? $"正在读取本地资源… {Mathf.FloorToInt(Progress * 100f)}%"
                 : cacheStatusKnown ? $"正在准备游戏资源… {Mathf.FloorToInt(Progress * 100f)}%\n本地已有 {localBytes / 1000000d:F1} MB，本次缺少 {missingBytes / 1000000d:F1} MB"
                 : totalBytes > 0 ? $"正在准备游戏资源… {Mathf.FloorToInt(Progress * 100f)}%\n已准备 {readyBytes / 1000000d:F1} / {totalBytes / 1000000d:F1} MB"
@@ -77,7 +82,15 @@ public sealed class GameContentRunner : MonoBehaviour
 
     public void ShowScenePreparation()
     {
+        Progress = .95f;
         preparingScene = true;
+    }
+
+    private void UpdateProgressBar()
+    {
+        float fill = Mathf.Clamp01(Progress);
+        progressFill.anchorMax = new Vector2(fill, 1f);
+        progressFill.gameObject.SetActive(fill > 0f);
     }
 
     private void CreatePanel()
@@ -96,8 +109,24 @@ public sealed class GameContentRunner : MonoBehaviour
         rectangle.anchorMin = Vector2.zero;
         rectangle.anchorMax = Vector2.one;
         rectangle.offsetMin = rectangle.offsetMax = Vector2.zero;
-        background.GetComponent<Image>().color = new Color(.08f, .07f, .1f, .96f);
+        background.GetComponent<Image>().color = new Color(.08f, .07f, .1f, .72f);
         label = Text("Status", panel.transform, new Vector2(0f, 40f), new Vector2(1000f, 100f));
+        var track = new GameObject("Progress Track", typeof(RectTransform), typeof(Image));
+        var trackRect = (RectTransform)track.transform;
+        trackRect.SetParent(panel.transform, false);
+        trackRect.anchoredPosition = new Vector2(0f, -40f);
+        trackRect.sizeDelta = new Vector2(600f, 16f);
+        Image trackImage = track.GetComponent<Image>();
+        trackImage.color = new Color(.18f, .13f, .09f, 1f);
+        trackImage.raycastTarget = false;
+        var fill = new GameObject("Progress Fill", typeof(RectTransform), typeof(Image));
+        progressFill = (RectTransform)fill.transform;
+        progressFill.SetParent(trackRect, false);
+        progressFill.anchorMin = Vector2.zero;
+        progressFill.offsetMin = progressFill.offsetMax = Vector2.zero;
+        Image fillImage = fill.GetComponent<Image>();
+        fillImage.color = new Color(.94f, .72f, .37f, 1f);
+        fillImage.raycastTarget = false;
         retry = MakeButton("Retry", "重试", new Vector2(-140f, -70f), () => retryAction?.Invoke());
         back = MakeButton("Back", "返回登录", new Vector2(140f, -70f), () => { HideLoading(); GameContent.LoadScene("Launch"); });
     }

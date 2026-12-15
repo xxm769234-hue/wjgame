@@ -7,7 +7,6 @@ import re
 import uuid
 import zipfile
 
-import cv2
 import numpy as np
 from PIL import Image, ImageDraw
 import yaml
@@ -41,6 +40,8 @@ def load_config():
 
 
 def remove_background(pixels, green=False):
+    import cv2
+
     colors = pixels.astype(np.float32)
     if green:
         background = np.median(colors[:10].reshape(-1, 3), axis=0)
@@ -79,6 +80,8 @@ def remove_background(pixels, green=False):
 
 
 def body_geometry(picture):
+    import cv2
+
     pixels = np.asarray(picture)
     mask = ((pixels[:, :, 3] > 180) & (pixels[:, :, :3].mean(axis=2) < 180)).astype(np.uint8)
     count, labels, stats, _ = cv2.connectedComponentsWithStats(mask, 8)
@@ -98,6 +101,8 @@ def body_geometry(picture):
 
 
 def prepare():
+    import cv2
+
     config = load_config()
     records = []
     for clip in config["clips"]:
@@ -321,6 +326,8 @@ def make_sequence(record, references):
 
 
 def prepare_moth():
+    import cv2
+
     records = []
     reference = None
     for clip in load_config()["moth_clips"]:

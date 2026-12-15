@@ -843,7 +843,7 @@ public partial class HomePageUI
         }
         if (equipmentBreakthroughPanel == null)
         {
-            Image overlay = CreateImage("EquipmentBreakthroughPanel", root, new Color(0, 0, 0, 0.72f));
+            Image overlay = CreateImage("EquipmentBreakthroughPanel", root, HomePageScenePanel.DialogBackdropColor);
             Stretch(overlay.rectTransform);
             overlay.raycastTarget = true;
             equipmentBreakthroughPanel = overlay.gameObject;

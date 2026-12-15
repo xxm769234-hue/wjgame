@@ -104,6 +104,8 @@ public static class GameContentBuild
             ProjectStartupPolicy.ValidateStartup();
             Type registryBuilder = Type.GetType("ProjectSpriteRegistryBuilder, WeijunGameProject.Editor", true);
             registryBuilder.GetMethod("Rebuild", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static).Invoke(null, null);
+            Type panelBuilder = Type.GetType("HomePageScenePanelsBuilder, WeijunGameProject.Editor", true);
+            panelBuilder.GetMethod("PrepareDeferredPanels").Invoke(null, null);
             OptimizeImports(profile);
             List<Root> roots = CollectRoots();
             string working = Path.Combine(output, "bundle-build");
@@ -225,6 +227,8 @@ public static class GameContentBuild
 
     private static string Group(string key)
     {
+        if (key.StartsWith("RoleCharacterIdle/", StringComparison.Ordinal)) return "role-idle";
+        if (key.StartsWith("HomePanelsDeferred/", StringComparison.Ordinal)) return "home-panels";
         if (key.StartsWith("Audio/BackgroundMusic/", StringComparison.Ordinal)) return "audio";
         if (key.StartsWith("UI/SummonBook/Reveal/", StringComparison.Ordinal)) return "summon";
         if (key.StartsWith("Battle", StringComparison.Ordinal) || key.StartsWith("IdleAdventure/Backgrounds/", StringComparison.Ordinal)) return "battle";
@@ -247,7 +251,8 @@ public static class GameContentBuild
                 continue;
             }
             string group = Group(key);
-            string partition = group == "battle" || group == "audio" || group == "summon" ? key : Path.GetDirectoryName(key);
+            string partition = group == "battle" || group == "audio" || group == "summon"
+                || group == "role-idle" || group == "home-panels" ? key : Path.GetDirectoryName(key);
             roots.Add(new Root { path = path, key = key, kind = kind, group = group, bundle = group + "_" + Hash(partition ?? key) });
         }
         foreach (EditorBuildSettingsScene scene in EditorBuildSettings.scenes.Where(scene => scene.enabled && scene.path != ProjectStartupPolicy.LaunchScenePath))

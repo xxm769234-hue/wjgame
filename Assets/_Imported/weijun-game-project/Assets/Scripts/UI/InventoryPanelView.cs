@@ -664,7 +664,7 @@ public sealed class InventoryPanelView : MonoBehaviour
         }
     }
 
-    internal void ApplyShopLayout(RectTransform shopPanel, Button firstCategory, Button secondCategory)
+    public void ApplyShopLayout(RectTransform shopPanel, Button firstCategory, Button secondCategory)
     {
         if (panelRect == null || panelRect.rect.width <= 0f || panelRect.rect.height <= 0f) return;
 
@@ -1044,9 +1044,36 @@ public sealed class InventoryPanelView : MonoBehaviour
         scrollHint.rectTransform.pivot = new Vector2(0.5f, 0f);
         scrollHint.rectTransform.offsetMin = new Vector2(24f, 101f);
         scrollHint.rectTransform.offsetMax = new Vector2(-24f, 129f);
-        LoginCanvasStyle.ApplyDialogButton(contextSellButton, true);
-        ConfigureDetailHeading(contextSellButton != null ? contextSellButton.GetComponentInChildren<TMP_Text>(true) : null, 17f, 20f);
-        ConfigureDetailHeading(organizeButton != null ? organizeButton.GetComponentInChildren<TMP_Text>(true) : null, 17f, 20f);
+        const float buttonWidth = 116f;
+        const float buttonGap = 18f;
+        float offset = (buttonWidth + buttonGap) * 0.5f;
+        ConfigureDetailAction(contextSellButton, organizeButton != null ? -offset : 0f, buttonWidth);
+        ConfigureDetailAction(organizeButton, contextSellButton != null ? offset : 0f, buttonWidth);
+    }
+
+    private void ConfigureDetailAction(Button button, float x, float width)
+    {
+        if (button == null) return;
+
+        var rect = (RectTransform)button.transform;
+        if (rect.parent != detailRoot)
+            rect.SetParent(detailRoot, false);
+        rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0f);
+        rect.anchoredPosition = new Vector2(x, 27f);
+        rect.sizeDelta = new Vector2(width, 58f);
+        GetComponentInParent<HomePageScenePanel>()?.RememberControlPosition(rect);
+
+        LoginCanvasStyle.ApplyDialogButton(button, true);
+        TMP_Text label = button.GetComponentInChildren<TMP_Text>(true);
+        if (label == null) return;
+
+        ConfigureDetailHeading(label, 17f, 20f);
+        label.alignment = TextAlignmentOptions.Center;
+        label.rectTransform.anchorMin = Vector2.zero;
+        label.rectTransform.anchorMax = Vector2.one;
+        label.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+        label.rectTransform.offsetMin = new Vector2(0f, 8f);
+        label.rectTransform.offsetMax = Vector2.zero;
     }
 
     private static void SetDetailTextRegion(RectTransform rect, float left, float right, float top, float height)

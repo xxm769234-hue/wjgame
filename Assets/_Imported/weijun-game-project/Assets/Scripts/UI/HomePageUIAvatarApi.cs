@@ -121,7 +121,7 @@ public partial class HomePageUI
         Stretch(overlay.GetComponent<RectTransform>());
 
         Image overlayImage = overlay.GetComponent<Image>();
-        overlayImage.color = new Color(0.05f, 0.035f, 0.02f, 0.62f);
+        overlayImage.color = HomePageScenePanel.DialogBackdropColor;
         overlayImage.raycastTarget = true;
 
         Button overlayButton = overlay.AddComponent<Button>();

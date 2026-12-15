@@ -143,7 +143,7 @@ public sealed class HomePageBookLayout : MonoBehaviour
     }
 
     public static void KeepControlsVisible(RectTransform root, RectTransform viewport, Rect safe, Rect capsule,
-        Dictionary<RectTransform, Vector2> positions)
+        Dictionary<RectTransform, Vector2> positions, Transform centeredDialogCard = null)
     {
         Rect available = ViewportRect(viewport, safe);
         Rect blocked = capsule.width > 0f ? ViewportRect(viewport, capsule) : Rect.zero;
@@ -151,6 +151,7 @@ public sealed class HomePageBookLayout : MonoBehaviour
         {
             RectTransform rectangle = control.transform as RectTransform;
             if (rectangle == null || !control.gameObject.activeInHierarchy || control.GetComponentInParent<ScrollRect>() != null) continue;
+            if (centeredDialogCard != null && rectangle.IsChildOf(centeredDialogCard)) continue;
             if (!positions.TryGetValue(rectangle, out Vector2 original))
                 positions.Add(rectangle, rectangle.anchoredPosition);
             else rectangle.anchoredPosition = original;

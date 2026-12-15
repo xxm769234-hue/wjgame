@@ -47,6 +47,7 @@ public partial class HomePageUI
 
     private void OpenShopCategory(string category)
     {
+        if (DeferPanelOpen(HomePageScenePanelType.Shop, "商店", () => OpenShopCategory(category))) return;
         HideSystemMailPanel();
         HideSignPanel();
         HideLotteryPanel();
@@ -1491,6 +1492,7 @@ public partial class HomePageUI
 
     private void HideShopPanel()
     {
+        if (pendingDeferredPanel == HomePageScenePanelType.Shop) pendingDeferredPanel = null;
         HideCoinShopHistory();
         HideCoinShopDetail();
         HomePageScenePanel panel = GetRegisteredScenePanel(HomePageScenePanelType.Shop);
