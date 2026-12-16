@@ -71,7 +71,8 @@ public sealed class BattleActorAnimation : MonoBehaviour
     public bool Paused => isPaused != null && isPaused();
     public float PresentationScale => presentationCanvas != null
         ? Mathf.Min(presentationCanvas.rect.width / 1920f, presentationCanvas.rect.height / 1080f) : 1f;
-    public float BodyHeight => ReferenceBodyHeight * SideSizeMultiplier * PresentationScale * (entry != null ? entry.visualScale : 1f);
+    public float BattleScale => entry != null ? Mathf.Max(.01f, entry.battleScale) : 1f;
+    public float BodyHeight => ReferenceBodyHeight * SideSizeMultiplier * PresentationScale * (entry != null ? entry.visualScale : 1f) * BattleScale;
     public float UnitsToPixels => BodyHeight / Mathf.Max(0.01f, entry != null ? entry.referenceBodyHeight : 3f);
     public BattleAnimationCatalog.Entry Appearance => entry;
     public float FacingSign => facingRight ? 1f : -1f;
@@ -86,6 +87,26 @@ public sealed class BattleActorAnimation : MonoBehaviour
     internal BattleActorAnimation ForegroundTarget => InMeleeContact && sequence.drawInFrontOfTarget ? meleeTarget : null;
     public Vector3 FootPosition => body != null ? body.rectTransform.position : transform.position;
     public Vector3 BodyCenter => FootPosition + transform.TransformVector(Vector3.up * BodyHeight * 0.5f);
+    // Cross-through poses move within the sprite as well as moving their UI root.
+    // Follow the authored horizontal travel without inheriting idle bob or hit recoil.
+    internal Vector3 LabelPosition
+    {
+        get
+        {
+            if (actorRoot == null) return transform.position;
+            Vector3 position = actorRoot.position;
+            var pose = DisplayedPoseSequence;
+            if (!IsBound || pose == null || !pose.authoredCrossThrough
+                || !pose.TryGetFootContacts(DisplayedPoseFrame, out Vector2 left, out Vector2 right)) return position;
+            var idle = entry.Resolve(BattleAnimationAction.Idle);
+            float restX = entry.groundShadowOffset.x;
+            if (idle != null && idle.TryGetFootContacts(0, out Vector2 restLeft, out Vector2 restRight))
+                restX = (restLeft.x + restRight.x) * .5f;
+            float visibleX = actorRoot.InverseTransformPoint(body.rectTransform.TransformPoint((left + right) * (.5f * BodyHeight))).x;
+            float offsetX = visibleX - BaseBodyPosition.x - restX * BodyHeight * SourceMirror;
+            return position + actorRoot.TransformVector(Vector3.right * offsetX);
+        }
+    }
     public Vector3 DefenseContactPosition
     {
         get
@@ -191,7 +212,7 @@ public sealed class BattleActorAnimation : MonoBehaviour
         return selected != null && selected.IsValid ? selected : null;
     }
 
-    public IEnumerator PlayAction(BattleAnimationSequence selected, BattleActorAnimation target, BattleActorAnimation[] allies, BattleActorAnimation[] opponents, int variantSeed, Action<int> impact, BattleActorAnimation[] affectedTargets = null, Action<float> prepareTargets = null, Action followUpTargetReaction = null)
+    public IEnumerator PlayAction(BattleAnimationSequence selected, BattleActorAnimation target, BattleActorAnimation[] allies, BattleActorAnimation[] opponents, int variantSeed, Action<int> impact, BattleActorAnimation[] affectedTargets = null, Action<float> prepareTargets = null, Action followUpTargetReaction = null, Vector3[] fullFormationPositions = null)
     {
         if (!IsBound || selected == null || !selected.IsValid || dying) yield break;
         int operation = ++generation;
@@ -252,7 +273,7 @@ public sealed class BattleActorAnimation : MonoBehaviour
         }
         meleeTarget = approach ? target : null;
         Begin(selected, false, impact);
-        effects.Begin(this, selected, target, allies, opponents, variantSeed, affectedTargets);
+        effects.Begin(this, selected, target, allies, opponents, variantSeed, affectedTargets, fullFormationPositions);
         while (!completed && operation == generation && isActiveAndEnabled)
         {
             yield return null;
@@ -303,7 +324,7 @@ public sealed class BattleActorAnimation : MonoBehaviour
             {
                 if (!Paused && hitStopRemaining <= 0f)
                 {
-                    travelElapsed += Time.deltaTime;
+                    travelElapsed += BattlePlaybackClock.DeltaTime;
                     float phase = Mathf.Clamp01(travelElapsed / travelDuration);
                     float progress = phase;
                     if (movement != null)
@@ -375,7 +396,7 @@ public sealed class BattleActorAnimation : MonoBehaviour
             {
                 if (!Paused && hitStopRemaining <= 0f)
                 {
-                    settleElapsed += Time.deltaTime;
+                    settleElapsed += BattlePlaybackClock.DeltaTime;
                     float progress = Mathf.Clamp01(settleElapsed / .16f);
                     // There is no authored claw-retraction frame. A single-sprite
                     // settle hides the hard cut without cross-fade ghost images.
@@ -445,6 +466,8 @@ public sealed class BattleActorAnimation : MonoBehaviour
     public void ReceiveImpact(int variantSeed, BattleHitFeedbackProfile profile, Vector2 direction, bool restartHit, float stop, float staticDuration = 0f, float sparkScale = 1f)
     {
         if (body == null || dying) return;
+        bool continuingHit = sequence != null && sequence.action == BattleAnimationAction.Hit && !completed && !hasPreparedHit;
+        restartHit &= !continuingHit;
         if (restartHit)
         {
             BattleAnimationSequence hit = hasPreparedHit ? sequence
@@ -466,11 +489,12 @@ public sealed class BattleActorAnimation : MonoBehaviour
                 }
             }
         }
-        HoldFor(stop);
+        if (!continuingHit) HoldFor(stop);
         if (profile == null) return;
         Vector2 incoming = ((Vector2)actorRoot.InverseTransformVector(direction)).normalized;
         if (incoming == Vector2.zero) incoming = Vector2.left * FacingSign;
         hitVisual?.PlayPaintedContact(profile, incoming);
+        if (continuingHit && feedback != null) return;
         if (feedback != null && feedback.priority > profile.priority) return;
         contactEffectScale = sparkScale;
         if (!IsBound && feedback == null) staticBodyRest = body.rectTransform.anchoredPosition;
@@ -543,7 +567,7 @@ public sealed class BattleActorAnimation : MonoBehaviour
         {
             if (!pausedNow)
             {
-                if (Time.frameCount != holdStartFrame) hitStopRemaining = Mathf.Max(0f, hitStopRemaining - Time.deltaTime);
+                if (Time.frameCount != holdStartFrame) hitStopRemaining = Mathf.Max(0f, hitStopRemaining - BattlePlaybackClock.DeltaTime);
                 if (feedback != null) ApplyFeedback(FeedbackRestPosition());
             }
             if (audioPlayer != null && sequence != null) audioPlayer.SetPaused(pausedNow);
@@ -551,7 +575,7 @@ public sealed class BattleActorAnimation : MonoBehaviour
         }
         if (fallbackDeath)
         {
-            fallbackDeathElapsed += Time.deltaTime;
+            fallbackDeathElapsed += BattlePlaybackClock.DeltaTime;
             float progress = Mathf.Clamp01(fallbackDeathElapsed / .32f);
             float eased = Mathf.SmoothStep(0f, 1f, progress);
             Vector2 position = fallbackDeathOrigin + Vector2.down * (BodyHeight * .08f * eased);
@@ -574,7 +598,8 @@ public sealed class BattleActorAnimation : MonoBehaviour
         }
         if (!completed && !externalSampling)
         {
-            float nextTime = elapsed + Time.deltaTime * hitPreparationSpeed;
+            float reactionSpeed = HitPlaybackSpeed();
+            float nextTime = elapsed + BattlePlaybackClock.DeltaTime * hitPreparationSpeed * reactionSpeed;
             if (hasPreparedHit && nextTime >= SourceTime(sequence, sequence.DefenseFrame))
                 hitPreparationSpeed = 1f;
             if (onImpact != null && impactCursor < ImpactCount)
@@ -599,6 +624,14 @@ public sealed class BattleActorAnimation : MonoBehaviour
             }
         }
         if (feedback != null) ApplyFeedback(FeedbackRestPosition());
+    }
+
+    private float HitPlaybackSpeed()
+    {
+        if (friendlyActor || sequence == null || sequence.action != BattleAnimationAction.Hit) return 1f;
+        return sequence.hitPlaybackDuration > 0f
+            ? Mathf.Max(.01f, sequence.Duration - SourceTime(sequence, sequence.DefenseFrame)) / sequence.hitPlaybackDuration
+            : .78f;
     }
 
     private void Sample(float time)
@@ -713,7 +746,7 @@ public sealed class BattleActorAnimation : MonoBehaviour
 
     private void ApplyFeedback(Vector2 restPosition)
     {
-        if (Time.frameCount != contactFrame) feedbackElapsed += Time.deltaTime * feedbackSpeed;
+        if (Time.frameCount != contactFrame) feedbackElapsed += BattlePlaybackClock.DeltaTime * feedbackSpeed;
         float recoilDuration = Mathf.Max(0.01f, feedback.recoilAttack + feedback.recoilReturn);
         float recoilProgress = Mathf.Clamp01(feedbackElapsed / recoilDuration);
         float recoil = feedback.recoilMode == BattleHitRecoilMode.SoftArc

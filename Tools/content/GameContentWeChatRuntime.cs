@@ -10,6 +10,7 @@ public static class GameContentWeChatRuntime
         WX.InitSDK(result =>
         {
             if (result != 200) Debug.LogError("WeChat SDK initialization failed: " + result);
+            else WX.OnMemoryWarning(warning => GameContent.RequestMemoryCleanup());
         });
 #endif
     }

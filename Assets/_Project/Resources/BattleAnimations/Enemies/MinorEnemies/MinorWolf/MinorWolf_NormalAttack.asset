@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: MinorWolf_NormalAttack
   m_EditorClassIdentifier: ''
   sequenceId: MinorWolf_NormalAttack
+  audioMasterGain: 0.78872086
   sourceFolder: Docs\怪物动画\普攻_三只怪物_预览x3.mp4
   action: 2
   frameRate: 24.0
@@ -308,7 +309,7 @@ MonoBehaviour:
   approachDistance: 2.0
   releaseFrame: 54
   audioCues:
-  - clip: {fileID: 8300000, guid: 5756ff1fbf350f572e5e79d48fa70939, type: 3}
+  - clip: {fileID: 8300000, guid: b076efaf42a551b595909afaffe08773, type: 3}
     startFrame: 0
     endFrame: 73
     volume: 0.8

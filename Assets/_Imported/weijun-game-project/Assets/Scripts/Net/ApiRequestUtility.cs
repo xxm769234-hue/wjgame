@@ -91,6 +91,9 @@ public static class ApiRequestUtility
         }
 
         ApiEnvelope response = ParseEnvelope(request.downloadHandler != null ? request.downloadHandler.text : string.Empty);
+        if (response != null && (request.result == UnityWebRequest.Result.Success || response.code == 2014))
+            PlayerOnboardingManager.ObserveBusinessResponse(request.url, request.method, response.code,
+                (request.GetRequestHeader("Authorization") ?? string.Empty).Replace("Bearer ", string.Empty));
         if (response != null) PlayerFeatureAccess.ObserveResponse(response.code, request.method != UnityWebRequest.kHttpVerbGET,
             (request.GetRequestHeader("Authorization") ?? string.Empty).Replace("Bearer ", string.Empty));
         if (request.responseCode == 401)
@@ -145,6 +148,8 @@ public static class ApiRequestUtility
     {
         request.downloadHandler = request.downloadHandler ?? new DownloadHandlerBuffer();
         request.SetRequestHeader("Content-Type", "application/json; charset=UTF-8");
+        request.SetRequestHeader("X-Client-Platform", "UNITY");
+        request.SetRequestHeader("X-Onboarding-Presentation-Version", "1");
         request.SetRequestHeader("X-Client-Channel", ApiRuntimeConfig.GetClientChannel());
         request.SetRequestHeader(
             "X-Client-Version-Code",

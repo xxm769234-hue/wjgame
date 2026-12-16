@@ -44,6 +44,7 @@ public sealed class IdleAdventureStartPanel : MonoBehaviour
     {
         if (startButton == null) return;
 
+        UiButtonSoundScope.Set(startButton.transform, UiButtonSoundKind.Navigation);
         startButton.onClick.RemoveAllListeners();
         if (onStart != null) startButton.onClick.AddListener(() => onStart());
     }

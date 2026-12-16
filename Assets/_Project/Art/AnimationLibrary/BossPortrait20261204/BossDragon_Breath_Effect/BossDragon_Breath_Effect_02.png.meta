@@ -1,0 +1,413 @@
+fileFormatVersion: 2
+guid: 98e85105d68057ee83dfcf4b9d812767
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 100
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BossDragon_Breath_Effect_0023
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1570
+        width: 720
+        height: 392
+      alignment: 9
+      pivot:
+        x: 0.5
+        y: -0.061532371569317235
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67714f5db01b52159ea6281a8fb9ae04
+      internalID: 21300046
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Breath_Effect_0024
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 1583
+        width: 720
+        height: 379
+      alignment: 9
+      pivot:
+        x: 0.5
+        y: -0.06628150304794822
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7062b088fa7597eab06f20accf143a6
+      internalID: 21300048
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Breath_Effect_0025
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1206
+        width: 720
+        height: 360
+      alignment: 9
+      pivot:
+        x: 0.5
+        y: -0.10033524904214541
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 751f150c52fe50d8affa057d30f1087e
+      internalID: 21300050
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Breath_Effect_0026
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 1212
+        width: 720
+        height: 354
+      alignment: 9
+      pivot:
+        x: 0.5
+        y: -0.10768556399766216
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8efba417856e57eeb03e73036a4b61b4
+      internalID: 21300052
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Breath_Effect_0027
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 852
+        width: 720
+        height: 350
+      alignment: 9
+      pivot:
+        x: 0.5
+        y: -0.10891625615763534
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c36a6b3c4df75d7094421849049058f2
+      internalID: 21300054
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Breath_Effect_0028
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 846
+        width: 720
+        height: 356
+      alignment: 9
+      pivot:
+        x: 0.5
+        y: -0.1042716001549786
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b2afa0f04645fa1852aaaa3a549c42f
+      internalID: 21300056
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Breath_Effect_0029
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 453
+        width: 720
+        height: 389
+      alignment: 9
+      pivot:
+        x: 0.5
+        y: -0.07228969063026325
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e398745f699c5e50882e6d4251596e50
+      internalID: 21300058
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Breath_Effect_0030
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 424
+        width: 720
+        height: 418
+      alignment: 9
+      pivot:
+        x: 0.5
+        y: 0.004495957762745473
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 559fa39e8bee5d35ba59eb2823e83f40
+      internalID: 21300060
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Breath_Effect_0031
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 4
+        width: 720
+        height: 416
+      alignment: 9
+      pivot:
+        x: 0.5
+        y: 0.00451757294429711
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ad3519c16c252018688216b09e5dd6a
+      internalID: 21300062
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Breath_Effect_0032
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 58
+        width: 720
+        height: 362
+      alignment: 9
+      pivot:
+        x: 0.5
+        y: -0.12740522004191268
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dde4d8bce92050c18d00944942223505
+      internalID: 21300064
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 672097c1e0935514aa85803241af0388
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      BossDragon_Breath_Effect_0023: 21300046
+      BossDragon_Breath_Effect_0024: 21300048
+      BossDragon_Breath_Effect_0025: 21300050
+      BossDragon_Breath_Effect_0026: 21300052
+      BossDragon_Breath_Effect_0027: 21300054
+      BossDragon_Breath_Effect_0028: 21300056
+      BossDragon_Breath_Effect_0029: 21300058
+      BossDragon_Breath_Effect_0030: 21300060
+      BossDragon_Breath_Effect_0031: 21300062
+      BossDragon_Breath_Effect_0032: 21300064
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

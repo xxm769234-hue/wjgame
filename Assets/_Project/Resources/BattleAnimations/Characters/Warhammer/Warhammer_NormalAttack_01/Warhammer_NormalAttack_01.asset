@@ -62,6 +62,7 @@ MonoBehaviour:
     left: {x: -0.1162, y: 0.0163}
     right: {x: 0.1497, y: 0.0517}
   sequenceId: Warhammer_NormalAttack_01
+  audioMasterGain: 0.73144050
   sourceFolder: "D:\\\u89D2\u8272\u52A8\u753B\\\u6218\u9524\\20261112_\u666E\u901A\u653B\u51FB\u4E0E\u6280\u80FD\u653B\u51FB\\\u6218\u9524\u666E\u901A\u653B\u51FB\\Frames"
   action: 2
   frameRate: 24
@@ -367,7 +368,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: abdaa7b013265ec2b0dcae05f550ec87, type: 3}
   effects: []
   audioCues:
-  - clip: {fileID: 8300000, guid: 29f5654f0de659c5b2d691f95a016405, type: 3}
+  - clip: {fileID: 8300000, guid: b75e7657f2385d6b85ed43a1f3e1bf4b, type: 3}
     startFrame: 0
     endFrame: 97
     volume: 0.8

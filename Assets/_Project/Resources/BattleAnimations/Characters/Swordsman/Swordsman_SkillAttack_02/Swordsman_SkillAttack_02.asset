@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Swordsman_SkillAttack_02
   m_EditorClassIdentifier: 
   sequenceId: Swordsman_SkillAttack_02
+  audioMasterGain: 0.95739701
   sourceFolder: "D:\\unity\u76F8\u5173\\\u52A8\u753B\u5E27\u5E8F\u5217\\\u6280\u80FD\u653B\u51FB\\\u5251\u58EB2"
   action: 3
   frameRate: 24

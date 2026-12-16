@@ -104,7 +104,8 @@ public static class Harness
     private static Settings settings = new Settings();
     private static Scheduler Runner;
     private static int activeDownloads;
-    private const int MaxConcurrentDownloads = 3;
+    private static long activeDownloadBytes;
+    /* CONTENT_LIMITS */
     private static int checks;
     /* CONTENT_METHODS */
     private static void Check(bool valid, string label)
@@ -114,7 +115,7 @@ public static class Harness
     }
     private static void Reset()
     {
-        Runner = new Scheduler(); Scheduler.frame = 0; activeDownloads = 0;
+        Runner = new Scheduler(); Scheduler.frame = 0; activeDownloads = 0; activeDownloadBytes = 0;
         UnityWebRequest.active = UnityWebRequest.peak = 0; UnityWebRequest.calls.Clear(); UnityWebRequest.codes.Clear();
         UnityWebRequest.networkCalls = 0; UnityWebRequest.evictUnreadOnNetwork = false;
         Caching.files.Clear(); Caching.ready = true;
@@ -134,6 +135,17 @@ public static class Harness
         Check(progress.readyBytes == 600 && progress.progress == 1f, "byte progress completes exactly");
         Check(activeDownloads == 0 && UnityWebRequest.active == 0, "download permits released");
 
+        Reset();
+        var large = Batch(State("large-a", 18000000), State("large-b", 18000000), State("large-c", 18000000));
+        Runner.StartCoroutine(EnsureBundles(large, new ContentRequest(), null)); Runner.Run();
+        Check(UnityWebRequest.peak == 1 && large.error == null, "large bundles decode one at a time within the byte budget");
+        Check(activeDownloadBytes == 0, "byte permits released after large downloads");
+        Reset();
+        var oversized = Batch(State("oversized", 50000000), State("small", 100));
+        Runner.StartCoroutine(EnsureBundles(oversized, new ContentRequest(), null)); Runner.Run();
+        Check(oversized.error == null && UnityWebRequest.peak == 1 && activeDownloadBytes == 0,
+            "one bundle larger than the budget makes progress without overlapping another transfer");
+
         Reset(); var shared = State("shared");
         Runner.StartCoroutine(EnsureBundles(Batch(shared, State("left")), new ContentRequest(), null));
         Runner.StartCoroutine(EnsureBundles(Batch(shared, State("right")), new ContentRequest(), null)); Runner.Run();
@@ -148,6 +160,7 @@ public static class Harness
         Reset(); UnityWebRequest.codes["https://test/flaky"] = new Queue<int>(new[] {503,200});
         var retry = Batch(State("flaky")); Runner.StartCoroutine(EnsureBundles(retry, new ContentRequest(), null)); Runner.Run();
         Check(retry.error == null && UnityWebRequest.calls["https://test/flaky"] == 2, "transient server failure retries and recovers");
+        Check(activeDownloadBytes == 0, "retry releases byte permits on every attempt");
 
         Reset(); bool cancelled = false;
         var cancel = Batch(State("one"), State("two"), State("three"), State("four"), State("five"));

@@ -36,7 +36,7 @@ public sealed class BattleImpactShake : MonoBehaviour
     private void LateUpdate()
     {
         if (active == null || (paused != null && paused()) || Time.frameCount == startFrame) return;
-        elapsed += Time.deltaTime;
+        elapsed += BattlePlaybackClock.DeltaTime;
         if (elapsed >= active.shakeDuration) ResetShake();
         else Sample();
     }
@@ -46,7 +46,7 @@ public sealed class BattleImpactShake : MonoBehaviour
         Vector2 displacement;
         if (active.shakeMode == BattleHitShakeMode.DualAxis)
         {
-            float sample = elapsed + Mathf.Min(Time.deltaTime, 1f / 60f);
+            float sample = elapsed + Mathf.Min(BattlePlaybackClock.DeltaTime, 1f / 60f);
             float envelope = Mathf.Pow(1f - Mathf.Clamp01(sample / active.shakeDuration), 2f);
             displacement = new Vector2(Mathf.Sin(sample * 115f), Mathf.Sin(sample * 157f) * .55f) * envelope;
         }

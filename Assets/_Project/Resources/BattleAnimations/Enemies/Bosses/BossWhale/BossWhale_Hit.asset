@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2f55ee33e8e3374b901744e6748bcf7, type: 3}
+  m_Name: BossWhale_Hit
+  m_EditorClassIdentifier: ''
+  sequenceId: BossWhale_Hit
+  sourceFolder: D:\unity相关\BOOS鲸鱼（定）\受击动画1
+  action: 5
+  frameRate: 12
+  playbackDuration: 0.46
+  loop: 0
+  targetsEnemy: 0
+  frames:
+  - {fileID: 21300000, guid: ff625ad83e4a56e6b9f63d56ee5b0db4, type: 3}
+  - {fileID: 21300002, guid: ff625ad83e4a56e6b9f63d56ee5b0db4, type: 3}
+  - {fileID: 21300004, guid: ff625ad83e4a56e6b9f63d56ee5b0db4, type: 3}
+  - {fileID: 21300006, guid: ff625ad83e4a56e6b9f63d56ee5b0db4, type: 3}
+  - {fileID: 21300008, guid: ff625ad83e4a56e6b9f63d56ee5b0db4, type: 3}
+  - {fileID: 21300010, guid: ff625ad83e4a56e6b9f63d56ee5b0db4, type: 3}
+  - {fileID: 21300012, guid: ff625ad83e4a56e6b9f63d56ee5b0db4, type: 3}
+  - {fileID: 21300014, guid: ff625ad83e4a56e6b9f63d56ee5b0db4, type: 3}
+  - {fileID: 21300016, guid: ff625ad83e4a56e6b9f63d56ee5b0db4, type: 3}
+  - {fileID: 21300018, guid: ff625ad83e4a56e6b9f63d56ee5b0db4, type: 3}
+  - {fileID: 21300020, guid: ff625ad83e4a56e6b9f63d56ee5b0db4, type: 3}
+  - {fileID: 21300022, guid: ff625ad83e4a56e6b9f63d56ee5b0db4, type: 3}
+  - {fileID: 21300024, guid: ff625ad83e4a56e6b9f63d56ee5b0db4, type: 3}
+  - {fileID: 21300026, guid: ff625ad83e4a56e6b9f63d56ee5b0db4, type: 3}
+  - {fileID: 21300028, guid: ff625ad83e4a56e6b9f63d56ee5b0db4, type: 3}
+  - {fileID: 21300030, guid: ff625ad83e4a56e6b9f63d56ee5b0db4, type: 3}
+  - {fileID: 21300032, guid: ff625ad83e4a56e6b9f63d56ee5b0db4, type: 3}
+  - {fileID: 21300034, guid: ff625ad83e4a56e6b9f63d56ee5b0db4, type: 3}
+  - {fileID: 21300036, guid: ff625ad83e4a56e6b9f63d56ee5b0db4, type: 3}
+  - {fileID: 21300038, guid: ff625ad83e4a56e6b9f63d56ee5b0db4, type: 3}
+  defenseFrame: 5
+  releaseFrame: 15
+  hitPlaybackDuration: 0.46
+  restartTargetHitOnImpact: 0

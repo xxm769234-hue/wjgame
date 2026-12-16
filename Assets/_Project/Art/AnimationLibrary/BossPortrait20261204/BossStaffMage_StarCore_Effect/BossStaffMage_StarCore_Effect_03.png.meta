@@ -1,0 +1,301 @@
+fileFormatVersion: 2
+guid: fdf55d396dad5cdfa81d280b7ac9d570
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 100
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BossStaffMage_StarCore_Effect_0029
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1091
+        width: 689
+        height: 539
+      alignment: 9
+      pivot:
+        x: 0.45508540806073466
+        y: 0.0004053089767375173
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fe6df13fd395464830fef7cfd8d572f
+      internalID: 21300058
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_StarCore_Effect_0030
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 1091
+        width: 687
+        height: 539
+      alignment: 9
+      pivot:
+        x: 0.4767887134699362
+        y: 0.0004053089767375173
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2e5bbf3d19c52c9b9b8c355e8500e28
+      internalID: 21300060
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_StarCore_Effect_0031
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 548
+        width: 686
+        height: 539
+      alignment: 9
+      pivot:
+        x: 0.476026014801525
+        y: 0.0004053089767375173
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad662d5f19355220a434b3d03762734a
+      internalID: 21300062
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_StarCore_Effect_0032
+      rect:
+        serializedVersion: 2
+        x: 692
+        y: 548
+        width: 687
+        height: 539
+      alignment: 9
+      pivot:
+        x: 0.5059007949837644
+        y: 0.0004053089767375173
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f770326008f5658bfa18d0e59a7628b
+      internalID: 21300064
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_StarCore_Effect_0033
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 5
+        width: 687
+        height: 539
+      alignment: 9
+      pivot:
+        x: 0.5059007949837644
+        y: 0.0004053089767375173
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f49bebcfd8dd5b7ca67e4dd0142596a8
+      internalID: 21300066
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_StarCore_Effect_0034
+      rect:
+        serializedVersion: 2
+        x: 693
+        y: 5
+        width: 725
+        height: 539
+      alignment: 9
+      pivot:
+        x: 0.4904190981432361
+        y: 0.0004053089767375173
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a4fb1f5600c5703ba716aca77ca478e
+      internalID: 21300068
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 49d52ab0366d5043b411f7e227f45fc7
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      BossStaffMage_StarCore_Effect_0029: 21300058
+      BossStaffMage_StarCore_Effect_0030: 21300060
+      BossStaffMage_StarCore_Effect_0031: 21300062
+      BossStaffMage_StarCore_Effect_0032: 21300064
+      BossStaffMage_StarCore_Effect_0033: 21300066
+      BossStaffMage_StarCore_Effect_0034: 21300068
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

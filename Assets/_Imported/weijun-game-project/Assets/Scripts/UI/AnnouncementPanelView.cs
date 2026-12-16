@@ -183,6 +183,15 @@ public sealed class AnnouncementPanelView : MonoBehaviour
 
     private void ApplyPaperPresentation()
     {
+        // Clear legacy rectangles even when authored content supplies its own skin.
+        foreach (string name in new[] { "PaperShadow", "ConfirmShadow" })
+        {
+            Image decoration = FindNamedComponent<Image>(name);
+            if (decoration == null) continue;
+            decoration.color = Color.clear;
+            decoration.raycastTarget = false;
+            decoration.enabled = false;
+        }
         Transform paper = transform.Find("AnnouncementPaper");
         if (paper == null || announcementContentRoot != null) return;
         Sprite paperSprite = GameContent.Load<Sprite>("UI/ApprovedUi/Panels/AnnouncementPaper");
@@ -195,13 +204,6 @@ public sealed class AnnouncementPanelView : MonoBehaviour
             paperImage.type = Image.Type.Simple;
             paperImage.preserveAspect = false;
             paperImage.color = Color.white;
-        }
-        Image shadow = FindNamedComponent<Image>("PaperShadow");
-        if (shadow != null)
-        {
-            shadow.sprite = paperSprite;
-            shadow.type = Image.Type.Simple;
-            shadow.color = new Color(0f, 0f, 0f, 0.33f);
         }
         titleBannerImage = paper.Find("TitleBanner")?.GetComponent<Image>();
         if (titleBannerImage != null) titleBannerImage.color = Color.clear;

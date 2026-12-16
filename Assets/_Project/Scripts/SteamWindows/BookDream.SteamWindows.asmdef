@@ -1,0 +1,7 @@
+{
+    "name": "BookDream.SteamWindows",
+    "references": ["WeijunGameProject", "com.rlabrecque.steamworks.net"],
+    "includePlatforms": ["Editor", "WindowsStandalone32", "WindowsStandalone64"],
+    "defineConstraints": ["UNITY_STANDALONE_WIN"],
+    "autoReferenced": false
+}

@@ -15,6 +15,7 @@ public sealed class ReturnToHomeButton : MonoBehaviour
     private void Awake()
     {
         button = GetComponent<Button>();
+        UiButtonSoundScope.Set(transform, UiButtonSoundKind.Navigation);
         button.onClick.RemoveListener(ReturnToHome);
         button.onClick.AddListener(ReturnToHome);
         ConfigureAppearance();

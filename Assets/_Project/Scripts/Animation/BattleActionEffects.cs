@@ -30,7 +30,7 @@ public sealed class BattleActionEffects : MonoBehaviour
     private RectTransform overlay;
     private BattleFieldLayers fieldLayers;
 
-    public void Begin(BattleActorAnimation source, BattleAnimationSequence sequence, BattleActorAnimation destination, BattleActorAnimation[] teammates, BattleActorAnimation[] enemies, int variantSeed, BattleActorAnimation[] affectedTargets = null)
+    public void Begin(BattleActorAnimation source, BattleAnimationSequence sequence, BattleActorAnimation destination, BattleActorAnimation[] teammates, BattleActorAnimation[] enemies, int variantSeed, BattleActorAnimation[] affectedTargets = null, Vector3[] fullFormationPositions = null)
     {
         Clear();
         actor = source;
@@ -88,21 +88,38 @@ public sealed class BattleActionEffects : MonoBehaviour
                 {
                     var field = AddInstance(binding, opponents[0]);
                     bool fitCoverage = binding.formationCoverage.x > 0f && binding.formationCoverage.y > 0f;
+                    BattleActorAnimation[] formation = binding.useFullFormation && enemies != null ? enemies : opponents;
                     Bounds occupied = new Bounds(Local(opponents[0].GroundShadowCenter()), Vector3.zero);
-                    foreach (var member in opponents)
+                    bool fixedFormation = binding.useFullFormation && fullFormationPositions != null && fullFormationPositions.Length > 0;
+                    if (fixedFormation)
                     {
-                        Vector2 feet = Local(member.GroundShadowCenter());
-                        float height = member.BodyHeight;
-                        occupied.Encapsulate(feet + new Vector2(-height * (fitCoverage ? .5f : .30f), fitCoverage ? -height * .08f : 0f));
-                        occupied.Encapsulate(feet + new Vector2(height * (fitCoverage ? .5f : .30f), height * (fitCoverage ? 1.08f : .70f)));
+                        occupied = new Bounds(Local(fullFormationPositions[0]), Vector3.zero);
+                        foreach (Vector3 position in fullFormationPositions) occupied.Encapsulate(Local(position));
+                        if (field.depthItem != null) field.depthItem.formationGroundY = occupied.center.y;
+                        float height = BattleActorAnimation.ReferenceBodyHeight * actor.PresentationScale * 2f;
+                        occupied.SetMinMax(occupied.min + new Vector3(-height * (fitCoverage ? .5f : .30f), fitCoverage ? -height * .08f : 0f),
+                            occupied.max + new Vector3(height * (fitCoverage ? .5f : .30f), height * (fitCoverage ? 1.08f : .70f)));
                     }
-                    field.formationPosition = occupied.center;
+                    else
+                    {
+                        foreach (var member in formation)
+                        {
+                            if (member == null || !member.IsBound) continue;
+                            Vector2 feet = Local(member.GroundShadowCenter());
+                            float height = member.BodyHeight;
+                            occupied.Encapsulate(feet + new Vector2(-height * (fitCoverage ? .5f : .30f), fitCoverage ? -height * .08f : 0f));
+                            occupied.Encapsulate(feet + new Vector2(height * (fitCoverage ? .5f : .30f), height * (fitCoverage ? 1.08f : .70f)));
+                        }
+                    }
+                    field.formationPosition = binding.beamFromCaster
+                        ? new Vector2(actor.FacingSign < 0f ? occupied.min.x : occupied.max.x, occupied.center.y)
+                        : (Vector2)occupied.center;
                     float reach = Mathf.Max(occupied.size.x * 1.60f, occupied.size.y * 1.45f);
                     field.formationScale = Mathf.Clamp(reach, actor.BodyHeight * 4f, binding.width * actor.UnitsToPixels)
                         / Mathf.Max(.01f, binding.effect.referenceWidth);
                     if (fitCoverage)
                         field.formationScale = new Vector2(occupied.size.x / binding.formationCoverage.x,
-                            occupied.size.y / binding.formationCoverage.y).magnitude;
+                            occupied.size.y / binding.formationCoverage.y).magnitude * actor.BattleScale;
                 }
             }
             else AddInstance(binding, source);
@@ -132,7 +149,7 @@ public sealed class BattleActionEffects : MonoBehaviour
         BattleFieldLayers.DepthItem depth = null;
         if (fieldLayers != null && (!ground || binding.sortWithCombatants))
         {
-            depth = fieldLayers.PlaceEffect(image.rectTransform, recipient, ground ? -1 : 2);
+            depth = fieldLayers.PlaceEffect(image.rectTransform, recipient, ground && !binding.renderInFrontOfRecipient ? -1 : 2);
             if (binding.placement == BattleEffectPlacement.EnemyFormationGround)
             {
                 float far = float.MinValue, near = float.MaxValue;
@@ -322,6 +339,25 @@ public sealed class BattleActionEffects : MonoBehaviour
             float scale = binding.preserveSourceScale ? actor.UnitsToPixels : binding.width * actor.UnitsToPixels / Mathf.Max(0.01f, effect.referenceWidth);
             if (binding.placement == BattleEffectPlacement.PartyGround || binding.placement == BattleEffectPlacement.EnemyFormationGround)
                 scale = instance.formationScale;
+            if (binding.beamFromCaster)
+            {
+                Vector2 origin = ProjectileOrigin(binding, destination, sourceFrame);
+                Vector2 direction = destination - origin;
+                direction *= Mathf.Lerp(.12f, 1f, Mathf.InverseLerp(binding.startFrame, binding.contactFrame, sourceFrame));
+                float beamScale = binding.width * actor.UnitsToPixels / Mathf.Max(.01f, effect.referenceHeight);
+                BattleActorAnimation.SetSprite(instance.image, effect.sequence.frames[frame], beamScale, mirror);
+                ConfigureImageSpace(instance.image);
+                bool measured = effect.beamTips != null && effect.beamTips.Length == effect.sequence.FrameCount;
+                Vector2 beamSpan = measured ? effect.beamTips[frame] - effect.frameAnchors[frame] : Vector2.left * effect.referenceWidth;
+                float horizontal = direction.magnitude / Mathf.Max(.01f, Mathf.Abs(beamSpan.x) * beamScale);
+                Vector2 forward = Vector2.Scale(beamSpan, new Vector2(mirror * horizontal, 1f));
+                rotation = Quaternion.Euler(0f, 0f, Vector2.SignedAngle(forward, direction));
+                instance.image.rectTransform.localScale = new Vector3(mirror * horizontal, 1f, 1f);
+                Vector2 beamAnchor = Vector2.Scale(effect.frameAnchors[frame] * beamScale, new Vector2(mirror * horizontal, 1f));
+                instance.image.rectTransform.localRotation = rotation;
+                instance.image.rectTransform.anchoredPosition = origin - (Vector2)(rotation * beamAnchor);
+                continue;
+            }
             BattleActorAnimation.SetSprite(instance.image, effect.sequence.frames[frame], scale, mirror);
             ConfigureImageSpace(instance.image);
             if (binding.IsFullParty)
@@ -398,12 +434,14 @@ public sealed class BattleActionEffects : MonoBehaviour
                 position = instance.formationPosition.Value;
                 break;
             default:
-                position = Local(binding.placement == BattleEffectPlacement.Enemy || binding.placement == BattleEffectPlacement.Projectile
+                position = Local(binding.targetGrounded ? instance.recipient.GroundFootPosition()
+                    : binding.placement == BattleEffectPlacement.Enemy || binding.placement == BattleEffectPlacement.Projectile
                     ? instance.recipient.DefenseContactPosition : instance.recipient.BodyCenter);
                 break;
         }
         Vector2 offset = binding.targetOffset * actor.UnitsToPixels;
-        if (binding.placement == BattleEffectPlacement.Enemy || binding.placement == BattleEffectPlacement.Projectile) offset += binding.targetBodyOffset * instance.recipient.BodyHeight;
+        if (binding.placement == BattleEffectPlacement.Enemy || binding.placement == BattleEffectPlacement.Projectile
+            || binding.placement == BattleEffectPlacement.EnemyGround) offset += binding.targetBodyOffset * instance.recipient.BodyHeight;
         offset.x *= actor.SourceMirror;
         return position + offset;
     }

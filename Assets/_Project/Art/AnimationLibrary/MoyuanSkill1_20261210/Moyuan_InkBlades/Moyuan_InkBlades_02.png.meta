@@ -1,0 +1,637 @@
+fileFormatVersion: 2
+guid: 18da63c60daa59b488db1791386fe7da
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 100
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Moyuan_InkBlades_0102
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 3
+        width: 157
+        height: 127
+      alignment: 9
+      pivot:
+        x: -1.5923566878980893
+        y: 0.5984251968503937
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0314b063017450d1be5069676b333f84
+      internalID: 21300204
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_InkBlades_0103
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 88
+        width: 145
+        height: 42
+      alignment: 9
+      pivot:
+        x: -1.7241379310344827
+        y: 1.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f867f3b732085d399f89cd0e0f9f8d56
+      internalID: 21300206
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_InkBlades_0104
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 106
+        width: 144
+        height: 24
+      alignment: 9
+      pivot:
+        x: -1.7430555555555556
+        y: 1.75
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2df8a4645e55c2d9ea4a2218e6c0692
+      internalID: 21300208
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_InkBlades_0105
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 127
+        width: 3
+        height: 3
+      alignment: 9
+      pivot:
+        x: -130.0
+        y: 7.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 867fd05330885cd1a5d7dc166dd718b1
+      internalID: 21300210
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_InkBlades_0106
+      rect:
+        serializedVersion: 2
+        x: 467
+        y: 129
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b19f3218cb345b438fbef60722ebe998
+      internalID: 21300212
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_InkBlades_0107
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 129
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 695136dd1b2a54ddaab361a87820d6ef
+      internalID: 21300214
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_InkBlades_0108
+      rect:
+        serializedVersion: 2
+        x: 477
+        y: 129
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c622c604a59b5340bc387249de7d0332
+      internalID: 21300216
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_InkBlades_0109
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 129
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca0f3644c214540b9d9b317522edbf16
+      internalID: 21300218
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_InkBlades_0110
+      rect:
+        serializedVersion: 2
+        x: 487
+        y: 129
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16cd4dfa70515bb6a3be1fa852f826ab
+      internalID: 21300220
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_InkBlades_0111
+      rect:
+        serializedVersion: 2
+        x: 492
+        y: 129
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94af9aaf4c0553098b799152946e4be7
+      internalID: 21300222
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_InkBlades_0112
+      rect:
+        serializedVersion: 2
+        x: 497
+        y: 129
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f544671087e25e34b496ee9c97026529
+      internalID: 21300224
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_InkBlades_0113
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 129
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6cf52532fdd54f9af69a5f6dc477412
+      internalID: 21300226
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_InkBlades_0114
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 129
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aabf89ed4c495614beabc63370310b1a
+      internalID: 21300228
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_InkBlades_0115
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 129
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdbb700d48c5521dbb0ea9b5ee5f2b91
+      internalID: 21300230
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_InkBlades_0116
+      rect:
+        serializedVersion: 2
+        x: 517
+        y: 129
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d13ed5e890a551fcaad716fde46cc089
+      internalID: 21300232
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_InkBlades_0117
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 129
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bbd3915020857a39e936129b89a8576
+      internalID: 21300234
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_InkBlades_0118
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 129
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed5198e756fe5beaa1c1e2070ecafbd4
+      internalID: 21300236
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_InkBlades_0119
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 129
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c0b2e5d3fd7502cb2713c9540f9c824
+      internalID: 21300238
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 577bca8f00ac53b683c37b05bcdeff6b
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Moyuan_InkBlades_0102: 21300204
+      Moyuan_InkBlades_0103: 21300206
+      Moyuan_InkBlades_0104: 21300208
+      Moyuan_InkBlades_0105: 21300210
+      Moyuan_InkBlades_0106: 21300212
+      Moyuan_InkBlades_0107: 21300214
+      Moyuan_InkBlades_0108: 21300216
+      Moyuan_InkBlades_0109: 21300218
+      Moyuan_InkBlades_0110: 21300220
+      Moyuan_InkBlades_0111: 21300222
+      Moyuan_InkBlades_0112: 21300224
+      Moyuan_InkBlades_0113: 21300226
+      Moyuan_InkBlades_0114: 21300228
+      Moyuan_InkBlades_0115: 21300230
+      Moyuan_InkBlades_0116: 21300232
+      Moyuan_InkBlades_0117: 21300234
+      Moyuan_InkBlades_0118: 21300236
+      Moyuan_InkBlades_0119: 21300238
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

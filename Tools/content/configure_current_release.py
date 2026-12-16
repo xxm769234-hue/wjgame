@@ -23,8 +23,15 @@ def main():
             destination = staging / path.relative_to(ROOT)
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(path, destination)
+            metadata = Path(str(path) + ".meta")
+            if metadata.is_file():
+                shutil.copy2(metadata, Path(str(destination) + ".meta"))
+    for relative in ("Assets/_Project/Resources/ContentLoadingTheme.asset", "Assets/_Project/Resources/ContentLoadingTheme.asset.meta"):
+        destination = staging / relative
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / relative, destination)
     for name in ("ValidateLandPurchaseContract", "ValidateCurrentRelease", "ValidateApiEndpoints",
-                 "ValidateWeChatLoginPayload", "ValidateHomeBookLayout", "ValidateHomeResponsiveLayout", "ValidateLoadingOverlay"):
+                 "ValidateWeChatLoginPayload", "ValidateHomeBookLayout", "ValidateHomeResponsiveLayout", "ValidateScreenSpaceText", "ValidateLoadingOverlay"):
         shutil.copy2(ROOT / "Tools/content" / (name + ".cs"), staging / "Assets/Editor" / (name + ".cs"))
     config_path = staging / "Assets/_Imported/weijun-game-project/Assets/Resources/ApiConfig.json"
     config = json.loads(config_path.read_text(encoding="utf-8-sig"))

@@ -16,6 +16,8 @@ public sealed class BattleEffectBinding
     public BattleEffectDefinition effect;
     public BattleEffectPlacement placement;
     public bool sortWithCombatants;
+    public bool renderInFrontOfRecipient;
+    public bool useFullFormation;
     public bool IsFullParty => placement == BattleEffectPlacement.FullPartyGround || placement == BattleEffectPlacement.FullPartyRise || placement == BattleEffectPlacement.FullPartyTravel;
     public float startFrame;
     public float launchFrame;
@@ -33,6 +35,8 @@ public sealed class BattleEffectBinding
     public BattleEffectSourceKey[] sourceKeys;
     public Vector2 targetOffset;
     public Vector2 targetBodyOffset;
+    public bool targetGrounded;
+    public bool beamFromCaster;
     public float arcHeight;
     public Vector2 projectileDirection;
     public float projectileDistance;
@@ -44,6 +48,8 @@ public sealed class BattleEffectDefinition : ScriptableObject
 {
     public BattleAnimationSequence sequence;
     public Vector2[] frameAnchors;
+    [Tooltip("Optional visible beam tip per frame, in the same sprite coordinates as frameAnchors.")]
+    public Vector2[] beamTips;
     public Vector2 projectileForward = Vector2.right;
     public bool projectileForwardFollowsAnchors;
     public float referenceWidth = 1f;

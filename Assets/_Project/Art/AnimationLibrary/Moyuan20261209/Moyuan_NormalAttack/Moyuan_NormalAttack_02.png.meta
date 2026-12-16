@@ -1,0 +1,833 @@
+fileFormatVersion: 2
+guid: 541eb987701f52d781695838649b3863
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 140
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Moyuan_NormalAttack_0024
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1286
+        width: 366
+        height: 420
+      alignment: 9
+      pivot:
+        x: 0.4068075581012575
+        y: 0.00631095811818716
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7915a1387cb65f95b3732e821621b5cf
+      internalID: 21300048
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_NormalAttack_0025
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 1286
+        width: 365
+        height: 420
+      alignment: 9
+      pivot:
+        x: 0.4051823733289322
+        y: 0.00631095811818716
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e0e05133c7456f399c04173132d0e92
+      internalID: 21300050
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_NormalAttack_0026
+      rect:
+        serializedVersion: 2
+        x: 741
+        y: 1286
+        width: 362
+        height: 420
+      alignment: 9
+      pivot:
+        x: 0.40025294548359186
+        y: 0.00631095811818716
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04e07ff7328c5111b285ed9ca545b8fd
+      internalID: 21300052
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_NormalAttack_0027
+      rect:
+        serializedVersion: 2
+        x: 1107
+        y: 1286
+        width: 362
+        height: 420
+      alignment: 9
+      pivot:
+        x: 0.40025294548359186
+        y: 0.00631095811818716
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98a6ebe3e149504e9b8690ddcbe504c5
+      internalID: 21300054
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_NormalAttack_0028
+      rect:
+        serializedVersion: 2
+        x: 1473
+        y: 1287
+        width: 359
+        height: 419
+      alignment: 9
+      pivot:
+        x: 0.3980266469778837
+        y: 0.006326020070736571
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72d7cc10dc4052e4af0d056e70690298
+      internalID: 21300056
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_NormalAttack_0029
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 863
+        width: 355
+        height: 419
+      alignment: 9
+      pivot:
+        x: 0.40251145426777535
+        y: 0.006326020070736571
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cdb82c6001f5b77bb83fb730653686a
+      internalID: 21300058
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_NormalAttack_0030
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 863
+        width: 347
+        height: 419
+      alignment: 9
+      pivot:
+        x: 0.4146731016284157
+        y: 0.006326020070736571
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c30d429ace551e798f384b8c559ad80
+      internalID: 21300060
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_NormalAttack_0031
+      rect:
+        serializedVersion: 2
+        x: 712
+        y: 863
+        width: 343
+        height: 419
+      alignment: 9
+      pivot:
+        x: 0.43117074712845554
+        y: 0.006326020070736571
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f641b670983556c78d45fce09c40f996
+      internalID: 21300062
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_NormalAttack_0032
+      rect:
+        serializedVersion: 2
+        x: 1059
+        y: 863
+        width: 331
+        height: 419
+      alignment: 9
+      pivot:
+        x: 0.45888690714519714
+        y: 0.006326020070736571
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95756a3c09375df684e0d717e9dd7296
+      internalID: 21300064
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_NormalAttack_0033
+      rect:
+        serializedVersion: 2
+        x: 1394
+        y: 862
+        width: 320
+        height: 420
+      alignment: 9
+      pivot:
+        x: 0.49028614457831327
+        y: 0.00631095811818716
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3b64266b164573b8af90069308ef1b5
+      internalID: 21300066
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_NormalAttack_0034
+      rect:
+        serializedVersion: 2
+        x: 1718
+        y: 862
+        width: 309
+        height: 420
+      alignment: 9
+      pivot:
+        x: 0.5239209264241432
+        y: 0.00631095811818716
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 728252c8030f514391674bec96564d25
+      internalID: 21300068
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_NormalAttack_0035
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 436
+        width: 295
+        height: 422
+      alignment: 9
+      pivot:
+        x: 0.562344292423933
+        y: 0.006281048364072617
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe9556ad87b95cceb5e539fda9efa882
+      internalID: 21300070
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_NormalAttack_0036
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 435
+        width: 289
+        height: 423
+      alignment: 9
+      pivot:
+        x: 0.5809396756576479
+        y: 0.006266199549973095
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98fa5640cdd557e7b03318414c10a8a6
+      internalID: 21300072
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_NormalAttack_0037
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 435
+        width: 287
+        height: 423
+      alignment: 9
+      pivot:
+        x: 0.591956676881743
+        y: 0.006266199549973095
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bf3cdda3fee58eabe50a7ac85ffbad2
+      internalID: 21300074
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_NormalAttack_0038
+      rect:
+        serializedVersion: 2
+        x: 885
+        y: 434
+        width: 282
+        height: 424
+      alignment: 9
+      pivot:
+        x: 0.6024523626420576
+        y: 0.006251420777449557
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84d31022d4c25a1faccc1fe7ecb0ee43
+      internalID: 21300076
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_NormalAttack_0039
+      rect:
+        serializedVersion: 2
+        x: 1171
+        y: 433
+        width: 279
+        height: 425
+      alignment: 9
+      pivot:
+        x: 0.6089303450360583
+        y: 0.006236711552090823
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10291da727d25a99ab5384127f4f90d6
+      internalID: 21300078
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_NormalAttack_0040
+      rect:
+        serializedVersion: 2
+        x: 1454
+        y: 433
+        width: 279
+        height: 425
+      alignment: 9
+      pivot:
+        x: 0.6089303450360583
+        y: 0.006236711552090823
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 662648f5246c5c16b7e114dfb70928c4
+      internalID: 21300080
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_NormalAttack_0041
+      rect:
+        serializedVersion: 2
+        x: 1737
+        y: 433
+        width: 282
+        height: 425
+      alignment: 9
+      pivot:
+        x: 0.6095445612236179
+        y: 0.006236711552090823
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35ea8c88e10a5771a4849565f609fa42
+      internalID: 21300082
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_NormalAttack_0042
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 4
+        width: 284
+        height: 425
+      alignment: 9
+      pivot:
+        x: 0.6087731206516206
+        y: 0.008618001417434629
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97bbd971fcd95e7daa38323da6eb49b2
+      internalID: 21300084
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_NormalAttack_0043
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 4
+        width: 288
+        height: 425
+      alignment: 9
+      pivot:
+        x: 0.6037901606425703
+        y: 0.008618001417434629
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dcd7a870de652ec9f5710137862cf89
+      internalID: 21300086
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_NormalAttack_0044
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 3
+        width: 294
+        height: 426
+      alignment: 9
+      pivot:
+        x: 0.5914679124661913
+        y: 0.008597771367159002
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94843b1ce3965f739499c58742083b8f
+      internalID: 21300088
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_NormalAttack_0045
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 3
+        width: 293
+        height: 426
+      alignment: 9
+      pivot:
+        x: 0.5832476664336528
+        y: 0.008597771367159002
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0aba4229ddf50d0933dfdfe6a2f2457
+      internalID: 21300090
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_NormalAttack_0046
+      rect:
+        serializedVersion: 2
+        x: 1177
+        y: 3
+        width: 291
+        height: 426
+      alignment: 9
+      pivot:
+        x: 0.5735105369933342
+        y: 0.008597771367159002
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8532280f6271567bbcd8b12447af6b07
+      internalID: 21300092
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_NormalAttack_0047
+      rect:
+        serializedVersion: 2
+        x: 1472
+        y: 3
+        width: 286
+        height: 426
+      alignment: 9
+      pivot:
+        x: 0.5660544275002106
+        y: 0.008597771367159002
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02f713bea4d15e83b49e9ccfaa07642b
+      internalID: 21300094
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_NormalAttack_0048
+      rect:
+        serializedVersion: 2
+        x: 1762
+        y: 3
+        width: 278
+        height: 426
+      alignment: 9
+      pivot:
+        x: 0.5607610297304325
+        y: 0.008597771367159002
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dc62112f68b5e0d83d06f53fa162541
+      internalID: 21300096
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: eeb896850a835860a1028277ad192c5a
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Moyuan_NormalAttack_0024: 21300048
+      Moyuan_NormalAttack_0025: 21300050
+      Moyuan_NormalAttack_0026: 21300052
+      Moyuan_NormalAttack_0027: 21300054
+      Moyuan_NormalAttack_0028: 21300056
+      Moyuan_NormalAttack_0029: 21300058
+      Moyuan_NormalAttack_0030: 21300060
+      Moyuan_NormalAttack_0031: 21300062
+      Moyuan_NormalAttack_0032: 21300064
+      Moyuan_NormalAttack_0033: 21300066
+      Moyuan_NormalAttack_0034: 21300068
+      Moyuan_NormalAttack_0035: 21300070
+      Moyuan_NormalAttack_0036: 21300072
+      Moyuan_NormalAttack_0037: 21300074
+      Moyuan_NormalAttack_0038: 21300076
+      Moyuan_NormalAttack_0039: 21300078
+      Moyuan_NormalAttack_0040: 21300080
+      Moyuan_NormalAttack_0041: 21300082
+      Moyuan_NormalAttack_0042: 21300084
+      Moyuan_NormalAttack_0043: 21300086
+      Moyuan_NormalAttack_0044: 21300088
+      Moyuan_NormalAttack_0045: 21300090
+      Moyuan_NormalAttack_0046: 21300092
+      Moyuan_NormalAttack_0047: 21300094
+      Moyuan_NormalAttack_0048: 21300096
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

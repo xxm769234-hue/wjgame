@@ -27,6 +27,9 @@ public partial class HomePageUI
     public bool HasActiveStarterSelection => starterSelectionPanel != null
         && starterSelectionPanel.gameObject.activeInHierarchy && IsStarterSessionCurrent(starterSessionPlayerId, starterSessionToken);
 
+    public bool RequiresStarterSelection => IsStarterSessionCurrent(starterSessionPlayerId, starterSessionToken)
+        && (!starterGenderVerified || starterGenderSnapshot == null || !starterGenderSnapshot.selected || !starterNpcSynchronized);
+
     private void TickStarterSelection()
     {
         if (!HasAuthSession())
@@ -302,8 +305,6 @@ public partial class HomePageUI
         if (!starterWantsSelectionPage || !IsStarterSessionCurrent(starterSessionPlayerId, starterSessionToken)) return;
         if (starterGenderSnapshot != null && starterGenderSnapshot.selected
             && (starterNpcSynchronized || string.IsNullOrEmpty(starterPendingGender) && !starterSelectionRequestedByGuide)) return;
-        if (starterGenderVerified && starterGenderSnapshot != null && !starterGenderSnapshot.selectable
-            && !starterGenderSnapshot.selected && !starterSelectionRequestedByGuide) return;
         if (starterSelectionPanel == null)
         {
             StarterCharacterSelectionView view = StarterCharacterSelectionView.Create(transform, () =>
@@ -354,6 +355,16 @@ public partial class HomePageUI
     public void ResumeStarterSelection()
     {
         starterWantsSelectionPage = true;
+    }
+
+    public void RequireStarterSelectionRefresh()
+    {
+        starterGenderVerified = false;
+        starterNpcSynchronized = false;
+        starterWantsSelectionPage = true;
+        TickStarterSelection();
+        if (!starterSelectionRunning) BeginStarterSelectionOperation(false);
+        ShowStarterSelectionIfNeeded();
     }
 
     [Serializable]

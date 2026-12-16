@@ -56,6 +56,7 @@ public static class GameContent
     }
 
     private const int MaxConcurrentDownloads = 3;
+    private const long MaxConcurrentDownloadBytes = 24000000;
 
     private static GameContentSettings settings;
     private static readonly Dictionary<string, ContentAsset> Assets = new Dictionary<string, ContentAsset>(StringComparer.Ordinal);
@@ -68,6 +69,10 @@ public static class GameContent
     private static string initializationError;
     private static int navigationVersion;
     private static int activeDownloads;
+    private static long activeDownloadBytes;
+    private static int activeSceneLoads;
+    private static bool memoryCleanupQueued;
+    private static AsyncOperation memoryCleanup;
 
     public static bool Enabled { get { Initialize(); return settings.enabled; } }
     public static string InitializationError { get { Initialize(); return initializationError; } }
@@ -82,6 +87,10 @@ public static class GameContent
         initializationError = null;
         navigationVersion = 0;
         activeDownloads = 0;
+        activeDownloadBytes = 0;
+        activeSceneLoads = 0;
+        memoryCleanupQueued = false;
+        memoryCleanup = null;
         Assets.Clear(); Scenes.Clear(); Bundles.Clear(); Pending.Clear(); FailedUntil.Clear();
         ScenePins.Clear();
         SceneManager.sceneUnloaded -= OnSceneUnloaded;
@@ -346,8 +355,10 @@ public static class GameContent
         {
             for (int attempt = 0; attempt <= retries; attempt++)
             {
-                while (activeDownloads >= MaxConcurrentDownloads) yield return null;
+                while (activeDownloads >= MaxConcurrentDownloads
+                    || (activeDownloads > 0 && activeDownloadBytes + state.entry.size > MaxConcurrentDownloadBytes)) yield return null;
                 activeDownloads++;
+                activeDownloadBytes += state.entry.size;
                 bool retryable = true;
                 state.progress = 0f;
                 try
@@ -375,7 +386,7 @@ public static class GameContent
                         }
                     }
                 }
-                finally { activeDownloads--; }
+                finally { activeDownloads--; activeDownloadBytes -= state.entry.size; }
                 if (state.value != null) { state.progress = 1f; break; }
                 if (!retryable) break;
                 if (attempt < retries) yield return new WaitForSecondsRealtime(1 << attempt);
@@ -425,8 +436,15 @@ public static class GameContent
         Initialize();
         var request = new ContentRequest();
         int version = mode == LoadSceneMode.Single ? ++navigationVersion : navigationVersion;
-        Runner.StartCoroutine(LoadSceneRoutine(name, mode, version, request));
+        Runner.StartCoroutine(LoadSceneTracked(name, mode, version, request));
         return request;
+    }
+
+    private static IEnumerator LoadSceneTracked(string name, LoadSceneMode mode, int version, ContentRequest request)
+    {
+        activeSceneLoads++;
+        try { yield return LoadSceneRoutine(name, mode, version, request); }
+        finally { activeSceneLoads--; }
     }
 
     private static IEnumerator LoadSceneRoutine(string name, LoadSceneMode mode, int version, ContentRequest request)
@@ -481,10 +499,17 @@ public static class GameContent
         if (failure == null)
         {
             if (version == navigationVersion) Runner.ShowScenePreparation();
+            yield return ReleaseUnusedAssets();
+            LogMemory("before scene activation: " + name);
+            if (version != navigationVersion) failure = "Navigation cancelled.";
+        }
+        if (failure == null)
+        {
             AsyncOperation operation = SceneManager.LoadSceneAsync(scene.path, mode);
             while (!operation.isDone)
             {
-                request.progress = .95f + .05f * Mathf.Clamp01(operation.progress / .9f);
+                request.progress = .95f + .04f * Mathf.Clamp01(operation.progress / .9f);
+                if (version == navigationVersion) Runner.ShowDownloadProgress(request);
                 yield return null;
             }
             Scene loaded = SceneManager.GetSceneByPath(scene.path);
@@ -496,6 +521,13 @@ public static class GameContent
             else failure = "Scene activation failed: " + name;
         }
         if (failure != null) Unpin(pinned);
+        if (failure == null && version == navigationVersion)
+        {
+            yield return ReleaseUnusedAssets();
+            LogMemory("scene ready: " + name);
+            Runner.ShowSceneReady();
+            yield return null;
+        }
         request.Finish(null, failure);
         if (pageTurn)
         {
@@ -519,6 +551,11 @@ public static class GameContent
 
     public static void TrimBundles()
     {
+        TrimBundles(false);
+    }
+
+    private static void TrimBundles(bool releaseAllUnused)
+    {
         var loaded = new List<BundleState>();
         foreach (BundleState state in Bundles.Values)
             if (state.value != null) loaded.Add(state);
@@ -526,12 +563,45 @@ public static class GameContent
         int remaining = loaded.Count;
         foreach (BundleState state in loaded)
         {
-            if (remaining <= Mathf.Max(4, settings.maxLoadedBundles)) break;
+            if (!releaseAllUnused && remaining <= Mathf.Max(4, settings.maxLoadedBundles)) break;
             if (state.pins != 0 || state.loading) continue;
             state.value.Unload(false);
             state.value = null;
             state.progress = 0f;
             remaining--;
         }
+    }
+
+    public static void RequestMemoryCleanup()
+    {
+        Initialize();
+        if (memoryCleanupQueued) return;
+        memoryCleanupQueued = true;
+        Runner.StartCoroutine(HandleMemoryWarning());
+    }
+
+    private static IEnumerator HandleMemoryWarning()
+    {
+        Debug.LogWarning("[GameContent] Memory warning; releasing unused resources at the next safe point.");
+        PageTurnTransition.Cancel();
+        while (activeSceneLoads > 0 || Pending.Count > 0 || activeDownloads > 0) yield return null;
+        yield return ReleaseUnusedAssets();
+        memoryCleanupQueued = false;
+    }
+
+    private static IEnumerator ReleaseUnusedAssets()
+    {
+        if (Pending.Count > 0) yield break;
+        TrimBundles(true);
+        if (memoryCleanup == null) memoryCleanup = Resources.UnloadUnusedAssets();
+        yield return memoryCleanup;
+        memoryCleanup = null;
+    }
+
+    private static void LogMemory(string phase)
+    {
+        Debug.Log("[GameContentMemory] " + phase + "; unityAllocatedBytes=" + UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong()
+            + "; unityReservedBytes=" + UnityEngine.Profiling.Profiler.GetTotalReservedMemoryLong()
+            + "; astcSupported=" + SystemInfo.SupportsTextureFormat(TextureFormat.ASTC_6x6));
     }
 }

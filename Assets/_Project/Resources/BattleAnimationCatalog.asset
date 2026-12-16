@@ -3,14 +3,10 @@
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject:
-    fileID: 0
-  m_PrefabInstance:
-    fileID: 0
-  m_PrefabAsset:
-    fileID: 0
-  m_GameObject:
-    fileID: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5143e441843abbc4488d633139467931, type: 3}
@@ -97,7 +93,7 @@ MonoBehaviour:
   - key: Npc_7
     keys:
     - Warhammer
-    - "400002"
+    - '400002'
     - lingke
     - 铃珂
     - 玲珂
@@ -189,12 +185,16 @@ MonoBehaviour:
     - id: Alchemist_Buff_01
       action: 4
       resource: BattleAnimations/Characters/Alchemist/Alchemist_Buff_01/Alchemist_Buff_01
-      skillKeys: [全体鼓舞, yanheng_party_buff]
+      skillKeys:
+      - 全体鼓舞
+      - yanheng_party_buff
       archived: 0
     - id: Alchemist_Buff_02
       action: 4
       resource: BattleAnimations/Characters/Alchemist/Alchemist_Buff_02/Alchemist_Buff_02
-      skillKeys: [群体破甲, yanheng_armor_break]
+      skillKeys:
+      - 群体破甲
+      - yanheng_armor_break
       archived: 0
     - id: Alchemist_Death_01
       action: 6
@@ -224,7 +224,7 @@ MonoBehaviour:
   - key: Npc_6
     keys:
     - Assassin
-    - "400003"
+    - '400003'
     - shuoying
     - 朔影
     - Npc_6
@@ -331,12 +331,16 @@ MonoBehaviour:
     - id: Cangqi_SkillAttack_01
       action: 3
       resource: BattleAnimations/Characters/Cangqi/Cangqi_SkillAttack_01/Cangqi_SkillAttack_01
-      skillKeys: [粉碎打击, crushing_blow]
+      skillKeys:
+      - 粉碎打击
+      - crushing_blow
       archived: 0
     - id: Cangqi_SkillAttack_02
       action: 3
       resource: BattleAnimations/Characters/Cangqi/Cangqi_SkillAttack_02/Cangqi_SkillAttack_02
-      skillKeys: [强力一击, power_strike]
+      skillKeys:
+      - 强力一击
+      - power_strike
       archived: 0
   - key: Npc_4
     keys:
@@ -357,12 +361,16 @@ MonoBehaviour:
     - id: Priest_Buff_01
       action: 4
       resource: BattleAnimations/Characters/Priest/Priest_Buff_01/Priest_Buff_01
-      skillKeys: [单体治疗, qiluo_heal]
+      skillKeys:
+      - 单体治疗
+      - qiluo_heal
       archived: 0
     - id: Priest_Buff_02
       action: 4
       resource: BattleAnimations/Characters/Priest/Priest_Buff_02/Priest_Buff_02
-      skillKeys: [群体治疗, qiluo_party_heal]
+      skillKeys:
+      - 群体治疗
+      - qiluo_party_heal
       archived: 0
     - id: Priest_Death_01
       action: 6
@@ -388,6 +396,114 @@ MonoBehaviour:
       action: 2
       resource: BattleAnimations/Characters/Priest/Priest_NormalAttack_01/Priest_NormalAttack_01
       skillKeys: []
+      archived: 0
+  - key: Npc_1
+    keys:
+    - Npc_1
+    - '1'
+    - '3001'
+    - field_steward
+    - npc_field_steward
+    - Xiazhi
+    - xiazhi
+    - 夏织
+    - Npc_1_Female
+    - field_steward_female
+    - npc_field_steward_female
+    sourceFacingRight: 1
+    referenceBodyHeight: 3
+    visualScale: 1
+    battleScale: 1
+    offset:
+      x: 0
+      y: 0
+    animations:
+    - id: Xiazhi_Idle
+      action: 0
+      resource: BattleAnimations/Characters/Xiazhi/Xiazhi_Idle
+      skillKeys: []
+      archived: 0
+    - id: Xiazhi_Hit
+      action: 5
+      resource: BattleAnimations/Characters/Xiazhi/Xiazhi_Hit
+      skillKeys: []
+      archived: 0
+    - id: Xiazhi_Death
+      action: 6
+      resource: BattleAnimations/Characters/Xiazhi/Xiazhi_Death
+      skillKeys: []
+      archived: 0
+    - id: Xiazhi_NormalAttack
+      action: 2
+      resource: BattleAnimations/Characters/Xiazhi/Xiazhi_NormalAttack
+      skillKeys: []
+      archived: 0
+    - id: Xiazhi_PowerStrike
+      action: 3
+      resource: BattleAnimations/Characters/Xiazhi/Xiazhi_PowerStrike
+      skillKeys:
+      - power_strike_3001
+      - 强力一击·夏织
+      archived: 0
+    - id: Xiazhi_HeavyStrike
+      action: 3
+      resource: BattleAnimations/Characters/Xiazhi/Xiazhi_HeavyStrike
+      skillKeys:
+      - xiazhi_heavy_strike
+      - 重击·夏织
+      archived: 0
+  - key: Npc_8
+    keys:
+    - Npc_8
+    - '8'
+    - '400004'
+    - moyuan
+    - 墨渊
+    - Npc_1_Male
+    - field_steward_male
+    - npc_field_steward_male
+    - Moyuan
+    sourceFacingRight: 1
+    referenceBodyHeight: 3
+    visualScale: 1
+    battleScale: 1
+    offset:
+      x: 0
+      y: 0
+    animations:
+    - id: Moyuan_Idle
+      action: 0
+      resource: BattleAnimations/Characters/Moyuan/Moyuan_Idle
+      skillKeys: []
+      archived: 0
+    - id: Moyuan_Hit
+      action: 5
+      resource: BattleAnimations/Characters/Moyuan/Moyuan_Hit
+      skillKeys: []
+      archived: 0
+    - id: Moyuan_Death
+      action: 6
+      resource: BattleAnimations/Characters/Moyuan/Moyuan_Death
+      skillKeys: []
+      archived: 0
+    - id: Moyuan_NormalAttack
+      action: 2
+      resource: BattleAnimations/Characters/Moyuan/Moyuan_NormalAttack
+      skillKeys: []
+      archived: 0
+    - id: Moyuan_PowerStrike
+      action: 3
+      resource: BattleAnimations/Characters/Moyuan/Moyuan_PowerStrike
+      skillKeys:
+      - moyuan_power_strike
+      - 强力一击·墨渊
+      archived: 0
+    - id: Moyuan_HeavyStrike
+      action: 3
+      resource: BattleAnimations/Characters/Moyuan/Moyuan_HeavyStrike
+      skillKeys:
+      - moyuan_heavy_strike
+      - 重击·墨渊
       archived: 0
   - key: Effects
     keys:
@@ -510,8 +626,10 @@ MonoBehaviour:
     - 精英怪1
     sourceFacingRight: 0
     referenceBodyHeight: 3
-    visualScale: 2.10
-    offset: {x: 0, y: 0}
+    visualScale: 2.1
+    offset:
+      x: 0
+      y: 0
     animations:
     - id: Elite01_Idle
       action: 0
@@ -551,7 +669,9 @@ MonoBehaviour:
     sourceFacingRight: 0
     referenceBodyHeight: 3
     visualScale: 2.08
-    offset: {x: 0, y: 0}
+    offset:
+      x: 0
+      y: 0
     animations:
     - id: Elite02_Idle
       action: 0
@@ -591,7 +711,9 @@ MonoBehaviour:
     sourceFacingRight: 0
     referenceBodyHeight: 3
     visualScale: 2.04
-    offset: {x: 0, y: 0}
+    offset:
+      x: 0
+      y: 0
     animations:
     - id: Elite03_Idle
       action: 0
@@ -628,16 +750,12 @@ MonoBehaviour:
     - 紫袍法师
     - 精英4
     - 精英怪4
-    - Whale
-    - boss_whale
-    - whale_boss
-    - boss鲸
-    - 鲸鱼
-    - 巨鲸
     sourceFacingRight: 0
     referenceBodyHeight: 3
     visualScale: 2.16
-    offset: {x: 0, y: 0}
+    offset:
+      x: 0
+      y: 0
     animations:
     - id: Elite04_Idle
       action: 0
@@ -909,3 +1027,164 @@ MonoBehaviour:
       resource: BattleAnimations/Enemies/MinorEnemies/MinorMoth/MinorMoth_Effect
       skillKeys: []
       archived: 0
+  - key: BossStaffMage
+    keys:
+    - enemy_boss_staff_mage
+    - boss_staff_mage
+    - 暗影殿主（持杖法师）
+    - 持杖法师
+    sourceFacingRight: 0
+    referenceBodyHeight: 3
+    visualScale: 2.4
+    offset:
+      x: 0
+      y: 0
+    animations:
+    - id: BossStaffMage_Idle
+      action: 0
+      resource: BattleAnimations/Enemies/Bosses/BossStaffMage/BossStaffMage_Idle
+      skillKeys: []
+      archived: 0
+    - id: BossStaffMage_Hit
+      action: 5
+      resource: BattleAnimations/Enemies/Bosses/BossStaffMage/BossStaffMage_Hit
+      skillKeys: []
+      archived: 0
+    - id: BossStaffMage_Death
+      action: 6
+      resource: BattleAnimations/Enemies/Bosses/BossStaffMage/BossStaffMage_Death
+      skillKeys: []
+      archived: 0
+    - id: BossStaffMage_Normal
+      action: 2
+      resource: BattleAnimations/Enemies/Bosses/BossStaffMage/BossStaffMage_Normal
+      skillKeys: []
+      archived: 0
+    - id: BossStaffMage_ShadowWave
+      action: 3
+      resource: BattleAnimations/Enemies/Bosses/BossStaffMage/BossStaffMage_ShadowWave
+      skillKeys:
+      - palace_shadow_wave
+      - 殿主·暗影波
+      archived: 0
+    - id: BossStaffMage_StarCore
+      action: 3
+      resource: BattleAnimations/Enemies/Bosses/BossStaffMage/BossStaffMage_StarCore
+      skillKeys:
+      - staff_star_core
+      archived: 0
+    - id: BossStaffMage_ArcaneRing
+      action: 3
+      resource: BattleAnimations/Enemies/Bosses/BossStaffMage/BossStaffMage_ArcaneRing
+      skillKeys:
+      - staff_arcane_ring
+      archived: 0
+    battleScale: 2
+  - key: BossWhale
+    keys:
+    - enemy_boss_whale
+    - boss_whale
+    - whale_boss
+    - Whale
+    - boss鲸
+    - 鲸鱼
+    - 巨鲸
+    - 裂隙领主（鲸鱼）
+    sourceFacingRight: 0
+    referenceBodyHeight: 3
+    visualScale: 2.8
+    offset:
+      x: 0
+      y: 0
+    animations:
+    - id: BossWhale_Idle
+      action: 0
+      resource: BattleAnimations/Enemies/Bosses/BossWhale/BossWhale_Idle
+      skillKeys: []
+      archived: 0
+    - id: BossWhale_Hit
+      action: 5
+      resource: BattleAnimations/Enemies/Bosses/BossWhale/BossWhale_Hit
+      skillKeys: []
+      archived: 0
+    - id: BossWhale_Death
+      action: 6
+      resource: BattleAnimations/Enemies/Bosses/BossWhale/BossWhale_Death
+      skillKeys: []
+      archived: 0
+    - id: BossWhale_AtomicBreath
+      action: 3
+      resource: BattleAnimations/Enemies/Bosses/BossWhale/BossWhale_AtomicBreath
+      skillKeys:
+      - rift_whale_song
+      - 裂隙·鲸歌
+      - whale_atomic_breath
+      - 原子吐息
+      archived: 0
+    - id: BossWhale_StarPressure
+      action: 2
+      resource: BattleAnimations/Enemies/Bosses/BossWhale/BossWhale_StarPressure
+      skillKeys:
+      - whale_star_pressure
+      - 星渊重压
+      archived: 0
+    - id: BossWhale_StarNova
+      action: 3
+      resource: BattleAnimations/Enemies/Bosses/BossWhale/BossWhale_StarNova
+      skillKeys:
+      - whale_star_nova
+      - 星核核爆
+      archived: 0
+    battleScale: 2
+  - key: BossDragon
+    keys:
+    - enemy_boss_dragon
+    - boss_dragon
+    - dragon_boss
+    - BossDragon
+    - 巨龙
+    - 魔龙
+    sourceFacingRight: 0
+    referenceBodyHeight: 3
+    visualScale: 2.8
+    offset:
+      x: 0
+      y: 0
+    animations:
+    - id: BossDragon_Idle
+      action: 0
+      resource: BattleAnimations/Enemies/Bosses/BossDragon/BossDragon_Idle
+      skillKeys: []
+      archived: 0
+    - id: BossDragon_Hit
+      action: 5
+      resource: BattleAnimations/Enemies/Bosses/BossDragon/BossDragon_Hit
+      skillKeys: []
+      archived: 0
+    - id: BossDragon_Death
+      action: 6
+      resource: BattleAnimations/Enemies/Bosses/BossDragon/BossDragon_Death
+      skillKeys: []
+      archived: 0
+    - id: BossDragon_Slash
+      action: 2
+      resource: BattleAnimations/Enemies/Bosses/BossDragon/BossDragon_Slash
+      skillKeys:
+      - dragon_slash
+      - 斩击
+      archived: 0
+    - id: BossDragon_Breath
+      action: 3
+      resource: BattleAnimations/Enemies/Bosses/BossDragon/BossDragon_Breath
+      skillKeys:
+      - dragon_breath
+      - 吐息
+      archived: 0
+    - id: BossDragon_Lightning
+      action: 3
+      resource: BattleAnimations/Enemies/Bosses/BossDragon/BossDragon_Lightning
+      skillKeys:
+      - dragon_lightning
+      - 雷电
+      archived: 0
+    battleScale: 2

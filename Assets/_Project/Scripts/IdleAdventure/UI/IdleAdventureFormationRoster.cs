@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 [DisallowMultipleComponent]
-public sealed class IdleAdventureFormationRoster : MonoBehaviour
+public sealed partial class IdleAdventureFormationRoster : MonoBehaviour
 {
     private const string ResourceRoot = "IdleAdventureUI/FormationRoster/";
     private const float DesignWidth = 697f;
@@ -36,6 +36,7 @@ public sealed class IdleAdventureFormationRoster : MonoBehaviour
         public TMP_Text Level;
         public Image Stamp;
         public int DefinitionIndex;
+        public Button Settlement;
     }
 
     public void Bind(Action<int> onSelected)

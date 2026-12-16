@@ -355,7 +355,7 @@ public sealed class IdleAdventureAfkRewardSource : MonoBehaviour
                 ApplyBackendCollection(result.Data);
                 SetFeedback(CollectionReceipt(result.Data));
                 RefreshView();
-                PlayerOnboardingGameplayBridge.NotifyBusinessSucceeded();
+                PlayerOnboardingGameplayBridge.NotifyActionSucceeded("OPEN_AFK");
             }
             else
             {

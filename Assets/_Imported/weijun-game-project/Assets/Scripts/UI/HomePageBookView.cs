@@ -181,6 +181,14 @@ public sealed class HomePageBookView : MonoBehaviour
         selectedAreaTitle = null;
         selectedAreaDescription = null;
         selectedAreaHint = null;
+        foreach (Button entry in new[] { avatarButton, activityButton, roleButton, lotteryButton, mailButton,
+            bagButton, equipmentButton, shopButton, friendsButton, noticeButton, settingsButton, battleButton,
+            taskButton, dailySignButton, newbieSignButton, rechargeButton, enterMapButton, mapEnterStampButton,
+            bottomMailTab, bottomSignTab, bottomLotteryTab, bottomRechargeTab, bottomTaskTab, bottomFriendTab, bottomNoticeTab })
+            if (entry != null) UiButtonSoundScope.Set(entry.transform, UiButtonSoundKind.Navigation);
+        if (metricPlusButtons != null)
+            foreach (Button entry in metricPlusButtons)
+                if (entry != null) UiButtonSoundScope.Set(entry.transform, UiButtonSoundKind.Navigation);
     }
 
     private void CaptureMetrics()
@@ -277,11 +285,13 @@ public sealed class HomePageBookView : MonoBehaviour
         label.alignment = TextAlignmentOptions.Center;
         label.color = new Color(.25f, .17f, .11f, 1f);
         label.raycastTarget = false;
+        ScreenSpaceTextAspect.Apply(label);
     }
 
     private static void ApplyApprovedEntryIcon(Button button, string resourceName)
     {
         if (button == null) return;
+        RemoveEntryLabelHalo(button);
         Transform iconTransform = button.transform.Find("IconPatch");
         Image icon = iconTransform == null ? button.GetComponent<Image>() : iconTransform.GetComponent<Image>();
         Sprite approved = GameContent.Load<Sprite>("UI/ApprovedUi/Icons/" + resourceName);
@@ -290,6 +300,20 @@ public sealed class HomePageBookView : MonoBehaviour
         icon.sprite = approved;
         icon.color = Color.white;
         icon.preserveAspect = true;
+        ScreenSpaceIconAspect.Apply(icon);
+    }
+
+    private static void RemoveEntryLabelHalo(Button button)
+    {
+        TMP_Text label = button.GetComponentInChildren<TMP_Text>(true);
+        if (label == null || label.fontSharedMaterial == null
+            || !label.fontSharedMaterial.IsKeywordEnabled("UNDERLAY_ON")) return;
+        Material material = label.fontMaterial;
+        material.DisableKeyword("UNDERLAY_ON");
+        material.DisableKeyword("UNDERLAY_INNER");
+        material.SetColor(ShaderUtilities.ID_UnderlayColor, Color.clear);
+        label.UpdateMeshPadding();
+        label.SetMaterialDirty();
     }
 
     public void SetManagementEntryStatus(string message)

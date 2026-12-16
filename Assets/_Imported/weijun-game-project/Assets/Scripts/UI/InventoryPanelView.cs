@@ -102,6 +102,8 @@ public sealed class InventoryPanelView : MonoBehaviour
     [SerializeField] private TMP_Text contextPrimaryLabel;
     [SerializeField] private Button contextPrimaryButton;
     [SerializeField] private Button contextSellButton;
+    public RectTransform OnboardingSaleTarget => contextSellButton != null && contextSellButton.IsActive()
+        && contextSellButton.IsInteractable() ? contextSellButton.transform as RectTransform : null;
     [SerializeField] private Button contextDismissButton;
 
     [Header("Resource Detail")]

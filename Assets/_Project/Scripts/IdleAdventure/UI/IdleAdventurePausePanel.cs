@@ -15,6 +15,8 @@ public sealed class IdleAdventurePausePanel : MonoBehaviour
     public bool HasBindings => titleText != null && bodyText != null && resumeButton != null && exitButton != null;
     public bool IsVisible => gameObject.activeSelf;
 
+    public RectTransform OnboardingResumeTarget => PlayerOnboardingGameplayBridge.PageButton(resumeButton);
+
     public void Initialize(TextMeshProUGUI titleLabel, TextMeshProUGUI bodyLabel, Button resumeButtonControl, Button exitButtonControl)
     {
         titleText = titleLabel;

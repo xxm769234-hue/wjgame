@@ -13,7 +13,7 @@ using UnityEngine.UI;
 public sealed class BattleDamageNumbers : MonoBehaviour
 {
     private const string ResourceFolder = "BattleUI/DamageNumbers/";
-    private const string BadgeChars = "克制击杀物炎冰风岩星暗毒";
+    private const string BadgeChars = "克制击杀物炎冰风岩星暗毒水木土光雷未知";
     private const int MaxParticles = 120;
 
     [Tooltip("总开关；关闭后不显示任何伤害数字。")]
@@ -45,9 +45,12 @@ public sealed class BattleDamageNumbers : MonoBehaviour
         font = JsonUtility.FromJson<FontJson>(json.text);
         Texture2D fxTexture = GameContent.Load<Texture2D>(ResourceFolder + "DamageFx");
         if (fxTexture != null && font.fx != null && font.fx.names != null)
+        {
+            float cellWidth = fxTexture.width / (float)font.fx.names.Length;
             for (int i = 0; i < font.fx.names.Length; i++)
-                fx[font.fx.names[i]] = Sprite.Create(fxTexture, new Rect(i * font.fx.cell, 0, font.fx.cell, font.fx.cell),
+                fx[font.fx.names[i]] = Sprite.Create(fxTexture, new Rect(i * cellWidth, 0, cellWidth, fxTexture.height),
                     new Vector2(.5f, .5f), 100f, 0, SpriteMeshType.FullRect);
+        }
         labelFont = RuntimeFontAssetProvider.Resolve();
         if (labelFont != null)
         {
@@ -70,14 +73,16 @@ public sealed class BattleDamageNumbers : MonoBehaviour
         if (texture != null)
         {
             float h = font.cellHeight;
+            int atlasWidth = 0;
+            foreach (GlyphJson glyph in font.glyphs) atlasWidth = Mathf.Max(atlasWidth, glyph.x + glyph.w);
             foreach (GlyphJson g in font.glyphs)
             {
                 if (string.IsNullOrEmpty(g.ch)) continue;
                 var pivot = new Vector2(g.originX / g.w, 1f - g.originY / h);
                 glyphs[g.ch[0]] = new Glyph
                 {
-                    back = Sprite.Create(texture, new Rect(g.x, h, g.w, h), pivot, 100f, 0, SpriteMeshType.FullRect),
-                    face = Sprite.Create(texture, new Rect(g.x, 0, g.w, h), pivot, 100f, 0, SpriteMeshType.FullRect),
+                    back = Sprite.Create(texture, GlyphRect(texture, g, atlasWidth, true), pivot, 100f, 0, SpriteMeshType.FullRect),
+                    face = Sprite.Create(texture, GlyphRect(texture, g, atlasWidth, false), pivot, 100f, 0, SpriteMeshType.FullRect),
                     cellSize = new Vector2(g.w, h),
                     pivot = pivot,
                     advance = g.advance
@@ -88,14 +93,38 @@ public sealed class BattleDamageNumbers : MonoBehaviour
         return glyphs;
     }
 
-    private static string StyleKeyForAttribute(string attribute) => attribute == "light" ? "light_attr" : attribute;
+    private static Rect GlyphRect(Texture2D texture, GlyphJson glyph, int atlasWidth, bool back)
+    {
+        float left = glyph.x / (float)atlasWidth * texture.width;
+        float right = (glyph.x + glyph.w) / (float)atlasWidth * texture.width;
+        float halfHeight = texture.height * .5f;
+        return Rect.MinMaxRect(left, back ? halfHeight : 0f, right, back ? texture.height : halfHeight);
+    }
+
+    private static string VisualAttributeKey(string attribute)
+    {
+        switch (attribute)
+        {
+            case "ice": return "water";
+            case "wind": return "wood";
+            case "rock": return "earth";
+            case "star": return "light";
+            default: return attribute;
+        }
+    }
+
+    private static string StyleKeyForAttribute(string attribute)
+    {
+        string visual = VisualAttributeKey(attribute);
+        return visual == "light" || visual == "thunder" ? "light_attr" : visual;
+    }
     #endregion
 
     #region 属性外观
     // 取色自《属性图标最终版》：图标亮色（内芯）用于徽章文字、描边与粒子；暗/毒的内芯过暗，略提亮以保证在深色徽章上可读
     private static Color AttributeColor(string attribute)
     {
-        switch (attribute)
+        switch (VisualAttributeKey(attribute))
         {
             case "fire": return new Color32(237, 76, 55, 255);     // 炎 #ed4c37
             case "water": return new Color32(108, 227, 255, 255);  // 冰 #6ce3ff
@@ -114,13 +143,19 @@ public sealed class BattleDamageNumbers : MonoBehaviour
         switch (attribute)
         {
             case "fire": return "炎";
-            case "water": return "冰";
-            case "wood": return "风";
-            case "earth": return "岩";
-            case "light": return "星";
+            case "ice": return "冰";
+            case "wind": return "风";
+            case "rock": return "岩";
+            case "star": return "星";
+            case "water": return "水";
+            case "wood": return "木";
+            case "earth": return "土";
+            case "light": return "光";
+            case "thunder": return "雷";
             case "dark": return "暗";
             case "poison": return "毒";
-            default: return "物";
+            case "physical": return "物";
+            default: return "未知";
         }
     }
 
@@ -128,8 +163,9 @@ public sealed class BattleDamageNumbers : MonoBehaviour
 
     private Sprite AttributeIcon(string attribute)
     {
+        if (attribute == "water" || attribute == "wood" || attribute == "earth" || attribute == "light" || attribute == "thunder" || attribute == "unknown") return null;
         if (attributeIcons.TryGetValue(attribute, out Sprite cached)) return cached;
-        Sprite sprite = GameContent.Load<Sprite>("BattleUI/AttributeIcons/" + attribute);
+        Sprite sprite = GameContent.Load<Sprite>("BattleUI/AttributeIcons/" + VisualAttributeKey(attribute));
         attributeIcons[attribute] = sprite;
         return sprite;
     }
@@ -371,7 +407,7 @@ public sealed class BattleDamageNumbers : MonoBehaviour
     {
         if (active.Count == 0 && particles.Count == 0) return;
         bool paused = pauseQuery != null && pauseQuery();
-        float dt = paused ? 0f : Time.deltaTime;
+        float dt = paused ? 0f : BattlePlaybackClock.DeltaTime;
         for (int i = active.Count - 1; i >= 0; i--)
         {
             Counter c = active[i];
@@ -527,6 +563,7 @@ public sealed class BattleDamageNumbers : MonoBehaviour
     private void Burst(Vector2 at, string attribute, float strength)
     {
         if (fx.Count == 0) return;
+        attribute = VisualAttributeKey(attribute);
         string sprite; float gravity; int count = 16;
         switch (attribute)
         {

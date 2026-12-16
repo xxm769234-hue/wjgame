@@ -179,6 +179,10 @@ public sealed partial class IdleAdventureStartPreviewLayout : MonoBehaviour
 
     public void SetRewards(IdleAdventureRewardItemResponse[] backendRewards, IdleAdventureRewardItemDefinition[] fallbackRewards)
     {
+        stageRewardPreviewActive = false;
+        if (rewardColumnsRoot != null) rewardColumnsRoot.gameObject.SetActive(false);
+        if (layoutRoot != null && layoutRoot.Find("Reward Preview Content") != null)
+            layoutRoot.Find("Reward Preview Content").gameObject.SetActive(true);
         if (!HasRewardBindings()) return;
 
         List<RewardDisplay> rewards = new List<RewardDisplay>();
@@ -533,11 +537,16 @@ public sealed partial class IdleAdventureStartPreviewLayout : MonoBehaviour
     private void OnEnable()
     {
         Canvas.preWillRenderCanvases += ConfigureRewardFrame;
+        if (stageRewardPreviewActive) ReadRewardStage(false);
     }
 
     private void OnDisable()
     {
         Canvas.preWillRenderCanvases -= ConfigureRewardFrame;
+        rewardReadRevision++;
+        rewardReadPending = false;
+        rewardDetailsRequested = false;
+        AdventureRewardGrid.CloseAdventureRewards();
     }
 
     private void ConfigureRewardFrame()
@@ -548,6 +557,11 @@ public sealed partial class IdleAdventureStartPreviewLayout : MonoBehaviour
 
     private void ConfigureRewardRows()
     {
+        if (stageRewardPreviewActive)
+        {
+            ConfigureStageRewardLayout();
+            return;
+        }
         if (bookSkinReady)
         {
             ConfigureBookRewards();
@@ -567,12 +581,11 @@ public sealed partial class IdleAdventureStartPreviewLayout : MonoBehaviour
         content.sizeDelta = new Vector2(0f, 24f + rowCount * 36f + (rowCount - 1) * 6f);
 
         Image background = content.GetComponent<Image>();
-        if (background == null) background = content.gameObject.AddComponent<Image>();
-        StyleRewardSurface(background, new Color(0.84f, 0.69f, 0.44f, 0.12f));
+        ClearRewardSurface(background);
 
         Image category = FindImage(content, "Reward Category");
         if (category == null) category = CreateImage("Reward Category", content, Color.white);
-        StyleRewardSurface(category, new Color(0.55f, 0.42f, 0.23f, 0.94f));
+        ClearRewardSurface(category);
         RectTransform categoryRect = category.rectTransform;
         Anchor(categoryRect, new Vector2(0.018f, 1f), new Vector2(0.18f, 1f));
         categoryRect.anchoredPosition = new Vector2(0f, -30f);
@@ -580,7 +593,7 @@ public sealed partial class IdleAdventureStartPreviewLayout : MonoBehaviour
         TextMeshProUGUI categoryLabel = FindText(category.transform, "Label");
         if (categoryLabel == null) categoryLabel = CreateText("Label", category.transform, "通关奖励", 18f, FontStyles.Bold);
         Stretch(categoryLabel.rectTransform);
-        categoryLabel.color = new Color(1f, 0.96f, 0.85f, 1f);
+        categoryLabel.color = new Color(0.30f, 0.22f, 0.15f, 1f);
         categoryLabel.enableWordWrapping = false;
         categoryLabel.enableAutoSizing = true;
         categoryLabel.fontSizeMin = 14f;
@@ -593,7 +606,7 @@ public sealed partial class IdleAdventureStartPreviewLayout : MonoBehaviour
         float maximumChipWidth = visibleCount == 1 ? availableWidth : Mathf.Max(1f, (availableWidth - 8f) * 0.5f);
         foreach (Image slot in rewardSlots)
         {
-            StyleRewardSurface(slot, new Color(1f, 0.97f, 0.89f, 0.82f));
+            ClearRewardSurface(slot);
             if (!slot.gameObject.activeSelf) continue;
             int column = visibleIndex % 2;
             int row = visibleIndex / 2;
@@ -610,13 +623,13 @@ public sealed partial class IdleAdventureStartPreviewLayout : MonoBehaviour
         }
     }
 
-    private static void StyleRewardSurface(Image image, Color color)
+    private static void ClearRewardSurface(Image image)
     {
-        StyleCard(image);
-        image.pixelsPerUnitMultiplier = 3f;
-        image.color = color;
+        if (image == null) return;
+        image.color = Color.clear;
         image.raycastTarget = false;
-        AddOutline(image, new Color(0.66f, 0.47f, 0.22f, 0.48f), new Vector2(0.75f, -0.75f));
+        image.enabled = false;
+        foreach (Shadow effect in image.GetComponents<Shadow>()) effect.enabled = false;
     }
 
     private void RefreshResourceSprites()
@@ -952,6 +965,7 @@ public sealed partial class IdleAdventureStartPreviewLayout : MonoBehaviour
     {
         if (image == null) return;
         image.sprite = LoadSprite(resourcePath);
+        image.enabled = image.sprite != null;
         image.color = image.sprite != null ? Color.white : Color.clear;
         image.type = Image.Type.Simple;
         image.preserveAspect = preserveAspect;

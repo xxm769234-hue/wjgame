@@ -50,6 +50,8 @@ public static class BackendApiClient
             request.downloadHandler = new DownloadHandlerBuffer();
             request.SetRequestHeader("Accept", "application/json");
             request.SetRequestHeader("Content-Type", "application/json; charset=UTF-8");
+            request.SetRequestHeader("X-Client-Platform", "UNITY");
+            request.SetRequestHeader("X-Onboarding-Presentation-Version", "1");
             request.SetRequestHeader("X-Client-Channel", BackendClientMetadata.GetClientChannel());
             request.SetRequestHeader(
                 "X-Client-Version-Code",
@@ -69,6 +71,8 @@ public static class BackendApiClient
 
             string responseText = request.downloadHandler != null ? request.downloadHandler.text : string.Empty;
             PlayerFeatureBridge.ObserveResponse(ExtractResponseCode(responseText), method != UnityWebRequest.kHttpVerbGET, token);
+            if (ExtractResponseCode(responseText) == 2014)
+                PlayerOnboardingGameplayBridge.ObserveBusinessResponse(path, method, 2014, token);
             int status = (int)request.responseCode;
             if (request.result != UnityWebRequest.Result.Success)
             {
@@ -87,9 +91,12 @@ public static class BackendApiClient
 
                 if ((object)response.data is IdleAdventureSessionResponse battleSession)
                     BackendBattleActionJson.RestoreActionPresence(responseText, battleSession);
+                if ((object)response.data is IdleAdventureStageRewardResponse[] rewardStages)
+                    BackendBattleActionJson.RestoreRewardProbabilities(responseText, rewardStages);
 
                 bool success = response.code == 200;
                 onComplete?.Invoke(new BackendResult<T>(success, status, response.code, response.message, response.data));
+                if (success) PlayerOnboardingGameplayBridge.ObserveBusinessResponse(path, method, response.code, token);
             }
             catch (Exception exception)
             {
@@ -102,6 +109,9 @@ public static class BackendApiClient
     {
         string safeBase = string.IsNullOrEmpty(baseUrl) ? "http://192.168.1.186:8080/api" : baseUrl.TrimEnd('/');
         string safePath = string.IsNullOrEmpty(path) ? string.Empty : path.TrimStart('/');
+        if (safeBase.EndsWith("/api", StringComparison.OrdinalIgnoreCase)
+            && (safePath == "api" || safePath.StartsWith("api/", StringComparison.OrdinalIgnoreCase)))
+            safePath = safePath.Length > 3 ? safePath.Substring(4) : string.Empty;
         return $"{safeBase}/{safePath}";
     }
 
@@ -145,6 +155,9 @@ internal static class BackendClientMetadata
 
     public static string GetClientChannel()
     {
+        string sessionChannel = PlayerPrefs.GetInt("LoginState", 0) == 1
+            ? PlayerPrefs.GetString("weijun.auth.channel", string.Empty) : string.Empty;
+        if (!string.IsNullOrEmpty(sessionChannel)) return sessionChannel;
         BackendClientConfig config = LoadConfig();
         return string.IsNullOrWhiteSpace(config.clientChannel) ? "DEFAULT" : config.clientChannel.Trim().ToUpperInvariant();
     }

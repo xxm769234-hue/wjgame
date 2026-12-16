@@ -157,14 +157,15 @@ public sealed class BattleDamagePlan
         if (numbers == null || action == null || anchorOf == null) return null;
         var plan = new BattleDamagePlan(numbers) { attackerAnchor = attacker };
         bool healing = BattleActionContract.IsHealing(action);
-        IdleAdventureDamageFormulaResponse formula = action.damage_formula;
-        string attribute = NormalizeAttribute(formula != null && !string.IsNullOrEmpty(formula.attacker_attribute)
-            ? formula.attacker_attribute : attackerAttribute);
-        foreach (IdleAdventureBattleTargetResponse target in BattleActionContract.Targets(action))
+        IdleAdventureBattleTargetResponse[] targets = BattleActionContract.Targets(action);
+        foreach (IdleAdventureBattleTargetResponse target in targets)
         {
             if (target == null || string.IsNullOrEmpty(target.runtime_id)) continue;
             BattleActorAnimation anchor = anchorOf(target.runtime_id);
             if (anchor == null) continue;
+            IdleAdventureDamageFormulaResponse formula = target.damage_formula ?? action.damage_formula;
+            string attribute = NormalizeAttribute(formula != null && !string.IsNullOrEmpty(formula.attacker_attribute)
+                ? formula.attacker_attribute : attackerAttribute);
             var entry = new Entry { anchor = anchor, attribute = attribute };
             if (healing)
             {
@@ -179,7 +180,7 @@ public sealed class BattleDamagePlan
                 if (target.damage <= 0) continue;
                 entry.kind = isFriendly != null && isFriendly(target.runtime_id) ? BattleDamageNumberKind.Hurt : BattleDamageNumberKind.Damage;
                 entry.total = target.damage;
-                entry.restrained = IsRestrained(formula, target);
+                entry.restrained = IsRestrained(formula, target, targets.Length == 1 || target.runtime_id == action.target_runtime_id);
                 entry.defeated = (target.has_defeated && target.defeated) || BattleActionContract.Contains(action.defeated_runtime_ids, target.runtime_id);
             }
             plan.entries.Add(entry);
@@ -187,12 +188,11 @@ public sealed class BattleDamagePlan
         return plan.IsEmpty ? null : plan;
     }
 
-    // 服务器的克制倍率是行动级的；多目标时用目标自身属性与公式里的防守属性对一下，对不上的目标按非克制显示。
-    // 如果后端以后在 targets[] 里直接给出每个目标是否克制，改这里即可。
-    private static bool IsRestrained(IdleAdventureDamageFormulaResponse formula, IdleAdventureBattleTargetResponse target)
+    private static bool IsRestrained(IdleAdventureDamageFormulaResponse formula, IdleAdventureBattleTargetResponse target, bool primaryTarget)
     {
         if (formula == null || formula.attribute_restraint_multiplier <= 0.0001f) return false;
-        if (string.IsNullOrEmpty(formula.defender_attribute) || string.IsNullOrEmpty(target.defender_attribute)) return true;
+        if (target.damage_formula != null) return true;
+        if (string.IsNullOrEmpty(formula.defender_attribute) || string.IsNullOrEmpty(target.defender_attribute)) return primaryTarget;
         return string.Equals(formula.defender_attribute.Trim(), target.defender_attribute.Trim(), StringComparison.OrdinalIgnoreCase);
     }
 
@@ -206,8 +206,15 @@ public sealed class BattleDamagePlan
             case "EARTH": return "earth";
             case "LIGHT": return "light";
             case "DARK": return "dark";
-            case "POISON": return "poison";   // 后端暂无，预留
-            default: return "physical";
+            case "ICE": return "ice";
+            case "ROCK": return "rock";
+            case "WIND": return "wind";
+            case "STAR": return "star";
+            case "THUNDER": return "thunder";
+            case "POISON": return "poison";
+            case "PHYSICAL": return "physical";
+            case "": return "physical";
+            default: return "unknown";
         }
     }
 }

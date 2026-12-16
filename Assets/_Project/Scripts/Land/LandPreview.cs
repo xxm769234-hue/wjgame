@@ -64,8 +64,13 @@ public sealed class LandPreview : MonoBehaviour
 
     public void FollowPointer()
     {
+        FollowPointer(Input.mousePosition);
+    }
+
+    public void FollowPointer(Vector2 screenPosition)
+    {
         if (completed || worldCamera == null || PlayerOnboardingInputLock.IsLocked) return;
-        Vector3 screen = Input.mousePosition;
+        Vector3 screen = screenPosition;
         screen.z = Mathf.Abs(worldCamera.transform.position.z);
         Vector3 world = worldCamera.ScreenToWorldPoint(screen);
         UpdatePlacementPreview(new Vector3(world.x, world.y, 0f));
@@ -73,9 +78,11 @@ public sealed class LandPreview : MonoBehaviour
 
     public void RequestPlacement()
     {
-        if (completed || PlayerOnboardingInputLock.IsLocked) return;
+        if (completed) return;
+        if (PlayerOnboardingInputLock.IsLocked) { Cancel(); return; }
         completed = true;
-        if (currentSlot != null && config != null) PlacementRequested?.Invoke(currentSlot, config);
+        if (currentSlot != null && config != null && PlayerOnboardingInputLock.IsSlotAllowed(currentSlot)
+            && PlayerOnboardingInputLock.IsConfigAllowed("land", config.landId)) PlacementRequested?.Invoke(currentSlot, config);
         else Cancelled?.Invoke();
         Destroy(gameObject);
     }
@@ -96,7 +103,9 @@ public sealed class LandPreview : MonoBehaviour
         bool valid = false;
         if (hoveredSlot != null && mapManager != null)
         {
-            valid = mapManager.CanPlace(hoveredSlot, config, out _);
+            valid = PlayerOnboardingInputLock.IsSlotAllowed(hoveredSlot)
+                && config != null && PlayerOnboardingInputLock.IsConfigAllowed("land", config.landId)
+                && mapManager.CanPlace(hoveredSlot, config, out _);
             currentSlot = valid ? hoveredSlot : null;
         }
         else

@@ -21,10 +21,14 @@ def owner(path):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, default=ROOT / "Builds/Content/Compile")
+    parser.add_argument("--editor-data", type=Path)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
-    instance = json.loads((ROOT / "Library/EditorInstance.json").read_text(encoding="utf-8-sig"))
-    editor = Path(instance["app_contents_path"])
+    if args.editor_data:
+        editor = args.editor_data
+    else:
+        instance = json.loads((ROOT / "Library/EditorInstance.json").read_text(encoding="utf-8-sig"))
+        editor = Path(instance["app_contents_path"])
     candidates = list((ROOT / "Library/Bee/artifacts").glob("*/Assembly-CSharp.rsp"))
     artifacts = max(candidates, key=lambda path: path.stat().st_mtime).parent
     sources = {name: [] for name in ASSEMBLIES}

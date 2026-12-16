@@ -29,7 +29,14 @@ public enum IdleAdventureDamageAttribute
     Wood,
     Earth,
     Light,
-    Dark
+    Dark,
+    Ice,
+    Rock,
+    Wind,
+    Poison,
+    Star,
+    Thunder,
+    Unknown
 }
 
 [Serializable]
@@ -69,9 +76,21 @@ public sealed class IdleAdventureBattleBuff
     public float EffectValue { get; private set; }
     /// <summary>服务端 BUFF 模板的图标键（如 buff_battle_focus），可为空。</summary>
     public string IconKey { get; private set; }
+    public string InstanceId { get; private set; }
+    public string SourceRuntimeId { get; private set; }
+    public long SourceSkillId { get; private set; }
+    public string TargetRuntimeId { get; private set; }
     /// <summary>图标右下角显示的数字；-1 表示整关有效（显示 ∞）。旧规则等于剩余回合。</summary>
     public int DisplayCount => RateEffect == null ? RemainingRounds : displayCount;
     private int displayCount;
+
+    public void ApplyServerIdentity(string instanceId, string sourceRuntimeId, long sourceSkillId, string targetRuntimeId)
+    {
+        InstanceId = instanceId;
+        SourceRuntimeId = sourceRuntimeId;
+        SourceSkillId = sourceSkillId;
+        TargetRuntimeId = targetRuntimeId;
+    }
 
     public void ApplyRule2(string rateEffect, float effectValue, string durationUnit, int remainingActions, string iconKey = null)
     {
@@ -122,12 +141,18 @@ public sealed class IdleAdventureBattleBuff
         copy.IconKey = IconKey;
         copy.EffectValue = EffectValue;
         copy.displayCount = displayCount;
+        copy.ApplyServerIdentity(InstanceId, SourceRuntimeId, SourceSkillId, TargetRuntimeId);
         return copy;
     }
 
     public bool CanRefreshFrom(IdleAdventureBattleBuff source)
     {
-        return source != null && Id == source.Id && Source == source.Source && EffectType == source.EffectType;
+        if (source == null) return false;
+        if (!string.IsNullOrEmpty(InstanceId) || !string.IsNullOrEmpty(source.InstanceId))
+            return !string.IsNullOrEmpty(InstanceId) && InstanceId == source.InstanceId;
+        return Id == source.Id && Source == source.Source && EffectType == source.EffectType
+            && SourceRuntimeId == source.SourceRuntimeId && SourceSkillId == source.SourceSkillId
+            && TargetRuntimeId == source.TargetRuntimeId;
     }
 
     public void RefreshFrom(IdleAdventureBattleBuff source)

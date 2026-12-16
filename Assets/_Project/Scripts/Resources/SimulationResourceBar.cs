@@ -234,6 +234,7 @@ public sealed class SimulationResourceBar : MonoBehaviour
             Button plus = plusObject.GetComponent<Button>();
             plus.targetGraphic = plusImage;
             plus.onClick.AddListener(OnClickRecharge);
+            UiButtonSoundScope.Set(plus.transform, UiButtonSoundKind.Navigation);
         }
 
         if (pendingHolds.TryGetValue(canonical, out float hold)) { cell.holdUntil = hold; pendingHolds.Remove(canonical); }

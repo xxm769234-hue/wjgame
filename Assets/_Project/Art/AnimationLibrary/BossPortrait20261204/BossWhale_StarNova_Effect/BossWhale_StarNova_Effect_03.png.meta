@@ -1,0 +1,357 @@
+fileFormatVersion: 2
+guid: 55812c76315c583ca6e070b5b7fff576
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 100
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BossWhale_StarNova_Effect_0046
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 390
+        width: 466
+        height: 408
+      alignment: 9
+      pivot:
+        x: 0.7575107296137339
+        y: -0.0008779631255488862
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f67cd48ccf265b5fa9e46b0109d40577
+      internalID: 21300092
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarNova_Effect_0047
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 407
+        width: 444
+        height: 391
+      alignment: 9
+      pivot:
+        x: 0.7702702702702703
+        y: -0.000916135435355292
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73296ada019b5e7ebe2f1e95b6c55aba
+      internalID: 21300094
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarNova_Effect_0048
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 407
+        width: 446
+        height: 391
+      alignment: 9
+      pivot:
+        x: 0.7713004484304933
+        y: -0.000916135435355292
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 727ce229721b553dbec21cbd7dee1920
+      internalID: 21300096
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarNova_Effect_0049
+      rect:
+        serializedVersion: 2
+        x: 1370
+        y: 417
+        width: 423
+        height: 381
+      alignment: 9
+      pivot:
+        x: 0.7588652482269503
+        y: -0.0061895248168606365
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48bb6934821852bd90b2227da5e960c5
+      internalID: 21300098
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarNova_Effect_0050
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 4
+        width: 423
+        height: 382
+      alignment: 9
+      pivot:
+        x: 0.7588652482269503
+        y: -0.006173321872313897
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36c6a1862e515bacac18e3179c1854db
+      internalID: 21300100
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarNova_Effect_0051
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 3
+        width: 383
+        height: 383
+      alignment: 9
+      pivot:
+        x: 0.835509138381201
+        y: -0.006157203538443623
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07c5c3b56e8b5d218e9a251ad3dcae47
+      internalID: 21300102
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarNova_Effect_0052
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 61
+        width: 381
+        height: 325
+      alignment: 9
+      pivot:
+        x: 0.916010498687664
+        y: -0.12417910447761216
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06a684080d3c533488af0d3893dc0aa3
+      internalID: 21300104
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarNova_Effect_0053
+      rect:
+        serializedVersion: 2
+        x: 1201
+        y: 61
+        width: 319
+        height: 325
+      alignment: 9
+      pivot:
+        x: 0.9686520376175548
+        y: -0.09340987370838127
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b23b898c3b75f7980927a569ea4e22a
+      internalID: 21300106
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: df2edb704f0c556bb7ef1d1e8773f866
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      BossWhale_StarNova_Effect_0046: 21300092
+      BossWhale_StarNova_Effect_0047: 21300094
+      BossWhale_StarNova_Effect_0048: 21300096
+      BossWhale_StarNova_Effect_0049: 21300098
+      BossWhale_StarNova_Effect_0050: 21300100
+      BossWhale_StarNova_Effect_0051: 21300102
+      BossWhale_StarNova_Effect_0052: 21300104
+      BossWhale_StarNova_Effect_0053: 21300106
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

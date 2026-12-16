@@ -14,8 +14,10 @@ public partial class HomePageUI
 
     public RectTransform ResolveOnboardingRewardConfirmation()
     {
-        return FindActiveOnboardingChild(GetRegisteredScenePanel(HomePageScenePanelType.Lottery), "LotteryRewardConfirmPanel");
+        return FindActiveOnboardingChild(GetRegisteredScenePanel(HomePageScenePanelType.Lottery), "LotteryRewardConfirmButton");
     }
+
+    public bool IsOnboardingSummonPresentationActive => summonReveal != null && summonReveal.isActiveAndEnabled;
 
     /// <summary>引导面板上「下一下点哪里」的提示，随 ResolveOnboardingNavigationTarget 一起更新。</summary>
     public string OnboardingHint { get; private set; }
@@ -25,6 +27,8 @@ public partial class HomePageUI
         HomePageScenePanelType.Role, HomePageScenePanelType.Lottery, HomePageScenePanelType.Equipment,
         HomePageScenePanelType.Task, HomePageScenePanelType.DailySign, HomePageScenePanelType.NewbieSign,
         HomePageScenePanelType.Shop, HomePageScenePanelType.Mail, HomePageScenePanelType.Friends,
+        HomePageScenePanelType.Inventory, HomePageScenePanelType.Settings, HomePageScenePanelType.AccountProfile,
+        HomePageScenePanelType.Recharge, HomePageScenePanelType.Announcement, HomePageScenePanelType.Content,
     };
 
     private static string OnboardingCloseButtonName(HomePageScenePanelType type)
@@ -40,6 +44,12 @@ public partial class HomePageUI
             case HomePageScenePanelType.Shop: return "ShopCloseButton";
             case HomePageScenePanelType.Mail: return "SystemMailCloseButton";
             case HomePageScenePanelType.Friends: return "FriendsCloseButton";
+            case HomePageScenePanelType.Inventory: return "InventoryCloseButton";
+            case HomePageScenePanelType.Settings: return "SettingsCloseButton";
+            case HomePageScenePanelType.AccountProfile: return "ProfileCloseButton";
+            case HomePageScenePanelType.Recharge: return "RechargeCloseButton";
+            case HomePageScenePanelType.Announcement: return "CloseButton";
+            case HomePageScenePanelType.Content: return "ContentCloseButton";
             default: return null;
         }
     }
@@ -169,7 +179,8 @@ public partial class HomePageUI
         {
             Button entry = OnboardingEntryButton(step.actionKey, out string label);
             OnboardingHint = "点击主页上的「" + label + "」";
-            return ActiveRect(entry);
+            Transform icon = entry != null ? entry.transform.Find("IconPatch") : null;
+            return ActiveRect(icon) ?? ActiveRect(entry);
         }
 
         RectTransform target = panel.PanelRoot;
@@ -179,10 +190,19 @@ public partial class HomePageUI
                 RectTransform poolDialog = FindActiveOnboardingChild(panel, "LotteryPoolPanel");
                 string drawButton = !string.IsNullOrEmpty(pendingCardDrawKey) && pendingCardDrawOption != "SINGLE"
                     ? "LotteryTenButton" : "LotterySingleButton";
-                target = poolDialog != null ? poolDialog : FindActiveOnboardingChild(panel, drawButton);
-                OnboardingHint = poolDialog != null ? "确认召唤费用后继续" : "点击「召唤1次」";
+                target = poolDialog != null ? FindActiveOnboardingChild(panel, "LotteryPoolCloseButton")
+                    : FindActiveOnboardingChild(panel, drawButton);
+                OnboardingHint = poolDialog != null ? "查看奖池后点击「×」返回，再召唤伙伴"
+                    : !string.IsNullOrEmpty(pendingCardDrawKey) ? serverLotteryStatus : "点击「召唤1次」";
                 break;
             case "OPEN_NPC_UPGRADE":
+                if (step.uiTargetKey == "NPC_SYNTHESIS" || step.uiTargetKey == "NPC_BREAKTHROUGH")
+                {
+                    target = ResolveRoleGuideControl(panel.PanelRoot, step.uiTargetKey, step.businessContext?.npcTarget);
+                    OnboardingHint = step.uiTargetKey == "NPC_SYNTHESIS" ? "选择目标伙伴，查看专属碎片后确认合成"
+                        : "选择目标伙伴，查看金币和碎片需求后确认突破";
+                    break;
+                }
                 RectTransform growthOverlay = FindActiveOnboardingChild(panel, "RoleGrowthOverlay");
                 if (growthOverlay == null)
                 {
@@ -194,8 +214,9 @@ public partial class HomePageUI
                 else
                 {
                     Button upgrade = panel.FindButton("RoleDetailUpgradeButton");
-                    target = ActiveRect(upgrade) ?? growthOverlay;
-                    OnboardingHint = "点击「升级」，把伙伴提升到 2 级";
+                    target = upgrade != null && upgrade.interactable ? ActiveRect(upgrade) : null;
+                    OnboardingHint = target != null ? "查看所需资源后，点击「升级」提升伙伴等级"
+                        : "当前伙伴暂时无法升级，请查看资源需求，或关闭培养窗口选择其他已拥有伙伴";
                 }
                 break;
             case "OPEN_TASKS":
@@ -210,6 +231,8 @@ public partial class HomePageUI
                         break;
                     }
                 }
+                target = FindAvailableOnboardingButton(panel, "TaskActionButton");
+                OnboardingHint = target != null ? "点击「领取」，收下已完成任务的奖励" : "当前没有可领取的任务，完成任务条件后再领取奖励";
                 break;
             case "OPEN_SIGN_IN":
                 if (serverSignOverviewReady && serverSignInOverview != null && !onboardingSignPlanSelected)
@@ -224,6 +247,12 @@ public partial class HomePageUI
                         target = panel != null ? panel.PanelRoot : null;
                     }
                 }
+                target = FindAvailableOnboardingButton(panel, "SignMakeupConfirmButton", "DailySignCard", "NewbieSignCard", "ActivityRewardCard");
+                OnboardingHint = target != null ? "点击高亮的签到奖励并确认领取" : "正在读取签到奖励；若今日已领取，可先浏览其他页面";
+                break;
+            case "OPEN_EQUIPMENT":
+                target = ResolveEquipmentGuideControl(panel.PanelRoot, step.uiTargetKey,
+                    ResolveGuideEquipmentContext(step));
                 break;
         }
         if (target != null && target.gameObject.activeInHierarchy)
@@ -289,11 +318,30 @@ public partial class HomePageUI
         return target != null && target.gameObject.activeInHierarchy ? target as RectTransform : null;
     }
 
+    private static RectTransform FindAvailableOnboardingButton(HomePageScenePanel panel, params string[] prefixes)
+    {
+        if (panel == null) return null;
+        foreach (string prefix in prefixes)
+            foreach (Button button in panel.GetComponentsInChildren<Button>())
+                if (button.interactable && button.gameObject.activeInHierarchy && button.name.StartsWith(prefix, StringComparison.Ordinal))
+                    return button.transform as RectTransform;
+        return null;
+    }
+
     [Serializable]
     private sealed class OnboardingNavigationStep
     {
         public string stepCode;
         public string actionKey;
         public string uiTargetKey;
+        public OnboardingNavigationContext businessContext;
+    }
+
+    [Serializable]
+    private sealed class OnboardingNavigationContext
+    {
+        public OnboardingEquipmentTarget equipmentTarget;
+        public OnboardingEquipmentTarget equipmentGrowthTarget;
+        public OnboardingNpcTarget npcTarget;
     }
 }

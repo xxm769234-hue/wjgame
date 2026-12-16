@@ -1,0 +1,1029 @@
+fileFormatVersion: 2
+guid: 583310998a0b5aaa8fd382078215a8a5
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 140
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Moyuan_Idle_0032
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1287
+        width: 241
+        height: 423
+      alignment: 9
+      pivot:
+        x: 0.5099235114732791
+        y: 0.006294682275200247
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cd80429b77356d2bb4cae5f0ac995c4
+      internalID: 21300064
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Idle_0033
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 1287
+        width: 241
+        height: 423
+      alignment: 9
+      pivot:
+        x: 0.5099235114732791
+        y: 0.006294682275200247
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fff1cb120fe53148ba54ec1bd138891
+      internalID: 21300066
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Idle_0034
+      rect:
+        serializedVersion: 2
+        x: 492
+        y: 1287
+        width: 241
+        height: 423
+      alignment: 9
+      pivot:
+        x: 0.5099235114732791
+        y: 0.006294682275200247
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7ec7504c27a52ca8eef31ad8df5d916
+      internalID: 21300068
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Idle_0035
+      rect:
+        serializedVersion: 2
+        x: 737
+        y: 1287
+        width: 240
+        height: 423
+      alignment: 9
+      pivot:
+        x: 0.5078815261044177
+        y: 0.006294682275200247
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24104ed0429f54b787988ee28878a0a5
+      internalID: 21300070
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Idle_0036
+      rect:
+        serializedVersion: 2
+        x: 981
+        y: 1287
+        width: 240
+        height: 423
+      alignment: 9
+      pivot:
+        x: 0.5078815261044177
+        y: 0.006294682275200247
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ae6744f65bc58e6bc69360428434026
+      internalID: 21300072
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Idle_0037
+      rect:
+        serializedVersion: 2
+        x: 1225
+        y: 1287
+        width: 240
+        height: 423
+      alignment: 9
+      pivot:
+        x: 0.5078815261044177
+        y: 0.006294682275200247
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7870ec757ac758f98bc97bcfc0ccd40d
+      internalID: 21300074
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Idle_0038
+      rect:
+        serializedVersion: 2
+        x: 1469
+        y: 1287
+        width: 239
+        height: 423
+      alignment: 9
+      pivot:
+        x: 0.5058224529918839
+        y: 0.006294682275200247
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38538925ff4054a491aa6471f329c8dc
+      internalID: 21300076
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Idle_0039
+      rect:
+        serializedVersion: 2
+        x: 1712
+        y: 1287
+        width: 238
+        height: 423
+      alignment: 9
+      pivot:
+        x: 0.5037460767439507
+        y: 0.006294682275200247
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3000eee9d1d588f9f19656ea7560d2e
+      internalID: 21300078
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Idle_0040
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 860
+        width: 237
+        height: 423
+      alignment: 9
+      pivot:
+        x: 0.5016521783335876
+        y: 0.006294682275200247
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d38b20f44a915eb98c6005a8705ea640
+      internalID: 21300080
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Idle_0041
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 860
+        width: 236
+        height: 423
+      alignment: 9
+      pivot:
+        x: 0.49954053502144175
+        y: 0.006294682275200247
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e89911a87e0459009edcf5cf6d793dde
+      internalID: 21300082
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Idle_0042
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 860
+        width: 235
+        height: 423
+      alignment: 9
+      pivot:
+        x: 0.49741092027685213
+        y: 0.006294682275200247
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9a2369d39035bccaf48ab13347087ed
+      internalID: 21300084
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Idle_0043
+      rect:
+        serializedVersion: 2
+        x: 722
+        y: 860
+        width: 234
+        height: 423
+      alignment: 9
+      pivot:
+        x: 0.4952631036968387
+        y: 0.006294682275200247
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd19e11884a455aa9b7c9282a8ff9a5e
+      internalID: 21300086
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Idle_0044
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 860
+        width: 231
+        height: 423
+      alignment: 9
+      pivot:
+        x: 0.4887080790695249
+        y: 0.006294682275200247
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b436af87b99a51178cc57581e23c875f
+      internalID: 21300088
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Idle_0045
+      rect:
+        serializedVersion: 2
+        x: 1195
+        y: 860
+        width: 230
+        height: 423
+      alignment: 9
+      pivot:
+        x: 0.48648507071765323
+        y: 0.006294682275200247
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 240d20f6dbe05ab2872d5e21f05ce917
+      internalID: 21300090
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Idle_0046
+      rect:
+        serializedVersion: 2
+        x: 1429
+        y: 860
+        width: 230
+        height: 423
+      alignment: 9
+      pivot:
+        x: 0.48648507071765323
+        y: 0.006294682275200247
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d4cd2ede13f5df3885bbbf7cd1ac86d
+      internalID: 21300092
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Idle_0047
+      rect:
+        serializedVersion: 2
+        x: 1663
+        y: 860
+        width: 229
+        height: 423
+      alignment: 9
+      pivot:
+        x: 0.48424264744567797
+        y: 0.006294682275200247
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db3cbfaea2a4588d8b89331b804b3d19
+      internalID: 21300094
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Idle_0048
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 433
+        width: 229
+        height: 423
+      alignment: 9
+      pivot:
+        x: 0.48424264744567797
+        y: 0.006294682275200247
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ccf918b942a5fb2a485d0dddb0566d0
+      internalID: 21300096
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Idle_0049
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 433
+        width: 229
+        height: 423
+      alignment: 9
+      pivot:
+        x: 0.48424264744567797
+        y: 0.006294682275200247
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41fbe53682f052a2a0695d6ae4b89cd3
+      internalID: 21300098
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Idle_0050
+      rect:
+        serializedVersion: 2
+        x: 468
+        y: 433
+        width: 229
+        height: 423
+      alignment: 9
+      pivot:
+        x: 0.48424264744567797
+        y: 0.006294682275200247
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 967df4cd45d95b6f9ab9c88ed57ba8b4
+      internalID: 21300100
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Idle_0051
+      rect:
+        serializedVersion: 2
+        x: 701
+        y: 433
+        width: 230
+        height: 423
+      alignment: 9
+      pivot:
+        x: 0.48648507071765323
+        y: 0.006294682275200247
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a860f09ab275eddbf1fa6a218e5b0e5
+      internalID: 21300102
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Idle_0052
+      rect:
+        serializedVersion: 2
+        x: 935
+        y: 433
+        width: 232
+        height: 423
+      alignment: 9
+      pivot:
+        x: 0.49091192355629415
+        y: 0.006294682275200247
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76831299f75e526e891d6b974f4f8c88
+      internalID: 21300104
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Idle_0053
+      rect:
+        serializedVersion: 2
+        x: 1171
+        y: 433
+        width: 234
+        height: 423
+      alignment: 9
+      pivot:
+        x: 0.4952631036968387
+        y: 0.006294682275200247
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa24c7e9bcbe533bbb319ecd39c96067
+      internalID: 21300106
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Idle_0054
+      rect:
+        serializedVersion: 2
+        x: 1409
+        y: 433
+        width: 235
+        height: 423
+      alignment: 9
+      pivot:
+        x: 0.49741092027685213
+        y: 0.006294682275200247
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdf173895e375468815b6b656e8e851e
+      internalID: 21300108
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Idle_0055
+      rect:
+        serializedVersion: 2
+        x: 1648
+        y: 432
+        width: 236
+        height: 424
+      alignment: 9
+      pivot:
+        x: 0.49954053502144175
+        y: 0.006279836326438026
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6d4911212c652e6aed176893de94aa9
+      internalID: 21300110
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Idle_0056
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 4
+        width: 236
+        height: 424
+      alignment: 9
+      pivot:
+        x: 0.5037778231570349
+        y: 0.006279836326438026
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d9b35c0322552afbbc90ac511741e5f
+      internalID: 21300112
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Idle_0057
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 4
+        width: 238
+        height: 424
+      alignment: 9
+      pivot:
+        x: 0.5079477574162196
+        y: 0.006279836326438026
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4032fae2a2151ee912bb679a37773e2
+      internalID: 21300114
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Idle_0058
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 4
+        width: 239
+        height: 424
+      alignment: 9
+      pivot:
+        x: 0.5100065534102939
+        y: 0.006279836326438026
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e2f0dec57bd514d92608ec6eea09b59
+      internalID: 21300116
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Idle_0059
+      rect:
+        serializedVersion: 2
+        x: 727
+        y: 4
+        width: 240
+        height: 424
+      alignment: 9
+      pivot:
+        x: 0.5120481927710844
+        y: 0.006279836326438026
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43cb4884088b596d91efde59cce7244f
+      internalID: 21300118
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Idle_0060
+      rect:
+        serializedVersion: 2
+        x: 971
+        y: 5
+        width: 240
+        height: 423
+      alignment: 9
+      pivot:
+        x: 0.516214859437751
+        y: 0.006294682275200247
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc15e7e615a1504ca50c569f83957300
+      internalID: 21300120
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Idle_0061
+      rect:
+        serializedVersion: 2
+        x: 1215
+        y: 5
+        width: 240
+        height: 423
+      alignment: 9
+      pivot:
+        x: 0.516214859437751
+        y: 0.006294682275200247
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ddf4fc4b5f859e1931854d2d60cbf66
+      internalID: 21300122
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Idle_0062
+      rect:
+        serializedVersion: 2
+        x: 1459
+        y: 5
+        width: 240
+        height: 423
+      alignment: 9
+      pivot:
+        x: 0.516214859437751
+        y: 0.006294682275200247
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 130c63c1fac05519b49bcb5b31452dbc
+      internalID: 21300124
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Idle_0063
+      rect:
+        serializedVersion: 2
+        x: 1703
+        y: 5
+        width: 241
+        height: 423
+      alignment: 9
+      pivot:
+        x: 0.5140728890666401
+        y: 0.006294682275200247
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 771218dbd76a5f5193182b3b42f977cb
+      internalID: 21300126
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 2d6022094f385b0887add1545c900664
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Moyuan_Idle_0032: 21300064
+      Moyuan_Idle_0033: 21300066
+      Moyuan_Idle_0034: 21300068
+      Moyuan_Idle_0035: 21300070
+      Moyuan_Idle_0036: 21300072
+      Moyuan_Idle_0037: 21300074
+      Moyuan_Idle_0038: 21300076
+      Moyuan_Idle_0039: 21300078
+      Moyuan_Idle_0040: 21300080
+      Moyuan_Idle_0041: 21300082
+      Moyuan_Idle_0042: 21300084
+      Moyuan_Idle_0043: 21300086
+      Moyuan_Idle_0044: 21300088
+      Moyuan_Idle_0045: 21300090
+      Moyuan_Idle_0046: 21300092
+      Moyuan_Idle_0047: 21300094
+      Moyuan_Idle_0048: 21300096
+      Moyuan_Idle_0049: 21300098
+      Moyuan_Idle_0050: 21300100
+      Moyuan_Idle_0051: 21300102
+      Moyuan_Idle_0052: 21300104
+      Moyuan_Idle_0053: 21300106
+      Moyuan_Idle_0054: 21300108
+      Moyuan_Idle_0055: 21300110
+      Moyuan_Idle_0056: 21300112
+      Moyuan_Idle_0057: 21300114
+      Moyuan_Idle_0058: 21300116
+      Moyuan_Idle_0059: 21300118
+      Moyuan_Idle_0060: 21300120
+      Moyuan_Idle_0061: 21300122
+      Moyuan_Idle_0062: 21300124
+      Moyuan_Idle_0063: 21300126
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

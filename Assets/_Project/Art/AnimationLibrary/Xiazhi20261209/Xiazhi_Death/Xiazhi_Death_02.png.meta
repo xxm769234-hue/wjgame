@@ -1,0 +1,693 @@
+fileFormatVersion: 2
+guid: 7167dfd258e15d84a76cb15527a9a79d
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 140
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Xiazhi_Death_0039
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1386
+        width: 333
+        height: 328
+      alignment: 9
+      pivot:
+        x: 0.4209961256593382
+        y: 0.15725704536838103
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be293cd1e9a05085aea3393690e0047a
+      internalID: 21300078
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Death_0040
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 1387
+        width: 344
+        height: 327
+      alignment: 9
+      pivot:
+        x: 0.4366038076876733
+        y: 0.1577379537640029
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbc90c01b63b5658b63e4c9a1a57377c
+      internalID: 21300080
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Death_0041
+      rect:
+        serializedVersion: 2
+        x: 687
+        y: 1389
+        width: 352
+        height: 325
+      alignment: 9
+      pivot:
+        x: 0.44656735751295346
+        y: 0.1525548027102429
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3310b6dce0450c7b1ca45f547521fbc
+      internalID: 21300082
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Death_0042
+      rect:
+        serializedVersion: 2
+        x: 1043
+        y: 1391
+        width: 364
+        height: 323
+      alignment: 9
+      pivot:
+        x: 0.46755964243010883
+        y: 0.1473074640273342
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cc42cd587a95939922a2c9a362a9d32
+      internalID: 21300084
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Death_0043
+      rect:
+        serializedVersion: 2
+        x: 1411
+        y: 1391
+        width: 372
+        height: 323
+      alignment: 9
+      pivot:
+        x: 0.4736336286144076
+        y: 0.1473074640273342
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d27b4c3292d5bd3a8472ba38fee9ba5
+      internalID: 21300086
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Death_0044
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1059
+        width: 390
+        height: 323
+      alignment: 9
+      pivot:
+        x: 0.4876710508834862
+        y: 0.1473074640273342
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c6112de634953ed84cb92c8038926a1
+      internalID: 21300088
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Death_0045
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 1059
+        width: 403
+        height: 323
+      alignment: 9
+      pivot:
+        x: 0.49179084328674844
+        y: 0.1473074640273342
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a45fab02fa7f599f8c23f4a200aa4f7f
+      internalID: 21300090
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Death_0046
+      rect:
+        serializedVersion: 2
+        x: 803
+        y: 1050
+        width: 420
+        height: 332
+      alignment: 9
+      pivot:
+        x: 0.4956945472489515
+        y: 0.17042262313502698
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89aebc2365165c1bb41028c412c6e1d3
+      internalID: 21300092
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Death_0047
+      rect:
+        serializedVersion: 2
+        x: 1227
+        y: 1050
+        width: 429
+        height: 332
+      alignment: 9
+      pivot:
+        x: 0.4922883679360364
+        y: 0.17042262313502698
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebc1b19a503c5c1ea3e33c29183237fa
+      internalID: 21300094
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Death_0048
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 718
+        width: 443
+        height: 328
+      alignment: 9
+      pivot:
+        x: 0.49253207639855445
+        y: 0.1603058258561858
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9197a581443b5d80aa9a64e39719a904
+      internalID: 21300096
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Death_0049
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 720
+        width: 453
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.49048942570542964
+        y: 0.1551543278553036
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8db64780dffb5f7989f92153355cd550
+      internalID: 21300098
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Death_0050
+      rect:
+        serializedVersion: 2
+        x: 906
+        y: 716
+        width: 463
+        height: 330
+      alignment: 9
+      pivot:
+        x: 0.4906948376772346
+        y: 0.1653948814570575
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb65d6d25b095f5581ca2eeeb3912067
+      internalID: 21300100
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Death_0051
+      rect:
+        serializedVersion: 2
+        x: 1373
+        y: 723
+        width: 473
+        height: 323
+      alignment: 9
+      pivot:
+        x: 0.4930057290582656
+        y: 0.1473074640273342
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d574a47210ae5fc98951723bd082a39c
+      internalID: 21300102
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Death_0052
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 398
+        width: 479
+        height: 314
+      alignment: 9
+      pivot:
+        x: 0.4910056572955316
+        y: 0.12286723210455086
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3fc9109769753c2bd54456e1ef9fb4e
+      internalID: 21300104
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Death_0053
+      rect:
+        serializedVersion: 2
+        x: 485
+        y: 387
+        width: 483
+        height: 325
+      alignment: 9
+      pivot:
+        x: 0.4890097512309723
+        y: 0.11870864886408916
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8eed13410ac5076b1d19c5dae6bdd69
+      internalID: 21300106
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Death_0054
+      rect:
+        serializedVersion: 2
+        x: 972
+        y: 382
+        width: 494
+        height: 330
+      alignment: 9
+      pivot:
+        x: 0.49026661911854175
+        y: 0.10781912388129988
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84c78913f96050a983d032a039dbd92e
+      internalID: 21300108
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Death_0055
+      rect:
+        serializedVersion: 2
+        x: 1470
+        y: 380
+        width: 499
+        height: 332
+      alignment: 9
+      pivot:
+        x: 0.4893621439770734
+        y: 0.09210937012297882
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87aab7fd75f15af48129077b6f045131
+      internalID: 21300110
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Death_0056
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 27
+        width: 507
+        height: 349
+      alignment: 9
+      pivot:
+        x: 0.4895299996934115
+        y: 0.056104042638478346
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44a4831f5ea05e029b8c9142b0a4943b
+      internalID: 21300112
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Death_0057
+      rect:
+        serializedVersion: 2
+        x: 513
+        y: 5
+        width: 510
+        height: 371
+      alignment: 9
+      pivot:
+        x: 0.4905719800873718
+        y: 0.10938089186207267
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1282848f324527592842fb7ae28afb1
+      internalID: 21300114
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Death_0058
+      rect:
+        serializedVersion: 2
+        x: 1027
+        y: 11
+        width: 521
+        height: 365
+      alignment: 9
+      pivot:
+        x: 0.48981134327170756
+        y: 0.09474057775569578
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13310219bfc15e6a808eed953507fa20
+      internalID: 21300116
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 1f0e60215d50542b96547476ef7831cf
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Xiazhi_Death_0039: 21300078
+      Xiazhi_Death_0040: 21300080
+      Xiazhi_Death_0041: 21300082
+      Xiazhi_Death_0042: 21300084
+      Xiazhi_Death_0043: 21300086
+      Xiazhi_Death_0044: 21300088
+      Xiazhi_Death_0045: 21300090
+      Xiazhi_Death_0046: 21300092
+      Xiazhi_Death_0047: 21300094
+      Xiazhi_Death_0048: 21300096
+      Xiazhi_Death_0049: 21300098
+      Xiazhi_Death_0050: 21300100
+      Xiazhi_Death_0051: 21300102
+      Xiazhi_Death_0052: 21300104
+      Xiazhi_Death_0053: 21300106
+      Xiazhi_Death_0054: 21300108
+      Xiazhi_Death_0055: 21300110
+      Xiazhi_Death_0056: 21300112
+      Xiazhi_Death_0057: 21300114
+      Xiazhi_Death_0058: 21300116
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

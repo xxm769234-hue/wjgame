@@ -17,6 +17,7 @@ MonoBehaviour:
   m_Name: Warhammer_SkillAttack_JumpRaisedV2
   m_EditorClassIdentifier: ''
   sequenceId: Warhammer_SkillAttack_JumpRaisedV2
+  audioMasterGain: 0.92636012
   sourceFolder: D:/角色动画/跳跃抬高版_V2/透明PNG/人物动作
   action: 3
   approachDistance: 5.15
@@ -517,7 +518,7 @@ MonoBehaviour:
   audioCues:
   - clip:
       fileID: 8300000
-      guid: 2bd48002770154ca99770a660a3edb0a
+      guid: b77f0dce4d9a554ab46ed676cf0bae12
       type: 3
     startFrame: 0
     endFrame: 158

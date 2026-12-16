@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.EventSystems;
 
 [RequireComponent(typeof(Camera))]
 public sealed class MapCameraController : MonoBehaviour
@@ -27,6 +26,12 @@ public sealed class MapCameraController : MonoBehaviour
     private Vector3 dragWorldStart;
     private float minOrthographicSize = 1f;
     private float maxOrthographicSize = 4f;
+    private bool configured;
+    private bool hasFocusCenter;
+    private Vector2 focusCenter;
+    private Bounds backgroundBounds;
+    private bool hasBackgroundBounds;
+    public bool HasUserAdjustedView { get; private set; }
 
     private void Awake()
     {
@@ -60,20 +65,43 @@ public sealed class MapCameraController : MonoBehaviour
             : fallbackZoomedOutSize;
         maxOrthographicSize = Mathf.Max(minOrthographicSize, fullMapSize);
 
-        controlledCamera.orthographicSize = Mathf.Clamp(controlledCamera.orthographicSize, minOrthographicSize, maxOrthographicSize);
-        controlledCamera.orthographicSize = maxOrthographicSize;
-
-        if (hasBounds)
+        controlledCamera.orthographicSize = configured
+            ? Mathf.Clamp(controlledCamera.orthographicSize, minOrthographicSize, maxOrthographicSize)
+            : maxOrthographicSize;
+        if (!configured && hasBounds)
         {
             Vector3 center = mapBounds.center;
             transform.position = new Vector3(center.x, center.y, transform.position.z);
-            ClampToBounds();
         }
+        configured = true;
+        ClampToBounds();
+    }
+
+    /// <summary>Frame usable land with room for the top HUD and edge buttons.</summary>
+    public void FocusUnlockedArea(Bounds focusBounds)
+    {
+        if (!configured || focusBounds.size.x <= 0f || focusBounds.size.y <= 0f) return;
+        EndDrag();
+        HasUserAdjustedView = false;
+        focusCenter = focusBounds.center;
+        hasFocusCenter = true;
+        float aspect = Mathf.Max(.01f, controlledCamera.aspect);
+        float size = Mathf.Max(focusBounds.extents.y / .74f, focusBounds.extents.x / (aspect * .78f));
+        controlledCamera.orthographicSize = Mathf.Clamp(size, minOrthographicSize, maxOrthographicSize);
+        transform.position = new Vector3(focusCenter.x, focusCenter.y, transform.position.z);
+        ClampToBounds();
+    }
+
+    public void SetBackgroundBounds(Bounds bounds)
+    {
+        backgroundBounds = bounds;
+        hasBackgroundBounds = bounds.size.x > 0f && bounds.size.y > 0f;
+        ClampToBounds();
     }
 
     private void Update()
     {
-        if (PlayerOnboardingInputLock.IsGameplayInputBlocked)
+        if (PlayerOnboardingInputLock.IsGameplayInputBlocked || ProductionWorkTimePanel.BlocksWorldInput)
         {
             EndDrag();
             return;
@@ -91,6 +119,7 @@ public sealed class MapCameraController : MonoBehaviour
         if (Mathf.Abs(scroll) <= 0.0001f) return;
         if (IsPointerOverUi(-1)) return;
 
+        HasUserAdjustedView = true;
         controlledCamera.orthographicSize = Mathf.Clamp(
             controlledCamera.orthographicSize - scroll * zoomSpeed,
             minOrthographicSize,
@@ -186,6 +215,7 @@ public sealed class MapCameraController : MonoBehaviour
     {
         Vector3 currentWorld = ScreenToWorld(screenPosition);
         Vector3 delta = dragWorldStart - currentWorld;
+        if (delta.sqrMagnitude > .000001f) HasUserAdjustedView = true;
         transform.position += new Vector3(delta.x, delta.y, 0f);
         ClampToBounds();
     }
@@ -204,14 +234,26 @@ public sealed class MapCameraController : MonoBehaviour
         float halfWidth = halfHeight * controlledCamera.aspect;
         Vector3 position = transform.position;
 
-        position.x = ClampAxis(position.x, mapBounds.min.x + halfWidth, mapBounds.max.x - halfWidth, mapBounds.center.x);
-        position.y = ClampAxis(position.y, mapBounds.min.y + halfHeight, mapBounds.max.y - halfHeight, mapBounds.center.y);
+        position.x = ClampAxis(position.x, mapBounds.min.x + halfWidth, mapBounds.max.x - halfWidth,
+            mapBounds.center.x, hasFocusCenter ? focusCenter.x : mapBounds.center.x);
+        position.y = ClampAxis(position.y, mapBounds.min.y + halfHeight, mapBounds.max.y - halfHeight,
+            mapBounds.center.y, hasFocusCenter ? focusCenter.y : mapBounds.center.y);
+        if (hasBackgroundBounds)
+        {
+            position.x = ClampAxis(position.x, backgroundBounds.min.x + halfWidth, backgroundBounds.max.x - halfWidth,
+                backgroundBounds.center.x, backgroundBounds.center.x);
+            position.y = ClampAxis(position.y, backgroundBounds.min.y + halfHeight, backgroundBounds.max.y - halfHeight,
+                backgroundBounds.center.y, backgroundBounds.center.y);
+        }
         transform.position = position;
     }
 
-    private static float ClampAxis(float value, float min, float max, float center)
+    private static float ClampAxis(float value, float min, float max, float center, float focus)
     {
-        return min > max ? center : Mathf.Clamp(value, min, max);
+        if (min > max) min = max = center;
+        // Starter land is at the map's edge. Allow its center as a camera position,
+        // otherwise the full-map viewport clamp would push the land back to a corner.
+        return Mathf.Clamp(value, Mathf.Min(min, focus), Mathf.Max(max, focus));
     }
 
     private void EndDrag()
@@ -223,9 +265,12 @@ public sealed class MapCameraController : MonoBehaviour
 
     private static bool IsPointerOverUi(int pointerId)
     {
-        if (EventSystem.current == null) return false;
-        return pointerId >= 0
-            ? EventSystem.current.IsPointerOverGameObject(pointerId)
-            : EventSystem.current.IsPointerOverGameObject();
+        if (pointerId >= 0)
+            for (int index = 0; index < Input.touchCount; index++)
+            {
+                Touch touch = Input.GetTouch(index);
+                if (touch.fingerId == pointerId) return GameplayPointerGuard.IsBlocked(touch.position, pointerId);
+            }
+        return GameplayPointerGuard.IsBlocked(Input.mousePosition, pointerId);
     }
 }

@@ -163,6 +163,7 @@ public partial class HomePageUI
         ResetRoleLoadoutState();
         ResetRoleCombatProfiles();
         StartCoroutine(LoadRoleCombatProfiles(requestVersion, playerId, state.token, roleCombatProfilesRequestVersion));
+        StartCoroutine(LoadRoleSkillBuffs(requestVersion, playerId, state.token, roleCombatProfilesRequestVersion));
         StartCoroutine(LoadRoleCatalogData(requestVersion, playerId, state));
         StartCoroutine(LoadRolePlayerData(requestVersion, playerId, state));
         StartCoroutine(LoadRoleGrowthItems(requestVersion, playerId, () =>
@@ -886,6 +887,7 @@ public partial class HomePageUI
         if (!growth && !PlayerFeatureAccess.IsUnlocked("EQUIPMENT")) return;
         RoleDisplayEntry entry = FindRoleDisplayEntry(roleSelectedNpcId);
         if (entry == null || !entry.owned || entry.player == null) return;
+        root.GetComponentInChildren<RoleSkillView>(true)?.Close();
         CloseRoleActionPanels(root);
         SetSceneObjectActive(root, growth ? "RoleGrowthOverlay" : "RoleEquipmentOverlay", true);
         ConfigureRoleDetail(root, entry);
@@ -1029,8 +1031,8 @@ public partial class HomePageUI
             {
                 roleStatusMessage = "升级结果需要确认，正在刷新角色...";
             }
-            else roleStatusMessage = $"{response.data.name} 已升级到 Lv.{response.data.level}";
-            PlayerOnboardingManager.NotifyBusinessSucceeded();
+            else roleStatusMessage = string.Empty;
+            PlayerOnboardingManager.NotifyActionSucceeded("OPEN_NPC_UPGRADE");
         }
 
         yield return RefreshRoleGrowthState(sessionPlayerId, sessionToken);
@@ -1516,9 +1518,8 @@ public partial class HomePageUI
                 yield break;
             }
             rolePendingGrowthRequest = null;
-            roleStatusMessage = $"角色已升级到 Lv.{reachedLevel}"
-                + (response.data.outcome == "BREAKTHROUGH_REQUIRED" ? "，请先突破" : string.Empty);
-            PlayerOnboardingManager.NotifyBusinessSucceeded();
+            roleStatusMessage = response.data.outcome == "BREAKTHROUGH_REQUIRED" ? "已到达突破门槛，请先突破" : string.Empty;
+            PlayerOnboardingManager.NotifyActionSucceeded("OPEN_NPC_UPGRADE");
         }
         yield return RefreshRoleGrowthState(operation.playerId, token);
     }
@@ -1700,6 +1701,8 @@ public partial class HomePageUI
 
     private void ResetRoleCombatProfiles()
     {
+        roleSkillBuffs = null;
+        roleSkillBuffStatus = null;
         roleCombatProfilesRequestVersion++;
         roleCombatProfiles = null;
         roleCombatProfilesLoading = false;
@@ -2421,6 +2424,14 @@ public partial class HomePageUI
             image.sprite = sprite;
         }
         image.enabled = sprite != null;
+        if (preferFullPortrait)
+        {
+            RolePortraitAnimation.Configure(image, RoleDetailPortraitArt.ResolveKey(iconKeys, roleName, starterGenderSnapshot?.gender), sprite);
+            Transform platform = image.transform.parent != null ? image.transform.parent.Find("NPCModelBg") : null;
+            RolePortraitAnimation.AlignToPlatform(image, platform as RectTransform);
+        }
+        else if (image.GetComponent<RolePortraitAnimation>() != null)
+            RolePortraitAnimation.Configure(image, null, sprite);
         if (fallback != null)
         {
             fallback.gameObject.SetActive(sprite == null);
@@ -2453,6 +2464,11 @@ public partial class HomePageUI
             {
                 continue;
             }
+
+            if (normalizedKey.Equals("Npc_8", StringComparison.OrdinalIgnoreCase)
+                || normalizedKey.Equals("moyuan", StringComparison.OrdinalIgnoreCase)
+                || normalizedKey == "400004" || normalizedKey == "墨渊")
+                normalizedKey = "男主";
 
             string[] candidates = preferFullPortrait
                 ? new[]
@@ -2705,23 +2721,27 @@ public partial class HomePageUI
 
     private static string FormatRoleCombatAttributeForDisplay(RoleDisplayEntry entry)
     {
-        string attribute = entry == null || entry.catalog == null
-            ? string.Empty
-            : entry.catalog.combatAttribute;
-        if (string.IsNullOrWhiteSpace(attribute) && entry != null && entry.player != null)
+        string attribute = entry != null && entry.player != null ? entry.player.combatAttribute : string.Empty;
+        if (string.IsNullOrWhiteSpace(attribute) && entry != null && entry.catalog != null)
         {
-            attribute = entry.player.combatAttribute;
+            attribute = entry.catalog.combatAttribute;
         }
 
         switch ((attribute ?? string.Empty).Trim().ToUpperInvariant())
         {
             case "PHYSICAL": return "\u7269\u7406";
-            case "FIRE": return "\u706b";
+            case "FIRE": return "炎";
             case "WATER": return "\u6c34";
             case "WOOD": return "\u6728";
             case "EARTH": return "\u571f";
             case "ICE": return "\u51b0";
             case "THUNDER": return "\u96f7";
+            case "ROCK": return "岩";
+            case "WIND": return "风";
+            case "POISON": return "毒";
+            case "STAR": return "星";
+            case "DARK": return "暗";
+            case "LIGHT": return "光";
             default: return "\u672a\u77e5";
         }
     }
@@ -2814,26 +2834,7 @@ public partial class HomePageUI
 
     private void ConfigureRoleDescription(Transform root, RoleDisplayEntry entry)
     {
-        TMP_Text description = FindSceneComponent<TMP_Text>(root, "RoleDetailDescription");
-        if (description == null)
-        {
-            return;
-        }
-
-        int npcId = entry == null ? 0 : entry.catalog.npcId;
-        string text = entry == null ? string.Empty
-            : string.IsNullOrEmpty(entry.catalog.description) ? "\u6682\u65e0\u89d2\u8272\u63cf\u8ff0" : entry.catalog.description;
-        bool resetScroll = roleDescriptionNpcId != npcId || description.text != text;
-        roleDescriptionNpcId = npcId;
-        description.text = text;
-
-        ScrollRect scroll = FindSceneComponent<ScrollRect>(root, "RoleDetailDescriptionViewport");
-        if (resetScroll && scroll != null && scroll.content == description.rectTransform)
-        {
-            scroll.StopMovement();
-            LayoutRebuilder.ForceRebuildLayoutImmediate(description.rectTransform);
-            scroll.verticalNormalizedPosition = 1f;
-        }
+        ConfigureRoleSkills(root, entry);
     }
 
     private string BuildRoleEquipmentText(RoleDisplayEntry entry)
@@ -3248,6 +3249,8 @@ public partial class HomePageUI
         public string fragmentItemName;
         public long availableFragments;
         public long fragmentBalance;
+        public long missingGold;
+        public long missingFragments;
         public string planFingerprint;
     }
 
@@ -3368,6 +3371,7 @@ public partial class HomePageUI
         public long itemId;
         public long requiredAmount;
         public long availableAmount;
+        public long missingAmount;
         public string message;
     }
 
@@ -3452,6 +3456,9 @@ public partial class HomePageUI
     [Serializable]
     private sealed class RoleCombatProfile
     {
+        public string attribute_type;
+        public RoleSkillSlot[] skill_slots;
+        public RoleSkillSlot[] skillSlots;
         public long player_npc_id;
         public long playerNpcId;
         public long definition_id;

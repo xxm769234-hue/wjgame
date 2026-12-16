@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,6 +10,9 @@ public sealed class SummonRevealPlayer : MonoBehaviour
     private AudioSource sound;
 
     private CanvasGroup curtain;
+    private Button skipButton;
+    private Action rewardCallback;
+    private bool completed;
 
     public static SummonRevealPlayer Show(Transform parent, string clipName, Action showRewards)
     {
@@ -24,8 +28,108 @@ public sealed class SummonRevealPlayer : MonoBehaviour
         var reveal = overlay.GetComponent<SummonRevealPlayer>();
         reveal.curtain = overlay.GetComponent<CanvasGroup>();
         reveal.curtain.alpha = 0f;
-        reveal.StartCoroutine(reveal.Play(clipName, showRewards));
+        reveal.rewardCallback = showRewards;
+        reveal.CreateSkipButton();
+        reveal.StartCoroutine(reveal.Play(clipName));
         return reveal;
+    }
+
+    private void CreateSkipButton()
+    {
+        var control = new GameObject("Skip Animation", typeof(RectTransform), typeof(Image), typeof(Button), typeof(CanvasGroup));
+        control.layer = gameObject.layer;
+        control.transform.SetParent(transform, false);
+        control.GetComponent<CanvasGroup>().ignoreParentGroups = true;
+        var background = control.GetComponent<Image>();
+        background.sprite = GameContent.Load<Sprite>("UI/SummonBook/Single");
+        background.color = Color.white;
+        background.preserveAspect = true;
+        skipButton = control.GetComponent<Button>();
+        skipButton.targetGraphic = background;
+        skipButton.navigation = new Navigation { mode = Navigation.Mode.None };
+        var colors = skipButton.colors;
+        colors.highlightedColor = new Color(1f, .97f, .89f);
+        colors.pressedColor = new Color(.86f, .77f, .62f);
+        colors.fadeDuration = .08f;
+        skipButton.colors = colors;
+        skipButton.onClick.AddListener(CompleteReveal);
+        var rectangle = (RectTransform)control.transform;
+        rectangle.anchorMin = rectangle.anchorMax = rectangle.pivot = Vector2.one;
+        rectangle.sizeDelta = new Vector2(164f, 64f);
+        var caption = new GameObject("Label", typeof(RectTransform), typeof(TextMeshProUGUI));
+        caption.layer = gameObject.layer;
+        caption.transform.SetParent(control.transform, false);
+        var label = caption.GetComponent<TextMeshProUGUI>();
+        label.font = RuntimeFontAssetProvider.Resolve();
+        label.text = "跳过";
+        label.fontSize = 27f;
+        label.characterSpacing = 3f;
+        label.color = new Color(.34f, .22f, .12f);
+        label.alignment = TextAlignmentOptions.Center;
+        label.raycastTarget = false;
+        label.rectTransform.anchorMin = Vector2.zero;
+        label.rectTransform.anchorMax = Vector2.one;
+        label.rectTransform.offsetMin = label.rectTransform.offsetMax = Vector2.zero;
+        ScreenSpaceTextAspect.Apply(label);
+        LateUpdate();
+    }
+
+    private void LateUpdate()
+    {
+        if (skipButton != null && !completed)
+            LayoutSkipButton(HomePageBookLayout.GetSafeArea(), WeChatPlatformBridge.GetHomeCapsule());
+    }
+
+    private void LayoutSkipButton(Rect safeArea, Rect capsule)
+    {
+        Canvas canvas = GetComponentInParent<Canvas>();
+        var viewport = canvas != null ? (RectTransform)canvas.rootCanvas.transform : (RectTransform)transform;
+        var overlay = (RectTransform)transform;
+        float scale = Mathf.Min(viewport.rect.width / 1920f, viewport.rect.height / 1080f);
+        if (scale <= 0f) return;
+        Rect available = HomePageBookLayout.ViewportRect(viewport, safeArea);
+        Vector2 size = new Vector2(164f, 64f) * scale;
+        float margin = 24f * scale;
+        Vector2 topRight = available.max - Vector2.one * margin;
+        Rect blocked = HomePageBookLayout.ViewportRect(viewport, capsule);
+        if (capsule.width > 0f && capsule.height > 0f && new Rect(topRight - size, size).Overlaps(blocked))
+            topRight.y = blocked.yMin - margin;
+        var rectangle = (RectTransform)skipButton.transform;
+        float horizontal = overlay.TransformVector(Vector3.right).magnitude;
+        float vertical = overlay.TransformVector(Vector3.up).magnitude;
+        if (horizontal <= 0f || vertical <= 0f) return;
+        rectangle.localScale = new Vector3(viewport.TransformVector(Vector3.right).magnitude * scale / horizontal,
+            viewport.TransformVector(Vector3.up).magnitude * scale / vertical, 1f);
+        rectangle.position = viewport.TransformPoint(topRight);
+    }
+
+    private void CompleteReveal()
+    {
+        if (completed || !isActiveAndEnabled) return;
+        completed = true;
+        StopAllCoroutines();
+        if (sound != null) sound.Stop();
+        if (skipButton != null) skipButton.gameObject.SetActive(false);
+        Action callback = rewardCallback;
+        rewardCallback = null;
+        try
+        {
+            callback?.Invoke();
+        }
+        finally
+        {
+            if (this != null && isActiveAndEnabled)
+            {
+                transform.SetAsLastSibling();
+                StartCoroutine(Dismiss());
+            }
+        }
+    }
+
+    private IEnumerator Dismiss()
+    {
+        yield return Fade(curtain.alpha, 0f, .32f);
+        Destroy(gameObject);
     }
 
     private IEnumerator Fade(float from, float to, float duration)
@@ -38,7 +142,7 @@ public sealed class SummonRevealPlayer : MonoBehaviour
         curtain.alpha = to;
     }
 
-    private IEnumerator Play(string clipName, Action showRewards)
+    private IEnumerator Play(string clipName)
     {
         string path = "UI/SummonBook/Reveal/" + clipName;
         ContentRequest framesRequest = GameContent.LoadAsync<TextAsset>(path);
@@ -48,10 +152,7 @@ public sealed class SummonRevealPlayer : MonoBehaviour
         yield return soundRequest;
         var asset = framesRequest.asset as TextAsset;
         if (asset != null) yield return PlayFilm(asset, soundRequest.asset as AudioClip);
-        showRewards?.Invoke();
-        transform.SetAsLastSibling();
-        yield return Fade(curtain.alpha, 0f, .32f);
-        Destroy(gameObject);
+        CompleteReveal();
     }
 
     private IEnumerator PlayFilm(TextAsset asset, AudioClip audio)
@@ -72,14 +173,15 @@ public sealed class SummonRevealPlayer : MonoBehaviour
             if (size <= 0 || size > bytes.Length - offsets[index]) yield break;
             offsets[index + 1] = offsets[index] + size;
         }
-        var screen = new GameObject("Film", typeof(RectTransform), typeof(RawImage), typeof(AspectRatioFitter));
+        var screen = new GameObject("Film", typeof(RectTransform), typeof(RawImage));
         screen.transform.SetParent(transform, false);
+        screen.transform.SetAsFirstSibling();
         screen.layer = gameObject.layer;
         var picture = screen.GetComponent<RawImage>();
         picture.raycastTarget = false;
-        var fit = screen.GetComponent<AspectRatioFitter>();
-        fit.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
-        fit.aspectRatio = 16f / 9f;
+        picture.rectTransform.anchorMin = Vector2.zero;
+        picture.rectTransform.anchorMax = Vector2.one;
+        picture.rectTransform.offsetMin = picture.rectTransform.offsetMax = Vector2.zero;
         texture = new Texture2D(2, 2, TextureFormat.RGB24, false);
         texture.wrapMode = TextureWrapMode.Clamp;
         picture.texture = texture;
@@ -113,6 +215,9 @@ public sealed class SummonRevealPlayer : MonoBehaviour
 
     private void OnDisable()
     {
+        completed = true;
+        rewardCallback = null;
+        StopAllCoroutines();
         if (sound != null) sound.Stop();
         GameSettingsRuntime.UnregisterAudioSource(sound);
         if (texture != null) Destroy(texture);

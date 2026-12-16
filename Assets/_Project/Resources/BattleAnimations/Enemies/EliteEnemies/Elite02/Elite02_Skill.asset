@@ -17,6 +17,7 @@ MonoBehaviour:
   m_Name: Elite02_Skill
   m_EditorClassIdentifier: 
   sequenceId: Elite02_Skill
+  audioMasterGain: 0.80023169
   action: 2
   frameRate: 64.84848
   playbackDuration: 1.682336
@@ -271,7 +272,7 @@ MonoBehaviour:
     opacity: 1
     sourceOffset: {x: -0.24, y: 0.64}
   audioCues:
-  - clip: {fileID: 8300000, guid: 7a87ae60b6029521583855b73c4a02c4, type: 3}
+  - clip: {fileID: 8300000, guid: 129a833e89e05156bd34c5f0181ae654, type: 3}
     startFrame: 0
     endFrame: 107
     volume: 0.8

@@ -1,0 +1,749 @@
+fileFormatVersion: 2
+guid: ed3e0ef8393b5280a0d72ed897755eca
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 140
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Moyuan_HeavyStrike_0027
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1314
+        width: 362
+        height: 428
+      alignment: 9
+      pivot:
+        x: 0.4499767023896692
+        y: 0.007262695642382688
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b17be5336a95ad5af9ef112e8b7a19f
+      internalID: 21300054
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_HeavyStrike_0028
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 1314
+        width: 362
+        height: 428
+      alignment: 9
+      pivot:
+        x: 0.4472142714504427
+        y: 0.007262695642382688
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3494ebce31655eb695089ad7f0e16272
+      internalID: 21300056
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_HeavyStrike_0029
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 1313
+        width: 361
+        height: 429
+      alignment: 9
+      pivot:
+        x: 0.44291292594199516
+        y: 0.007245766281910981
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08bb3d33ce0654d4856b537ba6bb6277
+      internalID: 21300058
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_HeavyStrike_0030
+      rect:
+        serializedVersion: 2
+        x: 1099
+        y: 1312
+        width: 359
+        height: 430
+      alignment: 9
+      pivot:
+        x: 0.4398093767828976
+        y: 0.0072289156626507145
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: deeb4f96f47455e6adef85c242397c12
+      internalID: 21300060
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_HeavyStrike_0031
+      rect:
+        serializedVersion: 2
+        x: 1462
+        y: 1312
+        width: 359
+        height: 430
+      alignment: 9
+      pivot:
+        x: 0.4398093767828976
+        y: 0.0072289156626507145
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf825862f87f58b5ae8bf4e9859472cc
+      internalID: 21300062
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_HeavyStrike_0032
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 877
+        width: 355
+        height: 431
+      alignment: 9
+      pivot:
+        x: 0.4334973697607331
+        y: 0.007212143236519308
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47bcee312ca059e5a48de7f38b6dbf54
+      internalID: 21300064
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_HeavyStrike_0033
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 877
+        width: 353
+        height: 431
+      alignment: 9
+      pivot:
+        x: 0.4246220007508789
+        y: 0.007212143236519308
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d8aacc8bb7e5303a26659798c572523
+      internalID: 21300066
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_HeavyStrike_0034
+      rect:
+        serializedVersion: 2
+        x: 718
+        y: 877
+        width: 347
+        height: 431
+      alignment: 9
+      pivot:
+        x: 0.4204367903892226
+        y: 0.007212143236519308
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0080309c1c305b898625c28e12209503
+      internalID: 21300068
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_HeavyStrike_0035
+      rect:
+        serializedVersion: 2
+        x: 1069
+        y: 877
+        width: 341
+        height: 431
+      alignment: 9
+      pivot:
+        x: 0.4102391972582412
+        y: 0.007212143236519308
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa3e786cd54159f9bc215ac93d13060c
+      internalID: 21300070
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_HeavyStrike_0036
+      rect:
+        serializedVersion: 2
+        x: 1414
+        y: 877
+        width: 333
+        height: 431
+      alignment: 9
+      pivot:
+        x: 0.3960707695647455
+        y: 0.007212143236519308
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1c2280a4fe3573589ccb592e946be70
+      internalID: 21300072
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_HeavyStrike_0037
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 442
+        width: 325
+        height: 431
+      alignment: 9
+      pivot:
+        x: 0.3812048192771085
+        y: 0.007212143236519308
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8141d2a15c95de39de2285833ab7ba2
+      internalID: 21300074
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_HeavyStrike_0038
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 442
+        width: 319
+        height: 431
+      alignment: 9
+      pivot:
+        x: 0.36956603844846475
+        y: 0.007212143236519308
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 533f5db1650150e6873e81ad58d14f43
+      internalID: 21300076
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_HeavyStrike_0039
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 441
+        width: 308
+        height: 432
+      alignment: 9
+      pivot:
+        x: 0.3470505398216242
+        y: 0.007195448460508791
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d84f041f81ef56709e4cfc8ed0905210
+      internalID: 21300078
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_HeavyStrike_0040
+      rect:
+        serializedVersion: 2
+        x: 966
+        y: 441
+        width: 306
+        height: 432
+      alignment: 9
+      pivot:
+        x: 0.3427828962910466
+        y: 0.007195448460508791
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d21ccb047bff53be93dcdf5fd627878d
+      internalID: 21300080
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_HeavyStrike_0041
+      rect:
+        serializedVersion: 2
+        x: 1276
+        y: 441
+        width: 302
+        height: 432
+      alignment: 9
+      pivot:
+        x: 0.3340780339902657
+        y: 0.007195448460508791
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb5bb12fb11a5ac1adeaf57e4daf51e3
+      internalID: 21300082
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_HeavyStrike_0042
+      rect:
+        serializedVersion: 2
+        x: 1582
+        y: 441
+        width: 302
+        height: 432
+      alignment: 9
+      pivot:
+        x: 0.3340780339902657
+        y: 0.007195448460508791
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86540c36da685e02afb604dc3bb41c68
+      internalID: 21300084
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_HeavyStrike_0043
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 5
+        width: 302
+        height: 432
+      alignment: 9
+      pivot:
+        x: 0.3340780339902657
+        y: 0.007195448460508791
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d5354bfb22b5580bf9f96f73699e42b
+      internalID: 21300086
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_HeavyStrike_0044
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 5
+        width: 303
+        height: 432
+      alignment: 9
+      pivot:
+        x: 0.33627579625432424
+        y: 0.007195448460508791
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84244da51d7059dfa864fd0b717f8759
+      internalID: 21300088
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_HeavyStrike_0045
+      rect:
+        serializedVersion: 2
+        x: 615
+        y: 5
+        width: 304
+        height: 432
+      alignment: 9
+      pivot:
+        x: 0.33845909955611925
+        y: 0.007195448460508791
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e052990f161e5a23971de90be193ba49
+      internalID: 21300090
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_HeavyStrike_0046
+      rect:
+        serializedVersion: 2
+        x: 923
+        y: 5
+        width: 305
+        height: 432
+      alignment: 9
+      pivot:
+        x: 0.34062808611495166
+        y: 0.007195448460508791
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7367dfc9674d5af3b438b082b6ee5a61
+      internalID: 21300092
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_HeavyStrike_0047
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 5
+        width: 307
+        height: 432
+      alignment: 9
+      pivot:
+        x: 0.3449236686158314
+        y: 0.007195448460508791
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0401a5de0fd751f0bc23d0de2a185625
+      internalID: 21300094
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_HeavyStrike_0048
+      rect:
+        serializedVersion: 2
+        x: 1543
+        y: 5
+        width: 308
+        height: 432
+      alignment: 9
+      pivot:
+        x: 0.3470505398216242
+        y: 0.007195448460508791
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9f8be58d716516687508bc10fef6dfa
+      internalID: 21300096
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: d13eaedab49157a7931cb419d853dd87
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Moyuan_HeavyStrike_0027: 21300054
+      Moyuan_HeavyStrike_0028: 21300056
+      Moyuan_HeavyStrike_0029: 21300058
+      Moyuan_HeavyStrike_0030: 21300060
+      Moyuan_HeavyStrike_0031: 21300062
+      Moyuan_HeavyStrike_0032: 21300064
+      Moyuan_HeavyStrike_0033: 21300066
+      Moyuan_HeavyStrike_0034: 21300068
+      Moyuan_HeavyStrike_0035: 21300070
+      Moyuan_HeavyStrike_0036: 21300072
+      Moyuan_HeavyStrike_0037: 21300074
+      Moyuan_HeavyStrike_0038: 21300076
+      Moyuan_HeavyStrike_0039: 21300078
+      Moyuan_HeavyStrike_0040: 21300080
+      Moyuan_HeavyStrike_0041: 21300082
+      Moyuan_HeavyStrike_0042: 21300084
+      Moyuan_HeavyStrike_0043: 21300086
+      Moyuan_HeavyStrike_0044: 21300088
+      Moyuan_HeavyStrike_0045: 21300090
+      Moyuan_HeavyStrike_0046: 21300092
+      Moyuan_HeavyStrike_0047: 21300094
+      Moyuan_HeavyStrike_0048: 21300096
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

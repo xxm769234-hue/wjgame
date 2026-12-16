@@ -35,12 +35,12 @@ MonoBehaviour:
   sparkRayWidthPixels: 3
   contactColor: {r: 0.45, g: 0.86, b: 1, a: 1}
   windupSounds:
-  - {fileID: 8300000, guid: 56046d28d3ae58399b9e09577671591d, type: 3}
+  - {fileID: 8300000, guid: 2df7e3c2e2655a7c810eab61682dd3ce, type: 3}
   contactSounds:
-  - {fileID: 8300000, guid: 2417c835a8d35e3f90e9ed12f6cd23bb, type: 3}
-  - {fileID: 8300000, guid: f242df24558658d8b613d571f07273c6, type: 3}
-  - {fileID: 8300000, guid: 6308e2f413f051cd90a0337d8fd19b7d, type: 3}
+  - {fileID: 8300000, guid: 03b7d95769075beaa1faa3febd09bf10, type: 3}
+  - {fileID: 8300000, guid: 2e13a6c829eb5d06aa81694ea994ed9d, type: 3}
+  - {fileID: 8300000, guid: c36cd485053756a8903470778b921dc1, type: 3}
   tailSounds:
-  - {fileID: 8300000, guid: 8dc39cca99f8574b97b7134b622fc6bc, type: 3}
-  sustainSound: {fileID: 8300000, guid: 1c82ff3f579e54b3bb8f841a4398eba9, type: 3}
+  - {fileID: 8300000, guid: a5cd8afa8ab8598ea156ef887c1f1129, type: 3}
+  sustainSound: {fileID: 8300000, guid: 4403b088d865540686c12b5ac4f02026, type: 3}
   windupLead: 0.5

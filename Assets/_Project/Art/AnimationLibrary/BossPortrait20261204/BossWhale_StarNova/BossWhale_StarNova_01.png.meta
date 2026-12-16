@@ -1,0 +1,1001 @@
+fileFormatVersion: 2
+guid: 14f7eee1730c59cda97a94339d24dcd7
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 133.33333333333334
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BossWhale_StarNova_0000
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1674
+        width: 309
+        height: 276
+      alignment: 9
+      pivot:
+        x: 0.3964401294498382
+        y: -0.2720685111989458
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f829529e94f53dfb583ffd6740c88c2
+      internalID: 21300000
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarNova_0001
+      rect:
+        serializedVersion: 2
+        x: 315
+        y: 1674
+        width: 309
+        height: 276
+      alignment: 9
+      pivot:
+        x: 0.3964401294498382
+        y: -0.2720685111989458
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 841e38227ca4508592bdc0ab0a53f2e0
+      internalID: 21300002
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarNova_0002
+      rect:
+        serializedVersion: 2
+        x: 628
+        y: 1674
+        width: 309
+        height: 276
+      alignment: 9
+      pivot:
+        x: 0.3964401294498382
+        y: -0.2720685111989458
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77838cf98d055a489dca771afd345e27
+      internalID: 21300004
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarNova_0003
+      rect:
+        serializedVersion: 2
+        x: 941
+        y: 1674
+        width: 309
+        height: 276
+      alignment: 9
+      pivot:
+        x: 0.3964401294498382
+        y: -0.2720685111989458
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 176b5c3518035f7ebd1ccf2c711b0389
+      internalID: 21300006
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarNova_0004
+      rect:
+        serializedVersion: 2
+        x: 1254
+        y: 1674
+        width: 309
+        height: 276
+      alignment: 9
+      pivot:
+        x: 0.3964401294498382
+        y: -0.2720685111989458
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afab94ff9e015277b4f330d8e9a4ded3
+      internalID: 21300008
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarNova_0005
+      rect:
+        serializedVersion: 2
+        x: 1567
+        y: 1674
+        width: 321
+        height: 276
+      alignment: 9
+      pivot:
+        x: 0.38161993769470404
+        y: -0.2720685111989458
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 909c2694c196534e8ea5f60c053baad5
+      internalID: 21300010
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarNova_0006
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1396
+        width: 314
+        height: 274
+      alignment: 9
+      pivot:
+        x: 0.39012738853503187
+        y: -0.274054412740544
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a4857dedf6f55c18d5e7c443ce34c36
+      internalID: 21300012
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarNova_0007
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 1379
+        width: 343
+        height: 291
+      alignment: 9
+      pivot:
+        x: 0.36005830903790087
+        y: -0.18244298656669788
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76f982dd66af57c2ad8002681c1bcb1b
+      internalID: 21300014
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarNova_0008
+      rect:
+        serializedVersion: 2
+        x: 667
+        y: 1407
+        width: 339
+        height: 263
+      alignment: 9
+      pivot:
+        x: 0.3702064896755162
+        y: -0.30833045281714466
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae91cfcee6535e2ab9c9b8aa16d73e9a
+      internalID: 21300016
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarNova_0009
+      rect:
+        serializedVersion: 2
+        x: 1010
+        y: 1384
+        width: 358
+        height: 286
+      alignment: 9
+      pivot:
+        x: 0.361731843575419
+        y: -0.18912905276541636
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fdc35271f8251c1bfb2030f7d5e0afe
+      internalID: 21300018
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarNova_0010
+      rect:
+        serializedVersion: 2
+        x: 1372
+        y: 1381
+        width: 375
+        height: 289
+      alignment: 9
+      pivot:
+        x: 0.35333333333333333
+        y: -0.18370556778861258
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e2e38c041165ee2976a044c5f0ddfff
+      internalID: 21300020
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarNova_0011
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1107
+        width: 379
+        height: 268
+      alignment: 9
+      pivot:
+        x: 0.36015831134564646
+        y: -0.2727272727272727
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b40ca436a4a855c2a54fbf6e300d9402
+      internalID: 21300022
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarNova_0012
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 1117
+        width: 382
+        height: 258
+      alignment: 9
+      pivot:
+        x: 0.36518324607329844
+        y: -0.2832980972515855
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e1a676635185bd5b0a1b1472e21b5d8
+      internalID: 21300024
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarNova_0013
+      rect:
+        serializedVersion: 2
+        x: 771
+        y: 1118
+        width: 381
+        height: 257
+      alignment: 9
+      pivot:
+        x: 0.36351706036745407
+        y: -0.2766183233109303
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3eed3ecc8db5d82a15b9be2f17c608e
+      internalID: 21300026
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarNova_0014
+      rect:
+        serializedVersion: 2
+        x: 1156
+        y: 1083
+        width: 381
+        height: 292
+      alignment: 9
+      pivot:
+        x: 0.36351706036745407
+        y: -0.24688667496886674
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e41292283546565fbef6c6a319c910aa
+      internalID: 21300028
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarNova_0015
+      rect:
+        serializedVersion: 2
+        x: 1541
+        y: 1068
+        width: 367
+        height: 307
+      alignment: 9
+      pivot:
+        x: 0.3773841961852861
+        y: -0.23156647912348238
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 020d03bf61775613a91bba1d8828706a
+      internalID: 21300030
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarNova_0016
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 735
+        width: 366
+        height: 329
+      alignment: 9
+      pivot:
+        x: 0.37841530054644806
+        y: -0.21608179054987553
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7a893cc16c1524ca7537b5b49bea335
+      internalID: 21300032
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarNova_0017
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 717
+        width: 353
+        height: 347
+      alignment: 9
+      pivot:
+        x: 0.3923512747875354
+        y: -0.2048729368614095
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2635d145b86458289c967233b8b7ec79
+      internalID: 21300034
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarNova_0018
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 698
+        width: 374
+        height: 366
+      alignment: 9
+      pivot:
+        x: 0.37032085561497324
+        y: -0.19423745653253843
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1b47691329b5e95ab54867037780061
+      internalID: 21300036
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarNova_0019
+      rect:
+        serializedVersion: 2
+        x: 1107
+        y: 691
+        width: 373
+        height: 373
+      alignment: 9
+      pivot:
+        x: 0.37131367292225204
+        y: -0.19059224957348264
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5826f80838145414aa8e3c7cbf3bfa0d
+      internalID: 21300038
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarNova_0020
+      rect:
+        serializedVersion: 2
+        x: 1484
+        y: 691
+        width: 360
+        height: 373
+      alignment: 9
+      pivot:
+        x: 0.38472222222222224
+        y: -0.18523031927857647
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00ca8cbb02d752319aacb69165df66fb
+      internalID: 21300040
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarNova_0021
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 323
+        width: 362
+        height: 364
+      alignment: 9
+      pivot:
+        x: 0.3825966850828729
+        y: -0.1815684315684314
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a386b3f355dd516ba2dbd6e757af2f51
+      internalID: 21300042
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarNova_0022
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 319
+        width: 374
+        height: 368
+      alignment: 9
+      pivot:
+        x: 0.37032085561497324
+        y: -0.14426877470355715
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dacbcf5283c57c199aacaa732d270fa
+      internalID: 21300044
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarNova_0023
+      rect:
+        serializedVersion: 2
+        x: 746
+        y: 342
+        width: 373
+        height: 345
+      alignment: 9
+      pivot:
+        x: 0.37131367292225204
+        y: -0.2205533596837943
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9e815a601a8535783e47d8b5cb92c62
+      internalID: 21300046
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarNova_0024
+      rect:
+        serializedVersion: 2
+        x: 1123
+        y: 320
+        width: 374
+        height: 367
+      alignment: 9
+      pivot:
+        x: 0.37032085561497324
+        y: -0.20733217735942522
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6b73c0af6285fd185a11e88440a7157
+      internalID: 21300048
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarNova_0025
+      rect:
+        serializedVersion: 2
+        x: 1501
+        y: 388
+        width: 374
+        height: 299
+      alignment: 9
+      pivot:
+        x: 0.37032085561497324
+        y: -0.25448464578899355
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac36b66851745ae4a20e2d8ff38b227e
+      internalID: 21300050
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarNova_0026
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 35
+        width: 373
+        height: 280
+      alignment: 9
+      pivot:
+        x: 0.36863270777479895
+        y: -0.32532467532467524
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31fd3115310457689874b5681a9f1cc8
+      internalID: 21300052
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarNova_0027
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 38
+        width: 366
+        height: 277
+      alignment: 9
+      pivot:
+        x: 0.37841530054644806
+        y: -0.3288480472595996
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70f3cb7a4cd55120b757ef43e18a313b
+      internalID: 21300054
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarNova_0028
+      rect:
+        serializedVersion: 2
+        x: 749
+        y: 28
+        width: 370
+        height: 287
+      alignment: 9
+      pivot:
+        x: 0.37432432432432433
+        y: -0.31738992714602454
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66a66b740e86534c8283b575a5c3cd90
+      internalID: 21300056
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarNova_0029
+      rect:
+        serializedVersion: 2
+        x: 1123
+        y: 5
+        width: 373
+        height: 310
+      alignment: 9
+      pivot:
+        x: 0.37131367292225204
+        y: -0.17448680351906143
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ccfdaa175bd571b953f23456499443b
+      internalID: 21300058
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarNova_0030
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 44
+        width: 377
+        height: 271
+      alignment: 9
+      pivot:
+        x: 0.3673740053050398
+        y: -0.3324387789332437
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b72a35012e93560bb169a7ca3aaacd01
+      internalID: 21300060
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 2062d7acfce75bbba92dfe3543918233
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      BossWhale_StarNova_0000: 21300000
+      BossWhale_StarNova_0001: 21300002
+      BossWhale_StarNova_0002: 21300004
+      BossWhale_StarNova_0003: 21300006
+      BossWhale_StarNova_0004: 21300008
+      BossWhale_StarNova_0005: 21300010
+      BossWhale_StarNova_0006: 21300012
+      BossWhale_StarNova_0007: 21300014
+      BossWhale_StarNova_0008: 21300016
+      BossWhale_StarNova_0009: 21300018
+      BossWhale_StarNova_0010: 21300020
+      BossWhale_StarNova_0011: 21300022
+      BossWhale_StarNova_0012: 21300024
+      BossWhale_StarNova_0013: 21300026
+      BossWhale_StarNova_0014: 21300028
+      BossWhale_StarNova_0015: 21300030
+      BossWhale_StarNova_0016: 21300032
+      BossWhale_StarNova_0017: 21300034
+      BossWhale_StarNova_0018: 21300036
+      BossWhale_StarNova_0019: 21300038
+      BossWhale_StarNova_0020: 21300040
+      BossWhale_StarNova_0021: 21300042
+      BossWhale_StarNova_0022: 21300044
+      BossWhale_StarNova_0023: 21300046
+      BossWhale_StarNova_0024: 21300048
+      BossWhale_StarNova_0025: 21300050
+      BossWhale_StarNova_0026: 21300052
+      BossWhale_StarNova_0027: 21300054
+      BossWhale_StarNova_0028: 21300056
+      BossWhale_StarNova_0029: 21300058
+      BossWhale_StarNova_0030: 21300060
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

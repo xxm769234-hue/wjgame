@@ -11,72 +11,91 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 70542f93c66054e982cff8b6d5262706, type: 3}
   m_Name: CharacterAppearanceCatalog
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: null
   entries:
   - keys:
-    - "Npc_1"
-    - "1"
-    - "3001"
-    - "field_steward"
-    - "npc_field_steward"
-    - "漫画家"
-    portrait: {fileID: 21300000, guid: 2c9138aef3f30364a97a521fb336d774, type: 3}
-    residentPortrait: {fileID: 21300000, guid: 7f315121457bad34eadd5714af7db94d, type: 3}
-    idleResource: 
+    - Npc_0
+    - Npc_8
+    - '8'
+    - '400004'
+    - moyuan
+    - 墨渊
+    - 男主
+    - Moyuan
+    - Npc_1_Male
+    - field_steward_male
+    portrait: {fileID: 21300000, guid: 56a8ef514ba35571a65600eacc1fbdb1, type: 3}
+    residentPortrait: {fileID: 21300000, guid: 9a7e3dda5ab32a74385ad3593c996eb3, type: 3}
+    idleResource: CharacterIdle/Npc_8
   - keys:
-    - "Npc_2"
-    - "2"
-    - "3002"
-    - "workshop_foreman"
-    - "npc_workshop_foreman"
-    - "澄言"
+    - Npc_1
+    - '1'
+    - '3001'
+    - field_steward
+    - npc_field_steward
+    - 漫画家
+    - Xiazhi
+    - xiazhi
+    - 夏织
+    - Npc_1_Female
+    - field_steward_female
+    portrait: {fileID: 21300000, guid: 290621a846b45ee690fd760b4b893941, type: 3}
+    residentPortrait: {fileID: 21300000, guid: 7f315121457bad34eadd5714af7db94d, type: 3}
+    idleResource: CharacterIdle/Npc_1
+  - keys:
+    - Npc_2
+    - '2'
+    - '3002'
+    - workshop_foreman
+    - npc_workshop_foreman
+    - 澄言
     portrait: {fileID: 21300000, guid: 1fb806106fe8e4c4392ff99012b587ea, type: 3}
     residentPortrait: {fileID: 21300000, guid: 792e6d6f2f912794382b16d7e0312f93, type: 3}
     idleResource: CharacterIdle/Npc_2
   - keys:
-    - "Npc_3"
-    - "3"
-    - "3003"
-    - "master_manager"
-    - "npc_master_manager"
-    - "岑岳"
+    - Npc_3
+    - '3'
+    - '3003'
+    - master_manager
+    - npc_master_manager
+    - 岑岳
     portrait: {fileID: 21300000, guid: 858a90500f8f754439da160933f0a27f, type: 3}
     residentPortrait: {fileID: 21300000, guid: 55dbc4176fe63fb4893a566bc89bac55, type: 3}
     idleResource: CharacterIdle/Npc_3
   - keys:
-    - "Npc_4"
-    - "4"
-    - "400000"
-    - "chief_manager"
-    - "绮萝"
+    - Npc_4
+    - '4'
+    - '400000'
+    - chief_manager
+    - 绮萝
     portrait: {fileID: 21300000, guid: d69f4e492fa257342890dae52a714763, type: 3}
     residentPortrait: {fileID: 21300000, guid: f9da449648a7cdd4fb7a28a3f8dc0080, type: 3}
     idleResource: CharacterIdle/Npc_4
   - keys:
-    - "Npc_5"
-    - "5"
-    - "400001"
-    - "yanheng"
-    - "砚衡"
+    - Npc_5
+    - '5'
+    - '400001'
+    - yanheng
+    - 砚衡
     portrait: {fileID: 21300000, guid: 9d153f11876e69e43b215dd892cce274, type: 3}
     residentPortrait: {fileID: 21300000, guid: bd0d8dd149bc1f94d8b009df59e8e921, type: 3}
     idleResource: CharacterIdle/Npc_5
   - keys:
-    - "Npc_6"
-    - "6"
-    - "400003"
-    - "shuoying"
-    - "朔影"
+    - Npc_6
+    - '6'
+    - '400003'
+    - shuoying
+    - 朔影
     portrait: {fileID: 21300000, guid: 6dcd75c88a672624fa60ef40c9ce47b8, type: 3}
     residentPortrait: {fileID: 21300000, guid: 067bf67eafdd60d4e84ac217c1da728c, type: 3}
     idleResource: CharacterIdle/Npc_6
   - keys:
-    - "Npc_7"
-    - "7"
-    - "400002"
-    - "lingke"
-    - "铃珂"
-    - "玲珂"
+    - Npc_7
+    - '7'
+    - '400002'
+    - lingke
+    - 铃珂
+    - 玲珂
     portrait: {fileID: 21300000, guid: 0da48467edc60604b9be6bb92080b147, type: 3}
     residentPortrait: {fileID: 21300000, guid: e7ede0b0931717040b29d4f6e0bce29a, type: 3}
     idleResource: CharacterIdle/Npc_7

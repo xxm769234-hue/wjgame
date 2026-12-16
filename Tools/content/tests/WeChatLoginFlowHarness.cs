@@ -18,7 +18,9 @@ public static class WeChatPlatformBridge
 }
 public class GameBoot
 {
-    private bool requestRunning, authRequestRunning, runtimePolicyBlocked, lastLoginWasWeChat;
+    private bool requestRunning, authRequestRunning, runtimePolicyBlocked, lastLoginWasWeChat, lastLoginWasSteam;
+    private bool CanUseLegacyLogin() { return true; }
+    private void ApplyChannelAvailability() {}
     private bool waitingForManagementConsent, waitingForWeChatPrivacyAuthorization, waitingForWeChatLoginCode;
     private bool pendingCancellationRecovery;
     private float weChatLoginStartedAt;

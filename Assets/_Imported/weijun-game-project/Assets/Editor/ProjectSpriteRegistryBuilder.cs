@@ -97,4 +97,26 @@ public sealed class ProjectSpriteRegistryBuilder : IPreprocessBuildWithReport
         AssetDatabase.SaveAssets();
         return registry;
     }
+
+    public static string[] PrepareRemoteEntries()
+    {
+        if (!File.Exists("ProjectSettings/ContentStaging.json"))
+            throw new BuildFailedException("Remote sprite entries require an isolated content build.");
+        ProjectSpriteRegistry registry = AssetDatabase.LoadAssetAtPath<ProjectSpriteRegistry>(AssetPath);
+        var paths = new List<string>();
+        foreach (ProjectSpriteRegistry.Entry entry in registry.Entries)
+        {
+            Object asset = entry.sprite != null ? (Object)entry.sprite : entry.texture;
+            string path = AssetDatabase.GetAssetPath(asset);
+            if (string.IsNullOrEmpty(path)) throw new BuildFailedException("Missing registry texture: " + entry.path);
+            paths.Add(path);
+            entry.contentKey = "ProjectSprites/" + ProjectSpriteRegistry.NormalizeKey(path);
+            entry.contentIsTexture = entry.sprite == null;
+            entry.sprite = null;
+            entry.texture = null;
+        }
+        EditorUtility.SetDirty(registry);
+        AssetDatabase.SaveAssets();
+        return paths.ToArray();
+    }
 }

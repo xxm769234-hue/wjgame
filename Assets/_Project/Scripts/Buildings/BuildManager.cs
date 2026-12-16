@@ -47,7 +47,7 @@ public sealed class BuildManager : MonoBehaviour
     /// <summary>Called by a UI drag item. Replaces an unfinished preview safely.</summary>
     public LandPreview BeginDrag(LandConfig config)
     {
-        if (PlayerOnboardingInputLock.IsLocked)
+        if (PlayerOnboardingInputLock.IsLocked || config != null && !PlayerOnboardingInputLock.IsConfigAllowed("land", config.landId))
         {
             Debug.LogWarning("Onboarding currently locks build input.", this);
             return null;
@@ -90,6 +90,12 @@ public sealed class BuildManager : MonoBehaviour
 
     private void HandlePlacementRequested(LandSlotController slot, LandConfig config)
     {
+        if (config == null || !PlayerOnboardingInputLock.IsConfigAllowed("land", config.landId)
+            || !PlayerOnboardingInputLock.IsSlotAllowed(slot))
+        {
+            EndBuild(false);
+            return;
+        }
         if (mapManager == null) mapManager = MapManager.EnsureInstance();
         string reason = "MapManager is missing.";
         if (mapManager == null || !mapManager.CanPlace(slot, config, out reason))

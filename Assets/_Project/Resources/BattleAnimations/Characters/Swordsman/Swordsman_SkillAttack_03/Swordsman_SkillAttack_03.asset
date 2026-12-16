@@ -101,6 +101,7 @@ MonoBehaviour:
     left: {x: -0.98754, y: 0.24021}
     right: {x: -0.45374, y: 0.14680}
   sequenceId: Swordsman_SkillAttack_03
+  audioMasterGain: 0.83956042
   sourceFolder: "D:\\\u89D2\u8272\u52A8\u753B\\\u5251\u58EB\\\u8FDE\u7EED\u653B\u51FB\\\u9AD8\u901F\u8FDE\u65A9_20261112_9853"
   action: 3
   alignFeetOnReturn: 1
@@ -320,7 +321,7 @@ MonoBehaviour:
   movementTravelLastFrame: 0
   effects: []
   audioCues:
-  - clip: {fileID: 8300000, guid: 505c3302008f732b0d94002229889059, type: 3}
+  - clip: {fileID: 8300000, guid: 6e5f1545b9115de48cde1646f5996694, type: 3}
     startFrame: 0
     endFrame: 97
     volume: 0.8

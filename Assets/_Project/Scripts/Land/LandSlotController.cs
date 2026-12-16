@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.Rendering;
 
 /// <summary>Owns one map shape, its mask range, and the land currently built there.</summary>
@@ -120,6 +119,27 @@ public sealed partial class LandSlotController : MonoBehaviour
     /// <summary>气泡A：有可收取产出且至少一种已达仓库上限（满仓会暂停产出）。</summary>
     public bool IsStorageFull => resourceReady && storageFull;
     public IReadOnlyList<ProductionResponse> LatestProductions => latestProductions;
+    public float GetProductionRemainingSeconds(ProductionResponse production)
+    {
+        if (production == null || production.playerBuildingId != playerBuildingId) return 0f;
+        double remaining = System.Math.Max(0L, production.remainingSeconds);
+        BackendGameService service = BackendGameService.Instance;
+        bool full = production.storageCapacity > 0 && production.storedAmount >= production.storageCapacity;
+        if (!productionSnapshotWorkClock.HasValue && service != null && service.CurrentWorkState != null)
+            productionSnapshotWorkClock = service.ProductionWorkClockSeconds;
+        if (IsBuildingCompleted && !full && !IsProductionStatusStopped(production)
+            && service != null && service.CurrentWorkState != null && productionSnapshotWorkClock.HasValue)
+            remaining -= System.Math.Max(0d, service.ProductionWorkClockSeconds - productionSnapshotWorkClock.Value);
+        return Mathf.Clamp((float)remaining, 0f, Mathf.Max(0, production.produceIntervalSeconds));
+    }
+
+    public bool IsProductionStatusStopped(ProductionResponse production)
+    {
+        if (production == null) return true;
+        string status = (production.status ?? string.Empty).Trim().ToUpperInvariant();
+        return IsNonProducingStatus(status) || status == "STORAGE_FULL" || status == "NO_MATERIAL"
+            || status == "NO_MATERIALS" || status == "INSUFFICIENT_MATERIALS";
+    }
     public PolygonCollider2D Collider => polygonCollider;
     public Vector3 CenterWorld => polygonCollider != null ? ShapeHelper.GetWorldCentroid(polygonCollider) : transform.position;
     public Vector2Int GridPosition => gridPosition;
@@ -207,6 +227,12 @@ public sealed partial class LandSlotController : MonoBehaviour
 
     public LandConfig GetLand() => currentLand;
 
+    public bool TryGetReadyResourceBounds(out Bounds bounds)
+    {
+        bounds = default;
+        return resourceBubble != null && resourceBubble.TryGetReadyBounds(out bounds);
+    }
+
     public void CollectReadyResource()
     {
         BackendGameService service = BackendGameService.Instance;
@@ -222,7 +248,7 @@ public sealed partial class LandSlotController : MonoBehaviour
                     Debug.LogWarning($"Backend production collect failed: {message}", this);
                     if (LandInfoPanel.Instance != null) LandInfoPanel.Instance.SetProductionMessage($"生产收取失败：{message}");
                 }
-                else PlayerOnboardingGameplayBridge.NotifyBusinessSucceeded();
+                else PlayerOnboardingGameplayBridge.NotifyActionSucceeded("OPEN_PRODUCTION");
             });
             return;
         }
@@ -474,6 +500,7 @@ public sealed partial class LandSlotController : MonoBehaviour
     {
         if (response != null)
         {
+            if (runtimePlayerLandId != response.playerLandId) ClearBuildingState();
             runtimePlayerLandId = response.playerLandId;
             if (!useManualGridPosition && !hasRuntimeLayoutGridPosition)
             {
@@ -490,7 +517,7 @@ public sealed partial class LandSlotController : MonoBehaviour
     {
         if (config == null || response == null || !IsBuilt) return;
 
-        if (playerBuildingId != response.playerBuildingId) latestProductions.Clear();
+        if (playerBuildingId != response.playerBuildingId) ClearBuildingState();
         currentBuilding = config;
         playerBuildingId = response.playerBuildingId;
         buildingLevel = Mathf.Max(1, response.level);
@@ -498,7 +525,8 @@ public sealed partial class LandSlotController : MonoBehaviour
         ApplyRemoteBuildingTimer(response);
         ConfigureBuildingRenderer(true);
 
-        HideResourceBubble();
+        ConfigureNpcRenderer(true);
+        RefreshResourceBubble();
     }
 
     public void ApplyRemoteProduction(ProductionResponse response)
@@ -653,8 +681,8 @@ public sealed partial class LandSlotController : MonoBehaviour
     private void OnMouseDown()
     {
         if (PlayerOnboardingInputLock.IsGameplayInputBlocked) return;
+        if (GameplayPointerGuard.IsCurrentPointerBlocked()) return;
         if (TryOpenPurificationPanel()) return;
-        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return;
         if (currentLand == null)
         {
             if (runtimePurchaseAvailable)
@@ -671,6 +699,7 @@ public sealed partial class LandSlotController : MonoBehaviour
     {
         if (PlayerOnboardingInputLock.IsGameplayInputBlocked) return;
         if (!Input.GetMouseButtonDown(0) || !IsPurificationAvailable || IsBuilt) return;
+        if (GameplayPointerGuard.IsCurrentPointerBlocked()) return;
         if (LandSlotPurchasePanel.Instance != null
             && LandSlotPurchasePanel.Instance.gameObject.activeInHierarchy)
         {

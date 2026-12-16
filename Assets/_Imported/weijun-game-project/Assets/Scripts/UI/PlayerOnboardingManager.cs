@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
@@ -68,24 +68,20 @@ public static class PlayerOnboardingInputLock
 /// <summary>
 /// Owns the server-authoritative onboarding state and its reusable overlay.
 /// </summary>
-public sealed class PlayerOnboardingManager : MonoBehaviour
+public sealed partial class PlayerOnboardingManager : MonoBehaviour
 {
     private const string LaunchSceneName = "Launch";
     private const int SupportedContractVersion = 2;
-    private const float BusinessRefreshIntervalSeconds = 8f;
+    private const float BusinessRefreshIntervalSeconds = 3f;
     private const float QueryRetryDelaySeconds = 5f;
-    private const float TargetRefreshDelaySeconds = 0.75f;
+    private const float TargetRefreshDelaySeconds = 0.05f;
     private const float TargetResolveIntervalSeconds = 0.25f;
     private const float TargetPadding = 12f;
     private const int MaxMutationRetries = 2;
     private static readonly Color ShadeColor = new Color(0.03f, 0.04f, 0.05f, 0.62f);
     private static readonly Dictionary<string, RectTransform> RegisteredTargets =
         new Dictionary<string, RectTransform>(StringComparer.OrdinalIgnoreCase);
-    private static readonly string[] GuideCodes =
-    {
-        "MAIN_FLOW", "ADVENTURE_FLOW", "PRODUCTION_FLOW", "NPC_SETTLEMENT_FLOW", "EQUIPMENT_FLOW", "SUPPLY_FLOW",
-        "EXPANSION_FLOW", "TASK_FLOW", "SIGN_IN_FLOW", "AFK_FLOW", "SHOP_FLOW", "MAIL_FLOW", "SOCIAL_FLOW"
-    };
+    private static readonly string[] GuideCodes = PlayerOnboardingCatalog.AllGuides();
     private static readonly HashSet<string> SupportedActions = new HashSet<string>(StringComparer.Ordinal)
     {
         "CONFIRM", "OPEN_HOME_MAP", "OPEN_LAND_PLACEMENT", "OPEN_BUILDING_PANEL", "FOCUS_BUILDING",
@@ -108,6 +104,8 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
     };
     private readonly Dictionary<string, OnboardingCurrentData> guideSnapshots =
         new Dictionary<string, OnboardingCurrentData>(StringComparer.Ordinal);
+    private readonly Dictionary<string, OnboardingCurrentData> acceptedSnapshots =
+        new Dictionary<string, OnboardingCurrentData>(StringComparer.Ordinal);
     private readonly HashSet<string> requestedGuides = new HashSet<string>(StringComparer.Ordinal);
 
     [SerializeField] private Sprite panelBackground;
@@ -121,9 +119,11 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
     private GameObject overlayObject;
     private Image overlayImage;
     private RectTransform panelRect;
-    private readonly Image[] inputBlockers = new Image[4];
+    private readonly Image[] inputBlockers = new Image[16];
+    private readonly List<Rect> dragMaskRects = new List<Rect>(16);
     private Image targetHighlight;
     private RectTransform resolvedTarget;
+    private bool targetNavigationPending;
     private Button boundTargetButton;
     private TMP_Text titleText;
     private TMP_Text stepText;
@@ -150,6 +150,12 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
     private Coroutine presentationTrackingCoroutine;
     private Coroutine targetActivationRefreshCoroutine;
     private float nextTargetResolveTime;
+    private string automaticObservationIdentity;
+    private float automaticObservationStartedAt = -1f;
+    private string featureObservationIdentity;
+    private float featureObservationStartedAt = -1f;
+    private string automaticFeatureAttempt;
+    private float nextAutomaticFeatureAttemptTime;
     private string missingTargetWarningSignature = string.Empty;
     private TMP_Text targetArrow;
     private Vector2 authoredPanelPosition;
@@ -183,6 +189,7 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
     private MethodInfo gameplayOpenPage;
     private MethodInfo gameplayPresentationSuspended;
     private PropertyInfo gameplayHint;
+    private PropertyInfo gameplayDragDestination;
     private bool gameplayBridgeResolved;
     private float nextPendingRetryTime;
     private bool returnToUpdateFlow;
@@ -208,6 +215,9 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
     private bool recoveryCanRetry;
     private bool recoveryDismissed;
     private string snoozedStepIdentity;
+    private string completedBusinessStep;
+    private readonly HashSet<string> completedBusinessSteps = new HashSet<string>(StringComparer.Ordinal);
+    private string confirmedSupplyStep;
     // 当前步骤的目标在别的场景时，给玩家的「先去哪里」提示；为空表示已在正确场景
     private string routeHint;
     private string homeHint;   // 主页里的子步骤提示（先关窗口、点入口等）
@@ -216,11 +226,12 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
     // 主引导步骤数来自接口文档第 56 节；服务端快照不返回总步数，其它教程未知时仍显示「第 N 步」文字
     private static int KnownStepCount(string guideCode)
     {
-        return guideCode == "MAIN_FLOW" ? 7 : 0;
+        return 0;
     }
 
     private void LateUpdate()
     {
+        UpdateExitControl();
         presentationFx.Tick(
             Time.unscaledDeltaTime,
             messageMode ? "message" : StepIdentity(currentSnapshot),
@@ -229,15 +240,82 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
 
     /// <summary>Returns the persistent onboarding manager instance.</summary>
     public static PlayerOnboardingManager Instance => instance;
+    public static bool HasActivePresentation => instance != null && (instance.queryRunning || instance.mutationRunning
+        || instance.currentSnapshot?.currentStep != null && instance.currentSnapshot.status != "COMPLETED"
+        || instance.overlayObject != null && instance.overlayObject.activeInHierarchy);
 
     public static void NotifyBusinessSucceeded()
     {
-        if (GameSession.IsAuthenticated) EnsureInstance().RefreshCurrent();
+        if (GameSession.IsAuthenticated) EnsureInstance().RefreshProgress();
+    }
+
+    public static void NotifyActionSucceeded(string actionKey)
+    {
+        if (!GameSession.IsAuthenticated) return;
+        PlayerOnboardingManager manager = EnsureInstance();
+        if (manager.RecordSupplyAcknowledgement(actionKey))
+        {
+            manager.HideOverlay(false);
+            manager.BeginMutation(false);
+            return;
+        }
+        if (manager.RecordBusinessSuccess(actionKey))
+        {
+            manager.HideOverlay(false);
+            manager.EnsureBusinessPollingState();
+        }
+        manager.RefreshProgress();
+    }
+
+    private void RefreshProgress()
+    {
+        InvalidatePageQueries();
+        if (currentSnapshot != null && currentSnapshot.available && !IsTerminalStatus(currentSnapshot.status))
+            RefreshGuide(currentSnapshot.guideCode);
+        else RefreshCurrent();
+    }
+
+    private bool RecordSupplyAcknowledgement(string actionKey)
+    {
+        OnboardingStepData step = currentSnapshot?.currentStep;
+        if (actionKey != "OPEN_SUPPLY" || step == null || step.actionKey != actionKey
+            || step.completionType != "CLIENT_ACK" || IsExplanationStep(step)
+            || !IsSessionCurrent(snapshotPlayerId, snapshotToken)
+            || !CanDisplayStep(currentSnapshot) || !IsSupportedSnapshot(currentSnapshot) || !IsSupportedStep(step)
+            || mutationRunning || hasPendingMutation || pendingRetryBlocked) return false;
+        string identity = BusinessStepIdentity(currentSnapshot);
+        if (confirmedSupplyStep == identity) return false;
+        confirmedSupplyStep = identity;
+        return true;
+    }
+
+    private bool IsSupplyAcknowledgementPending()
+    {
+        OnboardingStepData step = currentSnapshot?.currentStep;
+        return step != null && step.actionKey == "OPEN_SUPPLY" && step.completionType == "CLIENT_ACK"
+            && hasPendingMutation && !pendingMutationIsSkip && pendingMutationGuideCode == currentSnapshot.guideCode
+            && pendingMutationStepCode == step.stepCode;
+    }
+
+    private bool RecordBusinessSuccess(string actionKey)
+    {
+        OnboardingStepData step = currentSnapshot?.currentStep;
+        if (step == null || step.completionType != "BUSINESS_EVENT" || step.actionKey != actionKey) return false;
+        completedBusinessStep = BusinessStepIdentity(currentSnapshot);
+        completedBusinessSteps.Add(completedBusinessStep);
+        return true;
+    }
+
+    private static string BusinessStepIdentity(OnboardingCurrentData snapshot)
+    {
+        return snapshot == null || snapshot.currentStep == null ? null
+            : snapshot.guideCode + "/" + snapshot.instanceId + "/" + snapshot.guideVersion + "/" + snapshot.currentStep.stepCode;
     }
 
     public void SnoozeCurrentStep()
     {
-        if (currentSnapshot == null) return;
+        if (currentSnapshot == null || mutationRunning || hasPendingMutation) return;
+        DeferGuide(currentSnapshot);
         snoozedStepIdentity = StepIdentity(currentSnapshot);
         deferredStepIdentity = snoozedStepIdentity;
         HideOverlay();
@@ -251,6 +329,8 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         recoveryDismissed = false;
         navigationAttempts = 0;
         nextNavigationTime = 0f;
+        deferredGuides.Clear();
+        InvalidatePageQueries();
         RefreshCurrent();
     }
 
@@ -337,6 +417,7 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         }
 
         instance = this;
+        if (GetComponent<BuildingReminderManager>() == null) gameObject.AddComponent<BuildingReminderManager>();
         DontDestroyOnLoad(gameObject);
         PlayerOnboardingInputLock.SetState(false, false, string.Empty);
         SceneManager.sceneLoaded += HandleSceneLoaded;
@@ -398,6 +479,8 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         }
 
         refreshAllRequested = true;
+        InvalidatePageQueries();
+        EnsurePageIndex();
         QueueRefresh();
     }
 
@@ -422,21 +505,136 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         RefreshButtonTextContrast();
         if (snapshotPlayerId != GameSession.PlayerId || snapshotToken != GameSession.Token)
             RefreshCurrent();
+        TickPageGuides();
         if (currentSnapshot == null || messageMode || !IsSupportedStep(currentSnapshot.currentStep)) return;
         if (snoozedStepIdentity == StepIdentity(currentSnapshot)) return;
         bool suspended = IsGameplaySuspended(currentSnapshot.currentStep);
         if (suspended && !presentationSuspended)
         {
             presentationSuspended = true;
-            HideOverlay();
+            HideOverlay(false);
             EnsureBusinessPollingState();
         }
         else if (!suspended && presentationSuspended)
         {
             presentationSuspended = false;
             // 刚选完角色等操作结束：先向服务端要最新步骤，避免先把已经做完的旧步骤弹出来
-            RefreshCurrent();
+            RefreshProgress();
         }
+        if (!suspended)
+        {
+            AdvanceObservedMapStep();
+            AdvanceObservedFeatureStep();
+        }
+    }
+
+    private bool IsAutomaticFeatureAcknowledgement(OnboardingStepData step)
+    {
+        if (step == null || step.completionType != "CLIENT_ACK" || currentSnapshot == null) return false;
+        if (IsSupplyOverview(step)) return true;
+        string action = currentSnapshot.guideCode == "SUPPLY_FLOW" ? "OPEN_SUPPLY"
+            : currentSnapshot.guideCode == "NPC_SETTLEMENT_FLOW" ? "OPEN_NPC_SETTLEMENT" : null;
+        return action != null && (step.stepCode == "INTRO" && step.actionKey == action
+            || step.stepCode == "FINISH" && (step.actionKey == "CONFIRM" || step.actionKey == action));
+    }
+
+    private bool IsSupplyOverview(OnboardingStepData step)
+        => currentSnapshot?.guideCode == "MAIN_FLOW" && step != null && step.stepCode == "LEARN_FOOD_SUPPLY"
+            && step.actionKey == "OPEN_SUPPLY" && step.completionType == "CLIENT_ACK";
+
+    private bool IsFeatureObservationComplete(float now)
+    {
+        OnboardingStepData step = currentSnapshot?.currentStep;
+        string identity = BusinessStepIdentity(currentSnapshot);
+        if (featureObservationIdentity != identity)
+        {
+            featureObservationIdentity = identity;
+            featureObservationStartedAt = -1f;
+        }
+        if (IsAutomaticFeatureAcknowledgement(step) && step.stepCode == "FINISH")
+            return !NeedsSceneNavigation(step) && !targetNavigationPending && IsStepReady(step);
+        bool ready = IsAutomaticFeatureAcknowledgement(step) && !NeedsSceneNavigation(step)
+            && !targetNavigationPending && IsStepReady(step) && overlayObject != null
+            && overlayObject.activeInHierarchy && (step.stepCode == "FINISH"
+                || !targetMissing && resolvedTarget != null && resolvedTarget.gameObject.activeInHierarchy);
+        if (!ready)
+        {
+            featureObservationStartedAt = -1f;
+            return false;
+        }
+        if (featureObservationStartedAt < 0f) featureObservationStartedAt = now;
+        return now - featureObservationStartedAt >= (IsSupplyOverview(step) ? 1.2f : .25f);
+    }
+
+    private void AdvanceObservedFeatureStep()
+    {
+        if (!CanDisplayStep(currentSnapshot) || !IsSupportedSnapshot(currentSnapshot)
+            || !IsSessionCurrent(snapshotPlayerId, snapshotToken)
+            || deferredStepIdentity == StepIdentity(currentSnapshot) || queryRunning || mutationRunning
+            || hasPendingMutation || pendingRetryBlocked || messageMode) return;
+        string identity = BusinessStepIdentity(currentSnapshot);
+        if (automaticFeatureAttempt == identity && Time.unscaledTime < nextAutomaticFeatureAttemptTime) return;
+        if (!IsFeatureObservationComplete(Time.unscaledTime)) return;
+        automaticFeatureAttempt = identity;
+        nextAutomaticFeatureAttemptTime = Time.unscaledTime + QueryRetryDelaySeconds;
+        BeginMutation(false);
+    }
+
+    private static void NormalizeFeatureIntroduction(OnboardingCurrentData snapshot)
+    {
+        OnboardingStepData step = snapshot?.currentStep;
+        if (step == null || step.stepCode != "INTRO" || step.completionType != "CLIENT_ACK"
+            || step.actionKey != "CONFIRM") return;
+        string action = snapshot.guideCode == "SUPPLY_FLOW" ? "OPEN_SUPPLY"
+            : snapshot.guideCode == "NPC_SETTLEMENT_FLOW" ? "OPEN_NPC_SETTLEMENT" : null;
+        if (action == null) return;
+        step.actionKey = action;
+        step.uiTargetKey = action == "OPEN_SUPPLY" ? "PRODUCTION_SUPPLY" : "NPC_SETTLEMENT";
+        step.sceneCode = "HOME";
+        step.presentationType = "SPOTLIGHT";
+        step.inputMode = "ALLOW_TARGET_ONLY";
+    }
+
+    private static bool IsAutomaticMapObservation(OnboardingStepData step)
+    {
+        return step != null && step.completionType == "CLIENT_ACK"
+            && (step.stepCode == "OPEN_HOME_MAP" || step.stepCode == "FOCUS_FREE_LAND");
+    }
+
+    private bool IsMapObservationComplete(float now)
+    {
+        OnboardingStepData step = currentSnapshot?.currentStep;
+        string identity = StepIdentity(currentSnapshot);
+        if (automaticObservationIdentity != identity)
+        {
+            automaticObservationIdentity = identity;
+            automaticObservationStartedAt = -1f;
+        }
+        bool ready = IsAutomaticMapObservation(step) && !NeedsMapNavigation(step)
+            && IsStepReady(step) && (step.stepCode == "OPEN_HOME_MAP"
+                || overlayObject != null && overlayObject.activeInHierarchy && !targetMissing
+                && targetHighlight != null && targetHighlight.gameObject.activeInHierarchy
+                && resolvedTarget != null && resolvedTarget.gameObject.activeInHierarchy);
+        if (!ready)
+        {
+            automaticObservationStartedAt = -1f;
+            return false;
+        }
+        if (step.stepCode == "OPEN_HOME_MAP") return true;
+        if (automaticObservationStartedAt < 0f) automaticObservationStartedAt = now;
+        return now - automaticObservationStartedAt >= 1f;
+    }
+
+    private void AdvanceObservedMapStep()
+    {
+        OnboardingStepData step = currentSnapshot?.currentStep;
+        if (!IsAutomaticMapObservation(step) || !CanDisplayStep(currentSnapshot)
+            || deferredStepIdentity == StepIdentity(currentSnapshot) || mutationRunning || hasPendingMutation
+            || pendingRetryBlocked || messageMode) return;
+        if (step.stepCode == "OPEN_HOME_MAP" && !NeedsMapNavigation(step)) HideOverlay(false);
+        if (!IsMapObservationComplete(Time.unscaledTime)) return;
+        HideOverlay(false);
+        BeginMutation(false);
     }
 
     private IEnumerator RefreshAfterStartup()
@@ -452,12 +650,15 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         navigationAttempts = 0;
         nextNavigationTime = 0f;
         ResetTargetPresentation();
-        RefreshCurrent();
+        HideOverlay(false);
+        RefreshProgress();
     }
 
     private IEnumerator RequestCurrentRoutine()
     {
         queryRunning = true;
+        try
+        {
         do
         {
             queryQueued = false;
@@ -469,18 +670,8 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
 
             int requestPlayerId = GameSession.PlayerId;
             string requestToken = GameSession.Token;
-            bool requestList = refreshAllRequested || requestedGuides.Count == 0;
-            string requestGuide = null;
-            if (requestList)
-            {
-                refreshAllRequested = false;
-                requestedGuides.Clear();
-            }
-            else
-            {
-                foreach (string guideCode in GuideCodes)
-                    if (requestedGuides.Remove(guideCode)) { requestGuide = guideCode; break; }
-            }
+            string requestGuide = TakeRequestedGuide();
+            bool requestList = requestGuide == null;
             string path = legacyMainRoute ? "/onboarding/current" : requestList ? "/onboarding/guides"
                 : "/onboarding/guides/" + UnityWebRequest.EscapeURL(requestGuide) + "/current";
 
@@ -489,12 +680,14 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
             if (!ApiRequestUtility.TryCreateGet(path, true, out request, out requestError))
             {
                 Debug.LogWarning("新手引导查询请求创建失败：" + requestError, this);
+                nextQueryTime = Time.unscaledTime + QueryRetryDelaySeconds;
                 ScheduleQueryRetry();
                 break;
             }
 
             using (request)
             {
+                request.timeout = 10;
                 yield return request.SendWebRequest();
                 if (!IsSessionCurrent(requestPlayerId, requestToken))
                 {
@@ -508,10 +701,17 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
                     break;
                 }
 
-                if (!legacyMainRoute && request.responseCode == 404)
+                if (!legacyMainRoute && request.responseCode == 404 && requestList)
                 {
                     legacyMainRoute = true;
                     refreshAllRequested = queryQueued = true;
+                    continue;
+                }
+                if (!legacyMainRoute && request.responseCode == 404 && !requestList)
+                {
+                    guideSnapshots.Remove(requestGuide);
+                    pageQueryTimes[requestGuide] = Time.unscaledTime + 300f;
+                    SelectActiveSnapshot();
                     continue;
                 }
                 OnboardingCurrentEnvelope response = null;
@@ -525,17 +725,32 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
                     queryFailureCount = 0;
                     nextQueryTime = 0f;
                     StopQueryRetry();
+                    bool activeGuideFinished = false;
                     if (list != null)
                     {
+                        commonGuidesLoaded = true;
+                        commonGuideOrder.Clear();
+                        commonGuideOrder.Add("MAIN_FLOW");
+                        foreach (OnboardingCurrentData snapshot in list.data)
+                            if (snapshot != null && snapshot.guideCode != "MAIN_FLOW"
+                                && Array.IndexOf(PlayerOnboardingCatalog.CommonGuides, snapshot.guideCode) >= 0
+                                && !commonGuideOrder.Contains(snapshot.guideCode)) commonGuideOrder.Add(snapshot.guideCode);
                         foreach (OnboardingCurrentData snapshot in list.data) StoreSnapshot(snapshot, null);
                     }
-                    else StoreSnapshot(response.data, legacyMainRoute ? "MAIN_FLOW" : requestGuide);
+                    else
+                    {
+                        string previousGuide = currentSnapshot?.guideCode;
+                        bool stored = StoreSnapshot(response.data, legacyMainRoute ? "MAIN_FLOW" : requestGuide);
+                        activeGuideFinished = stored && previousGuide == response.data.guideCode
+                            && IsTerminalStatus(response.data.status);
+                    }
                     ReconcilePendingMutation();
                     SelectActiveSnapshot();
+                    if (activeGuideFinished) refreshAllRequested = true;
                     if (hasPendingMutation && !mutationRunning && !pendingRetryBlocked && pendingRetryAttempts < 3 && Time.unscaledTime >= nextPendingRetryTime
                         && guideSnapshots.TryGetValue(pendingMutationGuideCode, out OnboardingCurrentData pendingSnapshot)
                         && IsSupportedSnapshot(pendingSnapshot) && pendingSnapshot.available
-                        && pendingSnapshot.status != "PAUSED")
+                        && (pendingSnapshot.status != "PAUSED" || pendingMutationIsSkip && pendingSnapshot.allowSkip))
                     {
                         StartCoroutine(MutateRoutine(pendingMutationIsSkip));
                     }
@@ -555,8 +770,12 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
             queryQueued |= refreshAllRequested || requestedGuides.Count > 0;
         }
         while (queryQueued && GameSession.IsAuthenticated && Time.unscaledTime >= nextQueryTime);
-
-        queryRunning = false;
+        }
+        finally
+        {
+            queryRunning = false;
+            if (queryQueued && GameSession.IsAuthenticated) ScheduleQueryRetry();
+        }
     }
 
     private void ApplySnapshot(OnboardingCurrentData snapshot)
@@ -565,38 +784,81 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         SelectActiveSnapshot();
     }
 
+    private string TakeRequestedGuide()
+    {
+        string activeGuide = currentSnapshot?.guideCode;
+        if (activeGuide != null && requestedGuides.Remove(activeGuide)) return activeGuide;
+        foreach (string guideCode in GuideCodes)
+            if (requestedGuides.Remove(guideCode)) return guideCode;
+        refreshAllRequested = false;
+        return null;
+    }
+
     private bool StoreSnapshot(OnboardingCurrentData snapshot, string expectedGuide)
     {
         if (snapshot == null) return false;
         if (string.IsNullOrEmpty(snapshot.guideCode)) snapshot.guideCode = expectedGuide ?? "MAIN_FLOW";
         if (!IsKnownGuide(snapshot.guideCode) || expectedGuide != null && expectedGuide != snapshot.guideCode) return false;
-        if (guideSnapshots.TryGetValue(snapshot.guideCode, out OnboardingCurrentData previous)
-            && (snapshot.guideVersion < previous.guideVersion
-                || snapshot.guideVersion == previous.guideVersion && snapshot.stateVersion < previous.stateVersion
-                || IsTerminalStatus(previous.status) && !IsTerminalStatus(snapshot.status)))
+        if (!snapshot.available)
         {
+            guideSnapshots[snapshot.guideCode] = snapshot;
+            return true;
+        }
+        if (acceptedSnapshots.TryGetValue(snapshot.guideCode, out OnboardingCurrentData previous)
+            && !CanAcceptSnapshot(previous, snapshot))
+        {
+            guideSnapshots[snapshot.guideCode] = previous;
             Debug.LogWarning("丢弃较旧的引导快照：" + snapshot.guideCode, this);
             return false;
         }
         if (snapshot.guideCode == "MAIN_FLOW" && IsTerminalStatus(snapshot.status)
             && (!guideSnapshots.TryGetValue(snapshot.guideCode, out OnboardingCurrentData oldMain) || !IsTerminalStatus(oldMain.status)))
             PlayerFeatureAccess.Refresh();
+        NormalizeFeatureIntroduction(snapshot);
+        NormalizeCommonTargetAction(snapshot);
         guideSnapshots[snapshot.guideCode] = snapshot;
+        acceptedSnapshots[snapshot.guideCode] = snapshot;
+        return true;
+    }
+
+    private static bool CanAcceptSnapshot(OnboardingCurrentData previous, OnboardingCurrentData incoming)
+    {
+        if (previous.instanceId > 0 && previous.guideVersion > 0
+            && (incoming.guideVersion != previous.guideVersion || incoming.instanceId != previous.instanceId)) return false;
+        if (incoming.guideVersion != previous.guideVersion) return incoming.guideVersion > previous.guideVersion;
+        if (incoming.instanceId != previous.instanceId) return incoming.instanceId > previous.instanceId;
+        if (incoming.stateVersion < previous.stateVersion) return false;
+        if (incoming.stateVersion == previous.stateVersion && previous.stateVersion > 0
+            && previous.currentStep != null && incoming.currentStep != null
+            && incoming.currentStep.stepCode != previous.currentStep.stepCode) return false;
+        if (IsTerminalStatus(previous.status) && !IsTerminalStatus(incoming.status)) return false;
+        if (!IsTerminalStatus(incoming.status) && previous.currentStep != null && incoming.currentStep != null
+            && previous.currentStep.sequence > 0 && incoming.currentStep.sequence > 0
+            && incoming.currentStep.sequence < previous.currentStep.sequence) return false;
         return true;
     }
 
     private void SelectActiveSnapshot()
     {
         OnboardingCurrentData selected = null;
-        foreach (string guideCode in GuideCodes)
+        foreach (string guideCode in commonGuideOrder)
         {
             if (!guideSnapshots.TryGetValue(guideCode, out OnboardingCurrentData candidate)) continue;
+            if (IsDeferred(candidate)) continue;
+            if (candidate.unavailableReason == "CLIENT_VERSION_TOO_LOW" || candidate.unavailableReason == "PRESENTATION_UNSUPPORTED")
+            { selected = candidate; break; }
             if (candidate.available && !IsTerminalStatus(candidate.status)) { selected = candidate; break; }
-            if (guideCode == "MAIN_FLOW" && !IsTerminalStatus(candidate.status)) break;
+            if (guideCode == "MAIN_FLOW" && candidate.instanceId > 0 && !IsTerminalStatus(candidate.status)) break;
         }
+        if (selected == null) selected = SelectPageSnapshot();
         if (hasPendingMutation && guideSnapshots.TryGetValue(pendingMutationGuideCode, out OnboardingCurrentData pendingSnapshot)
             && !IsTerminalStatus(pendingSnapshot.status)) selected = pendingSnapshot;
+        bool keepSkipConfirmation = skipConfirmationIdentity != null && skipConfirmationIdentity == SkipIdentity(selected);
         currentSnapshot = selected;
+        string selectedBusinessStep = BusinessStepIdentity(selected);
+        if (completedBusinessStep != null) completedBusinessSteps.Add(completedBusinessStep);
+        completedBusinessStep = selectedBusinessStep != null && completedBusinessSteps.Contains(selectedBusinessStep) ? selectedBusinessStep : null;
+        if (confirmedSupplyStep != BusinessStepIdentity(selected)) confirmedSupplyStep = null;
         if (snoozedStepIdentity != StepIdentity(selected)) snoozedStepIdentity = null;
         messageMode = false;
         presentationFx.HideToast();   // 查询恢复成功：顶部提示自己收起
@@ -617,7 +879,7 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
             EnsureBusinessPollingState();
             return;
         }
-        if (!IsSupportedSnapshot(selected))
+        if (!IsSupportedSnapshot(selected) || !string.IsNullOrEmpty(selected.unavailableReason))
         {
             FindObjectOfType<HomePageUI>(true)?.HideStarterSelection();
             PlayerOnboardingInputLock.SetState(false, false, string.Empty);
@@ -647,6 +909,12 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
             ShowRecoveryMessage("引导进度待确认", "当前进度暂时无法确认。可以收起提示继续游戏，稍后联系客服。", false);
             return;
         }
+        if (keepSkipConfirmation)
+        {
+            ShowSkipConfirmation();
+            return;
+        }
+        skipConfirmationIdentity = null;
         RenderSnapshot();
     }
 
@@ -663,11 +931,41 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
             HideOverlay();
             EnsureBusinessPollingState();
             if (currentSnapshot != null && string.Equals(currentSnapshot.status, "PAUSED", StringComparison.OrdinalIgnoreCase))
+            {
+                if (CanSkipSnapshot(currentSnapshot))
+                {
+                    ShowMessage("教程已暂停", "当前教学暂停，进度已保留。可以退出提示，或主动跳过这条教程。", true, true, false);
+                    presentationUnsupported = true;
+                    acknowledgeButtonText.text = "暂时收起";
+                    skipButtonText.text = "跳过此教程";
+                }
                 ScheduleQueryRetry();
+            }
             return;
         }
 
         OnboardingStepData step = currentSnapshot.currentStep;
+        if (PlayerOnboardingCatalog.IsPage(currentSnapshot.guideCode) && !CanPresentPage(currentSnapshot))
+        {
+            HideOverlay(false);
+            return;
+        }
+        if (IsAutomaticFeatureAcknowledgement(step) && step.stepCode == "FINISH")
+        {
+            HideOverlay(false);
+            return;
+        }
+        if (IsSupplyAcknowledgementPending())
+        {
+            HideOverlay(false);
+            return;
+        }
+        if (completedBusinessStep != null && completedBusinessStep == BusinessStepIdentity(currentSnapshot))
+        {
+            HideOverlay(false);
+            EnsureBusinessPollingState();
+            return;
+        }
         if (deferredStepIdentity == StepIdentity(currentSnapshot) || snoozedStepIdentity == StepIdentity(currentSnapshot))
         {
             HideOverlay();
@@ -692,7 +990,7 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         if (IsGameplaySuspended(step))
         {
             presentationSuspended = true;
-            HideOverlay();
+            HideOverlay(false);
             EnsureBusinessPollingState();
             return;
         }
@@ -711,14 +1009,15 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
 
         bool isClientAck = string.Equals(step.completionType, "CLIENT_ACK", StringComparison.OrdinalIgnoreCase);
         bool isBusinessEvent = string.Equals(step.completionType, "BUSINESS_EVENT", StringComparison.OrdinalIgnoreCase);
-        bool blocksAllInput = IsExplanationStep(step) || string.Equals(step.inputMode, "BLOCK_ALL", StringComparison.OrdinalIgnoreCase);
-        bool targetOnly = !IsExplanationStep(step) && string.Equals(step.inputMode, "ALLOW_TARGET_ONLY", StringComparison.OrdinalIgnoreCase);
+        bool blocksAllInput = IsDialogPresentation(step) || !NeedsSceneNavigation(step) && !IsFeatureIntroduction(step)
+            && string.Equals(step.inputMode, "BLOCK_ALL", StringComparison.OrdinalIgnoreCase);
+        bool targetOnly = !IsDialogPresentation(step) && (NeedsSceneNavigation(step) || IsFeatureIntroduction(step)
+            || string.Equals(step.inputMode, "ALLOW_TARGET_ONLY", StringComparison.OrdinalIgnoreCase));
         bool needsMap = NeedsMapNavigation(step);
-        if (step.stepCode == "OPEN_HOME_MAP" && isClientAck && SceneManager.GetActiveScene().name == SimulationSceneName
-            && !mutationRunning && !hasPendingMutation && IsStepReady(step))
+        if (IsAutomaticMapObservation(step) && (step.stepCode == "OPEN_HOME_MAP" && !needsMap
+            || hasPendingMutation && pendingMutationStepCode == step.stepCode))
         {
-            HideOverlay();
-            BeginMutation(false);
+            HideOverlay(false);
             return;
         }
 
@@ -726,19 +1025,21 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         presentationFx.SetProgress(step.sequence, KnownStepCount(currentSnapshot.guideCode));
         stepText.text = presentationFx.ShowsProgressDots ? string.Empty
             : step.sequence > 0 ? "第 " + step.sequence + " 步" : "新手引导";
-        SetContentText(string.IsNullOrEmpty(step.content) ? "请按照当前提示完成操作。" : step.content);
+        SetContentText(StepContent(step));
         targetText.text = string.Empty;
         stateText.text = isBusinessEvent
             ? "完成目标操作后继续"
             : "准备好后，继续下一步";
 
-        acknowledgeButton.gameObject.SetActive(isClientAck || needsMap);
+        acknowledgeButton.gameObject.SetActive(isClientAck && !IsAutomaticMapObservation(step)
+            && !IsAutomaticFeatureAcknowledgement(step) || needsMap);
         acknowledgeButton.interactable = !mutationRunning && (needsMap || (isClientAck && IsStepReady(step)));
         acknowledgeButtonText.text = mutationRunning ? "提交中..." : needsMap ? "前往经营地图" : GetAcknowledgeLabel(step);
 
         skipButton.gameObject.SetActive(currentSnapshot.allowSkip);
         skipButton.interactable = !mutationRunning;
         skipButtonText.text = currentSnapshot.guideCode == "MAIN_FLOW" ? "跳过引导" : "跳过此教程";
+        UpdateExitControl();
 
         ShowOverlayHierarchy();
         transform.SetAsLastSibling();
@@ -774,7 +1075,8 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
             && currentSnapshot.status != "PAUSED"
             && string.Equals(currentSnapshot.currentStep.completionType, "BUSINESS_EVENT", StringComparison.OrdinalIgnoreCase))
         {
-            yield return new WaitForSecondsRealtime(BusinessRefreshIntervalSeconds);
+            yield return new WaitForSecondsRealtime(completedBusinessStep == BusinessStepIdentity(currentSnapshot)
+                ? 1f : BusinessRefreshIntervalSeconds);
             if (currentSnapshot != null) RefreshGuide(currentSnapshot.guideCode);
         }
 
@@ -1188,8 +1490,8 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
             compactPanelFrame.gameObject.SetActive(false);
             SetRect(titleText.rectTransform, new Vector2(66f, height - 54f), new Vector2(width - 156f, height - 22f));
             SetRect(stepText.rectTransform, new Vector2(width - 152f, height - 52f), new Vector2(width - 70f, height - 24f));
-            SetRect(contentScroll.viewport, new Vector2(46f, 106f), new Vector2(width - 44f, height - 66f));
-            SetRect(stateText.rectTransform, new Vector2(46f, 76f), new Vector2(width - 44f, 98f));
+            SetRect(contentScroll.viewport, new Vector2(46f, 128f), new Vector2(width - 44f, height - 66f));
+            SetRect(stateText.rectTransform, new Vector2(46f, 76f), new Vector2(width - 44f, 120f));
             const float sideInset = 80f;
             float paperButtonWidth = bothButtons ? (width - sideInset * 2f - 14f) * .5f : Mathf.Min(220f, width - sideInset * 2f);
             float paperLeft = bothButtons ? sideInset : (width - paperButtonWidth) * .5f;
@@ -1205,8 +1507,8 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
             compactPanelFrame.gameObject.SetActive(true);
             SetRect(titleText.rectTransform, new Vector2(22f, height - 50f), new Vector2(width - 110f, height - 18f));
             SetRect(stepText.rectTransform, new Vector2(width - 102f, height - 48f), new Vector2(width - 20f, height - 20f));
-            SetRect(contentScroll.viewport, new Vector2(22f, 98f), new Vector2(width - 22f, height - 58f));
-            SetRect(stateText.rectTransform, new Vector2(22f, 68f), new Vector2(width - 22f, 90f));
+            SetRect(contentScroll.viewport, new Vector2(22f, 120f), new Vector2(width - 22f, height - 58f));
+            SetRect(stateText.rectTransform, new Vector2(22f, 68f), new Vector2(width - 22f, 112f));
             float buttonWidth = bothButtons ? (width - 56f) * .5f : Mathf.Min(228f, width - 44f);
             float left = bothButtons ? 22f : (width - buttonWidth) * .5f;
             SetRect(skipButton.transform as RectTransform, new Vector2(left, 16f), new Vector2(left + buttonWidth, 60f));
@@ -1363,6 +1665,7 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
     {
         if (step.stepCode == "WELCOME") return "开始旅程";
         if (step.stepCode == "FINISH") return "完成引导";
+        if (step.actionKey == "OPEN_SUPPLY") return "知道了";
         return "继续";
     }
 
@@ -1395,13 +1698,16 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
             OnboardingStepData step = currentSnapshot.currentStep;
             bool isClientAck = string.Equals(step.completionType, "CLIENT_ACK", StringComparison.OrdinalIgnoreCase);
             bool isBusinessEvent = string.Equals(step.completionType, "BUSINESS_EVENT", StringComparison.OrdinalIgnoreCase);
-            bool blocksAllInput = IsExplanationStep(step) || string.Equals(step.inputMode, "BLOCK_ALL", StringComparison.OrdinalIgnoreCase);
-            bool targetOnly = !IsExplanationStep(step) && string.Equals(step.inputMode, "ALLOW_TARGET_ONLY", StringComparison.OrdinalIgnoreCase);
+            bool blocksAllInput = IsDialogPresentation(step) || !NeedsSceneNavigation(step) && !IsFeatureIntroduction(step)
+                && string.Equals(step.inputMode, "BLOCK_ALL", StringComparison.OrdinalIgnoreCase);
+            bool targetOnly = !IsDialogPresentation(step) && (NeedsSceneNavigation(step) || IsFeatureIntroduction(step)
+                || string.Equals(step.inputMode, "ALLOW_TARGET_ONLY", StringComparison.OrdinalIgnoreCase));
             ApplyInputPolicy(step, blocksAllInput, targetOnly);
             if (acknowledgeButton != null)
             {
                 bool needsMap = NeedsMapNavigation(step);
-                acknowledgeButton.gameObject.SetActive(targetMissing || isClientAck || needsMap);
+                acknowledgeButton.gameObject.SetActive(targetMissing || isClientAck && !IsAutomaticMapObservation(step)
+                    && !IsAutomaticFeatureAcknowledgement(step) || needsMap);
                 acknowledgeButton.interactable = !mutationRunning && !pendingRetryBlocked
                     && (targetMissing || needsMap || (isClientAck && IsStepReady(step)));
                 acknowledgeButtonText.text = mutationRunning ? "提交中..." : targetMissing ? "暂时收起" : needsMap ? "前往经营地图" : GetAcknowledgeLabel(step);
@@ -1419,7 +1725,7 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
             return;
         }
 
-        bool useCompact = !IsExplanationStep(step)
+        bool useCompact = !IsDialogPresentation(step)
             && (targetOnly || IsTargetPresentation(step.presentationType) || !string.IsNullOrEmpty(step.actionKey));
         if (useCompact)
         {
@@ -1428,7 +1734,7 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         else UseFullPanelLayout();
         PlayerOnboardingInputLock.SetState(blocksAllInput, targetOnly, step.actionKey, step.uiTargetKey, step.sceneCode);
         targetMissing = false;
-        if (IsExplanationStep(step))
+        if (IsDialogPresentation(step))
         {
             SetBackdrop(true, ShadeColor);
             DisableInputBlockers();
@@ -1447,6 +1753,23 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
             }
         }
         targetMissing = needsTarget && resolvedTarget == null;
+        string instruction = CurrentStepHint();
+        SetContentText(!string.IsNullOrEmpty(instruction) ? instruction : StepContent(step));
+        if (IsFeatureIntroduction(step) && IsStepReady(step)
+            && (step.actionKey != "OPEN_SUPPLY" || IsAutomaticFeatureAcknowledgement(step)))
+        {
+            SetContentText(IsAutomaticFeatureAcknowledgement(step)
+                ? step.actionKey == "OPEN_SUPPLY" ? "选择食物和数量，再确认补充工时。"
+                    : "选择一位空闲伙伴，安排到这座建筑。"
+                : step.actionKey == "OPEN_EXPANSION"
+                ? "这里显示解锁消耗和当前持有数量。点击「继续」，下一步按箭头完成解锁。"
+                : "这里显示可入驻的居民。点击「继续」，下一步选择居民安排入驻。");
+            ApplyTargetPresentation(step, false);
+            DisableInputBlockers();
+            SetBackdrop(true, ShadeColor);
+            PlayerOnboardingInputLock.SetState(true, false, step.actionKey, step.uiTargetKey, step.sceneCode);
+            return;
+        }
 
         if (step.stepCode == "OPEN_HOME_MAP" && IsStepReady(step))
         {
@@ -1457,7 +1780,7 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
             return;
         }
 
-        if (IsExplanationStep(step))
+        if (IsDialogPresentation(step))
         {
             SetBackdrop(true, ShadeColor);
             DisableInputBlockers();
@@ -1479,11 +1802,16 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
             DisableInputBlockers();
             ApplyTargetPresentation(step, false);
             string waitingHint = CurrentStepHint();
-            stateText.text = !string.IsNullOrEmpty(waitingHint) ? waitingHint : "正在寻找操作入口，也可先浏览页面或跳过此教程";
+            stateText.text = !string.IsNullOrEmpty(waitingHint) ? "操作入口准备中" : "正在寻找操作入口，请稍候";
             WarnMissingTarget(step);
             return;
         }
 
+        if (!blocksAllInput && needsTarget && ApplyTargetPresentation(step, false))
+        {
+            SetBackdrop(false, Color.clear);
+            return;
+        }
         SetBackdrop(
             blocksAllInput,
             blocksAllInput
@@ -1513,14 +1841,17 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
             return false;
         }
 
-        if (restrictToTarget)
-        {
-            SetInputBlockerRects(targetRect);
-        }
-        else
-        {
-            DisableInputBlockers();
-        }
+        Rect interactionRect = targetRect;
+        Rect destinationRect = default;
+        bool dragging = !targetNavigationPending && step.stepCode == "PLACE_FARM_LAND" && TryGetDragDestination(out destinationRect);
+        if (dragging)
+            interactionRect = Rect.MinMaxRect(Mathf.Min(targetRect.xMin, destinationRect.xMin),
+                Mathf.Min(targetRect.yMin, destinationRect.yMin), Mathf.Max(targetRect.xMax, destinationRect.xMax),
+                Mathf.Max(targetRect.yMax, destinationRect.yMax));
+        if (dragging) SetDragInputBlockerRects(targetRect, destinationRect);
+        else SetInputBlockerRects(targetRect);
+        foreach (Image blocker in inputBlockers)
+            if (blocker != null) blocker.raycastTarget = restrictToTarget;
 
         bool showHighlight = restrictToTarget || IsTargetPresentation(step == null ? null : step.presentationType);
         if (targetHighlight != null)
@@ -1532,13 +1863,23 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
             }
         }
 
-        PositionPanelAwayFrom(targetRect);
+        PositionPanelAwayFrom(interactionRect);
         string stepHint = CurrentStepHint();
         stateText.text = !string.IsNullOrEmpty(stepHint) ? stepHint
             : string.Equals(step.completionType, "BUSINESS_EVENT", StringComparison.OrdinalIgnoreCase)
             ? "完成目标操作后继续" : "准备好后，继续下一步";
         if (targetArrow != null)
         {
+            if (dragging)
+            {
+                targetArrow.gameObject.SetActive(true);
+                Vector2 travel = destinationRect.center - targetRect.center;
+                Vector2 position = Vector2.Lerp(targetRect.center, destinationRect.center, Mathf.Repeat(Time.unscaledTime * .6f, 1f));
+                SetRect(targetArrow.rectTransform, new Rect(position - Vector2.one * 30f, Vector2.one * 60f));
+                targetArrow.text = presentationFx.HasArrowGraphic ? string.Empty : "^";
+                targetArrow.rectTransform.localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(travel.y, travel.x) * Mathf.Rad2Deg - 90f);
+                return true;
+            }
             // 有高亮的目标都配一个弹动箭头；服务端没指定方向时，箭头放在提示面板的对侧，避免被面板盖住
             targetArrow.gameObject.SetActive(showHighlight
                 || string.Equals(step.presentationType, "ARROW", StringComparison.OrdinalIgnoreCase));
@@ -1572,6 +1913,28 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
 
     private RectTransform ResolveTarget(OnboardingStepData step)
     {
+        RectTransform intended = ResolveIntendedTarget(step);
+        bool observation = step != null && step.stepCode == "FOCUS_FREE_LAND"
+            && step.completionType == "CLIENT_ACK" && string.IsNullOrEmpty(routeHint);
+        bool formation = step != null && step.actionKey == "OPEN_FORMATION"
+            && intended != null && intended.name == "Onboarding Formation Region";
+        string hint;
+        RectTransform accessible = observation
+            ? PlayerOnboardingTargetAccess.ResolveObservation(intended, transform, out targetNavigationPending, out hint)
+            : formation ? PlayerOnboardingTargetAccess.ResolveFormation(intended, transform, out targetNavigationPending, out hint)
+            : PlayerOnboardingTargetAccess.Resolve(intended, transform, out targetNavigationPending, out hint);
+        if (step?.actionKey == "OPEN_EXPANSION" && intended != null
+            && (intended.name == "Close Panel Button" || intended.name == "Close List" || intended.name == "Instant Finish Cancel"))
+        {
+            targetNavigationPending = true;
+            hint = "先点击「×」关闭当前建筑窗口，再解锁新的地块";
+        }
+        if (targetNavigationPending) routeHint = hint;
+        return accessible;
+    }
+
+    private RectTransform ResolveIntendedTarget(OnboardingStepData step)
+    {
         if (step == null || !IsSupportedStep(step))
         {
             return null;
@@ -1579,6 +1942,8 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
 
         routeHint = null;
         homeHint = null;
+        if (currentSnapshot != null && PlayerOnboardingCatalog.IsPage(currentSnapshot.guideCode))
+            return ResolvePageTarget(step);
         RectTransform route = ResolveSceneRoute(step, out string hint);
         if (route != null)
         {
@@ -1586,6 +1951,11 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
             return route;
         }
 
+        if (NeedsSceneNavigation(step))
+        {
+            routeHint = hint ?? "正在准备返回入口，请稍候";
+            return null;
+        }
         HomePageUI home = FindObjectOfType<HomePageUI>(true);
         RectTransform rewardConfirmation = home != null ? home.ResolveOnboardingRewardConfirmation() : null;
         if (rewardConfirmation != null) return rewardConfirmation;
@@ -1607,6 +1977,7 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
                 navigationAttempts = 3;
                 return navigationTarget;
             }
+            if (HomePageActions.Contains(step.actionKey)) return null;
         }
 
         ResolveGameplayBridge();
@@ -1626,6 +1997,7 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
                     navigationAttempts = 3;
                     return gameplayTarget;
                 }
+                if (!string.IsNullOrEmpty(gameplayHint?.GetValue(null) as string)) return null;
             }
             catch (Exception exception)
             {
@@ -1734,7 +2106,7 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
     /// <summary>这一步的操作在哪个场景里完成；不确定时返回 null（不做路由，按原逻辑处理）。</summary>
     private static string RequiredSceneFor(OnboardingStepData step)
     {
-        if (step == null || IsExplanationStep(step)) return null;
+        if (step == null || step.stepCode == "WELCOME" || step.stepCode == "FINISH") return null;
         string action = step.actionKey ?? string.Empty;
         if (step.stepCode == "OPEN_HOME_MAP" || action == "OPEN_HOME_MAP") return null;   // 本身就是「去经营地图」这一步，由原逻辑高亮入口
         if (HomePageActions.Contains(action)) return HomeSceneName;
@@ -1810,7 +2182,7 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
             return;
         }
 
-        boundTargetButton = target.GetComponent<Button>();
+        boundTargetButton = target.GetComponentInParent<Button>();
         if (boundTargetButton != null)
         {
             boundTargetButton.onClick.AddListener(HandleTargetActivated);
@@ -1840,9 +2212,12 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
 
     private IEnumerator RefreshAfterTargetActivation()
     {
+        nextTargetResolveTime = 0f;
+        yield return null;
+        nextTargetResolveTime = 0f;
         yield return new WaitForSecondsRealtime(TargetRefreshDelaySeconds);
         targetActivationRefreshCoroutine = null;
-        RefreshCurrent();
+        RenderSnapshot();
     }
 
     private bool TryGetTargetRect(RectTransform target, out Rect targetRect)
@@ -1861,6 +2236,21 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
 
         Vector3[] worldCorners = new Vector3[4];
         target.GetWorldCorners(worldCorners);
+        Image targetImage = target.GetComponent<Image>();
+        if (targetImage != null && targetImage.preserveAspect && targetImage.sprite != null)
+        {
+            Rect drawn = target.rect;
+            float aspect = targetImage.sprite.rect.width / targetImage.sprite.rect.height;
+            Vector2 size = drawn.size;
+            if (size.x / size.y > aspect) size.x = size.y * aspect;
+            else size.y = size.x / aspect;
+            Vector2 minimumCorner = drawn.center - size * .5f;
+            Vector2 maximumCorner = drawn.center + size * .5f;
+            worldCorners[0] = target.TransformPoint(minimumCorner);
+            worldCorners[1] = target.TransformPoint(new Vector2(minimumCorner.x, maximumCorner.y));
+            worldCorners[2] = target.TransformPoint(maximumCorner);
+            worldCorners[3] = target.TransformPoint(new Vector2(maximumCorner.x, minimumCorner.y));
+        }
         Vector2 minimum = new Vector2(float.PositiveInfinity, float.PositiveInfinity);
         Vector2 maximum = new Vector2(float.NegativeInfinity, float.NegativeInfinity);
         for (int index = 0; index < worldCorners.Length; index++)
@@ -1894,12 +2284,44 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
 
     private void SetInputBlockerRects(Rect targetRect)
     {
+        DisableInputBlockers();
         RectTransform overlayRect = overlayObject.GetComponent<RectTransform>();
         Rect bounds = overlayRect.rect;
         SetInputBlocker(0, Rect.MinMaxRect(bounds.xMin, bounds.yMin, targetRect.xMin, bounds.yMax));
         SetInputBlocker(1, Rect.MinMaxRect(targetRect.xMax, bounds.yMin, bounds.xMax, bounds.yMax));
         SetInputBlocker(2, Rect.MinMaxRect(targetRect.xMin, bounds.yMin, targetRect.xMax, targetRect.yMin));
         SetInputBlocker(3, Rect.MinMaxRect(targetRect.xMin, targetRect.yMax, targetRect.xMax, bounds.yMax));
+    }
+
+    private void SetDragInputBlockerRects(Rect source, Rect destination)
+    {
+        DisableInputBlockers();
+        dragMaskRects.Clear();
+        dragMaskRects.Add(overlayObject.GetComponent<RectTransform>().rect);
+        SubtractDragMaskHole(source);
+        SubtractDragMaskHole(destination);
+        for (int index = 0; index < dragMaskRects.Count; index++) SetInputBlocker(index, dragMaskRects[index]);
+    }
+
+    private void SubtractDragMaskHole(Rect hole)
+    {
+        for (int index = dragMaskRects.Count - 1; index >= 0; index--)
+        {
+            Rect rect = dragMaskRects[index];
+            if (!rect.Overlaps(hole)) continue;
+            Rect cut = Rect.MinMaxRect(Mathf.Max(rect.xMin, hole.xMin), Mathf.Max(rect.yMin, hole.yMin),
+                Mathf.Min(rect.xMax, hole.xMax), Mathf.Min(rect.yMax, hole.yMax));
+            dragMaskRects.RemoveAt(index);
+            AddDragMaskRect(Rect.MinMaxRect(rect.xMin, rect.yMin, cut.xMin, rect.yMax));
+            AddDragMaskRect(Rect.MinMaxRect(cut.xMax, rect.yMin, rect.xMax, rect.yMax));
+            AddDragMaskRect(Rect.MinMaxRect(cut.xMin, rect.yMin, cut.xMax, cut.yMin));
+            AddDragMaskRect(Rect.MinMaxRect(cut.xMin, cut.yMax, cut.xMax, rect.yMax));
+        }
+    }
+
+    private void AddDragMaskRect(Rect rect)
+    {
+        if (rect.width > 0f && rect.height > 0f) dragMaskRects.Add(rect);
     }
 
     private void SetInputBlocker(int index, Rect rect)
@@ -1966,6 +2388,10 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
             panelRect.anchoredPosition = authoredPanelPosition;
             return;
         }
+        RectTransform context = ResolveTargetContext();
+        if (context != null && TryGetTargetRect(context, out Rect contextRect))
+            targetRect = Rect.MinMaxRect(Mathf.Min(targetRect.xMin, contextRect.xMin), Mathf.Min(targetRect.yMin, contextRect.yMin),
+                Mathf.Max(targetRect.xMax, contextRect.xMax), Mathf.Max(targetRect.yMax, contextRect.yMax));
         int buttonVisibility = (acknowledgeButton.gameObject.activeSelf ? 1 : 0) | (skipButton.gameObject.activeSelf ? 2 : 0);
         if (panelLayoutCached && cachedPanelTarget == targetRect && cachedPanelBounds == bounds
             && cachedPanelTargetTransform == resolvedTarget && cachedPanelContent == contentText.text
@@ -2007,11 +2433,12 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
             Vector2 size = new Vector2(Mathf.Min(480f, safe.width), Mathf.Min(220f, safe.height));
             List<Rect> controls = new List<Rect>();
             List<Rect> labels = new List<Rect>();
-            if (resolvedTarget != null)
+            RectTransform contentRoot = context != null ? context : resolvedTarget;
+            if (contentRoot != null)
             {
-                foreach (Selectable control in resolvedTarget.GetComponentsInChildren<Selectable>())
+                foreach (Selectable control in contentRoot.GetComponentsInChildren<Selectable>())
                     if (control.isActiveAndEnabled && TryGetTargetRect(control.transform as RectTransform, out Rect controlRect)) controls.Add(controlRect);
-                foreach (TMP_Text label in resolvedTarget.GetComponentsInChildren<TMP_Text>())
+                foreach (TMP_Text label in contentRoot.GetComponentsInChildren<TMP_Text>())
                     if (label.isActiveAndEnabled && !string.IsNullOrEmpty(label.text) && TryGetTargetRect(label.rectTransform, out Rect labelRect)) labels.Add(labelRect);
             }
             float leastObstruction = float.PositiveInfinity;
@@ -2036,6 +2463,15 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         panelRect.SetAsLastSibling();
     }
 
+    private RectTransform ResolveTargetContext()
+    {
+        for (Transform parent = resolvedTarget; parent != null; parent = parent.parent)
+            if (parent.name == "Instant Finish Popup" || parent.name == "Global Production Work Time Popup"
+                || parent.name == "Window" && parent.parent != null && parent.parent.name == "Land Slot Purchase Panel")
+                return parent as RectTransform;
+        return null;
+    }
+
     private float CompactPanelHeight(float width)
     {
         if (measuredCompactWidth == width && measuredCompactContent == contentText.text) return measuredCompactHeight;
@@ -2044,7 +2480,7 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         float bodyHeight = contentText.GetPreferredValues(contentText.text, Mathf.Max(200f, width - (paperSkin ? 112f : 66f)), float.PositiveInfinity).y;
         measuredCompactWidth = width;
         measuredCompactContent = contentText.text;
-        measuredCompactHeight = (paperSkin ? 172f : 156f) + Mathf.Clamp(bodyHeight + 4f, 44f, 112f);
+        measuredCompactHeight = (paperSkin ? 194f : 178f) + Mathf.Clamp(bodyHeight + 4f, 44f, 112f);
         return measuredCompactHeight;
     }
 
@@ -2079,8 +2515,11 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
 
     private void ResetTargetPresentation()
     {
+        panelLayoutCached = false;
         UnbindTargetButton();
         resolvedTarget = null;
+        targetNavigationPending = false;
+        routeHint = null;
         nextTargetResolveTime = 0f;
         missingTargetWarningSignature = string.Empty;
         DisableInputBlockers();
@@ -2119,6 +2558,13 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
 
     private void AcknowledgeCurrentStep()
     {
+        if (skipConfirmationIdentity != null)
+        {
+            skipConfirmationIdentity = null;
+            messageMode = presentationUnsupported = false;
+            RenderSnapshot();
+            return;
+        }
         if (retryPendingOnClick && !mutationRunning)
         {
             retryPendingOnClick = false;
@@ -2157,8 +2603,8 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         if (mutationRunning || pendingRetryBlocked || messageMode) return;
         if (currentSnapshot != null && NeedsMapNavigation(currentSnapshot.currentStep))
         {
-            RectTransform entry = ResolveBuiltInActionTarget("OPEN_HOME_MAP");
-            Button entryButton = entry == null ? null : entry.GetComponent<Button>();
+            RectTransform entry = ResolveTarget(currentSnapshot.currentStep);
+            Button entryButton = entry == null ? null : entry.GetComponentInParent<Button>();
             if (entryButton != null && entryButton.interactable) entryButton.onClick.Invoke();
             else Debug.LogWarning("未找到可用的经营地图入口，等待场景加载。", this);
             return;
@@ -2191,17 +2637,26 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
             return;
         }
 
+        if (skipConfirmationIdentity != SkipIdentity(currentSnapshot))
+        {
+            skipConfirmationIdentity = SkipIdentity(currentSnapshot);
+            ShowSkipConfirmation();
+            return;
+        }
+        messageMode = presentationUnsupported = false;
+        skipConfirmationIdentity = null;
         BeginMutation(true);
     }
 
     private void BeginMutation(bool skip)
     {
-        if (!CanDisplayStep(currentSnapshot) || !IsSupportedSnapshot(currentSnapshot) || !skip && !IsSupportedStep(currentSnapshot.currentStep))
+        if (!(skip ? CanSkipSnapshot(currentSnapshot) : CanDisplayStep(currentSnapshot))
+            || !IsSupportedSnapshot(currentSnapshot) || !skip && !IsSupportedStep(currentSnapshot.currentStep))
         {
             return;
         }
 
-        string stepCode = currentSnapshot.currentStep.stepCode ?? string.Empty;
+        string stepCode = currentSnapshot.currentStep?.stepCode ?? string.Empty;
         if (!skip && !string.Equals(currentSnapshot.currentStep.completionType, "CLIENT_ACK", StringComparison.OrdinalIgnoreCase))
         {
             Debug.LogWarning("当前新手引导步骤必须由真实业务事件完成，不能调用 ACK：" + stepCode, this);
@@ -2347,12 +2802,39 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         gameplayOpenPage = bridge.GetMethod("OpenPage", BindingFlags.Public | BindingFlags.Static);
         gameplayPresentationSuspended = bridge.GetMethod("IsPresentationSuspended", BindingFlags.Public | BindingFlags.Static);
         gameplayHint = bridge.GetProperty("CurrentHint", BindingFlags.Public | BindingFlags.Static);
+        gameplayDragDestination = bridge.GetProperty("DragDestination", BindingFlags.Public | BindingFlags.Static);
+    }
+
+    private bool TryGetDragDestination(out Rect destination)
+    {
+        destination = default;
+        ResolveGameplayBridge();
+        try { return TryGetTargetRect(gameplayDragDestination?.GetValue(null) as RectTransform, out destination); }
+        catch (Exception) { return false; }
+    }
+
+    private static string StepContent(OnboardingStepData step)
+    {
+        if (!string.IsNullOrWhiteSpace(step.content)) return step.content;
+        if (step.stepCode == "PLACE_FARM_LAND") return "先打开建造栏，按住农场地块的颜料罐，沿箭头拖到高亮空地上，再松开完成放置。";
+        if (step.stepCode == "START_FARM_BUILD") return "选择农场开始建造。开始后点击「加速」，查看万能彩墨费用，确认后即可立即完成建造。";
+        if (step.stepCode == "COMPLETE_FARM_BUILD") return "建造需要时间。点击农场的「加速」，查看万能彩墨费用，确认后即可立即完成；也可以等待自然建成。";
+        if (step.actionKey == "OPEN_NPC_UPGRADE") return "选择已拥有的伙伴，打开培养窗口，查看升级所需资源，再点击升级按钮提升伙伴等级。";
+        if (step.actionKey == "OPEN_PRODUCTION") return "农场产物成熟后，地块内会出现悬浮产物。点击箭头指向的产物即可收取。";
+        if (step.actionKey == "OPEN_SUPPLY" && step.completionType == "CLIENT_ACK")
+            return "食品可补充建筑的生产工时。打开面板查看食品与工时，本次查看无需消耗食物。";
+        if (step.actionKey == "OPEN_SUPPLY") return "建筑生产会消耗工时。打开补充工时，选择食物和数量，再确认补充，建筑就能继续生产。";
+        if (step.actionKey == "OPEN_NPC_SETTLEMENT") return "点击已建成的建筑，打开「分配居民」，选择一位空闲伙伴入驻。";
+        if (step.actionKey == "OPEN_EXPANSION") return "点击箭头指向的未解锁地块，查看所需材料或货币及当前余额，再点击「净化」或「购买」。解锁成功后即可放置地块。";
+        return string.IsNullOrEmpty(step.content) ? "请按照当前提示完成操作。" : step.content;
     }
 
     private bool IsGameplaySuspended(OnboardingStepData step)
     {
         if (step == null || !IsSupportedStep(step)) return false;
         HomePageUI home = FindObjectOfType<HomePageUI>();
+        if (home != null && home.RequiresStarterSelection) return true;
+        if (home != null && home.IsOnboardingSummonPresentationActive) return true;
         if (step.actionKey != "OPEN_GENDER_SELECTION" && !IsExplanationStep(step) && home != null && home.HasActiveStarterSelection) return true;
         ResolveGameplayBridge();
         try
@@ -2383,7 +2865,13 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
     private bool IsStepReady(OnboardingStepData step)
     {
         if (step == null || pendingRetryBlocked || !IsSupportedStep(step)) return false;
-        if (IsExplanationStep(step)) return true;
+        if (targetNavigationPending) return false;
+        if (currentSnapshot != null && PlayerOnboardingCatalog.IsPage(currentSnapshot.guideCode))
+            return CanPresentPage(currentSnapshot);
+        if (step.actionKey == "OPEN_SUPPLY" && step.completionType == "CLIENT_ACK"
+            && confirmedSupplyStep != null && confirmedSupplyStep == BusinessStepIdentity(currentSnapshot)) return true;
+        if (NeedsSceneNavigation(step)) return false;
+        if (IsExplanationStep(step) && !IsFeatureIntroduction(step)) return true;
         HomePageUI home = FindObjectOfType<HomePageUI>(true);
         if (HomePageActions.Contains(step.actionKey ?? string.Empty))
             return home != null && home.IsOnboardingNavigationReady(JsonUtility.ToJson(step));
@@ -2561,11 +3049,20 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         }
 
         ApplySnapshot(response);
-        RefreshCurrent();
+        if (IsTerminalStatus(response.status)) RefreshCurrent();
     }
 
     private void HandleQueryFailure(int code, UnityWebRequest request)
     {
+        if (code == 2014) { HideOverlay(false); return; }
+        if (code == 8007 || request != null && request.responseCode == 426)
+        {
+            HideOverlay(false);
+            ShowMessage("需要更新游戏", "当前教程需要更新客户端后继续，已有进度会保留。", true, false, false);
+            returnToUpdateFlow = true;
+            acknowledgeButtonText.text = "检查更新";
+            return;
+        }
         string message = ApiRequestUtility.GetErrorMessage(request, "新手引导查询失败");
         queryFailureCount++;
         nextQueryTime = Time.unscaledTime + GetRetryDelay(request,
@@ -2573,6 +3070,12 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         if (request != null && request.responseCode == 403 && code != 8006)
         {
             ReturnToAccessCheck();
+            return;
+        }
+        if (ShouldPreserveCurrentStep(code, request))
+        {
+            Debug.LogWarning("引导进度暂未同步，保留当前操作并自动重试。", this);
+            ScheduleQueryRetry();
             return;
         }
         if (code == 8001)
@@ -2599,9 +3102,32 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         }
     }
 
+    private bool ShouldPreserveCurrentStep(int code, UnityWebRequest request)
+    {
+        return CanDisplayStep(currentSnapshot) && IsSupportedSnapshot(currentSnapshot)
+            && (code == 8004 || request != null && (request.result == UnityWebRequest.Result.ConnectionError
+                || request.responseCode == 429 || request.responseCode >= 500));
+    }
+
     private void HandleMutationFailure(int code, UnityWebRequest request)
     {
+        if (code == 2014)
+        {
+            ClearPendingMutation(GameSession.PlayerId);
+            HideOverlay(false);
+            return;
+        }
         string message = ApiRequestUtility.GetErrorMessage(request, "新手引导操作失败");
+        if (code == 8007 || request != null && request.responseCode == 426)
+        {
+            ClearPendingMutation(GameSession.PlayerId);
+            if (currentSnapshot != null) currentSnapshot.available = false;
+            HideOverlay(false);
+            ShowMessage("需要更新游戏", "当前教程需要更新客户端后继续，已有进度会保留。", true, false, false);
+            returnToUpdateFlow = true;
+            acknowledgeButtonText.text = "检查更新";
+            return;
+        }
         if (request != null && request.responseCode == 403 && code != 8006)
         {
             ReturnToAccessCheck();
@@ -2614,14 +3140,18 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
             || code == 8004
             || code == 8006)
         {
+            HideOverlay(false);
             if (code == 8006 && currentSnapshot != null) currentSnapshot.allowSkip = false;
             ClearPendingMutation(GameSession.PlayerId);
             hasPendingMutation = false;
             pendingMutationKey = string.Empty;
             pendingMutationStepCode = string.Empty;
             pendingMutationRequest = null;
-            ShowRecoveryMessage("引导状态同步中", "正在重新查询当前进度，可以先收起提示。", true, true);
-            RefreshCurrent();
+            featureObservationStartedAt = -1f;
+            if (!CanDisplayStep(currentSnapshot) || code != 409 && code != 8002 && code != 8004
+                && !(code >= 4090 && code < 4100))
+                ShowRecoveryMessage("引导状态同步中", "正在重新查询当前进度，可以先收起提示。", true, true);
+            RefreshProgress();
             return;
         }
 
@@ -2670,6 +3200,7 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         SetContentText(message);
         targetText.text = string.Empty;
         stateText.text = string.Empty;
+        UpdateExitControl();
         acknowledgeButton.gameObject.SetActive(showAcknowledge);
         acknowledgeButton.interactable = showAcknowledge && !mutationRunning;
         skipButton.gameObject.SetActive(showSkip);
@@ -2681,6 +3212,7 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
 
     private void ShowOverlayHierarchy()
     {
+        presentationFx.DestroyGhost();
         if (overlayObject == null || panelRect == null) return;
         Canvas canvas = overlayObject.GetComponentInParent<Canvas>(true);
         if (canvas == null)
@@ -2715,13 +3247,30 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
             && (step.stepCode == "WELCOME" || step.stepCode == "INTRO" || step.stepCode == "FINISH");
     }
 
-    private void HideOverlay()
+    private static bool IsFeatureIntroduction(OnboardingStepData step)
+    {
+        return step != null && step.stepCode == "INTRO" && step.completionType == "CLIENT_ACK"
+            && (step.actionKey == "OPEN_SUPPLY" || step.actionKey == "OPEN_NPC_SETTLEMENT" || step.actionKey == "OPEN_EXPANSION");
+    }
+
+    private static bool NeedsSceneNavigation(OnboardingStepData step)
+    {
+        string required = RequiredSceneFor(step);
+        return required != null && required != SceneManager.GetActiveScene().name;
+    }
+
+    private static bool IsDialogPresentation(OnboardingStepData step)
+        => IsExplanationStep(step) && step.presentationType == "DIALOG"
+            && !NeedsSceneNavigation(step) && !IsFeatureIntroduction(step);
+
+    private void HideOverlay(bool animate = true)
     {
         returnToUpdateFlow = false;
         PlayerPrefs.SetString("weijun.onboarding.stepCode", string.Empty);
         messageMode = false;
         presentationFx.HideToast();
-        presentationFx.PlayHide();   // 先留一个淡出的残影，再真正隐藏
+        if (animate) presentationFx.PlayHide();
+        else presentationFx.DestroyGhost();
         ResetTargetPresentation();
         if (overlayObject != null)
         {
@@ -2768,8 +3317,20 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
 
     private void ClearSnapshot()
     {
+        ClearPageGuides();
+        if (!IsSessionCurrent(snapshotPlayerId, snapshotToken)) acceptedSnapshots.Clear();
         FindObjectOfType<HomePageUI>(true)?.HideStarterSelection();
         currentSnapshot = null;
+        automaticObservationIdentity = null;
+        automaticObservationStartedAt = -1f;
+        featureObservationIdentity = null;
+        featureObservationStartedAt = -1f;
+        automaticFeatureAttempt = null;
+        nextAutomaticFeatureAttemptTime = 0f;
+        completedBusinessStep = null;
+        completedBusinessSteps.Clear();
+        confirmedSupplyStep = null;
+        targetNavigationPending = false;
         lastSnapshotDiagnostic = null;
         snoozedStepIdentity = null;
         guideSnapshots.Clear();
@@ -2808,9 +3369,17 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
 
     private IEnumerator RetryQueryRoutine()
     {
-        yield return new WaitForSecondsRealtime(Mathf.Max(QueryRetryDelaySeconds, nextQueryTime - Time.unscaledTime));
+        yield return new WaitForSecondsRealtime(QueryResumeDelay(Time.unscaledTime));
         queryRetryCoroutine = null;
-        RefreshCurrent();
+        RefreshProgress();
+    }
+
+    private float QueryResumeDelay(float now)
+    {
+        float delay = Mathf.Max(.15f, nextQueryTime - now);
+        if (hasPendingMutation) delay = Mathf.Max(delay, nextPendingRetryTime - now);
+        if (currentSnapshot?.status == "PAUSED") delay = Mathf.Max(delay, QueryRetryDelaySeconds);
+        return delay;
     }
 
     private void StopQueryRetry()
@@ -2882,13 +3451,13 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         bool input = step.inputMode == "BLOCK_ALL" || step.inputMode == "ALLOW_TARGET_ONLY" || step.inputMode == "ALLOW_ALL";
         return presentation && input && (step.completionType == "CLIENT_ACK" || step.completionType == "BUSINESS_EVENT")
             && (string.IsNullOrEmpty(step.actionKey) || SupportedActions.Contains(step.actionKey))
-            && (string.IsNullOrEmpty(step.uiTargetKey) || SupportedTargets.Contains(step.uiTargetKey));
+            && (string.IsNullOrEmpty(step.uiTargetKey) || SupportedTargets.Contains(step.uiTargetKey)
+                || PlayerOnboardingCatalog.PageTargets.Contains(step.uiTargetKey));
     }
 
     private static string StepIdentity(OnboardingCurrentData snapshot)
     {
-        return snapshot == null ? string.Empty : snapshot.guideCode + "/" + snapshot.guideVersion + "/"
-            + snapshot.stateVersion + "/" + (snapshot.currentStep == null ? "" : snapshot.currentStep.stepCode);
+        return BusinessStepIdentity(snapshot);
     }
 
     private bool ShouldActivateNavigation(OnboardingStepData step)
@@ -3070,6 +3639,7 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
     private sealed class OnboardingCurrentData
     {
         public bool available;
+        public string unavailableReason;
         public int contractVersion;
         public long minimumClientVersionCode;
         public string guideCode;
@@ -3106,6 +3676,7 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         public string arrowDirection;
         public string animation;
         public string optionCode;
+        public string[] sceneCodes;
     }
 
     [Serializable]
@@ -3116,6 +3687,10 @@ public sealed class PlayerOnboardingManager : MonoBehaviour
         public long buildingConfigId;
         public long playerLandId;
         public long playerBuildingId;
+        public OnboardingEquipmentTarget equipmentTarget;
+        public OnboardingEquipmentTarget equipmentGrowthTarget;
+        public OnboardingNpcTarget npcTarget;
+        public OnboardingLandSlotTarget landSlotTarget;
     }
 
     [Serializable]

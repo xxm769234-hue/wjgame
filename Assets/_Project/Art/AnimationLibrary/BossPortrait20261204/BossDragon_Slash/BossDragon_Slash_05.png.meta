@@ -1,0 +1,441 @@
+fileFormatVersion: 2
+guid: 9c5d2da932405748b3e50d917557fbef
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 133.33333333333334
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BossDragon_Slash_0035
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1487
+        width: 841
+        height: 483
+      alignment: 9
+      pivot:
+        x: 0.7162843481309341
+        y: 0.04262660969413967
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f38e5653c8d5280b7ee83144056b030
+      internalID: 21300070
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Slash_0036
+      rect:
+        serializedVersion: 2
+        x: 847
+        y: 1491
+        width: 740
+        height: 479
+      alignment: 9
+      pivot:
+        x: 0.6775609956461021
+        y: 0.03463184234294259
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 220f1c9767bb543d9bd2af63252d355d
+      internalID: 21300072
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Slash_0037
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 995
+        width: 737
+        height: 488
+      alignment: 9
+      pivot:
+        x: 0.6884601584506317
+        y: 0.0524357632833391
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7e1d11567c450849757bcec712e3945
+      internalID: 21300074
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Slash_0038
+      rect:
+        serializedVersion: 2
+        x: 743
+        y: 993
+        width: 746
+        height: 490
+      alignment: 9
+      pivot:
+        x: 0.6801543388446589
+        y: 0.056303372412794817
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e24a5440b0765a129cbf879ee73afa5a
+      internalID: 21300076
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Slash_0039
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 503
+        width: 555
+        height: 486
+      alignment: 9
+      pivot:
+        x: 0.5700813275281361
+        y: 0.04853632197997837
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: faf5f1f4f8b55a02b8919093aa71e666
+      internalID: 21300078
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Slash_0040
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 504
+        width: 566
+        height: 485
+      alignment: 9
+      pivot:
+        x: 0.5784366374171653
+        y: 0.0465745412005556
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2339baf45e4f53568c0976ec9678ca46
+      internalID: 21300080
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Slash_0041
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 499
+        width: 602
+        height: 490
+      alignment: 9
+      pivot:
+        x: 0.6036464066081654
+        y: 0.056303372412794817
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d76abc7c398056b8abec3e42e27f7470
+      internalID: 21300082
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Slash_0042
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 568
+        height: 493
+      alignment: 9
+      pivot:
+        x: 0.6010477760178091
+        y: 0.06204594823989751
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 946c1e2d3c4450e0bdaae4e256c341de
+      internalID: 21300084
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Slash_0043
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 2
+        width: 516
+        height: 493
+      alignment: 9
+      pivot:
+        x: 0.5511533658490612
+        y: 0.06204594823989751
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37ea030142135f2dbabf0b5b3d8f64d0
+      internalID: 21300086
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Slash_0044
+      rect:
+        serializedVersion: 2
+        x: 1094
+        y: 2
+        width: 510
+        height: 493
+      alignment: 9
+      pivot:
+        x: 0.5439120328982658
+        y: 0.06204594823989751
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5423f882c4e159ae943410332a043d02
+      internalID: 21300088
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Slash_0045
+      rect:
+        serializedVersion: 2
+        x: 1608
+        y: 112
+        width: 426
+        height: 383
+      alignment: 9
+      pivot:
+        x: 0.49153787976083463
+        y: 0.07986593337407177
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d003bbb217d8519d8f89770d614a24fe
+      internalID: 21300090
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 30590b23812651cda69318d3739ad48c
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      BossDragon_Slash_0035: 21300070
+      BossDragon_Slash_0036: 21300072
+      BossDragon_Slash_0037: 21300074
+      BossDragon_Slash_0038: 21300076
+      BossDragon_Slash_0039: 21300078
+      BossDragon_Slash_0040: 21300080
+      BossDragon_Slash_0041: 21300082
+      BossDragon_Slash_0042: 21300084
+      BossDragon_Slash_0043: 21300086
+      BossDragon_Slash_0044: 21300088
+      BossDragon_Slash_0045: 21300090
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

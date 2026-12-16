@@ -182,8 +182,28 @@ public sealed class BuildPanelController : MonoBehaviour
     {
         foreach (LandDragItem item in runtimeLandItems)
             if (item != null && item.isActiveAndEnabled && item.Config != null && item.Config.landId == landConfigId)
-                return item.transform as RectTransform;
+            {
+                RectTransform target = item.OnboardingTarget;
+                if (target != null) RevealLandItem(target);
+                return target;
+            }
         return null;
+    }
+
+    private static void RevealLandItem(RectTransform target)
+    {
+        ScrollRect scroll = target.GetComponentInParent<ScrollRect>();
+        if (scroll == null || scroll.viewport == null || scroll.content == null) return;
+        Canvas.ForceUpdateCanvases();
+        Bounds bounds = RectTransformUtility.CalculateRelativeRectTransformBounds(scroll.viewport, target);
+        Rect viewport = scroll.viewport.rect;
+        float offset = bounds.min.y < viewport.yMin ? viewport.yMin - bounds.min.y
+            : bounds.max.y > viewport.yMax ? viewport.yMax - bounds.max.y : 0f;
+        if (Mathf.Abs(offset) <= .5f) return;
+        scroll.StopMovement();
+        Vector3 localOffset = scroll.content.parent.InverseTransformVector(scroll.viewport.TransformVector(new Vector3(0f, offset, 0f)));
+        scroll.content.anchoredPosition += new Vector2(localOffset.x, localOffset.y);
+        Canvas.ForceUpdateCanvases();
     }
 
     public void SetRemoteAvailableLands(IReadOnlyList<LandConfig> configs)
@@ -201,8 +221,11 @@ public sealed class BuildPanelController : MonoBehaviour
 
     private IReadOnlyList<LandDragItem> RebuildLandDragItems(int requiredCount)
     {
-        ClearRuntimeLandItems();
-        if (requiredCount <= 0) return runtimeLandItems;
+        if (requiredCount <= 0)
+        {
+            ClearRuntimeLandItems();
+            return runtimeLandItems;
+        }
 
         LandDragItem prefab = ResolveLandDragItemPrefab();
         RectTransform parent = ResolveRuntimeLandItemRoot();
@@ -213,7 +236,14 @@ public sealed class BuildPanelController : MonoBehaviour
         }
 
         ConfigureRuntimeLandList(parent, requiredCount);
-        for (int i = 0; i < requiredCount; i++)
+        // Availability refreshes must not destroy the EventSystem's current drag owner.
+        while (runtimeLandItems.Count > requiredCount)
+        {
+            int last = runtimeLandItems.Count - 1;
+            if (runtimeLandItems[last] != null) Destroy(runtimeLandItems[last].gameObject);
+            runtimeLandItems.RemoveAt(last);
+        }
+        for (int i = runtimeLandItems.Count; i < requiredCount; i++)
         {
             LandDragItem item = Instantiate(prefab, parent);
             item.name = $"Land Drag Item Runtime {i + 1}";

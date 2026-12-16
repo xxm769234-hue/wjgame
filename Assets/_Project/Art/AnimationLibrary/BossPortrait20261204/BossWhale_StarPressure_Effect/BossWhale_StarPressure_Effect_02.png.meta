@@ -1,0 +1,553 @@
+fileFormatVersion: 2
+guid: 6d1d3a89364352fd857fa0f28045b0e0
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 100
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BossWhale_StarPressure_Effect_0015
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1569
+        width: 592
+        height: 433
+      alignment: 9
+      pivot:
+        x: 0.5181278839815425
+        y: -0.008618261702247443
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c3bc9360efe5fcb88dd30c6db3045d3
+      internalID: 21300030
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarPressure_Effect_0016
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 1554
+        width: 592
+        height: 448
+      alignment: 9
+      pivot:
+        x: 0.5181278839815425
+        y: -0.008329703832752555
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e1ed5e15fc05a7f8de711972a959add
+      internalID: 21300032
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarPressure_Effect_0017
+      rect:
+        serializedVersion: 2
+        x: 1194
+        y: 1582
+        width: 592
+        height: 420
+      alignment: 9
+      pivot:
+        x: 0.5181278839815425
+        y: -0.008885017421602859
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 208eb36f8b9954b78e6562431c412de8
+      internalID: 21300034
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarPressure_Effect_0018
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1131
+        width: 592
+        height: 419
+      alignment: 9
+      pivot:
+        x: 0.5181278839815425
+        y: -0.008906222713778389
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f2bc238e15a5549afec29c978681a14
+      internalID: 21300036
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarPressure_Effect_0019
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 1127
+        width: 592
+        height: 423
+      alignment: 9
+      pivot:
+        x: 0.5181278839815425
+        y: -0.008822003113648114
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f4ee76db0a8540f87d34f6844bf7b53
+      internalID: 21300038
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarPressure_Effect_0020
+      rect:
+        serializedVersion: 2
+        x: 1194
+        y: 1127
+        width: 592
+        height: 423
+      alignment: 9
+      pivot:
+        x: 0.5181278839815425
+        y: -0.008822003113648114
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7461c5a1fcb851d7962463d1ca384ae7
+      internalID: 21300040
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarPressure_Effect_0021
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 703
+        width: 592
+        height: 420
+      alignment: 9
+      pivot:
+        x: 0.5181278839815425
+        y: -0.008885017421602859
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b86b732408c5e0fa13cc845103aa296
+      internalID: 21300042
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarPressure_Effect_0022
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 712
+        width: 592
+        height: 411
+      alignment: 9
+      pivot:
+        x: 0.5181278839815425
+        y: -0.009079579846893449
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4caff2fb21c6577d8a9a7902d5c61232
+      internalID: 21300044
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarPressure_Effect_0023
+      rect:
+        serializedVersion: 2
+        x: 1194
+        y: 721
+        width: 592
+        height: 402
+      alignment: 9
+      pivot:
+        x: 0.5181278839815425
+        y: -0.009282854022570008
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcee19e8295a59b79901c1e283f7990f
+      internalID: 21300046
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarPressure_Effect_0024
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 324
+        width: 592
+        height: 375
+      alignment: 9
+      pivot:
+        x: 0.5181278839815425
+        y: -0.00995121951219513
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1606d187b23d57fd998881025395d57b
+      internalID: 21300048
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarPressure_Effect_0025
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 321
+        width: 592
+        height: 378
+      alignment: 9
+      pivot:
+        x: 0.5181278839815425
+        y: -0.009872241579558683
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edb19a9856b65024965a70984f95cbdf
+      internalID: 21300050
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarPressure_Effect_0026
+      rect:
+        serializedVersion: 2
+        x: 1194
+        y: 402
+        width: 592
+        height: 297
+      alignment: 9
+      pivot:
+        x: 0.5181278839815425
+        y: -0.009197667734253123
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5e74e2b410256acab79c4614453d095
+      internalID: 21300052
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarPressure_Effect_0027
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 4
+        width: 636
+        height: 313
+      alignment: 9
+      pivot:
+        x: 0.5388863322595491
+        y: 0.1382373568144627
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45701c784a6b5f378d1d1d83f6fa406b
+      internalID: 21300054
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarPressure_Effect_0028
+      rect:
+        serializedVersion: 2
+        x: 642
+        y: 79
+        width: 642
+        height: 238
+      alignment: 9
+      pivot:
+        x: 0.522946584606033
+        y: 0.17759786841565883
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4998008f02f05023b6e905310d8f1758
+      internalID: 21300056
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_StarPressure_Effect_0029
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 103
+        width: 724
+        height: 214
+      alignment: 9
+      pivot:
+        x: 0.49824821452634416
+        y: 0.20218828356507856
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94cd37c7e21952f79c32013d72eb8ea5
+      internalID: 21300058
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: d73b909c7ffc5e0385d975691beeb503
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      BossWhale_StarPressure_Effect_0015: 21300030
+      BossWhale_StarPressure_Effect_0016: 21300032
+      BossWhale_StarPressure_Effect_0017: 21300034
+      BossWhale_StarPressure_Effect_0018: 21300036
+      BossWhale_StarPressure_Effect_0019: 21300038
+      BossWhale_StarPressure_Effect_0020: 21300040
+      BossWhale_StarPressure_Effect_0021: 21300042
+      BossWhale_StarPressure_Effect_0022: 21300044
+      BossWhale_StarPressure_Effect_0023: 21300046
+      BossWhale_StarPressure_Effect_0024: 21300048
+      BossWhale_StarPressure_Effect_0025: 21300050
+      BossWhale_StarPressure_Effect_0026: 21300052
+      BossWhale_StarPressure_Effect_0027: 21300054
+      BossWhale_StarPressure_Effect_0028: 21300056
+      BossWhale_StarPressure_Effect_0029: 21300058
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

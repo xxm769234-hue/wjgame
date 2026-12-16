@@ -1,0 +1,497 @@
+fileFormatVersion: 2
+guid: 1847f7899e935cf99eccab1a1512e9f5
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 140
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Moyuan_Hit_0026
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 435
+        width: 226
+        height: 423
+      alignment: 9
+      pivot:
+        x: 0.5127945409958418
+        y: 0.006294682275200247
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44648b0ce1e252d1a12aadcb683c6863
+      internalID: 21300052
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Hit_0027
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 434
+        width: 228
+        height: 424
+      alignment: 9
+      pivot:
+        x: 0.5082963432678081
+        y: 0.006279836326438026
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a692f362b0f5ab78acec65fa8af35d0
+      internalID: 21300054
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Hit_0028
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 434
+        width: 229
+        height: 424
+      alignment: 9
+      pivot:
+        x: 0.5017098963539749
+        y: 0.006279836326438026
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19a9fa45319c56a3b7c8284747509f5d
+      internalID: 21300056
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Hit_0029
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 434
+        width: 230
+        height: 424
+      alignment: 9
+      pivot:
+        x: 0.5038763750654793
+        y: 0.006279836326438026
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3570683b8f155c78b3fbb3d1603f6950
+      internalID: 21300058
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Hit_0030
+      rect:
+        serializedVersion: 2
+        x: 931
+        y: 433
+        width: 227
+        height: 425
+      alignment: 9
+      pivot:
+        x: 0.49731967517647685
+        y: 0.006265060240964071
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88af8144728c5a1fa3e2fb0bf374ed3c
+      internalID: 21300060
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Hit_0031
+      rect:
+        serializedVersion: 2
+        x: 1162
+        y: 433
+        width: 227
+        height: 425
+      alignment: 9
+      pivot:
+        x: 0.49731967517647685
+        y: 0.006265060240964071
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d53ed6f8316e5b9bb7bafb3434e75f00
+      internalID: 21300062
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Hit_0032
+      rect:
+        serializedVersion: 2
+        x: 1393
+        y: 433
+        width: 227
+        height: 425
+      alignment: 9
+      pivot:
+        x: 0.49731967517647685
+        y: 0.006265060240964071
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e10e68ffab1a5b8eb4269b17547657d8
+      internalID: 21300064
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Hit_0033
+      rect:
+        serializedVersion: 2
+        x: 1624
+        y: 433
+        width: 227
+        height: 425
+      alignment: 9
+      pivot:
+        x: 0.49731967517647685
+        y: 0.006265060240964071
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9db710a89fe85aa6a080e490be40c642
+      internalID: 21300066
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Hit_0034
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 4
+        width: 228
+        height: 425
+      alignment: 9
+      pivot:
+        x: 0.495138448530966
+        y: 0.006265060240964071
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3b7093bc5e056a28905a805d87275e3
+      internalID: 21300068
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Hit_0035
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 4
+        width: 227
+        height: 425
+      alignment: 9
+      pivot:
+        x: 0.49731967517647685
+        y: 0.006265060240964071
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb745ca21731552bbbf25c6202a5f72a
+      internalID: 21300070
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Hit_0036
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 4
+        width: 227
+        height: 425
+      alignment: 9
+      pivot:
+        x: 0.49731967517647685
+        y: 0.006265060240964071
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6a9d12839a6545fa90e979cca69165f
+      internalID: 21300072
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Hit_0037
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 4
+        width: 227
+        height: 425
+      alignment: 9
+      pivot:
+        x: 0.49731967517647685
+        y: 0.006265060240964071
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4460a4b4e39d52a6a30201b5e3498d3b
+      internalID: 21300074
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Hit_0038
+      rect:
+        serializedVersion: 2
+        x: 927
+        y: 4
+        width: 227
+        height: 425
+      alignment: 9
+      pivot:
+        x: 0.49731967517647685
+        y: 0.006265060240964071
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f9e497fbd8d593b97eaa81a808150d3
+      internalID: 21300076
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5581e4b2341755d08560e1dff0a51133
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Moyuan_Hit_0026: 21300052
+      Moyuan_Hit_0027: 21300054
+      Moyuan_Hit_0028: 21300056
+      Moyuan_Hit_0029: 21300058
+      Moyuan_Hit_0030: 21300060
+      Moyuan_Hit_0031: 21300062
+      Moyuan_Hit_0032: 21300064
+      Moyuan_Hit_0033: 21300066
+      Moyuan_Hit_0034: 21300068
+      Moyuan_Hit_0035: 21300070
+      Moyuan_Hit_0036: 21300072
+      Moyuan_Hit_0037: 21300074
+      Moyuan_Hit_0038: 21300076
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

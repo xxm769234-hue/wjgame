@@ -143,7 +143,7 @@ public sealed class BattleSceneAnimation : MonoBehaviour
     private void Update()
     {
         if (!visible) return;
-        if (!paused && !applicationPaused) elapsed += Time.deltaTime;
+        if (!paused && !applicationPaused) elapsed += preview ? Time.deltaTime : BattlePlaybackClock.DeltaTime;
         ApplyFrame();
     }
 

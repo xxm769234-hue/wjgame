@@ -1,0 +1,441 @@
+fileFormatVersion: 2
+guid: 0ef53e4cf1c257008e26e3eb892163ac
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 133.33333333333334
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BossDragon_Death_0016
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1585
+        width: 869
+        height: 425
+      alignment: 9
+      pivot:
+        x: 0.7254259341520317
+        y: -0.08802670004171897
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05dc801b10835a7887d3f1faf26e003a
+      internalID: 21300032
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Death_0017
+      rect:
+        serializedVersion: 2
+        x: 875
+        y: 1598
+        width: 869
+        height: 412
+      alignment: 9
+      pivot:
+        x: 0.7254259341520317
+        y: -0.1223576396061421
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da4a70d5fd7d53e9b8d102363d0a9318
+      internalID: 21300034
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Death_0018
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1175
+        width: 869
+        height: 406
+      alignment: 9
+      pivot:
+        x: 0.7254259341520317
+        y: -0.1389442057086958
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d65b13d42e9453e08be9835899d46d4e
+      internalID: 21300036
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Death_0019
+      rect:
+        serializedVersion: 2
+        x: 875
+        y: 1178
+        width: 802
+        height: 403
+      alignment: 9
+      pivot:
+        x: 0.7423879510949072
+        y: -0.14742269855516255
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4eb6c2fa696e56bb834a1e6dec16efeb
+      internalID: 21300038
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Death_0020
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 779
+        width: 803
+        height: 392
+      alignment: 9
+      pivot:
+        x: 0.741463433098525
+        y: -0.17962078448400653
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15d62372efd35fc2862db1b101306dc2
+      internalID: 21300040
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Death_0021
+      rect:
+        serializedVersion: 2
+        x: 809
+        y: 784
+        width: 802
+        height: 387
+      alignment: 9
+      pivot:
+        x: 0.7423879510949072
+        y: -0.19486136309491098
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c3ea5fa82f55940862a35c5d0f2847b
+      internalID: 21300042
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Death_0022
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 389
+        width: 803
+        height: 386
+      alignment: 9
+      pivot:
+        x: 0.741463433098525
+        y: -0.1979568588542242
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 440c6646e7f053d598779f9748ba4913
+      internalID: 21300044
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Death_0023
+      rect:
+        serializedVersion: 2
+        x: 809
+        y: 389
+        width: 802
+        height: 386
+      alignment: 9
+      pivot:
+        x: 0.7423879510949072
+        y: -0.1979568588542242
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff170e7e93785d8494729e36da81efc6
+      internalID: 21300046
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Death_0024
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 803
+        height: 383
+      alignment: 9
+      pivot:
+        x: 0.741463433098525
+        y: -0.20734033294446608
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4d54824524055e090e793c92173a4e1
+      internalID: 21300048
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Death_0025
+      rect:
+        serializedVersion: 2
+        x: 809
+        y: 4
+        width: 803
+        height: 381
+      alignment: 9
+      pivot:
+        x: 0.741463433098525
+        y: -0.2136780774743583
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8f250aacbbd57d0b47168e2fa535bcb
+      internalID: 21300050
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Death_0026
+      rect:
+        serializedVersion: 2
+        x: 1616
+        y: 48
+        width: 283
+        height: 337
+      alignment: 9
+      pivot:
+        x: 0.5561665610534119
+        y: -0.2504787760170044
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fbd49fa934d541baf69743e61d97edc
+      internalID: 21300052
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: a72136af84b759878d58ea23131d9e21
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      BossDragon_Death_0016: 21300032
+      BossDragon_Death_0017: 21300034
+      BossDragon_Death_0018: 21300036
+      BossDragon_Death_0019: 21300038
+      BossDragon_Death_0020: 21300040
+      BossDragon_Death_0021: 21300042
+      BossDragon_Death_0022: 21300044
+      BossDragon_Death_0023: 21300046
+      BossDragon_Death_0024: 21300048
+      BossDragon_Death_0025: 21300050
+      BossDragon_Death_0026: 21300052
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

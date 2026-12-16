@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.Rendering;
 
 /// <summary>一条可收取产出（气泡上显示、收取时升字和飞入用）。</summary>
@@ -62,6 +61,20 @@ public sealed class ResourceBubbleController : MonoBehaviour
     private Transform visual;
     private BoxCollider2D clickCollider;
     private bool built;
+    private Renderer[] footprintRenderers;
+    private bool footprintDirty = true;
+    private Vector2 footprintCenter;
+    private float footprintRadius;
+    private bool placementCached;
+    private uint placementShapeHash;
+    private Vector2[] placementPolygon;
+    private Vector2 placementColliderOffset;
+    private float placementRequestedScale;
+    private Vector2 placementAnchor;
+    private Vector2 placementPortraitCenter;
+    private float placementPortraitRadius;
+    private Vector2 placementCenter;
+    private float placementScale;
 
     // 纸签
     private Transform tagRoot;
@@ -99,6 +112,13 @@ public sealed class ResourceBubbleController : MonoBehaviour
 
     public bool IsPending => pending;
     public bool IsShowingReady => mode == Mode.Ready && burstT <= 0f;
+    public bool TryGetReadyBounds(out Bounds bounds)
+    {
+        bounds = default;
+        if (!IsShowingReady || pending || clickCollider == null || !clickCollider.enabled) return false;
+        bounds = clickCollider.bounds;
+        return bounds.size.x > 0f && bounds.size.y > 0f;
+    }
     /// <summary>纸签图标的世界坐标（升字、飞入的起点）。</summary>
     public Vector3 IconWorldPosition => icon != null && mode == Mode.Ready ? icon.transform.position : transform.position;
 
@@ -268,6 +288,7 @@ public sealed class ResourceBubbleController : MonoBehaviour
         if (isFull) sealRenderer.transform.localPosition = new Vector3(tagWidth * 0.5f - 2f, TailHeight + TagHeight - 3f, 0f);
 
         CaptureTagColors();
+        footprintDirty = true;
         clickCollider.enabled = !pending;
         name = "Resource Bubble (" + primary.canonical + ")";
     }
@@ -300,6 +321,7 @@ public sealed class ResourceBubbleController : MonoBehaviour
         silhouette.gameObject.SetActive(sprite != null);
         fillRenderer.gameObject.SetActive(sprite != null);
         UpdateProducingVisual();
+        footprintDirty = true;
         name = "Resource Bubble (生产中 " + canonical + ")";
     }
 
@@ -359,60 +381,97 @@ public sealed class ResourceBubbleController : MonoBehaviour
             }
         }
 
-        visual.localPosition = offset * scale + (Vector3)ResidentPortraitAvoidance(offset, scale);
-        visual.localScale = Vector3.one * (scale * anim);
+        ApplyPlacement(offset, scale, anim);
         if (clickCollider.enabled)
         {
-            clickCollider.size = new Vector2(tagWidth + 12f, TagHeight + TailHeight + 8f) * scale;
-            clickCollider.offset = new Vector2(0f, (TailHeight + TagHeight) * 0.5f * scale) + (Vector2)visual.localPosition;
+            float displayedScale = visual.localScale.x;
+            clickCollider.size = new Vector2(tagWidth + 12f, TagHeight + TailHeight + 8f) * displayedScale;
+            clickCollider.offset = new Vector2(0f, (TailHeight + TagHeight) * 0.5f * displayedScale) + (Vector2)visual.localPosition;
         }
     }
 
-    /// <summary>
-    /// 气泡是屏幕恒定大小，又浮在自己地块的上沿，会伸进相邻地块，把那里的入驻角色头像盖住
-    /// （头像随地块缩放，镜头拉远时更容易被盖）。这里按外接圆做避让：
-    /// 和场景里任何一个头像相交时，把气泡沿「远离该头像」的方向推开到刚好不相交。
-    /// </summary>
-    private Vector2 ResidentPortraitAvoidance(Vector3 offset, float scale)
+    private void ApplyPlacement(Vector3 offset, float requestedScale, float animationScale)
     {
-        if (owner == null || mode == Mode.Hidden) return Vector2.zero;
-        IReadOnlyList<LandSlotController> slots = LandSlotController.SlotsWithResidentPortrait;
-        if (slots.Count == 0) return Vector2.zero;
-
-        Vector2 bubbleCenter;
-        float bubbleRadius;
-        if (mode == Mode.Producing)
+        if (owner == null || owner.Collider == null || mode == Mode.Hidden) return;
+        if (footprintDirty) MeasureFootprint();
+        PolygonCollider2D polygon = owner.Collider;
+        uint shapeHash = polygon.GetShapeHash();
+        if (placementPolygon == null || shapeHash != placementShapeHash || polygon.offset != placementColliderOffset)
         {
-            bubbleCenter = new Vector2(0f, DiscCenterY - 6f);   // 纸圆 + 下方的倒计时药丸
-            bubbleRadius = DiscRadius + 12f;
-        }
-        else
-        {
-            bubbleCenter = new Vector2(0f, (TailHeight + TagHeight) * 0.5f);
-            bubbleRadius = Mathf.Max(tagWidth, TagHeight + TailHeight) * 0.5f;
-        }
-
-        Transform space = transform.parent != null ? transform.parent : transform;
-        float spaceScale = Mathf.Max(0.0001f, space.lossyScale.x);
-        Vector2 start = (Vector2)transform.localPosition + (bubbleCenter + (Vector2)offset) * scale;
-        Vector2 center = start;
-        float reach = bubbleRadius * scale + 4f * scale;
-        for (int pass = 0; pass < 2; pass++)   // 第二遍处理「避开一个又碰到另一个」
-        {
-            for (int index = 0; index < slots.Count; index++)
+            var outline = new List<Vector2>(ShapeHelper.GetLargestPath(polygon));
+            if (outline.Count > 8)
             {
-                LandSlotController slot = slots[index];
-                if (slot == null || !slot.TryGetResidentPortraitCircle(out Vector2 portraitCenter, out float portraitRadius)) continue;
-                Vector2 portrait = space.InverseTransformPoint(slot.transform.TransformPoint(portraitCenter));
-                float required = reach + portraitRadius * slot.transform.lossyScale.x / spaceScale;
-                Vector2 away = center - portrait;
-                float distance = away.magnitude;
-                if (distance >= required) continue;
-                Vector2 direction = distance > 0.0001f ? away / distance : Vector2.left;
-                center += direction * (required - distance);
+                Vector2 minimum = outline[0];
+                Vector2 maximum = outline[0];
+                foreach (Vector2 point in outline) { minimum = Vector2.Min(minimum, point); maximum = Vector2.Max(maximum, point); }
+                outline.Add(outline[0]);
+                var simplified = new List<Vector2>();
+                LineUtility.Simplify(outline, Mathf.Min(maximum.x - minimum.x, maximum.y - minimum.y) * .002f, simplified);
+                if (simplified.Count > 1 && simplified[0] == simplified[simplified.Count - 1]) simplified.RemoveAt(simplified.Count - 1);
+                if (simplified.Count >= 3) outline = simplified;
+            }
+            placementPolygon = outline.ToArray();
+        }
+        bool hasPortrait = owner.TryGetResidentPortraitCircle(out Vector2 portraitCenter, out float portraitRadius);
+        if (!hasPortrait) { portraitCenter = Vector2.zero; portraitRadius = 0f; }
+        Vector2 anchor = transform.localPosition;
+        if (!placementCached || shapeHash != placementShapeHash || polygon.offset != placementColliderOffset
+            || !Mathf.Approximately(requestedScale, placementRequestedScale) || anchor != placementAnchor
+            || portraitCenter != placementPortraitCenter || !Mathf.Approximately(portraitRadius, placementPortraitRadius))
+        {
+            Vector2 preferred = anchor + footprintCenter * requestedScale;
+            bool placed = ResourceBubblePlacement.TryFit(placementPolygon, preferred,
+                footprintRadius * requestedScale, hasPortrait, portraitCenter, portraitRadius,
+                out placementCenter, out float fittedRadius);
+            placementScale = placed ? Mathf.Min(requestedScale, fittedRadius / footprintRadius) : 0f;
+            placementShapeHash = shapeHash;
+            placementColliderOffset = polygon.offset;
+            placementRequestedScale = requestedScale;
+            placementAnchor = anchor;
+            placementPortraitCenter = portraitCenter;
+            placementPortraitRadius = portraitRadius;
+            placementCached = true;
+        }
+        bool visible = placementScale > 0f;
+        visual.gameObject.SetActive(visible);
+        clickCollider.enabled = visible && mode == Mode.Ready && !pending && burstT <= 0f;
+        visual.localPosition = (Vector3)(placementCenter - anchor - footprintCenter * placementScale) + offset * placementScale;
+        visual.localScale = Vector3.one * (placementScale * animationScale);
+    }
+
+    private void MeasureFootprint()
+    {
+        if (!visual.gameObject.activeSelf) visual.gameObject.SetActive(true);
+        if (Mathf.Abs(visual.localScale.x) < .0001f) visual.localScale = Vector3.one;
+        Bounds bounds = new Bounds();
+        bool initialized = false;
+        foreach (Renderer renderer in footprintRenderers)
+        {
+            if (!renderer.enabled || !renderer.gameObject.activeInHierarchy) continue;
+            TMP_Text text = renderer.GetComponent<TMP_Text>();
+            if (text != null) text.ForceMeshUpdate();
+            Bounds local = renderer.localBounds;
+            for (int corner = 0; corner < 4; corner++)
+            {
+                Vector3 point = new Vector3((corner & 1) == 0 ? local.min.x : local.max.x,
+                    (corner & 2) == 0 ? local.min.y : local.max.y, 0f);
+                point = visual.InverseTransformPoint(renderer.transform.TransformPoint(point));
+                if (!initialized) { bounds = new Bounds(point, Vector3.zero); initialized = true; }
+                else bounds.Encapsulate(point);
             }
         }
-        return center - start;
+        if (mode == Mode.Ready)
+        {
+            bounds.Encapsulate(new Vector3(-tagWidth * .5f - 6f, -4f));
+            bounds.Encapsulate(new Vector3(tagWidth * .5f + 6f, TailHeight + TagHeight + 4f));
+        }
+        footprintCenter = bounds.center;
+        float reach = ((Vector2)bounds.extents).magnitude;
+        float originDistance = footprintCenter.magnitude;
+        footprintRadius = Mathf.Max(originDistance, reach * 1.18f + originDistance * .18f)
+            + (reach + originDistance) * .04f + 8f;
+        footprintDirty = false;
+        placementCached = false;
     }
 
     private void UpdateProducingVisual()
@@ -450,6 +509,7 @@ public sealed class ResourceBubbleController : MonoBehaviour
         {
             timeText.text = label;
             float tw = timeText.GetPreferredValues(label).x + 12f;
+            if (!Mathf.Approximately(timePill.size.x, tw)) footprintDirty = true;
             SetSliced(timePill, tw, 18f, new Vector2(0f, DiscCenterY - DiscRadius - 6f));
             timeText.transform.localPosition = new Vector3(0f, DiscCenterY - DiscRadius - 6f, 0f);
         }
@@ -500,7 +560,7 @@ public sealed class ResourceBubbleController : MonoBehaviour
     {
         if (mode != Mode.Ready || pending || burstT > 0f) return;
         if (PlayerOnboardingInputLock.IsLocked) return;
-        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return;
+        if (GameplayPointerGuard.IsCurrentPointerBlocked()) return;
         if (owner != null) owner.CollectReadyResource();
     }
 
@@ -553,6 +613,7 @@ public sealed class ResourceBubbleController : MonoBehaviour
 
         CircleCollider2D legacy = gameObject.GetComponent<CircleCollider2D>();   // 旧版气泡的圆形碰撞体
         if (legacy != null) Destroy(legacy);
+        footprintRenderers = visual.GetComponentsInChildren<Renderer>(true);
     }
 
     private SpriteRenderer MakeSprite(string objectName, Transform parent, string art, int order, bool sliced)

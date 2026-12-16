@@ -19,7 +19,7 @@ public partial class HomePageUI
     [Serializable] private sealed class SynthesisFragment
     {
         public string itemKey, name, icon, quality;
-        public long requiredAmount, currentAmount;
+        public long requiredAmount, currentAmount, missingAmount;
     }
     [Serializable] private sealed class SynthesisPayload { public string planFingerprint; }
     [Serializable] private sealed class SynthesisIntent { public string key, fingerprint; }
@@ -31,12 +31,14 @@ public partial class HomePageUI
     private int synthesisNpcId, synthesisViewVersion;
     private bool synthesisSending;
     private SynthesisPreview synthesisPlan;
+    private SynthesisPreview synthesisObservedPreview;
 
     private void CloseSynthesisPanel()
     {
         synthesisViewVersion++;
         synthesisNpcId = 0;
         synthesisPlan = null;
+        synthesisObservedPreview = null;
         if (synthesisOverlay == null) return;
         synthesisOverlay.SetActive(false);
         Destroy(synthesisOverlay);
@@ -49,7 +51,7 @@ public partial class HomePageUI
         CloseSynthesisPanel();
         synthesisNpcId = npcId;
         var root = rolePanelObject.GetComponent<HomePageScenePanel>().PanelRoot;
-        Image shade = CreateImage("Role Synthesis",root,new Color32(40,27,36,178));
+        Image shade = CreateImage("Role Synthesis", root, HomePageScenePanel.DialogBackdropColor);
         synthesisOverlay = shade.gameObject;
         shade.raycastTarget = true;
         BookArea(shade.transform,0,0,1,1);
@@ -112,6 +114,7 @@ public partial class HomePageUI
         int npcId = synthesisNpcId, playerId = GameSession.PlayerId;
         string token = GameSession.Token;
         synthesisPlan = null;
+        synthesisObservedPreview = null;
         SynthesisState("正在读取专属碎片…","合成",null);
         using (var request = CreateAuthorizedGet("/npc/" + npcId + "/synthesis-preview"))
         {
@@ -127,6 +130,7 @@ public partial class HomePageUI
                 yield break;
             }
             synthesisName.text = plan.name;
+            synthesisObservedPreview = plan;
             var cost = plan.fragment;
             synthesisIcon.sprite = RoleFragmentArt.Resolve(cost?.itemKey,cost?.name,cost?.icon,cost?.quality,"NPC_FRAGMENT",plan.npcCode,plan.quality);
             synthesisIcon.enabled = synthesisIcon.sprite != null;
@@ -199,6 +203,7 @@ public partial class HomePageUI
             if (request.result == UnityWebRequest.Result.Success && reply?.code == 200)
             {
                 ClearSynthesisIntent(storage);
+                PlayerOnboardingManager.NotifyBusinessSucceeded();
                 if (visible)
                 {
                     synthesisPlan = null;

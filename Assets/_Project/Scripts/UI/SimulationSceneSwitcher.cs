@@ -29,6 +29,25 @@ public sealed class SimulationSceneSwitcher : MonoBehaviour
 
     public static SimulationSceneSwitcher Instance { get; private set; }
 
+    public RectTransform ResolveSceneGuideTarget(long sceneId)
+    {
+        if (switching || shownIndex < 0 || root == null || !root.gameObject.activeInHierarchy || group == null || group.alpha <= 0f) return null;
+        int target = scenes.FindIndex(scene => scene != null && scene.ResolvedSceneId == sceneId && scene.IsEnterable);
+        if (target < 0 || target == shownIndex) return null;
+        return PlayerOnboardingGameplayBridge.PageButton(target > shownIndex ? nextButton : previousButton);
+    }
+
+    public RectTransform ResolvePageGuideTarget(bool switchScene)
+    {
+        if (switching || root == null || !root.gameObject.activeInHierarchy || group == null || group.alpha <= 0f) return null;
+        if (!switchScene) return nameText != null ? nameText.rectTransform : root;
+        if (shownIndex < 0 || scenes.Count < 2) return null;
+        int next = (shownIndex + 1) % scenes.Count;
+        if (scenes[next].IsEnterable) return PlayerOnboardingGameplayBridge.PageButton(nextButton);
+        int previous = (shownIndex + scenes.Count - 1) % scenes.Count;
+        return scenes[previous].IsEnterable ? PlayerOnboardingGameplayBridge.PageButton(previousButton) : null;
+    }
+
     private RectTransform root;
     private CanvasGroup group;
     private Button previousButton;

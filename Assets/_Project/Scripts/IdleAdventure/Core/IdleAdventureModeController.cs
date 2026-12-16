@@ -93,6 +93,7 @@ public sealed class IdleAdventureModeController : MonoBehaviour
     private readonly List<int> clearedRewardStages = new List<int>();
     private readonly Dictionary<string, int> pendingRunRewards = new Dictionary<string, int>();
     private readonly Dictionary<string, int> grantedRewards = new Dictionary<string, int>();
+    private readonly Dictionary<string,IdleAdventureRewardItemResponse> rewardAssetMetadata=new Dictionary<string,IdleAdventureRewardItemResponse>();
     private readonly Dictionary<string, string> rewardDisplayNames = new Dictionary<string, string>();
     private readonly HashSet<string> backendStageClearRequests = new HashSet<string>();
 
@@ -119,12 +120,16 @@ public sealed class IdleAdventureModeController : MonoBehaviour
 
     private TextMeshProUGUI stageText;
     private TextMeshProUGUI turnText;
+    private BattleRoundAnnouncement roundAnnouncement;
     private TextMeshProUGUI friendlyCountText;
     private TextMeshProUGUI enemyCountText;
     private TextMeshProUGUI logText;
     private TextMeshProUGUI resultText;
     private Button pauseButton;
     private TextMeshProUGUI pauseButtonText;
+    private Button battleSpeedButton;
+    private TextMeshProUGUI battleSpeedButtonText;
+    private float battlePlaybackSpeed = 1f;
     private TextMeshProUGUI battleWalletText;
     private IdleAdventureAfkRewardPanel afkRewardPanel;
     private bool interfaceBuildInProgress;
@@ -198,6 +203,40 @@ public sealed class IdleAdventureModeController : MonoBehaviour
 
     public bool IsOnboardingBattlePresentationActive => battleStarted && !stageFailedPending
         && (!stageChoicePending || pendingNextStage > 0);
+
+    public bool IsOnboardingPagePlaybackActive => backendRoundPlaybackActive || pendingNextStage > 0 || backendRequestPending;
+
+    public RectTransform ResolveOnboardingPageTarget(string key)
+    {
+        if (IsOnboardingPagePlaybackActive) return null;
+        if (string.IsNullOrEmpty(key)) return stageEndPanelView != null && stageEndPanelView.gameObject.activeInHierarchy
+            ? stageEndPanelView.transform as RectTransform : startPanelView != null && startPanelView.gameObject.activeInHierarchy
+                ? startPanelView.transform as RectTransform : null;
+        if (key == "ADVENTURE_PAUSE" && battleStarted && !stageChoicePending && !stageFailedPending)
+            return pausePanelView != null && pausePanelView.IsVisible ? pausePanelView.OnboardingResumeTarget
+                : PlayerOnboardingGameplayBridge.PageButton(pauseButton);
+        if (key == "ADVENTURE_RETRY" && stageFailedPending)
+            return stageEndPanelView != null ? PlayerOnboardingGameplayBridge.PageButton(stageEndPanelView.ContinueButton) : null;
+        if (key == "ADVENTURE_SETTLEMENT" && stageChoicePending && stageEndPanelView != null)
+            return stageEndPanelView.gameObject.activeInHierarchy ? stageEndPanelView.transform as RectTransform : null;
+        if (key == "AFK_ACCELERATION") return afkRewardPanel != null ? afkRewardPanel.OnboardingAccelerationTarget : null;
+        if (key == "ADVENTURE_TOOLS") return PlayerOnboardingGameplayBridge.PageButton(battleSpeedButton);
+        if (key == "NPC_SETTLEMENT_RELEASE_HELP" && !battleStarted)
+            return FindFirstObjectByType<IdleAdventureFormationRoster>()?.SettlementHelpTarget;
+        if (key == "ADVENTURE_BUFF" && battleStarted && !stageChoicePending && !stageFailedPending)
+        {
+            for (int index = 0; index < friendlies.Count && index < friendlyViews.Length; index++)
+            {
+                IdleAdventureCombatant ally = friendlies[index];
+                if (ally == null || friendlyViews[index] == null) continue;
+                foreach (IdleAdventureBattleBuff buff in ally.ActiveBuffs)
+                    if (buff != null && buff.Category == IdleAdventureBuffCategory.Benefit
+                        && buff.Source == IdleAdventureBuffSource.CharacterSkill && (buff.DisplayCount > 0 || buff.DisplayCount == -1))
+                        return friendlyViews[index].OnboardingBuffTarget;
+            }
+        }
+        return null;
+    }
 
     public RectTransform ResolveOnboardingTarget(string actionKey)
     {
@@ -343,6 +382,7 @@ public sealed class IdleAdventureModeController : MonoBehaviour
     private void OnDisable()
     {
         if (!Application.isPlaying) return;
+        BattlePlaybackClock.Release(this);
         PlayerFeatureBridge.Changed -= UpdateButtonStates;
 
         CancelBattleAnimations();
@@ -1972,6 +2012,7 @@ public sealed class IdleAdventureModeController : MonoBehaviour
             pauseButtonText.alignment = TextAlignmentOptions.Center;
             pauseButtonText.color = new Color32(255, 233, 174, 255);
         }
+        ConfigureBattleSpeedButton(header);
         SetChildImageColor(root, "Header", Color.clear, false);
         Image titlePlate = EnsureImage("Stage Plate", header, Color.white);
         titlePlate.sprite = GameContent.Load<Sprite>("UI/BattleBookHud/Title");
@@ -1985,7 +2026,7 @@ public sealed class IdleAdventureModeController : MonoBehaviour
         }
         Image wallet = EnsureImage("Battle Wallet", header, Color.white);
         wallet.sprite = GameContent.Load<Sprite>("UI/BattleBookHud/Wallet");
-        Anchor(wallet.rectTransform, new Vector2(1f,.5f), new Vector2(1f,.5f), new Vector2(-276f,-25f), new Vector2(-104f,25f));
+        Anchor(wallet.rectTransform, new Vector2(1f,.5f), new Vector2(1f,.5f), new Vector2(-372f,-25f), new Vector2(-200f,25f));
         Image coin = EnsureImage("Coin", wallet.transform, Color.white);
         coin.sprite = GameContent.Load<Sprite>("IdleAdventureUI/FormationBook/GoldIcon");
         coin.preserveAspect = true;
@@ -2000,13 +2041,54 @@ public sealed class IdleAdventureModeController : MonoBehaviour
             Image roundPlate = EnsureImage("Round Backdrop", header, new Color32(32,29,40,180));
             roundPlate.sprite = GameContent.Load<Sprite>("IdleAdventureUI/RoundedPanel");
             roundPlate.type = Image.Type.Sliced;
-            Anchor(roundPlate.rectTransform, new Vector2(1f,.5f), new Vector2(1f,.5f), new Vector2(-618f,-19f), new Vector2(-288f,19f));
+            Anchor(roundPlate.rectTransform, new Vector2(1f,.5f), new Vector2(1f,.5f), new Vector2(-714f,-19f), new Vector2(-384f,19f));
             roundPlate.transform.SetAsFirstSibling();
-            Anchor(turnText.rectTransform, new Vector2(1f,.5f), new Vector2(1f,.5f), new Vector2(-618f,-19f), new Vector2(-288f,19f));
+            Anchor(turnText.rectTransform, new Vector2(1f,.5f), new Vector2(1f,.5f), new Vector2(-714f,-19f), new Vector2(-384f,19f));
             turnText.alignment = TextAlignmentOptions.Center;
             ConfigureBattleText(turnText, false, 16f, 20f);
             turnText.color = new Color32(255,245,220,255);
         }
+    }
+
+    private void ConfigureBattleSpeedButton(RectTransform header)
+    {
+        Transform existing = header.Find("Battle Speed Button");
+        battleSpeedButton = existing != null ? existing.GetComponent<Button>() : null;
+        if (battleSpeedButton == null) battleSpeedButton = CreateButton("Battle Speed Button", header, string.Empty);
+        Anchor((RectTransform)battleSpeedButton.transform, new Vector2(1f,.5f), new Vector2(1f,.5f),
+            new Vector2(-184f,-34f), new Vector2(-104f,34f));
+        battleSpeedButton.onClick.RemoveListener(ToggleBattlePlaybackSpeed);
+        battleSpeedButton.onClick.AddListener(ToggleBattlePlaybackSpeed);
+        if (battleSpeedButton.targetGraphic is Image image)
+        {
+            image.sprite = GameContent.Load<Sprite>("UI/BattleBookHud/Pause");
+            image.type = Image.Type.Simple;
+            image.color = Color.white;
+            image.raycastTarget = true;
+        }
+        battleSpeedButton.colors = pauseButton.colors;
+        battleSpeedButtonText = battleSpeedButton.GetComponentInChildren<TextMeshProUGUI>(true);
+        if (battleSpeedButtonText != null)
+        {
+            Stretch(battleSpeedButtonText.rectTransform);
+            ConfigureBattleText(battleSpeedButtonText, false, 20f, 26f);
+            battleSpeedButtonText.alignment = TextAlignmentOptions.Center;
+            battleSpeedButtonText.color = new Color32(255,233,174,255);
+            battleSpeedButtonText.raycastTarget = false;
+        }
+        RefreshBattleSpeedButton();
+    }
+
+    private void ToggleBattlePlaybackSpeed()
+    {
+        battlePlaybackSpeed = battlePlaybackSpeed < 2f ? 2f : 1f;
+        if (battlePresentationVisible) BattlePlaybackClock.SetSpeed(this, battlePlaybackSpeed);
+        RefreshBattleSpeedButton();
+    }
+
+    private void RefreshBattleSpeedButton()
+    {
+        if (battleSpeedButtonText != null) battleSpeedButtonText.text = battlePlaybackSpeed >= 2f ? "2×" : "1×";
     }
 
     private void ConfigurePartySlotsRoot(RectTransform root, string childPath)
@@ -2021,6 +2103,8 @@ public sealed class IdleAdventureModeController : MonoBehaviour
 
     private void ConfigureCombatScreenVisible(bool visible)
     {
+        if (visible) BattlePlaybackClock.SetSpeed(this, battlePlaybackSpeed);
+        else BattlePlaybackClock.Release(this);
         if (backgroundCanvas != null) backgroundCanvas.gameObject.SetActive(visible);
         if (canvas != null) canvas.gameObject.SetActive(visible);
         if (!visible) CancelBattleAnimations();
@@ -2070,10 +2154,10 @@ public sealed class IdleAdventureModeController : MonoBehaviour
         return view;
     }
 
-    private static void ConfigureBattleSlot(IdleAdventureActorView view, bool friendlySide, int index, bool soloEnemy = false, bool largeEnemy = false)
+    private static void ConfigureBattleSlot(IdleAdventureActorView view, bool friendlySide, int index, bool soloEnemy = false, bool largeEnemy = false, bool boss = false)
     {
         if (view == null) return;
-        Vector2 foot = BattleSlotAnchor(friendlySide, index, soloEnemy, largeEnemy);
+        Vector2 foot = !friendlySide && boss ? BossFormationAnchor() : BattleSlotAnchor(friendlySide, index, soloEnemy, largeEnemy);
         RectTransform slot = view.Root;
         slot.anchorMin = slot.anchorMax = foot;
         slot.pivot = new Vector2(0.5f, 0f);
@@ -2094,6 +2178,19 @@ public sealed class IdleAdventureModeController : MonoBehaviour
             y = largeEnemy ? 0.238f : 0.330556f;
         }
         return new Vector2(x, y);
+    }
+
+    internal static Vector2 BossFormationAnchor()
+    {
+        Vector2 minimum = Vector2.one;
+        Vector2 maximum = Vector2.zero;
+        for (int slot = 0; slot < MaxPartySize; slot++)
+        {
+            Vector2 anchor = BattleSlotAnchor(false, slot, false, false);
+            minimum = Vector2.Min(minimum, anchor);
+            maximum = Vector2.Max(maximum, anchor);
+        }
+        return (minimum + maximum) * .5f;
     }
 
     private static void SortPartyViews(IdleAdventureActorView[] views)
@@ -3010,8 +3107,9 @@ public sealed class IdleAdventureModeController : MonoBehaviour
         string stageName = preview != null ? preview.ResolvedStageName : string.Empty;
         startPreviewView.SetStage(requestedStage, stageName, selectedReplayStage > 0);
         startPreviewView.SetEnemyPreview(preview);
-        startPreviewView.SetRewards(
-            ResolveBackendRewardsForStage(requestedStage),
+        if(ShouldUseBackendApi()) startPreviewView.SetRewardStage(Array.Find(backendStageRewards ?? Array.Empty<IdleAdventureStageRewardResponse>(),
+            item=>item!=null&&item.stage==requestedStage),requestedStage);
+        else startPreviewView.SetRewards(ResolveBackendRewardsForStage(requestedStage),
             modeConfig != null ? modeConfig.RewardsForStage(requestedStage) : null);
     }
 
@@ -3268,6 +3366,9 @@ public sealed class IdleAdventureModeController : MonoBehaviour
 
         SyncRewardDictionary(pendingRunRewards, session.pending_rewards);
         SyncRewardDictionary(grantedRewards, session.granted_rewards);
+        if(stageEndPanelView!=null) stageEndPanelView.SetAssetMetadata(rewardAssetMetadata);
+        var rewardService=ResolveBackendService();
+        if(rewardService!=null) AdventureDropToast.Enqueue(AdventureDropHistory.TakeNew(rewardService.PlayerId,session.session_key,session.random_drops),rewardService.PlayerId);
         SyncBackendProgressFromSession(session);
 
         if (rebuildParties)
@@ -3583,6 +3684,7 @@ public sealed class IdleAdventureModeController : MonoBehaviour
                 source.attribute_damage_multiplier,
                 ParseAttribute(source.affected_attribute));
             converted.ApplyRule2(source.effect_type, source.effect_value, source.duration_unit, source.remaining_actions, source.icon);
+            converted.ApplyServerIdentity(source.buff_instance_id, source.source_runtime_id, source.source_skill_id, source.target_runtime_id);
             buffs.Add(converted);
         }
 
@@ -3595,14 +3697,18 @@ public sealed class IdleAdventureModeController : MonoBehaviour
 
         target.Clear();
         if (rewards == null) return;
-
+        var sources=new HashSet<string>();
         for (int i = 0; i < rewards.Length; i++)
         {
             IdleAdventureRewardItemResponse reward = rewards[i];
             if (reward == null || reward.quantity <= 0) continue;
+            if(target==pendingRunRewards&&!string.IsNullOrEmpty(reward.source_key)
+                &&!sources.Add(reward.cleared_stage+"|"+reward.reward_source+"|"+reward.source_key)) continue;
+            string assetKey=reward.AssetIdentity;
+            rewardAssetMetadata[assetKey]=reward;
             AddRewardToLedger(
                 target,
-                reward.ResolvedItemKey,
+                assetKey,
                 reward.ResolvedDisplayName,
                 ToInt(reward.quantity));
         }
@@ -3643,10 +3749,24 @@ public sealed class IdleAdventureModeController : MonoBehaviour
                 return IdleAdventureDamageAttribute.Light;
             case "DARK":
                 return IdleAdventureDamageAttribute.Dark;
+            case "ICE":
+                return IdleAdventureDamageAttribute.Ice;
+            case "ROCK":
+                return IdleAdventureDamageAttribute.Rock;
+            case "WIND":
+                return IdleAdventureDamageAttribute.Wind;
+            case "POISON":
+                return IdleAdventureDamageAttribute.Poison;
+            case "STAR":
+                return IdleAdventureDamageAttribute.Star;
+            case "THUNDER":
+                return IdleAdventureDamageAttribute.Thunder;
+            case "PHYSICAL":
+                return IdleAdventureDamageAttribute.Physical;
             case "NONE":
                 return IdleAdventureDamageAttribute.None;
             default:
-                return IdleAdventureDamageAttribute.Physical;
+                return IdleAdventureDamageAttribute.Unknown;
         }
     }
 
@@ -4087,8 +4207,12 @@ public sealed class IdleAdventureModeController : MonoBehaviour
         ShowStartPanel();
         SetWaitingText();
         if (startPanelView != null) startPanelView.SetContent("闯关模式", $"奖励已发放：{rewardSummary}");
+        RewardDetailSheet.Show("本次冒险 · 已获得奖励",AdventureRewardPresentation.Granted(session.granted_rewards),owner:"adventure-granted");
         UpdateButtonStates();
-        PlayerOnboardingGameplayBridge.NotifyBusinessSucceeded();
+        bool receivedReward = false;
+        foreach (var reward in grantedRewards) if (reward.Value > 0) { receivedReward = true; break; }
+        if (receivedReward) PlayerOnboardingGameplayBridge.NotifyActionSucceeded("OPEN_ADVENTURE");
+        else PlayerOnboardingGameplayBridge.NotifyBusinessSucceeded();
     }
 
     private void SetWaitingText()
@@ -4489,9 +4613,7 @@ public sealed class IdleAdventureModeController : MonoBehaviour
             PlayerFeatureBridge.BindButton(startPanelView.StartButton, "ADVENTURE");
             string runningText = hasRunningSession && !string.IsNullOrEmpty(resolvedSessionKey)
                 ? "可继续尚未结束的战斗"
-                : acquisitionRouteApplied && acquisitionRouteStage > 0
-                    ? $"下一关：第 {backendNextStage} 关。引导目标：第 {acquisitionRouteStage} 关。"
-                    : $"下一关：第 {backendNextStage} 关。";
+                : string.Empty;
             startPanelView.SetContent("闯关模式", runningText);
         }
 
@@ -4734,7 +4856,8 @@ public sealed class IdleAdventureModeController : MonoBehaviour
             backendFormationDirty = false;
             ApplyBackendFormation(result.Data);
             AddLog("自动编队完成。");
-            PlayerOnboardingGameplayBridge.NotifyBusinessSucceeded();
+            if (FormationDeployedCount() > 0) PlayerOnboardingGameplayBridge.NotifyActionSucceeded("OPEN_FORMATION");
+            else PlayerOnboardingGameplayBridge.NotifyBusinessSucceeded();
         }
         else
         {
@@ -4801,7 +4924,8 @@ public sealed class IdleAdventureModeController : MonoBehaviour
             backendFormationDirty = false;
             ApplyBackendFormation(result.Data);
             AddLog("编队已保存。");
-            PlayerOnboardingGameplayBridge.NotifyBusinessSucceeded();
+            if (FormationDeployedCount() > 0) PlayerOnboardingGameplayBridge.NotifyActionSucceeded("OPEN_FORMATION");
+            else PlayerOnboardingGameplayBridge.NotifyBusinessSucceeded();
         }
         else
         {
@@ -5114,6 +5238,8 @@ public sealed class IdleAdventureModeController : MonoBehaviour
                 continue;
             }
 
+            yield return ShowRoundAnnouncement(round, presentationVersion);
+            if (presentationVersion != battlePresentationVersion || !battleStarted) continue;
             yield return ResolveInitiativeRound();
             if (presentationVersion != battlePresentationVersion || !battleStarted) continue;
             if (AllDefeated(enemies))
@@ -5144,8 +5270,19 @@ public sealed class IdleAdventureModeController : MonoBehaviour
             && battleStarted && !stageChoicePending && !stageFailedPending && !modePausedByChoice)
         {
             yield return null;
-            if (!paused) remaining -= Time.deltaTime;
+            if (!paused) remaining -= BattlePlaybackClock.DeltaTime;
         }
+    }
+
+    private IEnumerator ShowRoundAnnouncement(int displayRound, int presentationVersion)
+    {
+        if (canvas == null) yield break;
+        if (roundAnnouncement == null)
+            roundAnnouncement = BattleRoundAnnouncement.Create((RectTransform)canvas.transform);
+        yield return roundAnnouncement.Play(stage, displayRound, presentationVersion,
+            () => presentationVersion == battlePresentationVersion && battleStarted && isActiveAndEnabled
+                && !stageChoicePending && !stageFailedPending && !modePausedByChoice,
+            () => paused);
     }
 
     private IEnumerator ResolveBackendRound()
@@ -5204,6 +5341,9 @@ public sealed class IdleAdventureModeController : MonoBehaviour
         backendRoundPlaybackActive = true;
         try
         {
+            yield return ShowRoundAnnouncement(result.Data.round_before > 0 ? result.Data.round_before : requestedRound, presentationVersion);
+            while (paused && IsCurrentBackendPlayback(presentationVersion, requestedSessionKey)) yield return null;
+            if (!IsCurrentBackendPlayback(presentationVersion, requestedSessionKey)) yield break;
             yield return PlayBackendActions(result.Data.actions, result.Data.initiative_order);
         }
         finally
@@ -5397,6 +5537,16 @@ public sealed class IdleAdventureModeController : MonoBehaviour
             IdleAdventureCombatant target = FindBackendCombatant(result.runtime_id);
             if (target != null && !target.IsDefeated && !resolved.Contains(target)) resolved.Add(target);
         }
+        if (!damagedOnly && string.Equals(action.effect_type, "BUFF", StringComparison.OrdinalIgnoreCase)
+            && !BattleActionContract.HasDamage(action))
+        {
+            foreach (IdleAdventureActiveBuffResponse buff in action.applied_buffs ?? Array.Empty<IdleAdventureActiveBuffResponse>())
+            {
+                IdleAdventureCombatant target = buff == null ? null : FindBackendCombatant(buff.target_runtime_id);
+                if (target != null && !target.IsDefeated && !RuntimeIdIn(action.defeated_runtime_ids, target.RuntimeId)
+                    && !resolved.Contains(target)) resolved.Add(target);
+            }
+        }
         return resolved.ToArray();
     }
 
@@ -5436,6 +5586,30 @@ public sealed class IdleAdventureModeController : MonoBehaviour
         // Legacy responses may only carry defeat IDs. Modern targets[] is authoritative,
         // including an explicitly empty array, and cannot be expanded by other metadata.
         if (action.targets == null) ApplyBackendDefeatedRuntimeIds(action.defeated_runtime_ids);
+        ApplyBackendActionBuffs(action);
+    }
+
+    private void ApplyBackendActionBuffs(IdleAdventureBattleActionResponse action)
+    {
+        if (!string.Equals(action.effect_type, "BUFF", StringComparison.OrdinalIgnoreCase)
+            || action.applied_buffs == null || action.applied_buffs.Length == 0
+            || BattleActionContract.HasDamage(action)) return;
+        List<IdleAdventureBattleBuff> applied = ConvertBackendBuffs(action.applied_buffs);
+        foreach (IdleAdventureCombatant recipient in ResolveBackendActionTargets(action, false))
+        {
+            List<IdleAdventureBattleBuff> visible = new List<IdleAdventureBattleBuff>(recipient.ActiveBuffs);
+            foreach (IdleAdventureBattleBuff buff in applied)
+            {
+                if (!string.IsNullOrEmpty(buff.TargetRuntimeId) && buff.TargetRuntimeId != recipient.RuntimeId) continue;
+                if (string.IsNullOrEmpty(buff.TargetRuntimeId)
+                    && !Array.Exists(BattleActionContract.Targets(action), target => target != null && target.runtime_id == recipient.RuntimeId)) continue;
+                if (RuntimeIdIn(action.defeated_runtime_ids, recipient.RuntimeId)) continue;
+                int existing = visible.FindIndex(current => current.CanRefreshFrom(buff));
+                if (existing >= 0) visible[existing] = buff;
+                else visible.Add(buff);
+            }
+            recipient.ReplaceBuffs(visible);
+        }
     }
 
     private bool HasInvalidBackendDamageActions(IdleAdventureBattleActionResponse[] actions)
@@ -5952,9 +6126,10 @@ public sealed class IdleAdventureModeController : MonoBehaviour
             IdleAdventureCombatant combatant = i < party.Count ? party[i] : null;
             if (views[i] != null)
             {
-                BattleAnimationCatalog.Entry appearance = soloEnemy && combatant != null
+                BattleAnimationCatalog.Entry appearance = views == enemyViews && combatant != null
                     ? BattleActorAnimation.FindEnemyEntry(combatant.AppearanceKey, combatant.CombatantName) : null;
-                ConfigureBattleSlot(views[i], views == friendlyViews, i, soloEnemy, appearance != null && appearance.visualScale > 1.5f);
+                ConfigureBattleSlot(views[i], views == friendlyViews, i, soloEnemy, appearance != null && appearance.visualScale > 1.5f,
+                    appearance != null && appearance.IsBoss);
                 views[i].SetPauseQuery(() => paused);
                 views[i].Apply(combatant);
             }
@@ -6237,7 +6412,7 @@ public sealed class IdleAdventureModeController : MonoBehaviour
                 if (defaultImpact == null) defaultImpact = GameContent.Load<BattleHitFeedbackProfile>("BattleAnimations/Feedback/Medium");
                 feedback = defaultImpact;
             }
-            float stop = targetOnly ? 0f : stopWindow.Take(Time.time, feedback);
+            float stop = targetOnly ? 0f : stopWindow.Take(BattlePlaybackClock.Elapsed, feedback);
             bool restartHit = targetOnly || (selected != null ? selected.RestartsTargetHit(impactIndex) : impactIndex == 0);
             Vector2 groupDirection = Vector2.zero;
             foreach (IdleAdventureCombatant recipient in hitRecipients)
@@ -6277,7 +6452,9 @@ public sealed class IdleAdventureModeController : MonoBehaviour
         if (selected != null)
         {
             BattleActorAnimation[] allies = AnimationPlayers(attacker.IsFriendly ? friendlyViews : enemyViews);
-            BattleActorAnimation[] opponents = AnimationPlayers(attacker.IsFriendly ? enemyViews : friendlyViews);
+            bool fullFormation = selected.effects != null && Array.Exists(selected.effects, binding => binding != null && binding.useFullFormation);
+            BattleActorAnimation[] opponents = AnimationPlayers(attacker.IsFriendly ? enemyViews : friendlyViews, fullFormation);
+            Vector3[] formationPositions = fullFormation ? FullFormationPositions(attacker.IsFriendly ? enemyViews : friendlyViews, !attacker.IsFriendly) : null;
             List<BattleActorAnimation> targetPlayers = new List<BattleActorAnimation>();
             foreach (IdleAdventureCombatant recipient in recipients)
             {
@@ -6314,7 +6491,7 @@ public sealed class IdleAdventureModeController : MonoBehaviour
             }
             try
             {
-                yield return player.PlayAction(selected, targetPlayer, allies, opponents, variantSeed, impact, targetPlayers.ToArray(), prepareTargets, followUpTargetReaction);
+                yield return player.PlayAction(selected, targetPlayer, allies, opponents, variantSeed, impact, targetPlayers.ToArray(), prepareTargets, followUpTargetReaction, formationPositions);
             }
             finally
             {
@@ -6343,13 +6520,29 @@ public sealed class IdleAdventureModeController : MonoBehaviour
         }
     }
 
-    private static BattleActorAnimation[] AnimationPlayers(IdleAdventureActorView[] views)
+    private static Vector3[] FullFormationPositions(IdleAdventureActorView[] views, bool friendlySide)
+    {
+        foreach (IdleAdventureActorView view in views)
+        {
+            if (view == null || view.Root == null || !(view.Root.parent is RectTransform formation)) continue;
+            Vector3[] positions = new Vector3[MaxPartySize];
+            for (int slot = 0; slot < positions.Length; slot++)
+            {
+                Vector2 anchor = BattleSlotAnchor(friendlySide, slot, false, false);
+                positions[slot] = formation.TransformPoint(formation.rect.min + Vector2.Scale(formation.rect.size, anchor));
+            }
+            return positions;
+        }
+        return null;
+    }
+
+    private static BattleActorAnimation[] AnimationPlayers(IdleAdventureActorView[] views, bool includeDefeated = false)
     {
         List<BattleActorAnimation> players = new List<BattleActorAnimation>();
         foreach (IdleAdventureActorView view in views)
         {
             BattleActorAnimation player = view != null ? view.Animation : null;
-            if (player != null && player.isActiveAndEnabled && !player.IsDead) players.Add(player);
+            if (player != null && player.IsBound && (includeDefeated || player.isActiveAndEnabled && !player.IsDead)) players.Add(player);
         }
         return players.ToArray();
     }
@@ -6364,6 +6557,7 @@ public sealed class IdleAdventureModeController : MonoBehaviour
     private void CancelBattleAnimations()
     {
         battlePresentationVersion++;
+        roundAnnouncement?.Cancel();
         pauseCommandPending = false;
         if (impactShake != null) impactShake.ResetShake();
         damageNumbers?.Clear();
@@ -6416,7 +6610,7 @@ public sealed class IdleAdventureModeController : MonoBehaviour
         {
             while (paused && presentationVersion == battlePresentationVersion) yield return null;
             if (presentationVersion != battlePresentationVersion || rectTransform == null) yield break;
-            elapsed += Time.deltaTime;
+            elapsed += BattlePlaybackClock.DeltaTime;
             float t = Mathf.Clamp01(elapsed / duration);
             t = 1f - Mathf.Pow(1f - t, 3f);
             rectTransform.anchoredPosition = Vector2.LerpUnclamped(from, to, t);

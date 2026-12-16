@@ -16,7 +16,8 @@ def member(name):
 members = '\n'.join(member(name) for name in ['BundleState', 'BundleBatch', 'EnsureBundles', 'GetBundleCacheStatus', 'UpdateBatchProgress', 'DownloadBatchWorker', 'EnsureBundle'])
 template = pathlib.Path(__file__).with_name('ContentDownloadHarness.cs').read_text(encoding='utf-8')
 harness = OUTPUT / 'content-downloads.cs'
-harness.write_text(template.replace('/* CONTENT_METHODS */', members), encoding='utf-8')
+limits = '\n'.join(re.findall(r'^    private const (?:int|long) MaxConcurrent\w+ = \d+;', source, re.M))
+harness.write_text(template.replace('/* CONTENT_METHODS */', members).replace('/* CONTENT_LIMITS */', limits), encoding='utf-8')
 editor = pathlib.Path(r'D:/unity work space/2022.3.62f3c1/Editor/Data')
 executable = OUTPUT / 'content-downloads.exe'
 result = subprocess.run([str(editor/'NetCoreRuntime/dotnet.exe'), 'exec', str(editor/'DotNetSdkRoslyn/csc.dll'),

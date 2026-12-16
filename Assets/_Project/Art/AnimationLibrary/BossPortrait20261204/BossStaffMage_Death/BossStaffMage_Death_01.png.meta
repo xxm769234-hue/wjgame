@@ -1,0 +1,945 @@
+fileFormatVersion: 2
+guid: 5b6d6e91a5a0514eb788db64adeb1495
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 133.33333333333334
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BossStaffMage_Death_0000
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1427
+        width: 321
+        height: 347
+      alignment: 9
+      pivot:
+        x: 0.45950155763239875
+        y: -0.0835734870317002
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8559b239239651d3830536665a7e5145
+      internalID: 21300000
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Death_0001
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 1427
+        width: 325
+        height: 347
+      alignment: 9
+      pivot:
+        x: 0.44769230769230767
+        y: -0.0835734870317002
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 332b511893f657018ba01754429a55f0
+      internalID: 21300002
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Death_0002
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 1427
+        width: 343
+        height: 347
+      alignment: 9
+      pivot:
+        x: 0.42419825072886297
+        y: -0.0835734870317002
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f1af3b8f4b756d2a92d0021d9c045bb
+      internalID: 21300004
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Death_0003
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 1427
+        width: 340
+        height: 347
+      alignment: 9
+      pivot:
+        x: 0.41911764705882354
+        y: -0.0835734870317002
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9413750e94a593087f990e3e05d7783
+      internalID: 21300006
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Death_0004
+      rect:
+        serializedVersion: 2
+        x: 1347
+        y: 1429
+        width: 350
+        height: 345
+      alignment: 9
+      pivot:
+        x: 0.42142857142857143
+        y: -0.08405797101449286
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4141b64886e45a008887a649011ed5f1
+      internalID: 21300008
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Death_0005
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1026
+        width: 364
+        height: 397
+      alignment: 9
+      pivot:
+        x: 0.41346153846153844
+        y: 0.057934508816120944
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac96978538995df7b593f3c7570673a5
+      internalID: 21300010
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Death_0006
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 1075
+        width: 353
+        height: 348
+      alignment: 9
+      pivot:
+        x: 0.4206798866855524
+        y: -0.07471264367816088
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 897fa76fb81f59e08387a3ba163f022a
+      internalID: 21300012
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Death_0007
+      rect:
+        serializedVersion: 2
+        x: 727
+        y: 1027
+        width: 342
+        height: 396
+      alignment: 9
+      pivot:
+        x: 0.4342105263157895
+        y: 0.05555555555555558
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71f4d0643a9552b28c85b9850679651b
+      internalID: 21300014
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Death_0008
+      rect:
+        serializedVersion: 2
+        x: 1073
+        y: 1066
+        width: 325
+        height: 357
+      alignment: 9
+      pivot:
+        x: 0.45692307692307693
+        y: -0.04761904761904767
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6616af153d85c26bebada77e3d6fda6
+      internalID: 21300016
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Death_0009
+      rect:
+        serializedVersion: 2
+        x: 1402
+        y: 1071
+        width: 316
+        height: 352
+      alignment: 9
+      pivot:
+        x: 0.46677215189873417
+        y: -0.0625
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17771a73e8405b0889b72d5b41182a2a
+      internalID: 21300018
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Death_0010
+      rect:
+        serializedVersion: 2
+        x: 1722
+        y: 1073
+        width: 317
+        height: 350
+      alignment: 9
+      pivot:
+        x: 0.46529968454258674
+        y: -0.0685714285714285
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 606a331e6d8d5b5991039a796ab9483e
+      internalID: 21300020
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Death_0011
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 674
+        width: 320
+        height: 348
+      alignment: 9
+      pivot:
+        x: 0.4640625
+        y: -0.07471264367816088
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da374503483257ef9e652ba9452edea3
+      internalID: 21300022
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Death_0012
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 672
+        width: 314
+        height: 350
+      alignment: 9
+      pivot:
+        x: 0.4729299363057325
+        y: -0.0714285714285714
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d5329b6b4c05c7590109554a5561211
+      internalID: 21300024
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Death_0013
+      rect:
+        serializedVersion: 2
+        x: 644
+        y: 669
+        width: 302
+        height: 353
+      alignment: 9
+      pivot:
+        x: 0.49503311258278143
+        y: -0.059490084985835745
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c46555d4fe225bf0b2df6201145c9f87
+      internalID: 21300026
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Death_0014
+      rect:
+        serializedVersion: 2
+        x: 950
+        y: 633
+        width: 299
+        height: 389
+      alignment: 9
+      pivot:
+        x: 0.5
+        y: 0.03856041131105403
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: becd613db217515cb257b0d2d8324a65
+      internalID: 21300028
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Death_0015
+      rect:
+        serializedVersion: 2
+        x: 1253
+        y: 679
+        width: 296
+        height: 343
+      alignment: 9
+      pivot:
+        x: 0.5050675675675675
+        y: -0.09037900874635563
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5789a9193bf5af5a8c8f8f6429b66d1
+      internalID: 21300030
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Death_0016
+      rect:
+        serializedVersion: 2
+        x: 1553
+        y: 684
+        width: 296
+        height: 338
+      alignment: 9
+      pivot:
+        x: 0.5050675675675675
+        y: -0.10650887573964507
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afe5363366005c678396371afce17ca4
+      internalID: 21300032
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Death_0017
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 298
+        width: 285
+        height: 331
+      alignment: 9
+      pivot:
+        x: 0.5245614035087719
+        y: -0.1299093655589123
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 543c2929ff0d59fda3f8fefdf3375e4e
+      internalID: 21300034
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Death_0018
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 313
+        width: 285
+        height: 316
+      alignment: 9
+      pivot:
+        x: 0.5245614035087719
+        y: -0.18354430379746844
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 162c556d90345f66813822855250d461
+      internalID: 21300036
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Death_0019
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 321
+        width: 285
+        height: 308
+      alignment: 9
+      pivot:
+        x: 0.5245614035087719
+        y: -0.2142857142857142
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 035edc06e9315092bb12036fdf200839
+      internalID: 21300038
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Death_0020
+      rect:
+        serializedVersion: 2
+        x: 869
+        y: 332
+        width: 285
+        height: 297
+      alignment: 9
+      pivot:
+        x: 0.5245614035087719
+        y: -0.2592592592592593
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec4d9e86e7235547903edc94dfa0506d
+      internalID: 21300040
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Death_0021
+      rect:
+        serializedVersion: 2
+        x: 1158
+        y: 332
+        width: 292
+        height: 297
+      alignment: 9
+      pivot:
+        x: 0.511986301369863
+        y: -0.2592592592592593
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bdbe20bbf425cc7ba934ed1be99bb54
+      internalID: 21300042
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Death_0022
+      rect:
+        serializedVersion: 2
+        x: 1454
+        y: 337
+        width: 294
+        height: 292
+      alignment: 9
+      pivot:
+        x: 0.5085034013605442
+        y: -0.2808219178082192
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc80da4f67905d9a959675a325c2c5fa
+      internalID: 21300044
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Death_0023
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 5
+        width: 297
+        height: 289
+      alignment: 9
+      pivot:
+        x: 0.5033670033670034
+        y: -0.2941176470588236
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbd7b824ac1e54b385ad51be50b8a700
+      internalID: 21300046
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Death_0024
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 14
+        width: 303
+        height: 280
+      alignment: 9
+      pivot:
+        x: 0.4933993399339934
+        y: -0.33571428571428563
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b309660ce2d453a99a1ab3348d5ac266
+      internalID: 21300048
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Death_0025
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 25
+        width: 292
+        height: 269
+      alignment: 9
+      pivot:
+        x: 0.535958904109589
+        y: -0.39033457249070636
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 016c4fbfc46054a6b7baa6a6b03aa0ba
+      internalID: 21300050
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Death_0026
+      rect:
+        serializedVersion: 2
+        x: 906
+        y: 28
+        width: 285
+        height: 266
+      alignment: 9
+      pivot:
+        x: 0.5245614035087719
+        y: -0.40601503759398505
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 803f3d4e01ba5fd3b39cf612ee69ca87
+      internalID: 21300052
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Death_0027
+      rect:
+        serializedVersion: 2
+        x: 1195
+        y: 30
+        width: 285
+        height: 264
+      alignment: 9
+      pivot:
+        x: 0.5245614035087719
+        y: -0.41666666666666674
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01c8ec0f1a7b5d5baa4d346fc95f5e6a
+      internalID: 21300054
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Death_0028
+      rect:
+        serializedVersion: 2
+        x: 1484
+        y: 29
+        width: 285
+        height: 265
+      alignment: 9
+      pivot:
+        x: 0.5245614035087719
+        y: -0.41132075471698104
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b0fea336d9d5ce29cff30610f989b8a
+      internalID: 21300056
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 3a99aa8c32415f4988b87c7b949a2c51
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      BossStaffMage_Death_0000: 21300000
+      BossStaffMage_Death_0001: 21300002
+      BossStaffMage_Death_0002: 21300004
+      BossStaffMage_Death_0003: 21300006
+      BossStaffMage_Death_0004: 21300008
+      BossStaffMage_Death_0005: 21300010
+      BossStaffMage_Death_0006: 21300012
+      BossStaffMage_Death_0007: 21300014
+      BossStaffMage_Death_0008: 21300016
+      BossStaffMage_Death_0009: 21300018
+      BossStaffMage_Death_0010: 21300020
+      BossStaffMage_Death_0011: 21300022
+      BossStaffMage_Death_0012: 21300024
+      BossStaffMage_Death_0013: 21300026
+      BossStaffMage_Death_0014: 21300028
+      BossStaffMage_Death_0015: 21300030
+      BossStaffMage_Death_0016: 21300032
+      BossStaffMage_Death_0017: 21300034
+      BossStaffMage_Death_0018: 21300036
+      BossStaffMage_Death_0019: 21300038
+      BossStaffMage_Death_0020: 21300040
+      BossStaffMage_Death_0021: 21300042
+      BossStaffMage_Death_0022: 21300044
+      BossStaffMage_Death_0023: 21300046
+      BossStaffMage_Death_0024: 21300048
+      BossStaffMage_Death_0025: 21300050
+      BossStaffMage_Death_0026: 21300052
+      BossStaffMage_Death_0027: 21300054
+      BossStaffMage_Death_0028: 21300056
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

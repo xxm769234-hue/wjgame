@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2f55ee33e8e3374b901744e6748bcf7, type: 3}
+  m_Name: BossStaffMage_ArcaneRing_Effect
+  m_EditorClassIdentifier: ''
+  sequenceId: BossStaffMage_ArcaneRing_Effect
+  action: 7
+  frames:
+  - {fileID: 21300000, guid: 936fcc196e775541b50e15158c163183, type: 3}
+  - {fileID: 21300002, guid: 936fcc196e775541b50e15158c163183, type: 3}
+  - {fileID: 21300004, guid: 936fcc196e775541b50e15158c163183, type: 3}
+  - {fileID: 21300006, guid: 936fcc196e775541b50e15158c163183, type: 3}
+  - {fileID: 21300008, guid: 936fcc196e775541b50e15158c163183, type: 3}
+  - {fileID: 21300010, guid: 936fcc196e775541b50e15158c163183, type: 3}
+  - {fileID: 21300012, guid: 936fcc196e775541b50e15158c163183, type: 3}
+  - {fileID: 21300014, guid: 936fcc196e775541b50e15158c163183, type: 3}
+  - {fileID: 21300016, guid: 936fcc196e775541b50e15158c163183, type: 3}
+  - {fileID: 21300018, guid: 936fcc196e775541b50e15158c163183, type: 3}
+  - {fileID: 21300020, guid: 936fcc196e775541b50e15158c163183, type: 3}
+  - {fileID: 21300022, guid: 936fcc196e775541b50e15158c163183, type: 3}
+  - {fileID: 21300024, guid: dc41891c687a5de8b6370de88f3ac05d, type: 3}
+  - {fileID: 21300026, guid: dc41891c687a5de8b6370de88f3ac05d, type: 3}
+  - {fileID: 21300028, guid: dc41891c687a5de8b6370de88f3ac05d, type: 3}
+  - {fileID: 21300030, guid: dc41891c687a5de8b6370de88f3ac05d, type: 3}
+  - {fileID: 21300032, guid: 18451caef0995f678e05435e70192634, type: 3}
+  - {fileID: 21300034, guid: 18451caef0995f678e05435e70192634, type: 3}
+  - {fileID: 21300036, guid: 18451caef0995f678e05435e70192634, type: 3}
+  - {fileID: 21300038, guid: 18451caef0995f678e05435e70192634, type: 3}
+  - {fileID: 21300040, guid: 983d958b808e5d6bb9cd0e3418daf932, type: 3}
+  - {fileID: 21300042, guid: 983d958b808e5d6bb9cd0e3418daf932, type: 3}
+  - {fileID: 21300044, guid: 983d958b808e5d6bb9cd0e3418daf932, type: 3}
+  - {fileID: 21300046, guid: 983d958b808e5d6bb9cd0e3418daf932, type: 3}
+  - {fileID: 21300048, guid: dc24dfa73a9b5cb3a53dec3a5ea96506, type: 3}
+  - {fileID: 21300050, guid: dc24dfa73a9b5cb3a53dec3a5ea96506, type: 3}
+  - {fileID: 21300052, guid: dc24dfa73a9b5cb3a53dec3a5ea96506, type: 3}
+  - {fileID: 21300054, guid: dc24dfa73a9b5cb3a53dec3a5ea96506, type: 3}
+  - {fileID: 21300056, guid: fdfd48ce6cbe5d46adefbc1a8c4337fa, type: 3}
+  - {fileID: 21300058, guid: fdfd48ce6cbe5d46adefbc1a8c4337fa, type: 3}
+  - {fileID: 21300060, guid: fdfd48ce6cbe5d46adefbc1a8c4337fa, type: 3}
+  - {fileID: 21300062, guid: fdfd48ce6cbe5d46adefbc1a8c4337fa, type: 3}
+  - {fileID: 21300064, guid: b9533e60b75f59c7a71d562565ba779f, type: 3}
+  - {fileID: 21300066, guid: b9533e60b75f59c7a71d562565ba779f, type: 3}
+  - {fileID: 21300068, guid: b9533e60b75f59c7a71d562565ba779f, type: 3}
+  - {fileID: 21300070, guid: b9533e60b75f59c7a71d562565ba779f, type: 3}
+  - {fileID: 21300072, guid: bdf99645be9458d58b0df75a590d83df, type: 3}
+  - {fileID: 21300074, guid: bdf99645be9458d58b0df75a590d83df, type: 3}
+  - {fileID: 21300076, guid: bdf99645be9458d58b0df75a590d83df, type: 3}
+  - {fileID: 21300078, guid: bdf99645be9458d58b0df75a590d83df, type: 3}
+  - {fileID: 21300080, guid: 02ddae13c1755d679a40c5a0f9dd9f4c, type: 3}
+  - {fileID: 21300082, guid: 02ddae13c1755d679a40c5a0f9dd9f4c, type: 3}
+  - {fileID: 21300084, guid: 02ddae13c1755d679a40c5a0f9dd9f4c, type: 3}
+  - {fileID: 21300086, guid: 02ddae13c1755d679a40c5a0f9dd9f4c, type: 3}
+  - {fileID: 21300088, guid: 44ee74a96261596fbb107439b552a207, type: 3}
+  - {fileID: 21300090, guid: 44ee74a96261596fbb107439b552a207, type: 3}
+  - {fileID: 21300092, guid: 44ee74a96261596fbb107439b552a207, type: 3}
+  - {fileID: 21300094, guid: 44ee74a96261596fbb107439b552a207, type: 3}
+  - {fileID: 21300096, guid: 2cc72e56d0e75888b185a3fdf7e5ae6e, type: 3}
+  - {fileID: 21300098, guid: 2cc72e56d0e75888b185a3fdf7e5ae6e, type: 3}
+  - {fileID: 21300100, guid: 2cc72e56d0e75888b185a3fdf7e5ae6e, type: 3}
+  - {fileID: 21300102, guid: 2cc72e56d0e75888b185a3fdf7e5ae6e, type: 3}
+  - {fileID: 21300104, guid: 2cc72e56d0e75888b185a3fdf7e5ae6e, type: 3}
+  - {fileID: 21300106, guid: 2cc72e56d0e75888b185a3fdf7e5ae6e, type: 3}
+  playbackDuration: 2.6
+  frameRate: 12
+  loop: 0

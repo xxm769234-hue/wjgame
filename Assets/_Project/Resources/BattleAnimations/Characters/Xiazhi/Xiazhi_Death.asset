@@ -1,0 +1,104 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2f55ee33e8e3374b901744e6748bcf7, type: 3}
+  m_Name: Xiazhi_Death
+  m_EditorClassIdentifier: ''
+  sequenceId: Xiazhi_Death
+  sourceFolder: 女主(1).zip/死亡.mp4
+  action: 6
+  frameRate: 24
+  playbackDuration: 1.25
+  loop: 0
+  targetsEnemy: 0
+  frames:
+  - {fileID: 21300000, guid: ff8a52d556aa58a890ad3517d0abb6fa, type: 3}
+  - {fileID: 21300002, guid: ff8a52d556aa58a890ad3517d0abb6fa, type: 3}
+  - {fileID: 21300004, guid: ff8a52d556aa58a890ad3517d0abb6fa, type: 3}
+  - {fileID: 21300006, guid: ff8a52d556aa58a890ad3517d0abb6fa, type: 3}
+  - {fileID: 21300008, guid: ff8a52d556aa58a890ad3517d0abb6fa, type: 3}
+  - {fileID: 21300010, guid: ff8a52d556aa58a890ad3517d0abb6fa, type: 3}
+  - {fileID: 21300012, guid: ff8a52d556aa58a890ad3517d0abb6fa, type: 3}
+  - {fileID: 21300014, guid: ff8a52d556aa58a890ad3517d0abb6fa, type: 3}
+  - {fileID: 21300016, guid: ff8a52d556aa58a890ad3517d0abb6fa, type: 3}
+  - {fileID: 21300018, guid: ff8a52d556aa58a890ad3517d0abb6fa, type: 3}
+  - {fileID: 21300020, guid: ff8a52d556aa58a890ad3517d0abb6fa, type: 3}
+  - {fileID: 21300022, guid: ff8a52d556aa58a890ad3517d0abb6fa, type: 3}
+  - {fileID: 21300024, guid: ff8a52d556aa58a890ad3517d0abb6fa, type: 3}
+  - {fileID: 21300026, guid: ff8a52d556aa58a890ad3517d0abb6fa, type: 3}
+  - {fileID: 21300028, guid: ff8a52d556aa58a890ad3517d0abb6fa, type: 3}
+  - {fileID: 21300030, guid: ff8a52d556aa58a890ad3517d0abb6fa, type: 3}
+  - {fileID: 21300032, guid: ff8a52d556aa58a890ad3517d0abb6fa, type: 3}
+  - {fileID: 21300034, guid: ff8a52d556aa58a890ad3517d0abb6fa, type: 3}
+  - {fileID: 21300036, guid: ff8a52d556aa58a890ad3517d0abb6fa, type: 3}
+  - {fileID: 21300038, guid: ff8a52d556aa58a890ad3517d0abb6fa, type: 3}
+  - {fileID: 21300040, guid: ff8a52d556aa58a890ad3517d0abb6fa, type: 3}
+  - {fileID: 21300042, guid: ff8a52d556aa58a890ad3517d0abb6fa, type: 3}
+  - {fileID: 21300044, guid: ff8a52d556aa58a890ad3517d0abb6fa, type: 3}
+  - {fileID: 21300046, guid: ff8a52d556aa58a890ad3517d0abb6fa, type: 3}
+  - {fileID: 21300048, guid: ff8a52d556aa58a890ad3517d0abb6fa, type: 3}
+  - {fileID: 21300050, guid: ff8a52d556aa58a890ad3517d0abb6fa, type: 3}
+  - {fileID: 21300052, guid: ff8a52d556aa58a890ad3517d0abb6fa, type: 3}
+  - {fileID: 21300054, guid: ff8a52d556aa58a890ad3517d0abb6fa, type: 3}
+  - {fileID: 21300056, guid: ff8a52d556aa58a890ad3517d0abb6fa, type: 3}
+  - {fileID: 21300058, guid: ff8a52d556aa58a890ad3517d0abb6fa, type: 3}
+  - {fileID: 21300060, guid: ff8a52d556aa58a890ad3517d0abb6fa, type: 3}
+  - {fileID: 21300062, guid: ff8a52d556aa58a890ad3517d0abb6fa, type: 3}
+  - {fileID: 21300064, guid: ff8a52d556aa58a890ad3517d0abb6fa, type: 3}
+  - {fileID: 21300066, guid: ff8a52d556aa58a890ad3517d0abb6fa, type: 3}
+  - {fileID: 21300068, guid: ff8a52d556aa58a890ad3517d0abb6fa, type: 3}
+  - {fileID: 21300070, guid: ff8a52d556aa58a890ad3517d0abb6fa, type: 3}
+  - {fileID: 21300072, guid: ff8a52d556aa58a890ad3517d0abb6fa, type: 3}
+  - {fileID: 21300074, guid: ff8a52d556aa58a890ad3517d0abb6fa, type: 3}
+  - {fileID: 21300076, guid: ff8a52d556aa58a890ad3517d0abb6fa, type: 3}
+  - {fileID: 21300078, guid: 7167dfd258e15d84a76cb15527a9a79d, type: 3}
+  - {fileID: 21300080, guid: 7167dfd258e15d84a76cb15527a9a79d, type: 3}
+  - {fileID: 21300082, guid: 7167dfd258e15d84a76cb15527a9a79d, type: 3}
+  - {fileID: 21300084, guid: 7167dfd258e15d84a76cb15527a9a79d, type: 3}
+  - {fileID: 21300086, guid: 7167dfd258e15d84a76cb15527a9a79d, type: 3}
+  - {fileID: 21300088, guid: 7167dfd258e15d84a76cb15527a9a79d, type: 3}
+  - {fileID: 21300090, guid: 7167dfd258e15d84a76cb15527a9a79d, type: 3}
+  - {fileID: 21300092, guid: 7167dfd258e15d84a76cb15527a9a79d, type: 3}
+  - {fileID: 21300094, guid: 7167dfd258e15d84a76cb15527a9a79d, type: 3}
+  - {fileID: 21300096, guid: 7167dfd258e15d84a76cb15527a9a79d, type: 3}
+  - {fileID: 21300098, guid: 7167dfd258e15d84a76cb15527a9a79d, type: 3}
+  - {fileID: 21300100, guid: 7167dfd258e15d84a76cb15527a9a79d, type: 3}
+  - {fileID: 21300102, guid: 7167dfd258e15d84a76cb15527a9a79d, type: 3}
+  - {fileID: 21300104, guid: 7167dfd258e15d84a76cb15527a9a79d, type: 3}
+  - {fileID: 21300106, guid: 7167dfd258e15d84a76cb15527a9a79d, type: 3}
+  - {fileID: 21300108, guid: 7167dfd258e15d84a76cb15527a9a79d, type: 3}
+  - {fileID: 21300110, guid: 7167dfd258e15d84a76cb15527a9a79d, type: 3}
+  - {fileID: 21300112, guid: 7167dfd258e15d84a76cb15527a9a79d, type: 3}
+  - {fileID: 21300114, guid: 7167dfd258e15d84a76cb15527a9a79d, type: 3}
+  - {fileID: 21300116, guid: 7167dfd258e15d84a76cb15527a9a79d, type: 3}
+  - {fileID: 21300118, guid: 239aa2c5a29e584b8e2a85a1c5235d92, type: 3}
+  - {fileID: 21300120, guid: 239aa2c5a29e584b8e2a85a1c5235d92, type: 3}
+  - {fileID: 21300122, guid: 239aa2c5a29e584b8e2a85a1c5235d92, type: 3}
+  - {fileID: 21300124, guid: 239aa2c5a29e584b8e2a85a1c5235d92, type: 3}
+  - {fileID: 21300126, guid: 239aa2c5a29e584b8e2a85a1c5235d92, type: 3}
+  - {fileID: 21300128, guid: 239aa2c5a29e584b8e2a85a1c5235d92, type: 3}
+  - {fileID: 21300130, guid: 239aa2c5a29e584b8e2a85a1c5235d92, type: 3}
+  - {fileID: 21300132, guid: 239aa2c5a29e584b8e2a85a1c5235d92, type: 3}
+  - {fileID: 21300134, guid: 239aa2c5a29e584b8e2a85a1c5235d92, type: 3}
+  - {fileID: 21300136, guid: 239aa2c5a29e584b8e2a85a1c5235d92, type: 3}
+  - {fileID: 21300138, guid: 239aa2c5a29e584b8e2a85a1c5235d92, type: 3}
+  - {fileID: 21300140, guid: 239aa2c5a29e584b8e2a85a1c5235d92, type: 3}
+  - {fileID: 21300142, guid: 239aa2c5a29e584b8e2a85a1c5235d92, type: 3}
+  - {fileID: 21300144, guid: 239aa2c5a29e584b8e2a85a1c5235d92, type: 3}
+  restartTargetHitOnImpact: 0
+  footContacts:
+  - frame: 0
+    left:
+      x: -0.25
+      y: 0
+    right:
+      x: 0.25
+      y: 0

@@ -1,0 +1,1309 @@
+fileFormatVersion: 2
+guid: 290621a846b45ee690fd760b4b893941
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 140
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Xiazhi_Idle_0000
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1300
+        width: 195
+        height: 426
+      alignment: 9
+      pivot:
+        x: 0.5035472299721007
+        y: 0.006057067795373183
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b9baa54d8a555848c735c596d703f95
+      internalID: 21300000
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Idle_0001
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 1300
+        width: 195
+        height: 426
+      alignment: 9
+      pivot:
+        x: 0.5035472299721007
+        y: 0.006057067795373183
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3a3127277fe58d3978be66fd98bf854
+      internalID: 21300002
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Idle_0002
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 1300
+        width: 195
+        height: 426
+      alignment: 9
+      pivot:
+        x: 0.5035472299721007
+        y: 0.006057067795373183
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 282555a33b0e517ca3966173629373e5
+      internalID: 21300004
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Idle_0003
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 1300
+        width: 195
+        height: 426
+      alignment: 9
+      pivot:
+        x: 0.5035472299721007
+        y: 0.006057067795373183
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd65ee252884574a88345bff98ac1054
+      internalID: 21300006
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Idle_0004
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 1300
+        width: 195
+        height: 426
+      alignment: 9
+      pivot:
+        x: 0.5035472299721007
+        y: 0.006057067795373183
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8185ec9db63b500494afbeb898fb412b
+      internalID: 21300008
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Idle_0005
+      rect:
+        serializedVersion: 2
+        x: 997
+        y: 1300
+        width: 195
+        height: 426
+      alignment: 9
+      pivot:
+        x: 0.5035472299721007
+        y: 0.006057067795373183
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 912cead1c8835ccc99f7b52a31f77602
+      internalID: 21300010
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Idle_0006
+      rect:
+        serializedVersion: 2
+        x: 1196
+        y: 1301
+        width: 195
+        height: 425
+      alignment: 9
+      pivot:
+        x: 0.5035472299721007
+        y: 0.006071319719597512
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7138db69ebce5aeabef4b86897f4475e
+      internalID: 21300012
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Idle_0007
+      rect:
+        serializedVersion: 2
+        x: 1395
+        y: 1301
+        width: 195
+        height: 425
+      alignment: 9
+      pivot:
+        x: 0.5035472299721007
+        y: 0.006071319719597512
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b51211ccad75550eb45a3f434a801bb7
+      internalID: 21300014
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Idle_0008
+      rect:
+        serializedVersion: 2
+        x: 1594
+        y: 1301
+        width: 195
+        height: 425
+      alignment: 9
+      pivot:
+        x: 0.5035472299721007
+        y: 0.006071319719597512
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a91ad7aa94b357928a3a91b26307be51
+      internalID: 21300016
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Idle_0009
+      rect:
+        serializedVersion: 2
+        x: 1793
+        y: 1301
+        width: 196
+        height: 425
+      alignment: 9
+      pivot:
+        x: 0.5060801522681614
+        y: 0.006071319719597512
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa75dd253a6e5e0dbfcafec3f978cebf
+      internalID: 21300018
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Idle_0010
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 871
+        width: 196
+        height: 425
+      alignment: 9
+      pivot:
+        x: 0.5060801522681614
+        y: 0.006071319719597512
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5d29322d95b50beb3664b126f465d95
+      internalID: 21300020
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Idle_0011
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 871
+        width: 196
+        height: 425
+      alignment: 9
+      pivot:
+        x: 0.5060801522681614
+        y: 0.006071319719597512
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cb9c514e43e5a60ae4c9b4f90e11a9c
+      internalID: 21300022
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Idle_0012
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 871
+        width: 196
+        height: 425
+      alignment: 9
+      pivot:
+        x: 0.5060801522681614
+        y: 0.006071319719597512
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43bbbb49f1db5b11a5b5785c90fafe6c
+      internalID: 21300024
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Idle_0013
+      rect:
+        serializedVersion: 2
+        x: 602
+        y: 871
+        width: 196
+        height: 425
+      alignment: 9
+      pivot:
+        x: 0.5060801522681614
+        y: 0.006071319719597512
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b0ec03ce3995787a1012c2496d2596b
+      internalID: 21300026
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Idle_0014
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 872
+        width: 195
+        height: 424
+      alignment: 9
+      pivot:
+        x: 0.5035472299721007
+        y: 0.006085638869879673
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68194797a3a65498bf84d1df20aba8a5
+      internalID: 21300028
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Idle_0015
+      rect:
+        serializedVersion: 2
+        x: 1001
+        y: 871
+        width: 194
+        height: 425
+      alignment: 9
+      pivot:
+        x: 0.5009881950750497
+        y: 0.006071319719597512
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e09a5c0a7b235490b4f24d2b9a9bbaf6
+      internalID: 21300030
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Idle_0016
+      rect:
+        serializedVersion: 2
+        x: 1199
+        y: 870
+        width: 193
+        height: 426
+      alignment: 9
+      pivot:
+        x: 0.4984026416816561
+        y: 0.006057067795373183
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5daaf7606f6557b99ab7a0f6b4b8409c
+      internalID: 21300032
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Idle_0017
+      rect:
+        serializedVersion: 2
+        x: 1396
+        y: 870
+        width: 191
+        height: 426
+      alignment: 9
+      pivot:
+        x: 0.4931503133223017
+        y: 0.006057067795373183
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb05bc1d2050501ba9f9f00d5ae8aa08
+      internalID: 21300034
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Idle_0018
+      rect:
+        serializedVersion: 2
+        x: 1591
+        y: 869
+        width: 189
+        height: 427
+      alignment: 9
+      pivot:
+        x: 0.48778682457438954
+        y: 0.006042882624892165
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc95b3644e3d5bc0b3c24ae1cca4ecb4
+      internalID: 21300036
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Idle_0019
+      rect:
+        serializedVersion: 2
+        x: 1784
+        y: 869
+        width: 185
+        height: 427
+      alignment: 9
+      pivot:
+        x: 0.47671194510572773
+        y: 0.006042882624892165
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a2ffeb1930b56faba92222d079654ab
+      internalID: 21300038
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Idle_0020
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 438
+        width: 184
+        height: 427
+      alignment: 9
+      pivot:
+        x: 0.47386798828565013
+        y: 0.006042882624892165
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df7481b16ee656dbabeb1a0d5e38a89f
+      internalID: 21300040
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Idle_0021
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 438
+        width: 183
+        height: 427
+      alignment: 9
+      pivot:
+        x: 0.4709929499702712
+        y: 0.006042882624892165
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffa91ea6936e582a93dc261b3c77c503
+      internalID: 21300042
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Idle_0022
+      rect:
+        serializedVersion: 2
+        x: 377
+        y: 438
+        width: 180
+        height: 427
+      alignment: 9
+      pivot:
+        x: 0.46217616580310905
+        y: 0.006042882624892165
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5ce15c957b750ca83119dcd90c139b4
+      internalID: 21300044
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Idle_0023
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 438
+        width: 180
+        height: 427
+      alignment: 9
+      pivot:
+        x: 0.46217616580310905
+        y: 0.006042882624892165
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd0bfebc9d4a56848b4d7f26ac6d85d6
+      internalID: 21300046
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Idle_0024
+      rect:
+        serializedVersion: 2
+        x: 745
+        y: 438
+        width: 179
+        height: 427
+      alignment: 9
+      pivot:
+        x: 0.4591715633774281
+        y: 0.006042882624892165
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d04bd44f42e55715a71b172de15ab131
+      internalID: 21300048
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Idle_0025
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 437
+        width: 178
+        height: 428
+      alignment: 9
+      pivot:
+        x: 0.4561332013739305
+        y: 0.006028763740254628
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dee6f9e7dde15db7aac787e32fa6238a
+      internalID: 21300050
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Idle_0026
+      rect:
+        serializedVersion: 2
+        x: 1110
+        y: 437
+        width: 178
+        height: 428
+      alignment: 9
+      pivot:
+        x: 0.4561332013739305
+        y: 0.006028763740254628
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0bdc39e1ee356f696685ca9d5eb08c3
+      internalID: 21300052
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Idle_0027
+      rect:
+        serializedVersion: 2
+        x: 1292
+        y: 437
+        width: 179
+        height: 428
+      alignment: 9
+      pivot:
+        x: 0.4591715633774281
+        y: 0.006028763740254628
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fef629c8f455d099d0e97d40fdecd66
+      internalID: 21300054
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Idle_0028
+      rect:
+        serializedVersion: 2
+        x: 1475
+        y: 437
+        width: 179
+        height: 428
+      alignment: 9
+      pivot:
+        x: 0.4591715633774281
+        y: 0.006028763740254628
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fae230e2a557575fb1d7d5ff9f7f5d82
+      internalID: 21300056
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Idle_0029
+      rect:
+        serializedVersion: 2
+        x: 1658
+        y: 437
+        width: 179
+        height: 428
+      alignment: 9
+      pivot:
+        x: 0.4591715633774281
+        y: 0.006028763740254628
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f09b2242d6d5e0ea6406f1cf2e25e03
+      internalID: 21300058
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Idle_0030
+      rect:
+        serializedVersion: 2
+        x: 1841
+        y: 437
+        width: 180
+        height: 428
+      alignment: 9
+      pivot:
+        x: 0.46217616580310905
+        y: 0.006028763740254628
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8877b44c37a5cb0939353b0b09a42f4
+      internalID: 21300060
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Idle_0031
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 5
+        width: 180
+        height: 428
+      alignment: 9
+      pivot:
+        x: 0.46217616580310905
+        y: 0.006028763740254628
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddccddeb160e5021948b8442f77ee790
+      internalID: 21300062
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Idle_0032
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 5
+        width: 180
+        height: 428
+      alignment: 9
+      pivot:
+        x: 0.46217616580310905
+        y: 0.006028763740254628
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b29aa6271ff55bf8aa1568de3ea042a3
+      internalID: 21300064
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Idle_0033
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 5
+        width: 180
+        height: 428
+      alignment: 9
+      pivot:
+        x: 0.46217616580310905
+        y: 0.006028763740254628
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 355544c7c76c5edeb1d61c2b5369e1bc
+      internalID: 21300066
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Idle_0034
+      rect:
+        serializedVersion: 2
+        x: 554
+        y: 5
+        width: 180
+        height: 428
+      alignment: 9
+      pivot:
+        x: 0.46217616580310905
+        y: 0.006028763740254628
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e17cbae8ebb51d7aec535fddd975948
+      internalID: 21300068
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Idle_0035
+      rect:
+        serializedVersion: 2
+        x: 738
+        y: 5
+        width: 181
+        height: 428
+      alignment: 9
+      pivot:
+        x: 0.4651475682019869
+        y: 0.006028763740254628
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d816cad8da5e58c890934b0e3119a614
+      internalID: 21300070
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Idle_0036
+      rect:
+        serializedVersion: 2
+        x: 923
+        y: 5
+        width: 182
+        height: 428
+      alignment: 9
+      pivot:
+        x: 0.4680863178272507
+        y: 0.006028763740254628
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b232a8d4330651658ecff59c880f937b
+      internalID: 21300072
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Idle_0037
+      rect:
+        serializedVersion: 2
+        x: 1109
+        y: 5
+        width: 182
+        height: 428
+      alignment: 9
+      pivot:
+        x: 0.4680863178272507
+        y: 0.006028763740254628
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84290e9fc29c57d28843d3bb4723abfd
+      internalID: 21300074
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Idle_0038
+      rect:
+        serializedVersion: 2
+        x: 1295
+        y: 5
+        width: 183
+        height: 428
+      alignment: 9
+      pivot:
+        x: 0.4709929499702712
+        y: 0.006028763740254628
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34bdac49686f575ba3bf8cbffe290b28
+      internalID: 21300076
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Idle_0039
+      rect:
+        serializedVersion: 2
+        x: 1482
+        y: 5
+        width: 183
+        height: 428
+      alignment: 9
+      pivot:
+        x: 0.4709929499702712
+        y: 0.006028763740254628
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef3d48af9b7c5172958871d311026a1f
+      internalID: 21300078
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Idle_0040
+      rect:
+        serializedVersion: 2
+        x: 1669
+        y: 5
+        width: 184
+        height: 428
+      alignment: 9
+      pivot:
+        x: 0.47386798828565013
+        y: 0.006028763740254628
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad3b645d23b4556589b68ec6e7dfed52
+      internalID: 21300080
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Idle_0041
+      rect:
+        serializedVersion: 2
+        x: 1857
+        y: 5
+        width: 184
+        height: 428
+      alignment: 9
+      pivot:
+        x: 0.47386798828565013
+        y: 0.006028763740254628
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1487492b062458ab8cce4dbe227cfa9e
+      internalID: 21300082
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: f16606511a6e520a8ea053b466625d88
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Xiazhi_Idle_0000: 21300000
+      Xiazhi_Idle_0001: 21300002
+      Xiazhi_Idle_0002: 21300004
+      Xiazhi_Idle_0003: 21300006
+      Xiazhi_Idle_0004: 21300008
+      Xiazhi_Idle_0005: 21300010
+      Xiazhi_Idle_0006: 21300012
+      Xiazhi_Idle_0007: 21300014
+      Xiazhi_Idle_0008: 21300016
+      Xiazhi_Idle_0009: 21300018
+      Xiazhi_Idle_0010: 21300020
+      Xiazhi_Idle_0011: 21300022
+      Xiazhi_Idle_0012: 21300024
+      Xiazhi_Idle_0013: 21300026
+      Xiazhi_Idle_0014: 21300028
+      Xiazhi_Idle_0015: 21300030
+      Xiazhi_Idle_0016: 21300032
+      Xiazhi_Idle_0017: 21300034
+      Xiazhi_Idle_0018: 21300036
+      Xiazhi_Idle_0019: 21300038
+      Xiazhi_Idle_0020: 21300040
+      Xiazhi_Idle_0021: 21300042
+      Xiazhi_Idle_0022: 21300044
+      Xiazhi_Idle_0023: 21300046
+      Xiazhi_Idle_0024: 21300048
+      Xiazhi_Idle_0025: 21300050
+      Xiazhi_Idle_0026: 21300052
+      Xiazhi_Idle_0027: 21300054
+      Xiazhi_Idle_0028: 21300056
+      Xiazhi_Idle_0029: 21300058
+      Xiazhi_Idle_0030: 21300060
+      Xiazhi_Idle_0031: 21300062
+      Xiazhi_Idle_0032: 21300064
+      Xiazhi_Idle_0033: 21300066
+      Xiazhi_Idle_0034: 21300068
+      Xiazhi_Idle_0035: 21300070
+      Xiazhi_Idle_0036: 21300072
+      Xiazhi_Idle_0037: 21300074
+      Xiazhi_Idle_0038: 21300076
+      Xiazhi_Idle_0039: 21300078
+      Xiazhi_Idle_0040: 21300080
+      Xiazhi_Idle_0041: 21300082
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

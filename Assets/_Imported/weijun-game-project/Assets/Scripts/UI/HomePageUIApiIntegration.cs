@@ -41,6 +41,8 @@ public partial class HomePageUI
 
     private void Start()
     {
+        InitializeSteamPayments();
+        if (GameSession.IsSteamSession) return;
         LoadPendingPaymentState();
         if (HasAuthSession())
         {
@@ -50,8 +52,11 @@ public partial class HomePageUI
 
     private void Update()
     {
+        TickRewardAccount();
         TickStarterSelection();
         UpdateHomeStaminaCountdown();
+        TickSteamPaymentResources();
+        if (GameSession.IsSteamSession) return;
         if (!HasAuthSession())
         {
             paymentStateLoaded = false;
@@ -89,8 +94,16 @@ public partial class HomePageUI
             return;
         }
 
-        LoadPendingPaymentState();
-        StartPendingPaymentRecovery("正在查询支付结果...", 2f);
+        if (GameSession.IsSteamSession)
+        {
+            SteamPaymentService.EnsureInstance().RefreshOrders();
+            if (rechargePanelObject != null && rechargePanelObject.activeInHierarchy) StartCoroutine(LoadSteamRecharge());
+        }
+        else
+        {
+            LoadPendingPaymentState();
+            StartPendingPaymentRecovery("正在查询支付结果...", 2f);
+        }
         RefreshServerSignInStatus();
         StartCoroutine(RefreshServerStamina());
         RefreshStarterSelectionOnFocus();
@@ -316,6 +329,12 @@ public partial class HomePageUI
 
     private void BeginPaymentOrder(PaymentProductResponse product, string productName)
     {
+        if (GameSession.IsSteamSession || !ClientChannelAccess.PaymentAllowed)
+        {
+            SetStatus("当前支付入口暂未开放，请刷新充值页面");
+            ClientChannelAccess.Refresh();
+            return;
+        }
         if (!HasAuthSession() || GameSession.PlayerId <= 0)
         {
             SetStatus("请先登录账号或微信账号后再充值。");
@@ -575,6 +594,7 @@ public partial class HomePageUI
 
     private IEnumerator RecoverPendingPaymentOrder(string statusMessage)
     {
+        if (GameSession.IsSteamSession) yield break;
         if (!HasAuthSession()
             || paymentPolling
             || paymentRecoveryRunning

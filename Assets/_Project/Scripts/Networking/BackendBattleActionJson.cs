@@ -7,6 +7,32 @@ using System.Text;
 // All other backend response types keep their existing serialization path.
 public static class BackendBattleActionJson
 {
+    public static void RestoreRewardProbabilities(string json,IdleAdventureStageRewardResponse[] stages)
+    {
+        var root=new Reader(json).ReadDocument() as Dictionary<string,object>;
+        var data=Field(root,"data") as List<object>;
+        if(data==null||stages==null) return;
+        for(int stageIndex=0;stageIndex<Math.Min(data.Count,stages.Length);stageIndex++)
+        {
+            var pools=Field(data[stageIndex] as Dictionary<string,object>,"random_pools") as List<object>;
+            var parsed=stages[stageIndex]?.random_pools;
+            if(pools==null||parsed==null) continue;
+            for(int poolIndex=0;poolIndex<Math.Min(pools.Count,parsed.Length);poolIndex++)
+            {
+                var rewards=Field(pools[poolIndex] as Dictionary<string,object>,"rewards") as List<object>;
+                var entries=parsed[poolIndex]?.rewards;
+                if(rewards==null||entries==null) continue;
+                for(int index=0;index<Math.Min(rewards.Count,entries.Length);index++)
+                {
+                    if(entries[index]==null) continue;
+                    object raw=Field(rewards[index] as Dictionary<string,object>,"probability_percent");
+                    entries[index].probability_percent=raw is Number number
+                        && decimal.TryParse(number.text,NumberStyles.Float,CultureInfo.InvariantCulture,out decimal percent)
+                        ? percent : entries[index].probability_units/1000000m;
+                }
+            }
+        }
+    }
     public static void RestoreActionPresence(string json, IdleAdventureSessionResponse session)
     {
         if (session == null) return;
@@ -29,6 +55,7 @@ public static class BackendBattleActionJson
             }
             List<object> targets = rawTargets as List<object>;
             if (targets == null) throw new FormatException("Battle targets must be an array or null.");
+            IdleAdventureBattleTargetResponse[] parsedTargets = action.targets;
             action.targets = new IdleAdventureBattleTargetResponse[targets.Count];
             for (int targetIndex = 0; targetIndex < targets.Count; targetIndex++)
             {
@@ -38,6 +65,8 @@ public static class BackendBattleActionJson
                 target.runtime_id = Field(value, "runtime_id") as string;
                 target.target_name = Field(value, "target_name") as string;
                 target.defender_attribute = Field(value, "defender_attribute") as string;
+                target.damage_formula = parsedTargets != null && parsedTargets.Length == targets.Count
+                    ? parsedTargets[targetIndex]?.damage_formula : null;
                 if (TryLong(value, "slot_index", out long slot)) target.slot_index = checked((int)slot);
                 TryLong(value, "health_before", out target.health_before);
                 target.has_health_after = TryLong(value, "health_after", out target.health_after);

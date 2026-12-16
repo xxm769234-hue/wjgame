@@ -26,6 +26,7 @@ MonoBehaviour:
     left: {x: -0.2696, y: 0.0239}
     right: {x: 0.2662, y: 0.0171}
   sequenceId: Cangqi_NormalAttack_01
+  audioMasterGain: 0.79998015
   sourceFolder: "D:\\unity\u76F8\u5173\\\u52A8\u753B\u5E27\u5E8F\u5217\\\u666E\u901A\u653B\u51FB\\\u6CA7\u7948\u5F85\u673A\u52A8\u753B\\\u6CA7\u7948"
   action: 2
   frameRate: 24
@@ -213,7 +214,7 @@ MonoBehaviour:
     - frame: 26
       localPosition: {x: 1.2100000, y: 1.9700000}
   audioCues:
-  - clip: {fileID: 8300000, guid: 90fae80b2a954181a6b4e623cf2fa4d9, type: 3}
+  - clip: {fileID: 8300000, guid: 6357afc649b055c8af0826c46a5f4273, type: 3}
     startFrame: 0
     endFrame: 73
     volume: 0.8

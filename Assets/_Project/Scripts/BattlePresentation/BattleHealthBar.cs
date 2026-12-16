@@ -185,7 +185,7 @@ public sealed class BattleHealthBar : MaskableGraphic
     private void Update()
     {
         if (pauseQuery != null && pauseQuery()) return;
-        float dt = Time.deltaTime;
+        float dt = BattlePlaybackClock.DeltaTime;
         activeTime += dt;
         bool dirty = false;
         if (hold > 0f) hold -= dt;

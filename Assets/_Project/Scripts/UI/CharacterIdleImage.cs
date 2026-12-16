@@ -64,7 +64,7 @@ public sealed class CharacterIdleImage : MonoBehaviour
     {
         if (target == null || !target.enabled) return;
         if (BattlePlayback != null && (BattlePlayback.Paused || BattlePlayback.HitStopped || BattlePlayback.IsPlayingDeath || BattlePlayback.IsDead)) return;
-        Advance(Time.unscaledDeltaTime);
+        Advance(BattlePlayback != null ? BattlePlaybackClock.DeltaTime : Time.unscaledDeltaTime);
     }
 
     private void Advance(float deltaTime)

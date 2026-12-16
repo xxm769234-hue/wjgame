@@ -1,0 +1,413 @@
+fileFormatVersion: 2
+guid: 3fcad64a778f5790bff9f0772187315d
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 133.33333333333334
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BossStaffMage_ShadowWave_0044
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 774
+        width: 494
+        height: 380
+      alignment: 9
+      pivot:
+        x: 0.6487854251012146
+        y: -0.0736842105263158
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d0a16e01d295e38935fce8b2ae5c257
+      internalID: 21300088
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_ShadowWave_0045
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 774
+        width: 494
+        height: 380
+      alignment: 9
+      pivot:
+        x: 0.6487854251012146
+        y: -0.0736842105263158
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be69aad4fef150c09826d8550aac14d1
+      internalID: 21300090
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_ShadowWave_0046
+      rect:
+        serializedVersion: 2
+        x: 998
+        y: 774
+        width: 494
+        height: 380
+      alignment: 9
+      pivot:
+        x: 0.6487854251012146
+        y: -0.0736842105263158
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18eb086b9d045ed09a2969e413bf2eb5
+      internalID: 21300092
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_ShadowWave_0047
+      rect:
+        serializedVersion: 2
+        x: 1496
+        y: 775
+        width: 494
+        height: 379
+      alignment: 9
+      pivot:
+        x: 0.6487854251012146
+        y: -0.07387862796833766
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea67fe67be7054068970bd267001f671
+      internalID: 21300094
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_ShadowWave_0048
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 426
+        width: 493
+        height: 344
+      alignment: 9
+      pivot:
+        x: 0.6480730223123732
+        y: -0.08139534883720922
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a26f196626355af97a8b8d3ab0f4598
+      internalID: 21300096
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_ShadowWave_0049
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 422
+        width: 477
+        height: 348
+      alignment: 9
+      pivot:
+        x: 0.6362683438155137
+        y: -0.07758620689655182
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dc891ad51c453579c33696c6c32dc35
+      internalID: 21300098
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_ShadowWave_0050
+      rect:
+        serializedVersion: 2
+        x: 980
+        y: 410
+        width: 501
+        height: 360
+      alignment: 9
+      pivot:
+        x: 0.653692614770459
+        y: -0.07499999999999996
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49e4bff2dbcc56e89c154fbc2da3736f
+      internalID: 21300100
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_ShadowWave_0051
+      rect:
+        serializedVersion: 2
+        x: 1485
+        y: 416
+        width: 343
+        height: 354
+      alignment: 9
+      pivot:
+        x: 0.49416909620991256
+        y: -0.07344632768361592
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b26ef83ac36d592b8a0ac9c3dfa6ab41
+      internalID: 21300102
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_ShadowWave_0052
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 359
+        height: 404
+      alignment: 9
+      pivot:
+        x: 0.5167130919220055
+        y: 0.0643564356435643
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d4315d693475b7d812db22283055a95
+      internalID: 21300104
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_ShadowWave_0053
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 56
+        width: 359
+        height: 350
+      alignment: 9
+      pivot:
+        x: 0.5167130919220055
+        y: -0.07428571428571429
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3c4af06279853aaa42946b29fae007a
+      internalID: 21300106
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 7a0e4ef41d2f5a33a8ef8594b50be9d7
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      BossStaffMage_ShadowWave_0044: 21300088
+      BossStaffMage_ShadowWave_0045: 21300090
+      BossStaffMage_ShadowWave_0046: 21300092
+      BossStaffMage_ShadowWave_0047: 21300094
+      BossStaffMage_ShadowWave_0048: 21300096
+      BossStaffMage_ShadowWave_0049: 21300098
+      BossStaffMage_ShadowWave_0050: 21300100
+      BossStaffMage_ShadowWave_0051: 21300102
+      BossStaffMage_ShadowWave_0052: 21300104
+      BossStaffMage_ShadowWave_0053: 21300106
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

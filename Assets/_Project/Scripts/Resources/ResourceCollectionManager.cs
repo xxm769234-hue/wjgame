@@ -12,6 +12,9 @@ public sealed class ResourceCollectionManager : MonoBehaviour
 
     public static ResourceCollectionManager Instance { get; private set; }
 
+    public RectTransform ResolvePageGuideTarget()
+        => readyCount > 0 ? PlayerOnboardingGameplayBridge.PageButton(collectAllButton) : null;
+
     [Header("Collect All Button")]
     [SerializeField] private bool createRuntimeButton = true;
     [SerializeField] private string buttonObjectName = "Collect All Resources Button";

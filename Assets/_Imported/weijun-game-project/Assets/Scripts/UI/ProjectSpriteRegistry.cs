@@ -27,6 +27,8 @@ public sealed class ProjectSpriteRegistry : ScriptableObject
         public Sprite sprite;
         [Tooltip("图片没有按 Sprite 导入时保存贴图，运行时再生成 Sprite")]
         public Texture2D texture;
+        public string contentKey;
+        public bool contentIsTexture;
     }
 
     [Tooltip("打包前从这些文件夹（相对 Assets/）收集图片")]
@@ -58,11 +60,13 @@ public sealed class ProjectSpriteRegistry : ScriptableObject
 
         Entry entry = registry.FindEntry(key);
         if (entry == null) return null;
+        if (!string.IsNullOrEmpty(entry.contentKey) && !entry.contentIsTexture)
+            return GameContent.Load<Sprite>(entry.contentKey);
         if (entry.sprite != null) return entry.sprite;
-        if (entry.texture == null) return null;
 
         if (createdSprites.TryGetValue(key, out Sprite created) && created != null) return created;
-        Texture2D texture = entry.texture;
+        Texture2D texture = string.IsNullOrEmpty(entry.contentKey) ? entry.texture : GameContent.Load<Texture2D>(entry.contentKey);
+        if (texture == null) return null;
         created = Sprite.Create(texture, new Rect(0f, 0f, texture.width, texture.height), new Vector2(0.5f, 0.5f));
         created.name = texture.name;
         createdSprites[key] = created;

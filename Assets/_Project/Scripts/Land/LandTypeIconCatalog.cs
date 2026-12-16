@@ -52,6 +52,23 @@ public static class LandTypeIconCatalog
         }
     }
 
+    // Alpha > 1 bounds of the six 1254px source images, in bottom-left normalized
+    // coordinates. Texture compression / full-rect sprite meshes include empty
+    // padding, so neither sprite.bounds nor sprite.vertices is a visual bound.
+    public static Rect GetUiVisibleBounds(string landTypeKey)
+    {
+        switch (Normalize(landTypeKey))
+        {
+            case "GRASSLAND": return Rect.MinMaxRect(198f / 1254, 161f / 1254, 1056f / 1254, 1061f / 1254);
+            case "FOREST": return Rect.MinMaxRect(203f / 1254, 147f / 1254, 1055f / 1254, 1053f / 1254);
+            case "MOUNTAIN": return Rect.MinMaxRect(195f / 1254, 158f / 1254, 1076f / 1254, 1077f / 1254);
+            case "OCEAN": case "WATER": return Rect.MinMaxRect(211f / 1254, 165f / 1254, 1050f / 1254, 1012f / 1254);
+            case "SNOWFIELD": case "SNOW": return Rect.MinMaxRect(206f / 1254, 181f / 1254, 1048f / 1254, 1073f / 1254);
+            case "VOLCANO": return Rect.MinMaxRect(219f / 1254, 194f / 1254, 1035f / 1254, 1052f / 1254);
+            default: return new Rect(0, 0, 1, 1);
+        }
+    }
+
     public static Vector2 GetUiVisualOffset(string landTypeKey)
     {
         switch (Normalize(landTypeKey))

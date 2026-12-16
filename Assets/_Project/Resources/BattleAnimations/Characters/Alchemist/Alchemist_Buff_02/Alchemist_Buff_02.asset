@@ -20,7 +20,7 @@ MonoBehaviour:
   sourceFolder: "D:\\unity\u76F8\u5173\\\u52A8\u753B\u5E27\u5E8F\u5217\\Buff\\\u70BC\u91D1\u672F\u58EB2"
   action: 4
   frameRate: 24
-  playbackDuration: 2.1
+  playbackDuration: 2.5
   loop: 0
   targetsEnemy: 1
   targetsAllEnemies: 1
@@ -102,16 +102,17 @@ MonoBehaviour:
   - effect: {fileID: 11400000, guid: 843bce43f7775f8395ff67d51ae507cc, type: 2}
     placement: 2
     sortWithCombatants: 1
-    startFrame: 20
-    launchFrame: 20
+    renderInFrontOfRecipient: 1
+    startFrame: 14
+    launchFrame: 14
     contactFrame: 38
     endFrame: 72
     firstEffectFrame: 0
     launchEffectFrame: 0
     contactEffectFrame: 35
     impactIndex: -1
-    width: 6.8
-    opacity: 0.95
+    width: 7.8
+    opacity: 1
     preserveSourceScale: 0
     sourceOffset: {x: 0.3, y: 0.64}
     targetOffset: {x: 0, y: 0}
@@ -193,7 +194,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: eb1eb360407f5df0b65768df297d3bfa, type: 3}
   - {fileID: 21300000, guid: 8eb65f4d6e3051dfadd4665013711fd3, type: 3}
   audioCues:
-  - clip: {fileID: 8300000, guid: b172beeba0ede00245299bfc1bd0a27b, type: 3}
+  - clip: {fileID: 8300000, guid: ce7f5c307cff52efb3b61560ac0a951a, type: 3}
     startFrame: 0
     endFrame: 73
     volume: 0.8

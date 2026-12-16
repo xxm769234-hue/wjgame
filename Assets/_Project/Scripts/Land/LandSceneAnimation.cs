@@ -18,7 +18,10 @@ public sealed class LandSceneAnimation : ScriptableObject
         material.EnableKeyword("LAND_FRAME_ANIMATION");
         material.SetTexture("_AnimationAtlas", atlas);
         material.SetVector("_AnimationLayout", new Vector4(columns, rows, frameCount, duration));
-        material.SetVector("_AnimationCell", new Vector4(cellSize.x, cellSize.y, frameSize.x, frameSize.y));
+        Vector2 importedCell = new Vector2(atlas.width / (float)columns, atlas.height / (float)rows);
+        Vector2 importedFrame = new Vector2(importedCell.x * frameSize.x / cellSize.x,
+            importedCell.y * frameSize.y / cellSize.y);
+        material.SetVector("_AnimationCell", new Vector4(importedCell.x, importedCell.y, importedFrame.x, importedFrame.y));
         Rect rect = scene.textureRect;
         material.SetVector("_SceneUVRect", new Vector4(rect.x / scene.texture.width, rect.y / scene.texture.height,
             rect.width / scene.texture.width, rect.height / scene.texture.height));

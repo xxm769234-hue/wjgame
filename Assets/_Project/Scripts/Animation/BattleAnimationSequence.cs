@@ -50,11 +50,14 @@ public sealed class BattleAnimationSequence : ScriptableObject
         return true;
     }
     public string sequenceId;
+    [Tooltip("Measured gain for the complete attack, including its layered contact sounds. User sound volume still applies.")]
+    public float audioMasterGain = 1f;
     public AudioClip environmentMusic;
     public string sourceFolder;
     public BattleAnimationAction action;
     public float frameRate = 24f;
     public float playbackDuration = 1f;
+    public float hitPlaybackDuration;
     public bool loop;
     public bool targetsEnemy;
     public bool targetsAllEnemies;

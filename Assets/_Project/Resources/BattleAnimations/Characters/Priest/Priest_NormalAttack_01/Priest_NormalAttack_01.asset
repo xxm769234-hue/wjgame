@@ -17,6 +17,7 @@ MonoBehaviour:
     left: {x: 0.0283, y: 0.0283}
     right: {x: 0.1113, y: 0.0212}
   sequenceId: Priest_NormalAttack_01
+  audioMasterGain: 0.83951430
   sourceFolder: "D:\\unity\u76F8\u5173\\\u52A8\u753B\u5E27\u5E8F\u5217\\\u666E\u901A\u653B\u51FB\\\u7267\u5E08\u6280\u80FD\u52A8\u753B\\\u7267\u5E08"
   action: 2
   frameRate: 24
@@ -204,7 +205,7 @@ MonoBehaviour:
     - frame: 22
       localPosition: {x: 1.5500000, y: 2.5500000}
   audioCues:
-  - clip: {fileID: 8300000, guid: 911b665e2cf6b0327b53249cfbc2f890, type: 3}
+  - clip: {fileID: 8300000, guid: aa9bdfb3ae085c4f9bb261ad37796e13, type: 3}
     startFrame: 0
     endFrame: 73
     volume: 0.8

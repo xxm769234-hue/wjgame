@@ -1,0 +1,889 @@
+fileFormatVersion: 2
+guid: 3b7d17d43cb4500590415fa83ef62698
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 140
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Moyuan_PowerStrike_0054
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1295
+        width: 353
+        height: 419
+      alignment: 9
+      pivot:
+        x: 0.404791972422267
+        y: 0.006326020070736571
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60bcbbe847975de7b7108ea8784a672f
+      internalID: 21300108
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_PowerStrike_0055
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 1295
+        width: 340
+        height: 419
+      alignment: 9
+      pivot:
+        x: 0.434975194897236
+        y: 0.006326020070736571
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 446841312883510ea5c448e9c1337b9a
+      internalID: 21300110
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_PowerStrike_0056
+      rect:
+        serializedVersion: 2
+        x: 703
+        y: 1294
+        width: 317
+        height: 420
+      alignment: 9
+      pivot:
+        x: 0.4949260765459314
+        y: 0.008720596672404102
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 316c083d8ef354f0a0ea34c6d13cdc13
+      internalID: 21300112
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_PowerStrike_0057
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1292
+        width: 293
+        height: 422
+      alignment: 9
+      pivot:
+        x: 0.5661828200172705
+        y: 0.006281048364072617
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41c111e5fc835b54bb345410af5c3ebb
+      internalID: 21300114
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_PowerStrike_0058
+      rect:
+        serializedVersion: 2
+        x: 1321
+        y: 1291
+        width: 289
+        height: 423
+      alignment: 9
+      pivot:
+        x: 0.5809396756576479
+        y: 0.006266199549973095
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba0feb780dcb585f976056e710f37b93
+      internalID: 21300116
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_PowerStrike_0059
+      rect:
+        serializedVersion: 2
+        x: 1614
+        y: 1291
+        width: 287
+        height: 423
+      alignment: 9
+      pivot:
+        x: 0.591956676881743
+        y: 0.006266199549973095
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6402343372a75c0db2d4270840730f9b
+      internalID: 21300118
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_PowerStrike_0060
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 863
+        width: 282
+        height: 424
+      alignment: 9
+      pivot:
+        x: 0.6024523626420576
+        y: 0.006251420777449557
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a6641e850a352aeb5612fb5329f8e58
+      internalID: 21300120
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_PowerStrike_0061
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 863
+        width: 279
+        height: 424
+      alignment: 9
+      pivot:
+        x: 0.6089303450360583
+        y: 0.006251420777449557
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 263203dfcd0152a3b79aa5702482c606
+      internalID: 21300122
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_PowerStrike_0062
+      rect:
+        serializedVersion: 2
+        x: 571
+        y: 862
+        width: 279
+        height: 425
+      alignment: 9
+      pivot:
+        x: 0.6089303450360583
+        y: 0.006236711552090823
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e258d6c34665e6dad78b6de5cb4ba3b
+      internalID: 21300124
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_PowerStrike_0063
+      rect:
+        serializedVersion: 2
+        x: 854
+        y: 862
+        width: 281
+        height: 425
+      alignment: 9
+      pivot:
+        x: 0.6081550400891824
+        y: 0.006236711552090823
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7afe7bd6d3a95214b0396e269d47fb1d
+      internalID: 21300126
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_PowerStrike_0064
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 862
+        width: 283
+        height: 425
+      alignment: 9
+      pivot:
+        x: 0.6109242624207076
+        y: 0.008618001417434629
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62bfac81d27b589481b0ca354ed2ab2e
+      internalID: 21300128
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_PowerStrike_0065
+      rect:
+        serializedVersion: 2
+        x: 1426
+        y: 862
+        width: 286
+        height: 425
+      alignment: 9
+      pivot:
+        x: 0.6080124694582526
+        y: 0.008618001417434629
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7174a31d1c95cf0b273fccb3fa83c16
+      internalID: 21300130
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_PowerStrike_0066
+      rect:
+        serializedVersion: 2
+        x: 1716
+        y: 862
+        width: 293
+        height: 425
+      alignment: 9
+      pivot:
+        x: 0.5900736050002057
+        y: 0.008618001417434629
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a85f4687fd6e51979fa33ebc7a8bf9d7
+      internalID: 21300132
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_PowerStrike_0067
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 432
+        width: 293
+        height: 426
+      alignment: 9
+      pivot:
+        x: 0.5832476664336528
+        y: 0.008597771367159002
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b95764d657fa595d8d22e4b5c2a67e4c
+      internalID: 21300134
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_PowerStrike_0068
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 433
+        width: 291
+        height: 425
+      alignment: 9
+      pivot:
+        x: 0.5735105369933342
+        y: 0.008618001417434629
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f3ab4af67eb533bad70d19f51dd1745
+      internalID: 21300136
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_PowerStrike_0069
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 433
+        width: 291
+        height: 425
+      alignment: 9
+      pivot:
+        x: 0.5735105369933342
+        y: 0.008618001417434629
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c97e3757ff859a88ddc5b6657cca502
+      internalID: 21300138
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_PowerStrike_0070
+      rect:
+        serializedVersion: 2
+        x: 889
+        y: 432
+        width: 286
+        height: 426
+      alignment: 9
+      pivot:
+        x: 0.5660544275002106
+        y: 0.008597771367159002
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd86271646ad5de68a8829146e4c99ce
+      internalID: 21300140
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_PowerStrike_0071
+      rect:
+        serializedVersion: 2
+        x: 1179
+        y: 432
+        width: 278
+        height: 426
+      alignment: 9
+      pivot:
+        x: 0.5607610297304325
+        y: 0.008597771367159002
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41f99d7d0a92569f992dd8f46555f144
+      internalID: 21300142
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_PowerStrike_0072
+      rect:
+        serializedVersion: 2
+        x: 1461
+        y: 432
+        width: 271
+        height: 426
+      alignment: 9
+      pivot:
+        x: 0.553105410572178
+        y: 0.008597771367159002
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e8c120ebee5551daf80a98903ec88d8
+      internalID: 21300144
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_PowerStrike_0073
+      rect:
+        serializedVersion: 2
+        x: 1736
+        y: 432
+        width: 271
+        height: 426
+      alignment: 9
+      pivot:
+        x: 0.553105410572178
+        y: 0.008597771367159002
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffe52fe445355dbaba281be027aa5ca6
+      internalID: 21300146
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_PowerStrike_0074
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 265
+        height: 426
+      alignment: 9
+      pivot:
+        x: 0.5467606274153217
+        y: 0.008597771367159002
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96a39061cfcc54189ee08c0fc9a7e398
+      internalID: 21300148
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_PowerStrike_0075
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 2
+        width: 260
+        height: 426
+      alignment: 9
+      pivot:
+        x: 0.5418906394810009
+        y: 0.008597771367159002
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98bb7adc71ed58f49b2d865c65d70641
+      internalID: 21300150
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_PowerStrike_0076
+      rect:
+        serializedVersion: 2
+        x: 535
+        y: 2
+        width: 256
+        height: 426
+      alignment: 9
+      pivot:
+        x: 0.5386389307228916
+        y: 0.008597771367159002
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35dcb9a475b5590c9a85cee3e7ceae27
+      internalID: 21300152
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_PowerStrike_0077
+      rect:
+        serializedVersion: 2
+        x: 795
+        y: 2
+        width: 256
+        height: 426
+      alignment: 9
+      pivot:
+        x: 0.5386389307228916
+        y: 0.008597771367159002
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30c5de109e8f55018685fd2a52b30db9
+      internalID: 21300154
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_PowerStrike_0078
+      rect:
+        serializedVersion: 2
+        x: 1055
+        y: 2
+        width: 253
+        height: 426
+      alignment: 9
+      pivot:
+        x: 0.5331682461069575
+        y: 0.008597771367159002
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91f4bd9421f0502eac14da222f71e5b6
+      internalID: 21300156
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_PowerStrike_0079
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 2
+        width: 250
+        height: 426
+      alignment: 9
+      pivot:
+        x: 0.531566265060241
+        y: 0.008597771367159002
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e2f84f4327856b8b8549db7e05b69c8
+      internalID: 21300158
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_PowerStrike_0080
+      rect:
+        serializedVersion: 2
+        x: 1566
+        y: 2
+        width: 244
+        height: 426
+      alignment: 9
+      pivot:
+        x: 0.5241457633813945
+        y: 0.008597771367159002
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 267e44821647520cb9d89468a54652cd
+      internalID: 21300160
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 3499bcae4d835ff586a2d376846a3055
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Moyuan_PowerStrike_0054: 21300108
+      Moyuan_PowerStrike_0055: 21300110
+      Moyuan_PowerStrike_0056: 21300112
+      Moyuan_PowerStrike_0057: 21300114
+      Moyuan_PowerStrike_0058: 21300116
+      Moyuan_PowerStrike_0059: 21300118
+      Moyuan_PowerStrike_0060: 21300120
+      Moyuan_PowerStrike_0061: 21300122
+      Moyuan_PowerStrike_0062: 21300124
+      Moyuan_PowerStrike_0063: 21300126
+      Moyuan_PowerStrike_0064: 21300128
+      Moyuan_PowerStrike_0065: 21300130
+      Moyuan_PowerStrike_0066: 21300132
+      Moyuan_PowerStrike_0067: 21300134
+      Moyuan_PowerStrike_0068: 21300136
+      Moyuan_PowerStrike_0069: 21300138
+      Moyuan_PowerStrike_0070: 21300140
+      Moyuan_PowerStrike_0071: 21300142
+      Moyuan_PowerStrike_0072: 21300144
+      Moyuan_PowerStrike_0073: 21300146
+      Moyuan_PowerStrike_0074: 21300148
+      Moyuan_PowerStrike_0075: 21300150
+      Moyuan_PowerStrike_0076: 21300152
+      Moyuan_PowerStrike_0077: 21300154
+      Moyuan_PowerStrike_0078: 21300156
+      Moyuan_PowerStrike_0079: 21300158
+      Moyuan_PowerStrike_0080: 21300160
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

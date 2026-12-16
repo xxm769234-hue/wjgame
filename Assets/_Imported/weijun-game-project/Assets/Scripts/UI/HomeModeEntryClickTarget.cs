@@ -17,11 +17,15 @@ public sealed class HomeModeEntryClickTarget : MonoBehaviour, IPointerClickHandl
         HomeModeEntryClickTarget receiver = card.GetComponent<HomeModeEntryClickTarget>();
         if (receiver == null) receiver = card.gameObject.AddComponent<HomeModeEntryClickTarget>();
         receiver.target = button;
+        UiButtonSoundScope.Set(button.transform, UiButtonSoundKind.Navigation);
     }
 
     public void OnPointerClick(PointerEventData data)
     {
-        if (target != null && target.IsActive()) target.OnPointerClick(data);
+        if (target == null || !target.IsActive()) return;
+        if (data.button == PointerEventData.InputButton.Left && target.IsInteractable())
+            target.SendMessage("PlayButtonAudio", SendMessageOptions.DontRequireReceiver);
+        target.OnPointerClick(data);
     }
 
     public void OnPointerDown(PointerEventData data)

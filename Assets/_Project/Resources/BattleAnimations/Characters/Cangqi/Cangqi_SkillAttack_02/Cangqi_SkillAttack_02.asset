@@ -17,6 +17,7 @@ MonoBehaviour:
     left: {x: -0.2765, y: 0.0273}
     right: {x: 0.2696, y: 0.0137}
   sequenceId: Cangqi_SkillAttack_02
+  audioMasterGain: 0.79684784
   sourceFolder: "D:\\unity\u76F8\u5173\\\u52A8\u753B\u5E27\u5E8F\u5217\\\u6280\u80FD\u653B\u51FB\\\u6CA7\u79482"
   action: 3
   frameRate: 24
@@ -150,6 +151,7 @@ MonoBehaviour:
   - effect: {fileID: 11400000, guid: 223a26d871935430bec4c55e60969beb, type: 2}
     placement: 7
     sortWithCombatants: 1
+    useFullFormation: 1
     startFrame: 10
     launchFrame: 10
     contactFrame: 56
@@ -210,7 +212,7 @@ MonoBehaviour:
     width: 3.5
     opacity: 0.83
   audioCues:
-  - clip: {fileID: 8300000, guid: 716b5a1656d8d5cc374a967d19c7c13e, type: 3}
+  - clip: {fileID: 8300000, guid: fa5fb587630c57b1bab4c480b2f1f225, type: 3}
     startFrame: 0
     endFrame: 107
     volume: 0.8

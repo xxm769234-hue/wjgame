@@ -30,9 +30,7 @@ public partial class HomePageUI
             }
             else if (panel.PanelType == HomePageScenePanelType.AccountProfile)
             {
-                string[] columns = { "ProfileExperienceText", "ProfileAccountStatusText", "ProfileCancellationDetailsText", "ProfileComplianceText" };
-                for (int index = 0; index < columns.Length; index++)
-                    PlaceReadableRect(root, columns[index], index * 275f, 0f, 255f, 100f);
+                ConfigureProfileExperienceRow(root, HasAuthSession());
                 ResizeReadableRect(root, "ProfileIdentifier", 222f, 38f);
                 ResizeReadableRect(root, "ProfileSignStat", 200f, 70f);
                 ResizeReadableRect(root, "ProfileFriendStat", 200f, 70f);
@@ -89,7 +87,6 @@ public partial class HomePageUI
                         }
                     }
                 }
-                PlaceReadableRect(root, "EquipmentModeText", 190f, 170f, 330f, 30f);
                 PlaceReadableRect(root, "EquipmentDetailDescription", 10f, 0f, 424f, 84f);
             }
             else if (panel.PanelType == HomePageScenePanelType.Task)
@@ -113,13 +110,18 @@ public partial class HomePageUI
                 {
                     PlaceReadableRect(details, "ActivityName", 30f, 0f, 960f, 54f);
                     PlaceReadableRect(details, "Data", 30f, 60f, 960f, 36f);
-                    PlaceReadableRect(details, "Explain", 30f, 100f, 960f, 90f);
+                    PlaceReadableRect(details, "Explain", 6f, 100f, 1010f, 274f);
                 }
                 PositionActivityArrow(root, "ActivityRewardPreviousButton", -58f);
                 PositionActivityArrow(root, "ActivityRewardNextButton", 58f);
             }
             foreach (TMP_Text label in root.GetComponentsInChildren<TMP_Text>(true)) ConfigureReadableText(label, label.name);
             ConfigurePanelPresentation(panel);
+            if (panel.PanelType == HomePageScenePanelType.AccountProfile)
+            {
+                ConfigureProfileLayout(root);
+                ConfigureProfileExperienceRow(root, HasAuthSession());
+            }
         }
     }
 
@@ -184,10 +186,11 @@ public partial class HomePageUI
         {
             label.enableWordWrapping = true;
             label.enableAutoSizing = false;
-            label.fontSize = 16f;
-            label.color = new Color(.30f, .21f, .16f, 1f);
+            label.fontSize = 20f;
+            label.fontStyle |= FontStyles.Bold;
+            label.color = Color.black;
             label.alignment = TextAlignmentOptions.Top;
-            label.maxVisibleLines = 3;
+            label.maxVisibleLines = 2;
             label.overflowMode = TextOverflowModes.Ellipsis;
             return;
         }
@@ -335,8 +338,9 @@ public partial class HomePageUI
                     && label.transform.parent.GetComponent<Button>() != null;
                 label.enableWordWrapping = false;
                 label.enableAutoSizing = false;
-                label.fontSize = activityTab ? 20f : 36f;
-                label.color = new Color(.30f, .21f, .16f, 1f);
+                label.fontSize = activityTab ? 28f : 36f;
+                label.color = activityTab ? Color.white : new Color(.30f, .21f, .16f, 1f);
+                if (activityTab) label.fontStyle |= FontStyles.Bold;
                 label.overflowMode = TextOverflowModes.Ellipsis;
                 break;
             case "ProfileSignStat":
@@ -382,12 +386,6 @@ public partial class HomePageUI
                 label.overflowMode = TextOverflowModes.Ellipsis;
                 label.alignment = TextAlignmentOptions.Center;
                 break;
-            case "ProfileExperienceText":
-            case "ProfileAccountStatusText":
-            case "ProfileCancellationDetailsText":
-            case "ProfileComplianceText":
-                EnsureReadableBodyScroll(label, 18f);
-                break;
             case "Explain":
                 label.color = new Color(.44f, .35f, .25f, 1f);
                 EnsureReadableBodyScroll(label, 22f);
@@ -407,8 +405,6 @@ public partial class HomePageUI
             case "TaskFooterText":
             case "EquipmentDetailType":
             case "EquipmentDetailStatus":
-            case "EquipmentModeText":
-                if (objectName == "EquipmentModeText") label.color = new Color(.34f, .21f, .12f, 1f);
                 label.enableWordWrapping = false;
                 label.enableAutoSizing = true;
                 label.fontSizeMin = 12f;

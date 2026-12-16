@@ -12,6 +12,8 @@ public sealed partial class BackendGameService
     public IdleAdventureAttributeRestraintConfigResponse IdleAdventureAttributeRestraints { get; private set; }
     public IdleAdventureStageRewardResponse[] IdleAdventureStageRewards { get; private set; }
     public IdleAdventurePlayerNpcResponse[] IdleAdventureAvailableNpcs { get; private set; }
+    public IdleAdventureSettledNpcResponse[] IdleAdventureSettledNpcs { get; private set; }
+    private float nextSettledNpcQuery;
     public IdleAdventureStageEnemiesResponse IdleAdventureStageEnemyPreview { get; private set; }
     public IdleAdventureProgressResponse IdleAdventureProgress { get; private set; }
 
@@ -121,7 +123,7 @@ public sealed partial class BackendGameService
     }
 
     public Coroutine LoadIdleAdventureStageRewards(
-        Action<BackendResult<IdleAdventureStageRewardResponse[]>> onComplete = null)
+        Action<BackendResult<IdleAdventureStageRewardResponse[]>> onComplete = null, int stage = 0)
     {
         if (!IsAuthenticated)
         {
@@ -131,7 +133,7 @@ public sealed partial class BackendGameService
         }
 
         return StartCoroutine(LoadIdleAdventureReferenceEndpointRoutine(
-            "idle-adventure/stage-rewards",
+            "idle-adventure/stage-rewards" + (stage > 0 ? "?stage=" + stage : string.Empty),
             value => IdleAdventureStageRewards = value,
             onComplete,
             "Idle Adventure stage rewards"));
@@ -165,6 +167,19 @@ public sealed partial class BackendGameService
         }
         if (result != null && result.Success) IdleAdventureAvailableNpcs = result.Data;
         onComplete?.Invoke(result);
+        if (IsSessionRequestCurrent(session) && result != null && result.Success && Time.unscaledTime >= nextSettledNpcQuery)
+            StartCoroutine(LoadSettledNpcInfo(session));
+    }
+
+    private IEnumerator LoadSettledNpcInfo(SessionRequestSnapshot session)
+    {
+        nextSettledNpcQuery = Time.unscaledTime + 15f;
+        BackendResult<IdleAdventureSettledNpcResponse[]> result = null;
+        yield return BackendApiClient.Get<IdleAdventureSettledNpcResponse[]>(baseUrl, session.Token,
+            $"idle-adventure/players/{session.PlayerId}/npcs/settled", value => result = value);
+        if (!IsSessionRequestCurrent(session)) yield break;
+        IdleAdventureSettledNpcs = result != null && result.Success ? result.Data : null;
+        if (result == null || !result.Success) nextSettledNpcQuery = Time.unscaledTime + 300f;
     }
 
     private IEnumerator LoadIdleAdventureNpcLevels(IdleAdventurePlayerNpcResponse[] combatants, SessionRequestSnapshot session)
@@ -274,7 +289,7 @@ public sealed partial class BackendGameService
         yield return LoadIdleAdventureSkills(value => skillResult = value);
         yield return LoadIdleAdventureFieldBuffs(stage, value => fieldBuffResult = value);
         yield return LoadIdleAdventureAttributeRestraints(value => restraintResult = value);
-        yield return LoadIdleAdventureStageRewards(value => rewardResult = value);
+        yield return LoadIdleAdventureStageRewards(value => rewardResult = value, stage);
         yield return LoadIdleAdventurePlayerNpcs(value => npcResult = value);
         yield return LoadIdleAdventureStageEnemies(stage, value => enemyResult = value);
 

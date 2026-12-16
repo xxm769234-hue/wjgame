@@ -1,0 +1,525 @@
+fileFormatVersion: 2
+guid: 38402e4395cd5032b6f4944c4e114cde
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 100
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BossWhale_AtomicBreath_Effect_0030
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1520
+        width: 627
+        height: 278
+      alignment: 9
+      pivot:
+        x: 0.4317852240738874
+        y: -0.044488882151977105
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b9b486432555aec95e3ba7a6a46d15a
+      internalID: 21300060
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_AtomicBreath_Effect_0031
+      rect:
+        serializedVersion: 2
+        x: 633
+        y: 1508
+        width: 626
+        height: 290
+      alignment: 9
+      pivot:
+        x: 0.43247497682799907
+        y: -0.021958307718102255
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fcce7b609615d8c98667fec9a0b362a
+      internalID: 21300062
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_AtomicBreath_Effect_0032
+      rect:
+        serializedVersion: 2
+        x: 1263
+        y: 1515
+        width: 635
+        height: 283
+      alignment: 9
+      pivot:
+        x: 0.44524304802256287
+        y: -0.022501446071553577
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c79bdd5b174d5eb881f49947c13712d5
+      internalID: 21300064
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_AtomicBreath_Effect_0033
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1215
+        width: 650
+        height: 289
+      alignment: 9
+      pivot:
+        x: 0.4580451315297345
+        y: -0.022034288021625104
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e8f4e7175295dda922bb78ec71b3402
+      internalID: 21300066
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_AtomicBreath_Effect_0034
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 1223
+        width: 636
+        height: 281
+      alignment: 9
+      pivot:
+        x: 0.44611530738101796
+        y: -0.03333775529626215
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5721679b7944595cb6bdd69c3f009710
+      internalID: 21300068
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_AtomicBreath_Effect_0035
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 1205
+        width: 660
+        height: 299
+      alignment: 9
+      pivot:
+        x: 0.4647414174156476
+        y: -0.05139768976003234
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efb387f9b08355b6b117096a7b9b9583
+      internalID: 21300070
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_AtomicBreath_Effect_0036
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 905
+        width: 677
+        height: 296
+      alignment: 9
+      pivot:
+        x: 0.47670507458541717
+        y: -0.062053747426519035
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebfa51ae5bd65702a7a48b64ccea2772
+      internalID: 21300072
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_AtomicBreath_Effect_0037
+      rect:
+        serializedVersion: 2
+        x: 683
+        y: 919
+        width: 745
+        height: 282
+      alignment: 9
+      pivot:
+        x: 0.48956957784473476
+        y: -0.022581238433509343
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d330e77a0deb57ea80d7c16253bf04ab
+      internalID: 21300074
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_AtomicBreath_Effect_0038
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 620
+        width: 713
+        height: 281
+      alignment: 9
+      pivot:
+        x: 0.5087367959247229
+        y: -0.026220317573842022
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a53953832d85592dac7942ec29645ebb
+      internalID: 21300076
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_AtomicBreath_Effect_0039
+      rect:
+        serializedVersion: 2
+        x: 719
+        y: 599
+        width: 738
+        height: 302
+      alignment: 9
+      pivot:
+        x: 0.5091183407782214
+        y: -0.021085792179634577
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c218087f6b1a540ebc7f16e39bcaecab
+      internalID: 21300078
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_AtomicBreath_Effect_0040
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 315
+        width: 711
+        height: 280
+      alignment: 9
+      pivot:
+        x: 0.49047726511157164
+        y: -0.05845681870803432
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4413c5c4c6e55f3780977694d9a716a5
+      internalID: 21300080
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_AtomicBreath_Effect_0041
+      rect:
+        serializedVersion: 2
+        x: 717
+        y: 293
+        width: 770
+        height: 302
+      alignment: 9
+      pivot:
+        x: 0.4723757603822434
+        y: -0.04095334184850863
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 791f505f3cd35b7d82a302cd7e633446
+      internalID: 21300082
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_AtomicBreath_Effect_0042
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 3
+        width: 718
+        height: 286
+      alignment: 9
+      pivot:
+        x: 0.5051940605770577
+        y: -0.022265416916956715
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e3afdc2b4a35a1297b912efbf67a675
+      internalID: 21300084
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_AtomicBreath_Effect_0043
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 8
+        width: 749
+        height: 281
+      alignment: 9
+      pivot:
+        x: 0.482949713610584
+        y: -0.051131349602311804
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27b11ac4d20f5d6b801116444d2a997a
+      internalID: 21300086
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 58b71f73a7625ad78c141d5393cebe25
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      BossWhale_AtomicBreath_Effect_0030: 21300060
+      BossWhale_AtomicBreath_Effect_0031: 21300062
+      BossWhale_AtomicBreath_Effect_0032: 21300064
+      BossWhale_AtomicBreath_Effect_0033: 21300066
+      BossWhale_AtomicBreath_Effect_0034: 21300068
+      BossWhale_AtomicBreath_Effect_0035: 21300070
+      BossWhale_AtomicBreath_Effect_0036: 21300072
+      BossWhale_AtomicBreath_Effect_0037: 21300074
+      BossWhale_AtomicBreath_Effect_0038: 21300076
+      BossWhale_AtomicBreath_Effect_0039: 21300078
+      BossWhale_AtomicBreath_Effect_0040: 21300080
+      BossWhale_AtomicBreath_Effect_0041: 21300082
+      BossWhale_AtomicBreath_Effect_0042: 21300084
+      BossWhale_AtomicBreath_Effect_0043: 21300086
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

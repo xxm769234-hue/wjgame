@@ -1,0 +1,553 @@
+fileFormatVersion: 2
+guid: ba480d30b3445dd7a67667a46f147839
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 100
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Moyuan_TwinDragons_0020
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1548
+        width: 471
+        height: 374
+      alignment: 9
+      pivot:
+        x: 0.821656050955414
+        y: 0.4251336898395722
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d21f06fc19de531caf69916c95b1f06c
+      internalID: 21300040
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_TwinDragons_0021
+      rect:
+        serializedVersion: 2
+        x: 477
+        y: 1583
+        width: 315
+        height: 339
+      alignment: 9
+      pivot:
+        x: 1.0222222222222221
+        y: 0.4601769911504425
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7118366aa115a808adf6cf81abccdd0
+      internalID: 21300042
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_TwinDragons_0022
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 1528
+        width: 622
+        height: 394
+      alignment: 9
+      pivot:
+        x: 0.612540192926045
+        y: 0.5761421319796954
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ad704e446ca5603b256b97a3ada8367
+      internalID: 21300044
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_TwinDragons_0023
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1139
+        width: 630
+        height: 385
+      alignment: 9
+      pivot:
+        x: 0.6174603174603175
+        y: 0.5896103896103896
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ece740acc7885ba68d2b98e0a68f0509
+      internalID: 21300046
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_TwinDragons_0024
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 1201
+        width: 465
+        height: 323
+      alignment: 9
+      pivot:
+        x: 0.7096774193548387
+        y: 0.6408668730650156
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c175dabb3410585e8b0ce2c46fed8f2a
+      internalID: 21300048
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_TwinDragons_0025
+      rect:
+        serializedVersion: 2
+        x: 1105
+        y: 1202
+        width: 463
+        height: 322
+      alignment: 9
+      pivot:
+        x: 0.7084233261339092
+        y: 0.6428571428571428
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d53ef3a1461a5d8195062f914e700f62
+      internalID: 21300050
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_TwinDragons_0026
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 750
+        width: 661
+        height: 385
+      alignment: 9
+      pivot:
+        x: 0.5340393343419062
+        y: 0.5896103896103896
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a1caccf80ae583195069167a4edfd04
+      internalID: 21300052
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_TwinDragons_0027
+      rect:
+        serializedVersion: 2
+        x: 667
+        y: 750
+        width: 677
+        height: 385
+      alignment: 9
+      pivot:
+        x: 0.5450516986706057
+        y: 0.5896103896103896
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e725e3cd307b5046aaafb9d18f6b628c
+      internalID: 21300054
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_TwinDragons_0028
+      rect:
+        serializedVersion: 2
+        x: 1348
+        y: 848
+        width: 639
+        height: 287
+      alignment: 9
+      pivot:
+        x: 0.5195618153364632
+        y: 0.5818815331010453
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbf7870eac915e9aafd9a4f0824d2337
+      internalID: 21300056
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_TwinDragons_0029
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 458
+        width: 503
+        height: 288
+      alignment: 9
+      pivot:
+        x: 0.6679920477137177
+        y: 0.5763888888888888
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2877a774caf5b16a7266374888d433b
+      internalID: 21300058
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_TwinDragons_0030
+      rect:
+        serializedVersion: 2
+        x: 509
+        y: 354
+        width: 623
+        height: 392
+      alignment: 9
+      pivot:
+        x: 0.5553772070626003
+        y: 0.596938775510204
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00b4aa9ce6575829b420d91f39469217
+      internalID: 21300060
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_TwinDragons_0031
+      rect:
+        serializedVersion: 2
+        x: 1136
+        y: 371
+        width: 622
+        height: 375
+      alignment: 9
+      pivot:
+        x: 0.5562700964630225
+        y: 0.624
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c80a3d4ae615bc8920f608bdf80cf16
+      internalID: 21300062
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_TwinDragons_0032
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 5
+        width: 607
+        height: 345
+      alignment: 9
+      pivot:
+        x: 0.5453047775947282
+        y: 0.6405797101449275
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e70b9eb49545a32b837bd2dcaf25265
+      internalID: 21300064
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_TwinDragons_0033
+      rect:
+        serializedVersion: 2
+        x: 613
+        y: 21
+        width: 572
+        height: 329
+      alignment: 9
+      pivot:
+        x: 0.5786713286713286
+        y: 0.6231003039513678
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc932e2a4c0c51fc9b86cb774aa73196
+      internalID: 21300066
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_TwinDragons_0034
+      rect:
+        serializedVersion: 2
+        x: 1189
+        y: 4
+        width: 591
+        height: 346
+      alignment: 9
+      pivot:
+        x: 0.5617597292724196
+        y: 0.630057803468208
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 145968642c2e52eba3fa93481b967610
+      internalID: 21300068
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 2d6c5be59f53540c81849e2eec31cf2e
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Moyuan_TwinDragons_0020: 21300040
+      Moyuan_TwinDragons_0021: 21300042
+      Moyuan_TwinDragons_0022: 21300044
+      Moyuan_TwinDragons_0023: 21300046
+      Moyuan_TwinDragons_0024: 21300048
+      Moyuan_TwinDragons_0025: 21300050
+      Moyuan_TwinDragons_0026: 21300052
+      Moyuan_TwinDragons_0027: 21300054
+      Moyuan_TwinDragons_0028: 21300056
+      Moyuan_TwinDragons_0029: 21300058
+      Moyuan_TwinDragons_0030: 21300060
+      Moyuan_TwinDragons_0031: 21300062
+      Moyuan_TwinDragons_0032: 21300064
+      Moyuan_TwinDragons_0033: 21300066
+      Moyuan_TwinDragons_0034: 21300068
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

@@ -1474,6 +1474,10 @@ public sealed partial class BackendGameService : MonoBehaviour
         {
             ApplyBuildingExperienceGrant(result.Data);
             slot.ApplyRemoteBuilding(RuntimeConfigFactory.ResolveBuilding(result.Data), result.Data);
+            // Present acceleration as soon as construction is confirmed; profile/catalog
+            // refreshes below can take several requests and must not hold up the guide.
+            if (LandInfoPanel.Instance != null) LandInfoPanel.Instance.RefreshIfShowing(slot);
+            PlayerOnboardingGameplayBridge.NotifyBusinessSucceeded();
             yield return RequestUserRoutine(null);
             yield return LoadAvailableBuildingsRoutine();
         }
@@ -1497,24 +1501,40 @@ public sealed partial class BackendGameService : MonoBehaviour
 
     private IEnumerator PlayerBuildingActionRoutine(string path, LandSlotController slot, bool refreshUser, Action<bool, string> onComplete)
     {
+        SessionRequestSnapshot session = CaptureSessionRequest();
+        int sceneId = CurrentSceneId;
+        int requestSceneGeneration = sceneRequestGeneration;
         PlayerBuildingRequest request = new PlayerBuildingRequest
         {
-            playerId = PlayerId,
+            playerId = session.PlayerId,
             playerBuildingId = slot.PlayerBuildingId
         };
 
         BackendResult<BuildingResponse> result = null;
-        yield return BackendApiClient.Post<BuildingResponse>(baseUrl, Token, path, request, value => result = value);
+        yield return BackendApiClient.Post<BuildingResponse>(baseUrl, session.Token, path, request, value => result = value);
+
+        if (!IsSessionRequestCurrent(session) || !IsSceneRequestCurrent(sceneId, requestSceneGeneration))
+        {
+            onComplete?.Invoke(false, "Building action response was superseded by a newer session or scene request.");
+            yield break;
+        }
 
         bool success = result != null && result.Success;
         if (success)
         {
-            if (result.Data != null)
+            if (result.Data != null && slot != null && slot.PlayerBuildingId == request.playerBuildingId)
             {
                 ApplyBuildingExperienceGrant(result.Data);
                 slot.ApplyRemoteBuilding(RuntimeConfigFactory.ResolveBuilding(result.Data), result.Data);
             }
             yield return SyncMapRoutine(null);
+            if (!IsSessionRequestCurrent(session) || !IsSceneRequestCurrent(sceneId, requestSceneGeneration))
+            {
+                onComplete?.Invoke(false, "Building action refresh was superseded by a newer session or scene request.");
+                yield break;
+            }
+            if (slot != null && slot.PlayerBuildingId == request.playerBuildingId)
+                yield return LoadProductionDetailRoutine(slot, null);
             if (refreshUser)
             {
                 yield return RequestUserRoutine(null);
@@ -2067,10 +2087,17 @@ public sealed partial class BackendGameService : MonoBehaviour
             }
             RememberIdleAdventureSessionSnapshot(session.PlayerId, sessionKey, result.Data);
         }
-        if (operation == "end" && result != null && result.Success && result.Data != null && result.Data.items != null)
+        if (operation == "end" && result != null && result.Success && result.Data != null)
         {
-            ApplyInventorySnapshot(ConvertIdleAdventureInventory(result.Data.items));
+            if(result.Data.items!=null) ApplyInventorySnapshot(ConvertIdleAdventureInventory(result.Data.items));
             yield return RefreshUserAndInventoryAfterMutation();
+            if(!IsSessionRequestCurrent(session)) yield break;
+            yield return LoadPlayerNpcsRoutine(null);
+            if(!IsSessionRequestCurrent(session)) yield break;
+            yield return LoadIdleAdventurePlayerNpcs();
+            if(!IsSessionRequestCurrent(session)) yield break;
+            yield return BackendApiClient.Get<InventoryItemResponse[]>(baseUrl,session.Token,"equipment/warehouse",value=>
+            { if(IsSessionRequestCurrent(session)&&value!=null&&value.Success) AdventureEquipmentWarehouse=value.Data; });
             if (!IsSessionRequestCurrent(session))
             {
                 onComplete?.Invoke(new BackendResult<IdleAdventureSessionResponse>(false, 0, "Backend session changed while adventure rewards were refreshing.", null));
@@ -2079,6 +2106,8 @@ public sealed partial class BackendGameService : MonoBehaviour
         }
         onComplete?.Invoke(result);
     }
+
+    public InventoryItemResponse[] AdventureEquipmentWarehouse { get; private set; }
 
     private IEnumerator LoadIdleAdventureProgressRoutine(Action<BackendResult<IdleAdventureProgressResponse>> onComplete)
     {
@@ -3041,6 +3070,8 @@ public sealed partial class BackendGameService : MonoBehaviour
         IdleAdventureAttributeRestraints = null;
         IdleAdventureStageRewards = null;
         IdleAdventureAvailableNpcs = null;
+        IdleAdventureSettledNpcs = null;
+        nextSettledNpcQuery = 0f;
         IdleAdventureStageEnemyPreview = null;
         IdleAdventureProgress = null;
         PlayerPrefs.DeleteKey(SceneIdKey);
@@ -3128,6 +3159,8 @@ public sealed partial class BackendGameService : MonoBehaviour
         IdleAdventureAttributeRestraints = null;
         IdleAdventureStageRewards = null;
         IdleAdventureAvailableNpcs = null;
+        IdleAdventureSettledNpcs = null;
+        nextSettledNpcQuery = 0f;
         IdleAdventureStageEnemyPreview = null;
         IdleAdventureProgress = null;
         CurrentSceneId = PlayerPrefs.GetInt(SceneIdKey, 0);

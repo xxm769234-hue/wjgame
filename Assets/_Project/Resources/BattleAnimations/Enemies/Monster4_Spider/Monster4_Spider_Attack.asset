@@ -42,6 +42,7 @@ MonoBehaviour:
     left: {x: -0.3294, y: -0.0657}
     right: {x: 0.2049, y: -0.0028}
   sequenceId: Monster4_Spider_Attack
+  audioMasterGain: 0.96983595
   sourceFolder: D:/怪物动画/怪物4_蜘蛛/攻击_20261112_00382/Frames
   action: 2
   frames:

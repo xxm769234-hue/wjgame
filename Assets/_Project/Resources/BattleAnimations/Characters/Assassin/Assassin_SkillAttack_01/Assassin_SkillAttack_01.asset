@@ -95,6 +95,7 @@ MonoBehaviour:
     left: {x: -0.1809, y: 0.0177}
     right: {x: 0.0745, y: 0.0461}
   sequenceId: Assassin_SkillAttack_01
+  audioMasterGain: 0.79996746
   sourceFolder: "D:\\unity\u76F8\u5173\\\u52A8\u753B\u5E27\u5E8F\u5217\\\u6280\u80FD\u653B\u51FB\\\u523A\u5BA2"
   action: 3
   frameRate: 24
@@ -309,14 +310,14 @@ MonoBehaviour:
     projectileDirection: {x: 1, y: 0}
     projectileDistance: 0
   impactFrames: 1c000000
-  followUpTargetReactionFrame: 44
+  followUpTargetReactionFrame: 0
   impactFeedback:
   - {fileID: 11400000, guid: eea0bf56c83e52759783cc6c39250bb2, type: 2}
   defenseFrame: 0
   releaseFrame: 0
   deathBlendDuration: 0.08
   audioCues:
-  - clip: {fileID: 8300000, guid: 724e656d54ec7e157ee7c08bb93c124c, type: 3}
+  - clip: {fileID: 8300000, guid: 794c3a9a2c0956fdbe549c5a1260d77a, type: 3}
     startFrame: 0
     endFrame: 90
     volume: 0.8

@@ -779,6 +779,7 @@ public partial class HomePageUI
             }
 
             rareCardDrawBroadcastObject.SetActive(true);
+            rareCardDrawBroadcastObject.GetComponent<SummonBroadcastViewport>()?.Refresh();
             rareCardDrawBroadcastText.text = message.content;
             rareCardDrawBroadcastText.ForceMeshUpdate();
 
@@ -788,11 +789,11 @@ public partial class HomePageUI
             textRect.sizeDelta = new Vector2(textWidth, rareCardDrawBroadcastViewport.rect.height);
             textRect.anchoredPosition = new Vector2(viewportWidth * 0.5f, 0f);
 
-            float targetX = -viewportWidth * 0.5f - textWidth;
             while (IsLotteryScenePanelVisible()
                 && !IsRareCardDrawBroadcastExpired(message.expiresAt)
-                && textRect.anchoredPosition.x > targetX)
+                && textRect.anchoredPosition.x > -rareCardDrawBroadcastViewport.rect.width * 0.5f - textWidth)
             {
+                textRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, rareCardDrawBroadcastViewport.rect.height);
                 textRect.anchoredPosition += Vector2.left * RareCardDrawBroadcastSpeed * Time.unscaledDeltaTime;
                 yield return null;
             }
@@ -861,7 +862,18 @@ public partial class HomePageUI
         }
 
         rareCardDrawBroadcastObject = viewportTransform.gameObject;
-        rareCardDrawBroadcastViewport = viewportTransform as RectTransform;
+        RectTransform textViewport = viewportTransform.Find("TextViewport") as RectTransform;
+        if (textViewport == null)
+        {
+            textViewport = new GameObject("TextViewport", typeof(RectTransform), typeof(RectMask2D)).GetComponent<RectTransform>();
+            textViewport.SetParent(viewportTransform, false);
+            textViewport.anchorMin = Vector2.zero;
+            textViewport.anchorMax = Vector2.one;
+            textViewport.offsetMin = textViewport.offsetMax = Vector2.zero;
+        }
+        RectMask2D textMask = textViewport.GetComponent<RectMask2D>() ?? textViewport.gameObject.AddComponent<RectMask2D>();
+        textMask.enabled = true;
+        rareCardDrawBroadcastViewport = textViewport;
         if (rareCardDrawBroadcastCoroutine == null)
         {
             rareCardDrawBroadcastObject.SetActive(false);
@@ -877,8 +889,8 @@ public partial class HomePageUI
                 typeof(CanvasRenderer),
                 typeof(TextMeshProUGUI));
             textTransform = textObject.transform;
-            textTransform.SetParent(viewportTransform, false);
         }
+        if (textTransform.parent != textViewport) textTransform.SetParent(textViewport, false);
 
         rareCardDrawBroadcastText = textTransform.GetComponent<TextMeshProUGUI>();
         if (rareCardDrawBroadcastText == null)
@@ -902,13 +914,19 @@ public partial class HomePageUI
             rareCardDrawBroadcastText.font = RuntimeFontAssetProvider.Resolve();
         }
         rareCardDrawBroadcastText.raycastTarget = false;
+        rareCardDrawBroadcastText.maskable = true;
+        rareCardDrawBroadcastText.enableWordWrapping = false;
+        rareCardDrawBroadcastText.overflowMode = TextOverflowModes.Overflow;
 
         RectTransform textRect = rareCardDrawBroadcastText.rectTransform;
         textRect.anchorMin = new Vector2(0.5f, 0.5f);
         textRect.anchorMax = new Vector2(0.5f, 0.5f);
         textRect.pivot = new Vector2(0f, 0.5f);
-        textRect.anchoredPosition = Vector2.zero;
-        textRect.sizeDelta = new Vector2(1f, rareCardDrawBroadcastViewport.rect.height);
+        if (rareCardDrawBroadcastCoroutine == null)
+        {
+            textRect.anchoredPosition = Vector2.zero;
+            textRect.sizeDelta = new Vector2(1f, rareCardDrawBroadcastViewport.rect.height);
+        }
     }
 
     private void HideRareCardDrawBroadcast()
@@ -1320,14 +1338,19 @@ public partial class HomePageUI
         {
             resumeRealtimeAfterPause = false;
             StartCoroutine(RefreshServerStamina());
-            LoadPendingPaymentState();
-            StartCoroutine(RecoverPendingPaymentOrder("正在查询支付结果..."));
+            if (GameSession.IsSteamSession) SteamPaymentService.EnsureInstance().RefreshOrders();
+            else
+            {
+                LoadPendingPaymentState();
+                StartCoroutine(RecoverPendingPaymentOrder("正在查询支付结果..."));
+            }
             BeginRealtimeConnection();
         }
     }
 
     private void OnDestroy()
     {
+        DisposeSteamPayments();
         StopRealtimeConnection();
         WeChatPlatformBridge.DestroyFriendGiftPage();
         DisposeAvatarCache();

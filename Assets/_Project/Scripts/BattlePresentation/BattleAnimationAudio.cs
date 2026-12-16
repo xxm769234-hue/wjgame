@@ -30,9 +30,9 @@ public sealed class BattleAnimationAudio : MonoBehaviour
 
     private readonly List<Voice> voices = new List<Voice>();
     private BattleAnimationSequence sequence;
-    private const float AttackFadeSeconds = .025f;
-    private const float ReleaseFadeSeconds = .14f;
-    private const float InterruptedFadeSeconds = .12f;
+    private const float AttackFadeSeconds = .035f;
+    private const float ReleaseFadeSeconds = .18f;
+    private const float InterruptedFadeSeconds = .16f;
     private float duration;
     private float previousFrame = -1f;
     private bool samplePaused;
@@ -123,7 +123,7 @@ public sealed class BattleAnimationAudio : MonoBehaviour
             audioTime = Mathf.Clamp(audioTime, 0f, Mathf.Max(0f, voice.clip.length - 1f / voice.clip.frequency));
             float correction = voice.synchronized && voice.started && voice.source.isPlaying
                 ? Mathf.Clamp((audioTime - voice.source.time) * .5f, -.08f, .08f) : 0f;
-            voice.source.pitch = Mathf.Clamp(voice.pitch * Time.timeScale * (1f + correction), .01f, 3f);
+            voice.source.pitch = Mathf.Clamp(voice.pitch * Time.timeScale * BattlePlaybackClock.Speed * (1f + correction), .01f, 3f);
             float audibleSpan = voice.looping ? voice.lastTime - voice.firstTime
                 : Mathf.Min(voice.lastTime - voice.firstTime, voice.clip.length / Mathf.Max(.01f, voice.pitch));
             float fadeIn = Mathf.Min(AttackFadeSeconds, audibleSpan * .2f);
@@ -198,7 +198,7 @@ public sealed class BattleAnimationAudio : MonoBehaviour
         voice.started = false;
         voice.emphasized = false;
         voice.paused = false;
-        voice.gain = gain;
+        voice.gain = Mathf.Clamp01(gain * Mathf.Max(0f, sequence.audioMasterGain));
         voice.clip = clip;
         voice.source.clip = clip;
         voice.source.loop = looping;
@@ -278,7 +278,7 @@ public sealed class BattleAnimationAudio : MonoBehaviour
     {
         bool paused = samplePaused || applicationPaused || Time.timeScale <= 0f;
         ApplyPause(paused);
-        if (!paused) AdvanceReleases(Time.deltaTime);
+        if (!paused) AdvanceReleases(BattlePlaybackClock.DeltaTime);
     }
 
     private void AdvanceReleases(float deltaTime)
@@ -287,7 +287,7 @@ public sealed class BattleAnimationAudio : MonoBehaviour
         {
             if (!voice.retiring) continue;
             voice.fadeElapsed += Mathf.Max(0f, deltaTime);
-            voice.source.pitch = Mathf.Clamp(voice.pitch * Time.timeScale, .01f, 3f);
+            voice.source.pitch = Mathf.Clamp(voice.pitch * Time.timeScale * BattlePlaybackClock.Speed, .01f, 3f);
             SetEnvelope(voice, voice.fadeStart * (1f - Mathf.SmoothStep(0f, 1f, voice.fadeElapsed / InterruptedFadeSeconds)));
             if (voice.fadeElapsed >= InterruptedFadeSeconds || !voice.source.isPlaying) StopVoice(voice);
         }

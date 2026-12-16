@@ -17,6 +17,7 @@ MonoBehaviour:
   action: 5
   frameRate: 24.0
   playbackDuration: 2.333333333
+  hitPlaybackDuration: 0.8
   loop: 0
   targetsEnemy: 0
   frames:

@@ -1,0 +1,805 @@
+fileFormatVersion: 2
+guid: 7cafefdbc72b5931b1405b7944ba9b80
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 100
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Xiazhi_InkBlades_0064
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1598
+        width: 438
+        height: 368
+      alignment: 9
+      pivot:
+        x: 0.07990867579908675
+        y: 0.48641304347826086
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57e5df7b379256d3a9d35499730fc246
+      internalID: 21300128
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkBlades_0065
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 1578
+        width: 452
+        height: 388
+      alignment: 9
+      pivot:
+        x: 0.08628318584070796
+        y: 0.46134020618556704
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15e60d44f49251b98502e9a753c00422
+      internalID: 21300130
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkBlades_0066
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 1555
+        width: 476
+        height: 411
+      alignment: 9
+      pivot:
+        x: 0.09663865546218488
+        y: 0.43552311435523117
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02d174198f5c5c0b84e835ce5bbb4d1a
+      internalID: 21300132
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkBlades_0067
+      rect:
+        serializedVersion: 2
+        x: 1380
+        y: 1568
+        width: 492
+        height: 398
+      alignment: 9
+      pivot:
+        x: 0.11382113821138211
+        y: 0.44974874371859297
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b7cd7928d8250798897dbb3cd865563
+      internalID: 21300134
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkBlades_0068
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1146
+        width: 497
+        height: 405
+      alignment: 9
+      pivot:
+        x: 0.11670020120724346
+        y: 0.44691358024691363
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c158571005c25217a666889f467bbec2
+      internalID: 21300136
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkBlades_0069
+      rect:
+        serializedVersion: 2
+        x: 503
+        y: 1138
+        width: 470
+        height: 413
+      alignment: 9
+      pivot:
+        x: 0.09148936170212765
+        y: 0.4358353510895884
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef725af66d1356d2a1f1ace5a4bb6f44
+      internalID: 21300138
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkBlades_0070
+      rect:
+        serializedVersion: 2
+        x: 977
+        y: 1199
+        width: 478
+        height: 352
+      alignment: 9
+      pivot:
+        x: 0.09414225941422594
+        y: 0.5085227272727273
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dc7c8422c125840b4de45934243e7d6
+      internalID: 21300140
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkBlades_0071
+      rect:
+        serializedVersion: 2
+        x: 1459
+        y: 1213
+        width: 378
+        height: 338
+      alignment: 9
+      pivot:
+        x: -0.013227513227513227
+        y: 0.4822485207100592
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78db53556f515e1e925c7d0658cecea7
+      internalID: 21300142
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkBlades_0072
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 787
+        width: 382
+        height: 347
+      alignment: 9
+      pivot:
+        x: -0.007853403141361256
+        y: 0.5014409221902018
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f518ae216325dac999e0e5c9c062b84
+      internalID: 21300144
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkBlades_0073
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 776
+        width: 349
+        height: 358
+      alignment: 9
+      pivot:
+        x: -0.15759312320916904
+        y: 0.5167597765363128
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 281ee95df01655ee9e6e9ba5d87e081b
+      internalID: 21300146
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkBlades_0074
+      rect:
+        serializedVersion: 2
+        x: 741
+        y: 773
+        width: 328
+        height: 361
+      alignment: 9
+      pivot:
+        x: -0.2073170731707317
+        y: 0.5290858725761773
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e2b495c0d9b58839d3cbe9bf979dfcb
+      internalID: 21300148
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkBlades_0075
+      rect:
+        serializedVersion: 2
+        x: 1073
+        y: 764
+        width: 337
+        height: 370
+      alignment: 9
+      pivot:
+        x: -0.18694362017804153
+        y: 0.5540540540540541
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad6c7f3c2823507b8fcefe1d5d3b02c0
+      internalID: 21300150
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkBlades_0076
+      rect:
+        serializedVersion: 2
+        x: 1414
+        y: 765
+        width: 333
+        height: 369
+      alignment: 9
+      pivot:
+        x: -0.2042042042042042
+        y: 0.5636856368563685
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd29478e873d5e829ec6adc6cdc0c124
+      internalID: 21300152
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkBlades_0077
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 381
+        width: 346
+        height: 379
+      alignment: 9
+      pivot:
+        x: -0.15895953757225434
+        y: 0.5857519788918206
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 265cad0a8d625c8fa009837b86519464
+      internalID: 21300154
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkBlades_0078
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 371
+        width: 319
+        height: 389
+      alignment: 9
+      pivot:
+        x: -0.11598746081504702
+        y: 0.6195372750642674
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7163a95594d2571e9933faa1b17aef9e
+      internalID: 21300156
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkBlades_0079
+      rect:
+        serializedVersion: 2
+        x: 675
+        y: 389
+        width: 321
+        height: 371
+      alignment: 9
+      pivot:
+        x: -0.10903426791277258
+        y: 0.6118598382749326
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 328facbfeec75edbba67f4b3aa2d5529
+      internalID: 21300158
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkBlades_0080
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 399
+        width: 325
+        height: 361
+      alignment: 9
+      pivot:
+        x: -0.09538461538461539
+        y: 0.6094182825484764
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9312cd39b5805c81a2f61e0a9d403b68
+      internalID: 21300160
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkBlades_0081
+      rect:
+        serializedVersion: 2
+        x: 1329
+        y: 402
+        width: 331
+        height: 358
+      alignment: 9
+      pivot:
+        x: -0.0755287009063444
+        y: 0.6201117318435754
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbe057977f7c5593b7311f1165a88529
+      internalID: 21300162
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkBlades_0082
+      rect:
+        serializedVersion: 2
+        x: 1664
+        y: 405
+        width: 341
+        height: 355
+      alignment: 9
+      pivot:
+        x: -0.04398826979472141
+        y: 0.6281690140845071
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b233b34137695a3aa2f5f2dc881e731e
+      internalID: 21300164
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkBlades_0083
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 19
+        width: 354
+        height: 348
+      alignment: 9
+      pivot:
+        x: -0.005649717514124294
+        y: 0.6408045977011494
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c51841e7409f55879cc33deecdb7fe62
+      internalID: 21300166
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkBlades_0084
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 16
+        width: 356
+        height: 351
+      alignment: 9
+      pivot:
+        x: 0.0
+        y: 0.6467236467236468
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04bc6d237afb5c25b6b3dc4f6c487e53
+      internalID: 21300168
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkBlades_0085
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 11
+        width: 359
+        height: 356
+      alignment: 9
+      pivot:
+        x: 0.008356545961002786
+        y: 0.651685393258427
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7c13cffd7255fc88183cd08d3b810db
+      internalID: 21300170
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkBlades_0086
+      rect:
+        serializedVersion: 2
+        x: 1083
+        y: 3
+        width: 360
+        height: 364
+      alignment: 9
+      pivot:
+        x: 0.011111111111111112
+        y: 0.6593406593406593
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3e35d70691f5b5d995f54f6945103ea
+      internalID: 21300172
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkBlades_0087
+      rect:
+        serializedVersion: 2
+        x: 1447
+        y: 12
+        width: 364
+        height: 355
+      alignment: 9
+      pivot:
+        x: 0.02197802197802198
+        y: 0.6507042253521127
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3f3518d3c915420a629d7391ae682e8
+      internalID: 21300174
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: a3d39921c8b55f74b14a6c859ac621fb
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Xiazhi_InkBlades_0064: 21300128
+      Xiazhi_InkBlades_0065: 21300130
+      Xiazhi_InkBlades_0066: 21300132
+      Xiazhi_InkBlades_0067: 21300134
+      Xiazhi_InkBlades_0068: 21300136
+      Xiazhi_InkBlades_0069: 21300138
+      Xiazhi_InkBlades_0070: 21300140
+      Xiazhi_InkBlades_0071: 21300142
+      Xiazhi_InkBlades_0072: 21300144
+      Xiazhi_InkBlades_0073: 21300146
+      Xiazhi_InkBlades_0074: 21300148
+      Xiazhi_InkBlades_0075: 21300150
+      Xiazhi_InkBlades_0076: 21300152
+      Xiazhi_InkBlades_0077: 21300154
+      Xiazhi_InkBlades_0078: 21300156
+      Xiazhi_InkBlades_0079: 21300158
+      Xiazhi_InkBlades_0080: 21300160
+      Xiazhi_InkBlades_0081: 21300162
+      Xiazhi_InkBlades_0082: 21300164
+      Xiazhi_InkBlades_0083: 21300166
+      Xiazhi_InkBlades_0084: 21300168
+      Xiazhi_InkBlades_0085: 21300170
+      Xiazhi_InkBlades_0086: 21300172
+      Xiazhi_InkBlades_0087: 21300174
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

@@ -47,13 +47,16 @@ public sealed class IdleAdventureAfkRewardPanel : MonoBehaviour
     private Vector2 lastScreenSize;
     private float statusExpiresAt;
 
+    public RectTransform OnboardingAccelerationTarget => modal != null && modal.activeInHierarchy
+        ? PlayerOnboardingGameplayBridge.PageButton(accelerateButton) : null;
+
     public Button AccelerateButton => accelerateButton;
     public bool IsVisible => modal != null && modal.activeSelf;
 
     public RectTransform ResolveOnboardingTarget()
     {
-        if (!IsVisible) Show();
-        return window != null && window.gameObject.activeInHierarchy ? window : null;
+        if (!IsVisible) return entryButton != null ? entryButton.transform as RectTransform : null;
+        return collectButton != null && collectButton.interactable ? collectButton.transform as RectTransform : null;
     }
 
     public void Initialize(IdleAdventureAfkRewardSource rewardSource, IdleAdventureRewardLedger ledger, UnityAction accelerate)

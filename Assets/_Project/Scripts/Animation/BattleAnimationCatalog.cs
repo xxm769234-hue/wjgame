@@ -51,6 +51,7 @@ public sealed class BattleAnimationCatalog : ScriptableObject
         public bool sourceFacingRight = true;
         public float referenceBodyHeight = 3f;
         public float visualScale = 1f;
+        public float battleScale = 1f;
         public Vector2 groundShadowSize;
         public Vector2 groundShadowOffset;
         [Range(0f, 1f)] public float groundShadowOpacity;
@@ -58,7 +59,10 @@ public sealed class BattleAnimationCatalog : ScriptableObject
         public Animation[] animations;
 
         public bool IsEnemy => !string.IsNullOrEmpty(key) &&
-            (key.StartsWith("Elite", StringComparison.Ordinal) || key.StartsWith("Minor", StringComparison.Ordinal));
+            (key.StartsWith("Elite", StringComparison.Ordinal) || key.StartsWith("Minor", StringComparison.Ordinal)
+                || key.StartsWith("Boss", StringComparison.Ordinal));
+
+        public bool IsBoss => !string.IsNullOrEmpty(key) && key.StartsWith("Boss", StringComparison.Ordinal);
 
         public BattleAnimationSequence Resolve(BattleAnimationAction action, string skillKey = null, int variantSeed = 0, bool? enemyTargets = null, int allyCount = 0)
         {

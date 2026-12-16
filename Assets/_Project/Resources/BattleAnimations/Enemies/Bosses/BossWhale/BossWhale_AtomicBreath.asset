@@ -1,0 +1,327 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2f55ee33e8e3374b901744e6748bcf7, type: 3}
+  m_Name: BossWhale_AtomicBreath
+  m_EditorClassIdentifier: ''
+  sequenceId: BossWhale_AtomicBreath
+  sourceFolder: D:\unity相关\BOOS鲸鱼（定）\原子吐息动作层
+  action: 3
+  frameRate: 12
+  playbackDuration: 2.6
+  loop: 0
+  targetsEnemy: 1
+  frames:
+  - {fileID: 21300000, guid: 7256fd0532b75818b1cb724a7bed7bba, type: 3}
+  - {fileID: 21300002, guid: 7256fd0532b75818b1cb724a7bed7bba, type: 3}
+  - {fileID: 21300004, guid: 7256fd0532b75818b1cb724a7bed7bba, type: 3}
+  - {fileID: 21300006, guid: 7256fd0532b75818b1cb724a7bed7bba, type: 3}
+  - {fileID: 21300008, guid: 7256fd0532b75818b1cb724a7bed7bba, type: 3}
+  - {fileID: 21300010, guid: 7256fd0532b75818b1cb724a7bed7bba, type: 3}
+  - {fileID: 21300012, guid: 7256fd0532b75818b1cb724a7bed7bba, type: 3}
+  - {fileID: 21300014, guid: 7256fd0532b75818b1cb724a7bed7bba, type: 3}
+  - {fileID: 21300016, guid: 7256fd0532b75818b1cb724a7bed7bba, type: 3}
+  - {fileID: 21300018, guid: 7256fd0532b75818b1cb724a7bed7bba, type: 3}
+  - {fileID: 21300020, guid: 7256fd0532b75818b1cb724a7bed7bba, type: 3}
+  - {fileID: 21300022, guid: 7256fd0532b75818b1cb724a7bed7bba, type: 3}
+  - {fileID: 21300024, guid: 7256fd0532b75818b1cb724a7bed7bba, type: 3}
+  - {fileID: 21300026, guid: 7256fd0532b75818b1cb724a7bed7bba, type: 3}
+  - {fileID: 21300028, guid: 7256fd0532b75818b1cb724a7bed7bba, type: 3}
+  - {fileID: 21300030, guid: 7256fd0532b75818b1cb724a7bed7bba, type: 3}
+  - {fileID: 21300032, guid: 7256fd0532b75818b1cb724a7bed7bba, type: 3}
+  - {fileID: 21300034, guid: 7256fd0532b75818b1cb724a7bed7bba, type: 3}
+  - {fileID: 21300036, guid: 7256fd0532b75818b1cb724a7bed7bba, type: 3}
+  - {fileID: 21300038, guid: 7256fd0532b75818b1cb724a7bed7bba, type: 3}
+  - {fileID: 21300040, guid: 7256fd0532b75818b1cb724a7bed7bba, type: 3}
+  - {fileID: 21300042, guid: 7256fd0532b75818b1cb724a7bed7bba, type: 3}
+  - {fileID: 21300044, guid: 7256fd0532b75818b1cb724a7bed7bba, type: 3}
+  - {fileID: 21300046, guid: 7256fd0532b75818b1cb724a7bed7bba, type: 3}
+  - {fileID: 21300048, guid: 7256fd0532b75818b1cb724a7bed7bba, type: 3}
+  - {fileID: 21300050, guid: 7256fd0532b75818b1cb724a7bed7bba, type: 3}
+  - {fileID: 21300052, guid: 7256fd0532b75818b1cb724a7bed7bba, type: 3}
+  - {fileID: 21300054, guid: 7256fd0532b75818b1cb724a7bed7bba, type: 3}
+  - {fileID: 21300056, guid: 7256fd0532b75818b1cb724a7bed7bba, type: 3}
+  - {fileID: 21300058, guid: 7256fd0532b75818b1cb724a7bed7bba, type: 3}
+  - {fileID: 21300060, guid: 7256fd0532b75818b1cb724a7bed7bba, type: 3}
+  - {fileID: 21300062, guid: 6fc12a9a11b75fde899af940fe7553cb, type: 3}
+  - {fileID: 21300064, guid: 6fc12a9a11b75fde899af940fe7553cb, type: 3}
+  - {fileID: 21300066, guid: 6fc12a9a11b75fde899af940fe7553cb, type: 3}
+  - {fileID: 21300068, guid: 6fc12a9a11b75fde899af940fe7553cb, type: 3}
+  - {fileID: 21300070, guid: 6fc12a9a11b75fde899af940fe7553cb, type: 3}
+  - {fileID: 21300072, guid: 6fc12a9a11b75fde899af940fe7553cb, type: 3}
+  - {fileID: 21300074, guid: 6fc12a9a11b75fde899af940fe7553cb, type: 3}
+  - {fileID: 21300076, guid: 6fc12a9a11b75fde899af940fe7553cb, type: 3}
+  - {fileID: 21300078, guid: 6fc12a9a11b75fde899af940fe7553cb, type: 3}
+  - {fileID: 21300080, guid: 6fc12a9a11b75fde899af940fe7553cb, type: 3}
+  - {fileID: 21300082, guid: 6fc12a9a11b75fde899af940fe7553cb, type: 3}
+  - {fileID: 21300084, guid: 6fc12a9a11b75fde899af940fe7553cb, type: 3}
+  - {fileID: 21300086, guid: 6fc12a9a11b75fde899af940fe7553cb, type: 3}
+  - {fileID: 21300088, guid: 6fc12a9a11b75fde899af940fe7553cb, type: 3}
+  - {fileID: 21300090, guid: 6fc12a9a11b75fde899af940fe7553cb, type: 3}
+  - {fileID: 21300092, guid: 6fc12a9a11b75fde899af940fe7553cb, type: 3}
+  - {fileID: 21300094, guid: 6fc12a9a11b75fde899af940fe7553cb, type: 3}
+  - {fileID: 21300096, guid: 6fc12a9a11b75fde899af940fe7553cb, type: 3}
+  - {fileID: 21300098, guid: 6fc12a9a11b75fde899af940fe7553cb, type: 3}
+  - {fileID: 21300100, guid: 6fc12a9a11b75fde899af940fe7553cb, type: 3}
+  - {fileID: 21300102, guid: 6fc12a9a11b75fde899af940fe7553cb, type: 3}
+  - {fileID: 21300104, guid: 6fc12a9a11b75fde899af940fe7553cb, type: 3}
+  - {fileID: 21300106, guid: 6fc12a9a11b75fde899af940fe7553cb, type: 3}
+  defenseFrame: 5
+  releaseFrame: 49
+  hitPlaybackDuration: 0
+  restartTargetHitOnImpact: 0
+  impactFrames:
+  - 33
+  targetsAllEnemies: 1
+  effects:
+  - effect: {fileID: 11400000, guid: 7d29a8f65a2e50e6be189bb2d129d172, type: 2}
+    placement: 7
+    useFullFormation: 1
+    startFrame: 12
+    launchFrame: 0
+    contactFrame: 33
+    endFrame: 49
+    firstEffectFrame: 12
+    launchEffectFrame: 0
+    contactEffectFrame: 33
+    width: 0.85
+    opacity: 1
+    impactIndex: -1
+    targetBodyOffset:
+      x: 0
+      y: 0
+    formationCoverage:
+      x: 9
+      y: 3.695299837925446
+    formationOffset:
+      x: 0
+      y: 0
+    beamFromCaster: 1
+    sourceOffset:
+      x: -0.2
+      y: 0.53
+    sourceKeys:
+    - frame: 0
+      localPosition:
+        x: -0.65625
+        y: 1.8831818181818178
+    - frame: 1
+      localPosition:
+        x: -0.66625
+        y: 1.8844318181818178
+    - frame: 2
+      localPosition:
+        x: -0.67625
+        y: 1.8856818181818178
+    - frame: 3
+      localPosition:
+        x: -0.68625
+        y: 1.886931818181818
+    - frame: 4
+      localPosition:
+        x: -0.6962499999999999
+        y: 1.888181818181818
+    - frame: 5
+      localPosition:
+        x: -0.7062499999999999
+        y: 1.889431818181818
+    - frame: 6
+      localPosition:
+        x: -0.7162499999999999
+        y: 1.890681818181818
+    - frame: 7
+      localPosition:
+        x: -0.7037499999999999
+        y: 1.8756818181818178
+    - frame: 8
+      localPosition:
+        x: -0.6912499999999999
+        y: 1.8606818181818179
+    - frame: 9
+      localPosition:
+        x: -0.6787499999999999
+        y: 1.8456818181818178
+    - frame: 10
+      localPosition:
+        x: -0.60625
+        y: 1.8156818181818177
+    - frame: 11
+      localPosition:
+        x: -0.53375
+        y: 1.785681818181818
+    - frame: 12
+      localPosition:
+        x: -0.46125
+        y: 1.755681818181818
+    - frame: 13
+      localPosition:
+        x: -0.46499999999999997
+        y: 1.7506818181818178
+    - frame: 14
+      localPosition:
+        x: -0.46875
+        y: 1.7456818181818177
+    - frame: 15
+      localPosition:
+        x: -0.4725
+        y: 1.7406818181818178
+    - frame: 16
+      localPosition:
+        x: -0.47624999999999995
+        y: 1.7356818181818177
+    - frame: 17
+      localPosition:
+        x: -0.48
+        y: 1.7306818181818175
+    - frame: 18
+      localPosition:
+        x: -0.48374999999999996
+        y: 1.7256818181818174
+    - frame: 19
+      localPosition:
+        x: -0.48749999999999993
+        y: 1.7369318181818174
+    - frame: 20
+      localPosition:
+        x: -0.49124999999999996
+        y: 1.7481818181818176
+    - frame: 21
+      localPosition:
+        x: -0.495
+        y: 1.7594318181818176
+    - frame: 22
+      localPosition:
+        x: -0.49874999999999997
+        y: 1.7706818181818176
+    - frame: 23
+      localPosition:
+        x: -0.5025
+        y: 1.7819318181818178
+    - frame: 24
+      localPosition:
+        x: -0.50625
+        y: 1.7931818181818178
+    - frame: 25
+      localPosition:
+        x: -0.5
+        y: 1.7894318181818178
+    - frame: 26
+      localPosition:
+        x: -0.49374999999999997
+        y: 1.7856818181818177
+    - frame: 27
+      localPosition:
+        x: -0.48749999999999993
+        y: 1.7819318181818178
+    - frame: 28
+      localPosition:
+        x: -0.48124999999999996
+        y: 1.7781818181818179
+    - frame: 29
+      localPosition:
+        x: -0.475
+        y: 1.7744318181818177
+    - frame: 30
+      localPosition:
+        x: -0.46874999999999994
+        y: 1.7706818181818178
+    - frame: 31
+      localPosition:
+        x: -0.46749999999999997
+        y: 1.7694318181818178
+    - frame: 32
+      localPosition:
+        x: -0.46624999999999994
+        y: 1.7681818181818179
+    - frame: 33
+      localPosition:
+        x: -0.46499999999999997
+        y: 1.7669318181818179
+    - frame: 34
+      localPosition:
+        x: -0.46375
+        y: 1.765681818181818
+    - frame: 35
+      localPosition:
+        x: -0.46249999999999997
+        y: 1.764431818181818
+    - frame: 36
+      localPosition:
+        x: -0.46125
+        y: 1.763181818181818
+    - frame: 37
+      localPosition:
+        x: -0.46125
+        y: 1.7581818181818178
+    - frame: 38
+      localPosition:
+        x: -0.46125
+        y: 1.753181818181818
+    - frame: 39
+      localPosition:
+        x: -0.46125
+        y: 1.748181818181818
+    - frame: 40
+      localPosition:
+        x: -0.46125
+        y: 1.743181818181818
+    - frame: 41
+      localPosition:
+        x: -0.46125
+        y: 1.7381818181818178
+    - frame: 42
+      localPosition:
+        x: -0.46125
+        y: 1.733181818181818
+    - frame: 43
+      localPosition:
+        x: -0.46625
+        y: 1.743181818181818
+    - frame: 44
+      localPosition:
+        x: -0.47124999999999995
+        y: 1.753181818181818
+    - frame: 45
+      localPosition:
+        x: -0.47624999999999995
+        y: 1.763181818181818
+    - frame: 46
+      localPosition:
+        x: -0.47624999999999995
+        y: 1.7781818181818179
+    - frame: 47
+      localPosition:
+        x: -0.47624999999999995
+        y: 1.793181818181818
+    - frame: 48
+      localPosition:
+        x: -0.47624999999999995
+        y: 1.808181818181818
+    - frame: 49
+      localPosition:
+        x: -0.51225
+        y: 1.8231818181818178
+    - frame: 50
+      localPosition:
+        x: -0.54825
+        y: 1.838181818181818
+    - frame: 51
+      localPosition:
+        x: -0.5842499999999999
+        y: 1.8531818181818178
+    - frame: 52
+      localPosition:
+        x: -0.62025
+        y: 1.868181818181818
+    - frame: 53
+      localPosition:
+        x: -0.65625
+        y: 1.8831818181818178

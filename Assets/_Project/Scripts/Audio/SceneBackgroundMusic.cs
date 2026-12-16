@@ -18,8 +18,11 @@ public sealed class SceneBackgroundMusic : MonoBehaviour
     private float trackGain = 1f;
     private float duckGain = 1f;
     private float duckUntil;
+    private float buttonDuckUntil;
+    private float buttonDuckGain = 1f;
     private ContentRequest pendingTrack;
     private string pendingTrackName;
+    private float ButtonDuckFloor => currentTrack == "Battle" ? .62f : .22f;
 
     public static void EmphasizeBattleSound()
     {
@@ -27,15 +30,30 @@ public sealed class SceneBackgroundMusic : MonoBehaviour
             instance.duckUntil = Time.unscaledTime + .18f;
     }
 
+    public static void EmphasizeButtonClick(float duration)
+    {
+        if (instance == null) return;
+        instance.buttonDuckUntil = Time.unscaledTime + Mathf.Clamp(duration, .12f, 1.5f);
+        instance.buttonDuckGain = instance.ButtonDuckFloor;
+        instance.ApplyMusicGain();
+    }
+
     private void Update()
     {
-        if (currentTrack != "Battle") return;
-        bool attacking = Time.unscaledTime < duckUntil;
-        float next = Mathf.MoveTowards(duckGain, attacking ? .60f : 1f,
-            Time.unscaledDeltaTime * (attacking ? 16f : 1.6f));
-        if (next == duckGain) return;
+        bool attacking = currentTrack == "Battle" && Time.unscaledTime < duckUntil;
+        float next = Mathf.MoveTowards(duckGain, attacking ? .90f : 1f,
+            Time.unscaledDeltaTime * (attacking ? 8f : 2.5f));
+        float nextButton = Time.unscaledTime < buttonDuckUntil ? ButtonDuckFloor
+            : Mathf.MoveTowards(buttonDuckGain, 1f, Time.unscaledDeltaTime * 3f);
+        if (next == duckGain && nextButton == buttonDuckGain) return;
         duckGain = next;
-        BattleAudioSettingsBridge.RegisterAudioSource(musicSource, true, trackGain * duckGain);
+        buttonDuckGain = nextButton;
+        ApplyMusicGain();
+    }
+
+    private void ApplyMusicGain()
+    {
+        BattleAudioSettingsBridge.RegisterAudioSource(musicSource, true, trackGain * Mathf.Min(duckGain, buttonDuckGain));
     }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -234,8 +252,9 @@ public sealed class SceneBackgroundMusic : MonoBehaviour
 
         musicSource.clip = clip;
         musicSource.loop = true;
-        trackGain = track == "Battle" ? (battleMusic != null ? .18f : .24f) : 1f;
-        BattleAudioSettingsBridge.RegisterAudioSource(musicSource, true, trackGain);
+        trackGain = track == "Battle" ? (battleMusic != null ? .63f : .40f) : 1f;
+        if (Time.unscaledTime < buttonDuckUntil) buttonDuckGain = ButtonDuckFloor;
+        ApplyMusicGain();
         musicSource.Play();
     }
 }

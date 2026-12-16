@@ -1,0 +1,106 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2f55ee33e8e3374b901744e6748bcf7, type: 3}
+  m_Name: BossStaffMage_ShadowWave
+  m_EditorClassIdentifier: ''
+  sequenceId: BossStaffMage_ShadowWave
+  sourceFolder: D:\unity相关\BOOS法杖（定）\动作层2
+  action: 3
+  frameRate: 12
+  playbackDuration: 2.6
+  loop: 0
+  targetsEnemy: 1
+  frames:
+  - {fileID: 21300000, guid: 23741fc1691f5b96b71907ef834dc3b0, type: 3}
+  - {fileID: 21300002, guid: 23741fc1691f5b96b71907ef834dc3b0, type: 3}
+  - {fileID: 21300004, guid: 23741fc1691f5b96b71907ef834dc3b0, type: 3}
+  - {fileID: 21300006, guid: 23741fc1691f5b96b71907ef834dc3b0, type: 3}
+  - {fileID: 21300008, guid: 23741fc1691f5b96b71907ef834dc3b0, type: 3}
+  - {fileID: 21300010, guid: 23741fc1691f5b96b71907ef834dc3b0, type: 3}
+  - {fileID: 21300012, guid: 23741fc1691f5b96b71907ef834dc3b0, type: 3}
+  - {fileID: 21300014, guid: 23741fc1691f5b96b71907ef834dc3b0, type: 3}
+  - {fileID: 21300016, guid: 23741fc1691f5b96b71907ef834dc3b0, type: 3}
+  - {fileID: 21300018, guid: 23741fc1691f5b96b71907ef834dc3b0, type: 3}
+  - {fileID: 21300020, guid: 23741fc1691f5b96b71907ef834dc3b0, type: 3}
+  - {fileID: 21300022, guid: 23741fc1691f5b96b71907ef834dc3b0, type: 3}
+  - {fileID: 21300024, guid: 23741fc1691f5b96b71907ef834dc3b0, type: 3}
+  - {fileID: 21300026, guid: 23741fc1691f5b96b71907ef834dc3b0, type: 3}
+  - {fileID: 21300028, guid: 23741fc1691f5b96b71907ef834dc3b0, type: 3}
+  - {fileID: 21300030, guid: 23741fc1691f5b96b71907ef834dc3b0, type: 3}
+  - {fileID: 21300032, guid: 23741fc1691f5b96b71907ef834dc3b0, type: 3}
+  - {fileID: 21300034, guid: edb70d04102a590db9bd2dc19cc98aa6, type: 3}
+  - {fileID: 21300036, guid: edb70d04102a590db9bd2dc19cc98aa6, type: 3}
+  - {fileID: 21300038, guid: edb70d04102a590db9bd2dc19cc98aa6, type: 3}
+  - {fileID: 21300040, guid: edb70d04102a590db9bd2dc19cc98aa6, type: 3}
+  - {fileID: 21300042, guid: edb70d04102a590db9bd2dc19cc98aa6, type: 3}
+  - {fileID: 21300044, guid: edb70d04102a590db9bd2dc19cc98aa6, type: 3}
+  - {fileID: 21300046, guid: edb70d04102a590db9bd2dc19cc98aa6, type: 3}
+  - {fileID: 21300048, guid: edb70d04102a590db9bd2dc19cc98aa6, type: 3}
+  - {fileID: 21300050, guid: edb70d04102a590db9bd2dc19cc98aa6, type: 3}
+  - {fileID: 21300052, guid: edb70d04102a590db9bd2dc19cc98aa6, type: 3}
+  - {fileID: 21300054, guid: edb70d04102a590db9bd2dc19cc98aa6, type: 3}
+  - {fileID: 21300056, guid: edb70d04102a590db9bd2dc19cc98aa6, type: 3}
+  - {fileID: 21300058, guid: 9aae4938706e5f879d09c3511246156b, type: 3}
+  - {fileID: 21300060, guid: 9aae4938706e5f879d09c3511246156b, type: 3}
+  - {fileID: 21300062, guid: 9aae4938706e5f879d09c3511246156b, type: 3}
+  - {fileID: 21300064, guid: 9aae4938706e5f879d09c3511246156b, type: 3}
+  - {fileID: 21300066, guid: 9aae4938706e5f879d09c3511246156b, type: 3}
+  - {fileID: 21300068, guid: 9aae4938706e5f879d09c3511246156b, type: 3}
+  - {fileID: 21300070, guid: 9aae4938706e5f879d09c3511246156b, type: 3}
+  - {fileID: 21300072, guid: 9aae4938706e5f879d09c3511246156b, type: 3}
+  - {fileID: 21300074, guid: 9aae4938706e5f879d09c3511246156b, type: 3}
+  - {fileID: 21300076, guid: 9aae4938706e5f879d09c3511246156b, type: 3}
+  - {fileID: 21300078, guid: 9aae4938706e5f879d09c3511246156b, type: 3}
+  - {fileID: 21300080, guid: 9aae4938706e5f879d09c3511246156b, type: 3}
+  - {fileID: 21300082, guid: 9aae4938706e5f879d09c3511246156b, type: 3}
+  - {fileID: 21300084, guid: 9aae4938706e5f879d09c3511246156b, type: 3}
+  - {fileID: 21300086, guid: 9aae4938706e5f879d09c3511246156b, type: 3}
+  - {fileID: 21300088, guid: 3fcad64a778f5790bff9f0772187315d, type: 3}
+  - {fileID: 21300090, guid: 3fcad64a778f5790bff9f0772187315d, type: 3}
+  - {fileID: 21300092, guid: 3fcad64a778f5790bff9f0772187315d, type: 3}
+  - {fileID: 21300094, guid: 3fcad64a778f5790bff9f0772187315d, type: 3}
+  - {fileID: 21300096, guid: 3fcad64a778f5790bff9f0772187315d, type: 3}
+  - {fileID: 21300098, guid: 3fcad64a778f5790bff9f0772187315d, type: 3}
+  - {fileID: 21300100, guid: 3fcad64a778f5790bff9f0772187315d, type: 3}
+  - {fileID: 21300102, guid: 3fcad64a778f5790bff9f0772187315d, type: 3}
+  - {fileID: 21300104, guid: 3fcad64a778f5790bff9f0772187315d, type: 3}
+  - {fileID: 21300106, guid: 3fcad64a778f5790bff9f0772187315d, type: 3}
+  defenseFrame: 5
+  releaseFrame: 49
+  hitPlaybackDuration: 0
+  restartTargetHitOnImpact: 0
+  impactFrames:
+  - 33
+  targetsAllEnemies: 1
+  effects:
+  - effect: {fileID: 11400000, guid: 9b478a80794d53589e7b6f1dc6601904, type: 2}
+    placement: 7
+    useFullFormation: 1
+    startFrame: 0
+    launchFrame: 0
+    contactFrame: 33
+    endFrame: 53
+    firstEffectFrame: 0
+    launchEffectFrame: 0
+    contactEffectFrame: 33
+    width: 4.0
+    opacity: 1
+    impactIndex: -1
+    targetBodyOffset:
+      x: 0
+      y: -0.2
+    formationCoverage:
+      x: 9
+      y: 6.714194780394653
+    formationOffset:
+      x: 0
+      y: 0

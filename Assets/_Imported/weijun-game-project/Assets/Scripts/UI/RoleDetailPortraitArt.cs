@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>Static, aligned artwork exclusively for the role detail page.</summary>
+/// <summary>Aligned first-frame previews, with legacy artwork as a fallback.</summary>
 public static class RoleDetailPortraitArt
 {
     private static readonly Dictionary<string, Sprite> Cached = new Dictionary<string, Sprite>();
@@ -13,7 +13,8 @@ public static class RoleDetailPortraitArt
         if (portraitKey == null) return null;
         if (!Cached.TryGetValue(portraitKey, out Sprite sprite) || sprite == null)
         {
-            sprite = GameContent.Load<Sprite>("UI/RoleDetailPortraits/" + portraitKey);
+            sprite = GameContent.Load<Sprite>("UI/RolePortraitPreviews/" + portraitKey)
+                ?? GameContent.Load<Sprite>("UI/RoleDetailPortraits/" + portraitKey);
             Cached[portraitKey] = sprite;
         }
         return sprite;
@@ -43,9 +44,10 @@ public static class RoleDetailPortraitArt
     {
         switch (key)
         {
+            case "8": case "400004": case "npc_8": case "npc_0": case "moyuan": case "墨渊": return "Npc_1_Male";
             case "1": case "3001": case "npc_1": case "field_steward": case "npc_field_steward":
             case "漫画家": case "田园管家":
-                return string.Equals(gender, "MALE", StringComparison.OrdinalIgnoreCase) ? "Npc_1_Male" : "Npc_1_Female";
+                return "Npc_1_Female";
             case "2": case "3002": case "npc_2": case "workshop_foreman": case "npc_workshop_foreman":
             case "澄言": case "沧祈": return "Npc_2";
             case "3": case "3003": case "npc_3": case "master_manager": case "npc_master_manager":
@@ -62,9 +64,9 @@ public static class RoleDetailPortraitArt
     {
         switch (key)
         {
-            case "npc_1_male": case "field_steward_male": case "npc_field_steward_male":
+            case "墨渊": case "moyuan": case "npc_1_male": case "field_steward_male": case "npc_field_steward_male":
             case "主角男": case "主角男1": case "男主": case "男主角": case "执笔者": case "见习编纂官": return "Npc_1_Male";
-            case "npc_1_female": case "field_steward_female": case "npc_field_steward_female":
+            case "夏织": case "xiazhi": case "npc_1_female": case "field_steward_female": case "npc_field_steward_female":
             case "主角女": case "主角女1": case "女主": case "女主角": case "绘梦者": case "见习绘卷师": return "Npc_1_Female";
             default: return null;
         }

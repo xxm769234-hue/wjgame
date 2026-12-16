@@ -126,7 +126,7 @@ MonoBehaviour:
     left: {x: -0.10438, y: -0.00224}
     right: {x: 0.13468, y: 0.01235}
   audioCues:
-  - clip: {fileID: 8300000, guid: 7934fdc07f9e5f7fb2f666cb4e9db989, type: 3}
+  - clip: {fileID: 8300000, guid: e76251b8593559bcb569d48572210381, type: 3}
     startFrame: 5
     endFrame: 30
     volume: 0.49

@@ -1,0 +1,805 @@
+fileFormatVersion: 2
+guid: 0b65d7ee0fc6582fb3be0913b93172c4
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 140
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Xiazhi_PowerStrike_0054
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1397
+        width: 320
+        height: 461
+      alignment: 9
+      pivot:
+        x: 0.19747409326424883
+        y: 0.011284322210108666
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d61eb943f32a54faa0c9a10328e3a8f4
+      internalID: 21300108
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_PowerStrike_0055
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 1397
+        width: 319
+        height: 461
+      alignment: 9
+      pivot:
+        x: 0.19495833807071983
+        y: 0.011284322210108666
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81d4224aeacd5492ab6ba282b4b03aef
+      internalID: 21300110
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_PowerStrike_0056
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 1397
+        width: 318
+        height: 461
+      alignment: 9
+      pivot:
+        x: 0.1924267605174831
+        y: 0.011284322210108666
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b75dc40af8f75c2cb3829400ec6ebb95
+      internalID: 21300112
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_PowerStrike_0057
+      rect:
+        serializedVersion: 2
+        x: 971
+        y: 1397
+        width: 317
+        height: 461
+      alignment: 9
+      pivot:
+        x: 0.1898792108661187
+        y: 0.011284322210108666
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b844f194f37c56fdba44e295b7787f7e
+      internalID: 21300114
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_PowerStrike_0058
+      rect:
+        serializedVersion: 2
+        x: 1292
+        y: 1397
+        width: 316
+        height: 461
+      alignment: 9
+      pivot:
+        x: 0.18731553748278362
+        y: 0.011284322210108666
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1838ad0a98955ebab0e5da2d378a6eef
+      internalID: 21300116
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_PowerStrike_0059
+      rect:
+        serializedVersion: 2
+        x: 1612
+        y: 1397
+        width: 315
+        height: 461
+      alignment: 9
+      pivot:
+        x: 0.1847355868081258
+        y: 0.011284322210108666
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba3e71a6f51756228acb800e50cf45f8
+      internalID: 21300118
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_PowerStrike_0060
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 932
+        width: 315
+        height: 461
+      alignment: 9
+      pivot:
+        x: 0.1847355868081258
+        y: 0.011284322210108666
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fa30fbf554c5ed08d8ebea0b4c92477
+      internalID: 21300120
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_PowerStrike_0061
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 932
+        width: 314
+        height: 461
+      alignment: 9
+      pivot:
+        x: 0.182139203326623
+        y: 0.011284322210108666
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3161d339ec07563289c0bac7c770b4f9
+      internalID: 21300122
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_PowerStrike_0062
+      rect:
+        serializedVersion: 2
+        x: 639
+        y: 932
+        width: 313
+        height: 461
+      alignment: 9
+      pivot:
+        x: 0.17952622953533426
+        y: 0.011284322210108666
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30d28c209e6651efa20e84489ff6a7df
+      internalID: 21300124
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_PowerStrike_0063
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 932
+        width: 313
+        height: 461
+      alignment: 9
+      pivot:
+        x: 0.17952622953533426
+        y: 0.011284322210108666
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c948f78656d355c983d8e91ff031d466
+      internalID: 21300126
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_PowerStrike_0064
+      rect:
+        serializedVersion: 2
+        x: 1273
+        y: 932
+        width: 312
+        height: 461
+      alignment: 9
+      pivot:
+        x: 0.17689650591205008
+        y: 0.011284322210108666
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef64903b74c45e75a423b755d625267d
+      internalID: 21300128
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_PowerStrike_0065
+      rect:
+        serializedVersion: 2
+        x: 1589
+        y: 932
+        width: 311
+        height: 461
+      alignment: 9
+      pivot:
+        x: 0.17746530496642968
+        y: 0.011284322210108666
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f2ceb4a2b9c5f97b0c38c1afc5f1df2
+      internalID: 21300130
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_PowerStrike_0066
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 467
+        width: 313
+        height: 461
+      alignment: 9
+      pivot:
+        x: 0.17633134135642053
+        y: 0.011284322210108666
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb0c55958bdc5829ba8d09233b33022e
+      internalID: 21300132
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_PowerStrike_0067
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 467
+        width: 313
+        height: 461
+      alignment: 9
+      pivot:
+        x: 0.17633134135642053
+        y: 0.011284322210108666
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fd4408221ac591b863dc3c087f3aacf
+      internalID: 21300134
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_PowerStrike_0068
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 467
+        width: 313
+        height: 461
+      alignment: 9
+      pivot:
+        x: 0.17633134135642053
+        y: 0.011284322210108666
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 080678cba71057cf99ed9a9877a7fb29
+      internalID: 21300136
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_PowerStrike_0069
+      rect:
+        serializedVersion: 2
+        x: 953
+        y: 467
+        width: 313
+        height: 461
+      alignment: 9
+      pivot:
+        x: 0.17633134135642053
+        y: 0.011284322210108666
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cdb12070828562e87755d2c8d90aacc
+      internalID: 21300138
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_PowerStrike_0070
+      rect:
+        serializedVersion: 2
+        x: 1270
+        y: 467
+        width: 313
+        height: 461
+      alignment: 9
+      pivot:
+        x: 0.17633134135642053
+        y: 0.011284322210108666
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d32a1612e6dd5422a6e6f6a9cddd1785
+      internalID: 21300140
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_PowerStrike_0071
+      rect:
+        serializedVersion: 2
+        x: 1587
+        y: 467
+        width: 314
+        height: 461
+      alignment: 9
+      pivot:
+        x: 0.17576977657503065
+        y: 0.011284322210108666
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 766c6bc7d2ea5039b5192e4ac2308e82
+      internalID: 21300142
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_PowerStrike_0072
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 312
+        height: 461
+      alignment: 9
+      pivot:
+        x: 0.17689650591205008
+        y: 0.011284322210108666
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cc7541a4bc555a0a4f47182ef6c7a8e
+      internalID: 21300144
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_PowerStrike_0073
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 2
+        width: 313
+        height: 461
+      alignment: 9
+      pivot:
+        x: 0.17633134135642053
+        y: 0.011284322210108666
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 664ae3d2d6af5058a417a4d2a11ff9a7
+      internalID: 21300146
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_PowerStrike_0074
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 2
+        width: 312
+        height: 461
+      alignment: 9
+      pivot:
+        x: 0.17689650591205008
+        y: 0.011284322210108666
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4df7a489d9c650ad8bd1ea6fb0b9ff74
+      internalID: 21300148
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_PowerStrike_0075
+      rect:
+        serializedVersion: 2
+        x: 951
+        y: 3
+        width: 311
+        height: 460
+      alignment: 9
+      pivot:
+        x: 0.17746530496642968
+        y: 0.011500337913944447
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d99fe847af55b5983d158456af8cce9
+      internalID: 21300150
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_PowerStrike_0076
+      rect:
+        serializedVersion: 2
+        x: 1266
+        y: 6
+        width: 309
+        height: 457
+      alignment: 9
+      pivot:
+        x: 0.17861394771702144
+        y: 0.00739220643756866
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3796b1cd2ccc5437a47129d837e707ea
+      internalID: 21300152
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_PowerStrike_0077
+      rect:
+        serializedVersion: 2
+        x: 1579
+        y: 8
+        width: 305
+        height: 455
+      alignment: 9
+      pivot:
+        x: 0.1842351142444578
+        y: 0.0078118772419289995
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34d31836aee6586ea1eef822134d7194
+      internalID: 21300154
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 8334f4976ccb5e9c9d07ebf7fed467b4
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Xiazhi_PowerStrike_0054: 21300108
+      Xiazhi_PowerStrike_0055: 21300110
+      Xiazhi_PowerStrike_0056: 21300112
+      Xiazhi_PowerStrike_0057: 21300114
+      Xiazhi_PowerStrike_0058: 21300116
+      Xiazhi_PowerStrike_0059: 21300118
+      Xiazhi_PowerStrike_0060: 21300120
+      Xiazhi_PowerStrike_0061: 21300122
+      Xiazhi_PowerStrike_0062: 21300124
+      Xiazhi_PowerStrike_0063: 21300126
+      Xiazhi_PowerStrike_0064: 21300128
+      Xiazhi_PowerStrike_0065: 21300130
+      Xiazhi_PowerStrike_0066: 21300132
+      Xiazhi_PowerStrike_0067: 21300134
+      Xiazhi_PowerStrike_0068: 21300136
+      Xiazhi_PowerStrike_0069: 21300138
+      Xiazhi_PowerStrike_0070: 21300140
+      Xiazhi_PowerStrike_0071: 21300142
+      Xiazhi_PowerStrike_0072: 21300144
+      Xiazhi_PowerStrike_0073: 21300146
+      Xiazhi_PowerStrike_0074: 21300148
+      Xiazhi_PowerStrike_0075: 21300150
+      Xiazhi_PowerStrike_0076: 21300152
+      Xiazhi_PowerStrike_0077: 21300154
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

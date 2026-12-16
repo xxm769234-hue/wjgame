@@ -150,7 +150,7 @@ public sealed class BattleActorHitVisual : MonoBehaviour
     {
         UpdateReactionPose();
         if (paintedProfile == null || paintedTarget == null) return;
-        if (!paintedTarget.Paused && Time.frameCount != paintedStartFrame) paintedElapsed += Time.deltaTime;
+        if (!paintedTarget.Paused && Time.frameCount != paintedStartFrame) paintedElapsed += BattlePlaybackClock.DeltaTime;
         if (paintedElapsed >= paintedProfile.sparkDuration + PaintedPeakHoldSeconds || !body.isActiveAndEnabled)
         {
             paintedProfile = null;

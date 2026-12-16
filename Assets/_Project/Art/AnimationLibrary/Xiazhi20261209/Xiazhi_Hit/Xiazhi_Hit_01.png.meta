@@ -1,0 +1,1169 @@
+fileFormatVersion: 2
+guid: 06c6329d147e509686264a879e334869
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 140
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Xiazhi_Hit_0000
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1296
+        width: 195
+        height: 426
+      alignment: 9
+      pivot:
+        x: 0.5035472299721007
+        y: 0.006057067795373183
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f50b8955282752bb9a587af10fa0445c
+      internalID: 21300000
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Hit_0001
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 1298
+        width: 195
+        height: 424
+      alignment: 9
+      pivot:
+        x: 0.5035472299721007
+        y: 0.006085638869879673
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f2355b13128509291aabc74ce839b11
+      internalID: 21300002
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Hit_0002
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 1302
+        width: 195
+        height: 420
+      alignment: 9
+      pivot:
+        x: 0.5035472299721007
+        y: 0.006143597335307005
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5acf26305635eff9cd859df3c209b00
+      internalID: 21300004
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Hit_0003
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 1301
+        width: 198
+        height: 421
+      alignment: 9
+      pivot:
+        x: 0.506018736588685
+        y: 0.006129004467527177
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a14de6697af5d6bb170d3b3f784dfbb
+      internalID: 21300006
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Hit_0004
+      rect:
+        serializedVersion: 2
+        x: 801
+        y: 1300
+        width: 209
+        height: 422
+      alignment: 9
+      pivot:
+        x: 0.5368024394476537
+        y: 0.006114480760258223
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 241b4d8aea155f8fb6b749851a21aab5
+      internalID: 21300008
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Hit_0005
+      rect:
+        serializedVersion: 2
+        x: 1014
+        y: 1300
+        width: 226
+        height: 422
+      alignment: 9
+      pivot:
+        x: 0.584919070108671
+        y: 0.006114480760258223
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8732e49fcba651d9bac2860d2bd0a6a7
+      internalID: 21300010
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Hit_0006
+      rect:
+        serializedVersion: 2
+        x: 1244
+        y: 1298
+        width: 229
+        height: 424
+      alignment: 9
+      pivot:
+        x: 0.6383917460461119
+        y: 0.006085638869879673
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73602758e55b59768e8bc93c26f3944d
+      internalID: 21300012
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Hit_0007
+      rect:
+        serializedVersion: 2
+        x: 1477
+        y: 1296
+        width: 227
+        height: 426
+      alignment: 9
+      pivot:
+        x: 0.6836639200200865
+        y: 0.006057067795373183
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 217d4e7dbd735462ac261ed13a975678
+      internalID: 21300014
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Hit_0008
+      rect:
+        serializedVersion: 2
+        x: 1708
+        y: 1294
+        width: 219
+        height: 428
+      alignment: 9
+      pivot:
+        x: 0.7406014148153408
+        y: 0.006028763740254628
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c099550cff05981abb66cc798a93ff0
+      internalID: 21300016
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Hit_0009
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 862
+        width: 229
+        height: 428
+      alignment: 9
+      pivot:
+        x: 0.769396112858339
+        y: 0.006028763740254628
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9229f68261b454b8a7b05d9b7b246ce4
+      internalID: 21300018
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Hit_0010
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 864
+        width: 222
+        height: 426
+      alignment: 9
+      pivot:
+        x: 0.7936563506511695
+        y: 0.006057067795373183
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec16dc6d1394525f8fee20e091890fa2
+      internalID: 21300020
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Hit_0011
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 866
+        width: 225
+        height: 424
+      alignment: 9
+      pivot:
+        x: 0.8141853770869316
+        y: 0.006085638869879673
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: caedb35130895465bb0b8982ac6b9753
+      internalID: 21300022
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Hit_0012
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 868
+        width: 227
+        height: 422
+      alignment: 9
+      pivot:
+        x: 0.8466595147337428
+        y: 0.006114480760258223
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7c67a04f2415f2298a0ae2ce5c4fd4f
+      internalID: 21300024
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Hit_0013
+      rect:
+        serializedVersion: 2
+        x: 921
+        y: 871
+        width: 224
+        height: 419
+      alignment: 9
+      pivot:
+        x: 0.8803201332346412
+        y: 0.006158259858780379
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0b29788ed17520e8f889d47e63994af
+      internalID: 21300026
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Hit_0014
+      rect:
+        serializedVersion: 2
+        x: 1149
+        y: 870
+        width: 219
+        height: 420
+      alignment: 9
+      pivot:
+        x: 0.9460808668701353
+        y: 0.006143597335307005
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 566de2168cfa5be8a90c43ac88e9c012
+      internalID: 21300028
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Hit_0015
+      rect:
+        serializedVersion: 2
+        x: 1372
+        y: 886
+        width: 218
+        height: 404
+      alignment: 9
+      pivot:
+        x: 0.9779436231401818
+        y: 0.006386908120863732
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de451a7f19515bb5a295148a65330ed7
+      internalID: 21300030
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Hit_0016
+      rect:
+        serializedVersion: 2
+        x: 1594
+        y: 887
+        width: 220
+        height: 403
+      alignment: 9
+      pivot:
+        x: 1.009962317475271
+        y: 0.0064027565281116194
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d86a2078ca955f4b0366d51085e0376
+      internalID: 21300032
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Hit_0017
+      rect:
+        serializedVersion: 2
+        x: 1818
+        y: 886
+        width: 223
+        height: 404
+      alignment: 9
+      pivot:
+        x: 1.0187969051325543
+        y: 0.006386908120863732
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a76c01d6cc65c698c9ac2bcaae30bcb
+      internalID: 21300034
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Hit_0018
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 451
+        width: 221
+        height: 407
+      alignment: 9
+      pivot:
+        x: 1.0461163341382789
+        y: 0.00633983017402695
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a6701edf6c15356bd196c8ba00c43a5
+      internalID: 21300036
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Hit_0019
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 447
+        width: 220
+        height: 411
+      alignment: 9
+      pivot:
+        x: 1.059962317475271
+        y: 0.006278128663817384
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 107f6aef5dd650e891230d7d720aa36a
+      internalID: 21300038
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Hit_0020
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 443
+        width: 216
+        height: 415
+      alignment: 9
+      pivot:
+        x: 1.0795912492803685
+        y: 0.006217616580310725
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 468648ea3bc95239a568eb6324bd8d25
+      internalID: 21300040
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Hit_0021
+      rect:
+        serializedVersion: 2
+        x: 671
+        y: 442
+        width: 211
+        height: 416
+      alignment: 9
+      pivot:
+        x: 1.1004346438130788
+        y: 0.006202670386608045
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7fd4d0ca3595a04a2d4be602fdd1b84
+      internalID: 21300042
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Hit_0022
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 438
+        width: 203
+        height: 420
+      alignment: 9
+      pivot:
+        x: 1.104392659332806
+        y: 0.006143597335307005
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44238a4f7fca5ae18f8182c277b47652
+      internalID: 21300044
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Hit_0023
+      rect:
+        serializedVersion: 2
+        x: 1093
+        y: 438
+        width: 204
+        height: 420
+      alignment: 9
+      pivot:
+        x: 1.1038809306105863
+        y: 0.006143597335307005
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc6b5ee01d0e5717a5c1d6f9d6152411
+      internalID: 21300046
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Hit_0024
+      rect:
+        serializedVersion: 2
+        x: 1301
+        y: 437
+        width: 208
+        height: 421
+      alignment: 9
+      pivot:
+        x: 1.1018832204065367
+        y: 0.006129004467527177
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9377fcd7c5b511c9542b083a99aaca2
+      internalID: 21300048
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Hit_0025
+      rect:
+        serializedVersion: 2
+        x: 1513
+        y: 436
+        width: 210
+        height: 422
+      alignment: 9
+      pivot:
+        x: 1.1009129040217125
+        y: 0.006114480760258223
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3cf92b482165252b9cc2092e883ae16
+      internalID: 21300050
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Hit_0026
+      rect:
+        serializedVersion: 2
+        x: 1727
+        y: 435
+        width: 202
+        height: 423
+      alignment: 9
+      pivot:
+        x: 1.1049094546760378
+        y: 0.006100025722999947
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8760d74ba2695cc7a5c25c7334753d2d
+      internalID: 21300052
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Hit_0027
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 7
+        width: 195
+        height: 424
+      alignment: 9
+      pivot:
+        x: 1.1086754351003059
+        y: 0.006085638869879673
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91c8cdb181f15921924aa3f99dd568e3
+      internalID: 21300054
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Hit_0028
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 6
+        width: 193
+        height: 425
+      alignment: 9
+      pivot:
+        x: 1.109801605412226
+        y: 0.006071319719597512
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8b2c0b9884a55fda258482f254d34d5
+      internalID: 21300056
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Hit_0029
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 6
+        width: 193
+        height: 425
+      alignment: 9
+      pivot:
+        x: 1.109801605412226
+        y: 0.006071319719597512
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d291e57d43cc5f48b735961d7bd97449
+      internalID: 21300058
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Hit_0030
+      rect:
+        serializedVersion: 2
+        x: 595
+        y: 6
+        width: 193
+        height: 425
+      alignment: 9
+      pivot:
+        x: 1.109801605412226
+        y: 0.006071319719597512
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16265567134656de9feda652bd7feb05
+      internalID: 21300060
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Hit_0031
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 5
+        width: 193
+        height: 426
+      alignment: 9
+      pivot:
+        x: 1.109801605412226
+        y: 0.006057067795373183
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c9b152cfe1b57ab90e976a12611c093
+      internalID: 21300062
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Hit_0032
+      rect:
+        serializedVersion: 2
+        x: 989
+        y: 5
+        width: 192
+        height: 426
+      alignment: 9
+      pivot:
+        x: 1.110373488773748
+        y: 0.006057067795373183
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b33ef9becb46503c99c66fa09e5d7e67
+      internalID: 21300064
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Hit_0033
+      rect:
+        serializedVersion: 2
+        x: 1185
+        y: 5
+        width: 189
+        height: 426
+      alignment: 9
+      pivot:
+        x: 1.1227074594950244
+        y: 0.006057067795373183
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7edd9e6b89375feeb9efd2c5ac45662d
+      internalID: 21300066
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Hit_0034
+      rect:
+        serializedVersion: 2
+        x: 1378
+        y: 5
+        width: 188
+        height: 426
+      alignment: 9
+      pivot:
+        x: 1.1180410098114875
+        y: 0.006057067795373183
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f82b7de8cd35708addf70f3153cbd63
+      internalID: 21300068
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Hit_0035
+      rect:
+        serializedVersion: 2
+        x: 1570
+        y: 5
+        width: 184
+        height: 426
+      alignment: 9
+      pivot:
+        x: 1.131476683937824
+        y: 0.006057067795373183
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a155e7d4563537a96e86e47eeb10565
+      internalID: 21300070
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_Hit_0036
+      rect:
+        serializedVersion: 2
+        x: 1758
+        y: 5
+        width: 181
+        height: 426
+      alignment: 9
+      pivot:
+        x: 1.1336558554948046
+        y: 0.006057067795373183
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19f280632c015ea3b59085f348cf1fca
+      internalID: 21300072
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: ea43f08673fe5d27bc2f47dbc9309f5b
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Xiazhi_Hit_0000: 21300000
+      Xiazhi_Hit_0001: 21300002
+      Xiazhi_Hit_0002: 21300004
+      Xiazhi_Hit_0003: 21300006
+      Xiazhi_Hit_0004: 21300008
+      Xiazhi_Hit_0005: 21300010
+      Xiazhi_Hit_0006: 21300012
+      Xiazhi_Hit_0007: 21300014
+      Xiazhi_Hit_0008: 21300016
+      Xiazhi_Hit_0009: 21300018
+      Xiazhi_Hit_0010: 21300020
+      Xiazhi_Hit_0011: 21300022
+      Xiazhi_Hit_0012: 21300024
+      Xiazhi_Hit_0013: 21300026
+      Xiazhi_Hit_0014: 21300028
+      Xiazhi_Hit_0015: 21300030
+      Xiazhi_Hit_0016: 21300032
+      Xiazhi_Hit_0017: 21300034
+      Xiazhi_Hit_0018: 21300036
+      Xiazhi_Hit_0019: 21300038
+      Xiazhi_Hit_0020: 21300040
+      Xiazhi_Hit_0021: 21300042
+      Xiazhi_Hit_0022: 21300044
+      Xiazhi_Hit_0023: 21300046
+      Xiazhi_Hit_0024: 21300048
+      Xiazhi_Hit_0025: 21300050
+      Xiazhi_Hit_0026: 21300052
+      Xiazhi_Hit_0027: 21300054
+      Xiazhi_Hit_0028: 21300056
+      Xiazhi_Hit_0029: 21300058
+      Xiazhi_Hit_0030: 21300060
+      Xiazhi_Hit_0031: 21300062
+      Xiazhi_Hit_0032: 21300064
+      Xiazhi_Hit_0033: 21300066
+      Xiazhi_Hit_0034: 21300068
+      Xiazhi_Hit_0035: 21300070
+      Xiazhi_Hit_0036: 21300072
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

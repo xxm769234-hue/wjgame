@@ -27,10 +27,11 @@ public partial class HomePageUI
             && serverCardDrawPool.version == draw.poolVersion ? serverCardDrawPool.cards : null;
         foreach (CardDrawResultResponse result in draw.results ?? Array.Empty<CardDrawResultResponse>())
         {
-            if (result == null || result.duplicateNpcConverted) continue;
-            string type = (result.grantedRewardType ?? "").Trim().ToUpperInvariant();
+            if (result == null) continue;
+            CardDrawCardResponse winning = draw.cards == null ? null : Array.Find(draw.cards,card=>card != null && card.slotNo == result.winningSlot);
+            string type = (winning?.rewardType ?? result.configuredRewardType ?? result.grantedRewardType ?? "").Trim().ToUpperInvariant();
             if (type != "NPC" && type != "EQUIPMENT") continue;
-            string quality = GrantedSummonQuality(result, draw.cards, previousCards);
+            string quality = winning?.rewardQuality ?? result.configuredRewardQuality ?? GrantedSummonQuality(result, draw.cards, previousCards);
             switch ((quality ?? "").Trim().ToUpperInvariant())
             {
                 case "LEGENDARY": case "SSR": case "GOLD": case "LUXURY": case "传说": case "金色": return "Legendary";
@@ -235,7 +236,16 @@ public partial class HomePageUI
         bool locked = busy || serverCardDrawRunning || serverCardDrawPoolRunning || !string.IsNullOrEmpty(pendingCardDrawKey) || cardDrawPersistenceBlocked;
         Image background = FindSceneComponent<Image>(root,"LotteryBackground");
         BookSkin(background,"Backdrop");
-        if (background != null) { background.preserveAspect = false; background.transform.SetAsFirstSibling(); }
+        if (background != null)
+        {
+            AspectRatioFitter backgroundFit = background.GetComponent<AspectRatioFitter>();
+            if (backgroundFit != null) backgroundFit.enabled = false;
+            ScreenSpaceIconAspect backgroundAspect = background.GetComponent<ScreenSpaceIconAspect>();
+            if (backgroundAspect != null) backgroundAspect.enabled = false;
+            BookArea(background.transform, 0f, 0f, 1f, 1f);
+            background.preserveAspect = false;
+            background.transform.SetAsFirstSibling();
+        }
         foreach (string surface in new[]{"LotteryPanel","LotteryActionBar","LotteryHeader","LotteryPrizeBounds","LotteryPrizeArea"})
         {
             Image image = FindSceneComponent<Image>(root,surface);
@@ -300,6 +310,11 @@ public partial class HomePageUI
         featured.enabled = featured.sprite != null;
         if (featured.enabled) FitSummonArt(featured.rectTransform,featured.sprite.rect.width / featured.sprite.rect.height);
         featured.preserveAspect = true;
+        string animatedPortrait = choice != null && choice.rewardType == "NPC"
+            ? RoleDetailPortraitArt.ResolveKey(new[] { choice.icon, choice.rewardKey, choice.rewardAssetId.ToString() },
+                choice.rewardName, starterGenderSnapshot?.gender) : null;
+        RolePortraitAnimation.Configure(featured, animatedPortrait, featured.sprite);
+        if (animatedPortrait != null) FitSummonArt(featured.rectTransform, 960f / 1024f);
         stage.enabled = featured.enabled;
         TMP_Text featuredName = EnsurePresentationCaption(showcase,"Featured Name", choice != null ? choice.rewardName : "");
         featuredName.text = choice != null ? choice.rewardName : "";
@@ -358,8 +373,10 @@ public partial class HomePageUI
         BookButton(single,"Single",26); BookButton(multi,"Multiple",26);
         ConfigureSummonCost(single,singleCost);
         ConfigureSummonCost(multi,multiCost);
+        ConfigureSummonPity(panel);
+        ConfigureSummonQuality(panel);
         TMP_Text status = FindSceneComponent<TMP_Text>(root,"LotteryStatus");
-        BookArea(status.transform,.109f,.210f,.539f,.263f);
+        BookArea(status.transform,.109f,.010f,.539f,.058f);
         BookLabel(status,21,new Color32(255,244,221,255));
         status.outlineColor = new Color32(67,36,24,255);
         status.outlineWidth = .2f;
@@ -371,8 +388,14 @@ public partial class HomePageUI
             Image banner = broadcast.GetComponent<Image>() ?? broadcast.gameObject.AddComponent<Image>();
             BookSkin(banner,"Banner");
             banner.raycastTarget = false;
+            ScreenSpaceIconAspect.Apply(banner);
+            SummonBroadcastViewport clip = broadcast.GetComponent<SummonBroadcastViewport>()
+                ?? broadcast.gameObject.AddComponent<SummonBroadcastViewport>();
+            clip.Configure(banner, rareCardDrawBroadcastViewport);
             if (rareCardDrawBroadcastText != null) rareCardDrawBroadcastText.color = SummonInk;
         }
+        root.GetComponent<HomePageScenePanel>()?.RefreshContentLayout();
+        if (broadcast != null) broadcast.GetComponent<SummonBroadcastViewport>()?.Refresh();
     }
 
     private static RectTransform SummonLayoutArea(Transform parent,string name,float left,float bottom,float right,float top)
@@ -616,7 +639,7 @@ public partial class HomePageUI
         art.enabled = art.sprite != null;
         art.preserveAspect = true;
         TMP_Text name = SummonText(row,"LotteryPoolRowName",24,.085f,.08f,.585f,.92f,TextAlignmentOptions.MidlineLeft);
-        name.text = string.IsNullOrWhiteSpace(card.rewardName) ? GetRewardCategoryLabel(card.rewardType) : card.rewardName;
+        name.text = string.IsNullOrWhiteSpace(CardDisplayName(card)) ? GetRewardCategoryLabel(card.rewardType) : CardDisplayName(card);
         SummonText(row,"LotteryPoolRowAmount",22,.60f,.08f,.755f,.92f,TextAlignmentOptions.MidlineRight).text =
             "×" + card.rewardAmount.ToString("N0");
         float chance = card.probability * 100f;

@@ -138,7 +138,6 @@ public sealed class BuildingManager : MonoBehaviour
                 remoteActionPending = false;
                 Debug.Log($"BuildingManager backend build callback for {config.buildingName}: success={success}, message={message}", slot);
                 if (!success) Debug.LogWarning($"Backend building build failed: {message}", slot);
-                else PlayerOnboardingGameplayBridge.NotifyBusinessSucceeded();
                 if (LandInfoPanel.Instance != null)
                 {
             if (!success) LandInfoPanel.Instance.SetBuildingMessage($"建筑操作失败：{message}");

@@ -8,7 +8,7 @@ using UnityEngine.Events;
 using UnityEngine.UI;
 
 /// <summary>Read-only presentation for an occupied land slot.</summary>
-public sealed class LandInfoPanel : MonoBehaviour
+public sealed partial class LandInfoPanel : MonoBehaviour
 {
     public static LandInfoPanel Instance { get; private set; }
     private readonly Dictionary<int, Button> onboardingBuildingButtons = new Dictionary<int, Button>();
@@ -16,9 +16,13 @@ public sealed class LandInfoPanel : MonoBehaviour
     public RectTransform ResolveSettlementOnboardingTarget(LandSlotController slot)
     {
         if (slot == null || !slot.IsBuildingCompleted || slot.HasNpc || panel == null) return null;
-        if (current != slot || !panel.activeInHierarchy) Show(slot);
-        if (npcListPanel == null || !npcListPanel.gameObject.activeInHierarchy) ShowNpcList();
-        return npcListPanel != null && npcListPanel.gameObject.activeInHierarchy ? npcListPanel : null;
+        if (current != slot || !panel.activeInHierarchy) return null;
+        if (npcListPanel == null || !npcListPanel.gameObject.activeInHierarchy)
+            return assignNpcButton != null && assignNpcButton.interactable ? assignNpcButton.transform as RectTransform : null;
+        foreach (Button button in npcListPanel.GetComponentsInChildren<Button>())
+            if (button.interactable && button.name.StartsWith("NPC Item ", StringComparison.Ordinal))
+                return button.transform as RectTransform;
+        return null;
     }
 
     /// <summary>
@@ -32,8 +36,26 @@ public sealed class LandInfoPanel : MonoBehaviour
         if (current != slot || !panel.activeInHierarchy) return null;
         if (completion)
         {
-            hint = "建造完成后会自动生效，稍等片刻";
-            return null;
+            if (!slot.IsBuildingInProgress)
+            {
+                hint = "农场已建成，正在同步引导进度";
+                return null;
+            }
+            if (instantFinishPopup != null && instantFinishPopup.gameObject.activeInHierarchy)
+            {
+                hint = instantFinishBusy ? "正在确认加速费用，请稍候"
+                    : instantFinishQuote != null && instantFinishQuote.enabled && instantFinishQuote.affordable
+                    ? "查看万能彩墨消耗，点击「确认加速」立即完成农场建造"
+                    : "当前无法加速，可关闭费用窗口等待建造完成";
+                if (instantFinishBusy) return null;
+                return instantFinishConfirmButton != null && instantFinishConfirmButton.interactable
+                    ? instantFinishConfirmButton.transform as RectTransform
+                    : instantFinishCancelButton != null ? instantFinishCancelButton.transform as RectTransform : null;
+            }
+            RefreshBuildingStatus();
+            hint = "点击「加速」，查看使用万能彩墨立即完成建造的费用";
+            return instantFinishButton != null && instantFinishButton.gameObject.activeInHierarchy
+                ? instantFinishButton.transform as RectTransform : null;
         }
         if (buildingListPanel == null || !buildingListPanel.gameObject.activeInHierarchy)
         {
@@ -47,6 +69,25 @@ public sealed class LandInfoPanel : MonoBehaviour
     }
 
     public bool IsShowing(LandSlotController slot) => slot != null && current == slot && panel != null && panel.activeInHierarchy;
+    public bool HasOpenPanel => panel != null && panel.activeInHierarchy;
+
+    public RectTransform ResolveOnboardingCloseTarget()
+    {
+        if (!HasOpenPanel) return null;
+        if (instantFinishPopup != null && instantFinishPopup.gameObject.activeInHierarchy)
+            return !instantFinishBusy && instantFinishCancelButton != null && instantFinishCancelButton.IsInteractable()
+                ? instantFinishCancelButton.transform as RectTransform : null;
+        foreach (RectTransform list in new[] { npcListPanel, buildingListPanel })
+        {
+            if (list == null || !list.gameObject.activeInHierarchy) continue;
+            foreach (Button button in list.GetComponentsInChildren<Button>())
+                if (button.name == "Close List" && button.IsActive() && button.IsInteractable())
+                    return button.transform as RectTransform;
+            return null;
+        }
+        return closeButton != null && closeButton.IsActive() && closeButton.IsInteractable()
+            ? closeButton.transform as RectTransform : null;
+    }
 
     [SerializeField] private GameObject panel;
     [SerializeField] private Vector2 panelSize = new Vector2(700f, 400f);
@@ -72,6 +113,7 @@ public sealed class LandInfoPanel : MonoBehaviour
     private RectTransform instantFinishPopup;
     private TMP_Text instantFinishText;
     private Button instantFinishConfirmButton;
+    private Button instantFinishCancelButton;
     private const string InstantFinishIcon = "InstantFinishInk";
     private TMP_Text instantFinishTitle;
     private BuildingInstantFinishQuoteResponse instantFinishQuote;
@@ -112,6 +154,7 @@ public sealed class LandInfoPanel : MonoBehaviour
         { "StatusGray", new Rect(706, 1536 - 430 - 178, 328, 178) },
         { "ProgressEmpty", new Rect(1050, 1536 - 430 - 88, 375, 88) },
         { "ProgressFill", new Rect(1441, 1536 - 430 - 88, 375, 88) },
+        { "ProductionFill", new Rect(1521, 1536 - 455 - 38, 60, 38) },
         { "Upgrade", new Rect(1832, 1536 - 430 - 200, 199, 200) },
         { "Move", new Rect(16, 1536 - 646 - 199, 197, 199) },
         { "AssignNpc", new Rect(229, 1536 - 646 - 200, 200, 200) },
@@ -146,6 +189,8 @@ public sealed class LandInfoPanel : MonoBehaviour
     private int shownFrame = -1;
     private readonly List<ScrollRect> informationScrolls = new List<ScrollRect>();
     private Vector2 lastCanvasSize;
+    private readonly List<Rect> placementObstacles = new List<Rect>();
+    private float nextPlacementRefreshAt;
 
     private void Awake()
     {
@@ -170,12 +215,12 @@ public sealed class LandInfoPanel : MonoBehaviour
     public void Show(LandSlotController slot)
     {
         if (slot == null || slot.CurrentLand == null) return;
+        if (current != slot) ClearProductionMessage();
         current = slot;
         ResetProductionActionsIfBuildingChanged(slot);
         LandConfig data = slot.CurrentLand;
         SetText(nameText, data.landName);
 
-        SetText(levelText, $"解锁等级 {data.unlockLevel}");
         RefreshPreviewImages(slot);
         RefreshBuildingStatus();
         RefreshProductionStatus();
@@ -194,6 +239,8 @@ public sealed class LandInfoPanel : MonoBehaviour
 
     public void Hide()
     {
+        HideBuildingActionConfirmation();
+        ClearProductionMessage();
         panel.SetActive(false);
         HideBuildingList();
         HideNpcList();
@@ -230,7 +277,7 @@ public sealed class LandInfoPanel : MonoBehaviour
 
     public void SetProductionMessage(string message)
     {
-        SetText(productionText, FrontendTextLocalization.NormalizePlayerMessage(message));
+        ShowProductionMessage(FrontendTextLocalization.NormalizePlayerMessage(message));
     }
 
     private void RefreshRemoteDetails(LandSlotController slot)
@@ -255,7 +302,7 @@ public sealed class LandInfoPanel : MonoBehaviour
             if (current != slot) return;
             if (result == null || !result.Success)
             {
-                SetText(productionText, $"生产详情读取失败：{ResultMessage(result)}");
+                SetProductionMessage($"生产详情读取失败：{ResultMessage(result)}");
                 return;
             }
             RefreshProductionStatus();
@@ -268,11 +315,17 @@ public sealed class LandInfoPanel : MonoBehaviour
     {
         if (panel == null || !panel.activeSelf || Time.frameCount == shownFrame) return;
 
-        if (canvasRect != null && lastCanvasSize != canvasRect.rect.size) PositionNearSlot(current);
+        if (canvasRect != null && (lastCanvasSize != canvasRect.rect.size || Time.unscaledTime >= nextPlacementRefreshAt))
+            PositionNearSlot(current);
 
         if (current != null && current.IsBuildingInProgress)
         {
             RefreshBuildingStatus();
+        }
+        if (Time.unscaledTime >= nextProductionPanelRefreshAt)
+        {
+            nextProductionPanelRefreshAt = Time.unscaledTime + .1f;
+            RefreshProductionStatus();
         }
 
         if (TryGetPointerDownPosition(out Vector2 screenPosition) && !IsPointerInsidePanel(screenPosition))
@@ -292,7 +345,7 @@ public sealed class LandInfoPanel : MonoBehaviour
 
         panelImage = panel.GetComponent<Image>();
         if (panelImage == null) panelImage = panel.AddComponent<Image>();
-        panelImage.sprite = GameContent.Load<Sprite>("UI/LandInfoPanelBase");
+        panelImage.sprite = GameContent.Load<Sprite>("UI/LandInfoPanelProduction");
         panelImage.color = Color.white;
         panelImage.type = Image.Type.Simple;
         panelImage.preserveAspect = true;
@@ -308,10 +361,8 @@ public sealed class LandInfoPanel : MonoBehaviour
 
         landPreviewImage = EnsurePreviewImage("Land Preview", ArtPoint(425f, 618f), new Vector2(163f, 174f));
         terrainBadge = EnsurePreviewImage("Terrain Type Stamp", ArtPoint(1133f, 343f), new Vector2(20f, 20f));
-        CreateArchiveStamp("Building Stamp", 1585f, 343f, SmallButtonIconUtility.LoadIcon("建造副"));
-        CreateArchiveStamp("Production Stamp", 1133f, 692f, SmallButtonIconUtility.LoadIcon("一键收取"));
-        CreateArchiveStamp("Resident Stamp", 1585f, 692f, GetPanelSkinSprite("AssignNpc"));
-        foreach (string legacy in new[] { "Building Preview", "NPC Preview" })
+        terrainBadge.gameObject.SetActive(false);
+        foreach (string legacy in new[] { "Building Preview", "NPC Preview", "Resident Stamp", "Building Stamp", "Production Stamp" })
         {
             Transform previous = panelRect.Find(legacy);
             if (previous != null) previous.gameObject.SetActive(false);
@@ -418,6 +469,7 @@ public sealed class LandInfoPanel : MonoBehaviour
         Vector4 border = (!popup && name.StartsWith("Button", StringComparison.Ordinal)) || name == "ListItemPaper"
             ? new Vector4(32f * scaleX, 32f * scaleY, 32f * scaleX, 32f * scaleY)
             : Vector4.zero;
+        if (name == "NpcListPanel") border = new Vector4(64f * scaleX, 64f * scaleY, 64f * scaleX, 64f * scaleY);
         Sprite sprite = Sprite.Create(
             texture,
             textureRect,
@@ -491,6 +543,12 @@ public sealed class LandInfoPanel : MonoBehaviour
         image.type = Image.Type.Simple;
         image.preserveAspect = true;
         image.color = Color.white;
+        if (skinName == "NpcListPanel")
+        {
+            image.type = Image.Type.Sliced;
+            image.preserveAspect = false;
+            image.pixelsPerUnitMultiplier = Mathf.Max(0.01f, sprite.rect.width / 294f);
+        }
     }
 
     private void ApplyListItemSkin(Button button, string skinName)
@@ -578,6 +636,21 @@ public sealed class LandInfoPanel : MonoBehaviour
         }
 
         ShowBuildingList();
+    }
+
+    public void OpenReminderBuildingList(long buildingConfigId)
+    {
+        ShowBuildingList();
+        if(buildingListPanel==null || buildingListContent==null) return;
+        if(buildingConfigId > 0 && buildingConfigId <= int.MaxValue && onboardingBuildingButtons.TryGetValue((int)buildingConfigId,out Button target)&&target!=null)
+        {
+            Canvas.ForceUpdateCanvases();
+            ScrollRect scroll=buildingListPanel.GetComponent<ScrollRect>();
+            if(scroll == null || scroll.viewport == null) return;
+            float range=Mathf.Max(1,buildingListContent.rect.height-scroll.viewport.rect.height);
+            float offset=Mathf.Abs(((RectTransform)target.transform).anchoredPosition.y);
+            scroll.verticalNormalizedPosition=1-Mathf.Clamp01(offset/range);
+        }
     }
 
     private void ShowBuildingList()
@@ -703,6 +776,11 @@ public sealed class LandInfoPanel : MonoBehaviour
 
     private void OnUpgradeClicked()
     {
+        ShowBuildingActionConfirmation("BUILDING_UPGRADE", "升级建筑", "确认开始升级？\n升级会消耗资源，开始后需等待完成，也可另行使用彩墨加速。\n费用与耗时按服务器当前配置结算。", CommitUpgrade);
+    }
+
+    private void CommitUpgrade()
+    {
         if (buildingManager == null) buildingManager = BuildingManager.EnsureInstance();
         if (buildingManager == null || current == null) return;
 
@@ -733,6 +811,12 @@ public sealed class LandInfoPanel : MonoBehaviour
 
     private void OnDemolishClicked()
     {
+        if (current == null || current.HasResourceReady) return;
+        ShowBuildingActionConfirmation("BUILDING_DEMOLISH", "拆除建筑", "拆除后将失去这座建筑及生产加成，不返还建造资源。\n确认拆除？", CommitDemolish);
+    }
+
+    private void CommitDemolish()
+    {
         if (buildingManager == null) buildingManager = BuildingManager.EnsureInstance();
         if (buildingManager == null || current == null) return;
 
@@ -748,6 +832,13 @@ public sealed class LandInfoPanel : MonoBehaviour
     }
 
     private void OnCancelActionClicked()
+    {
+        if (current == null || !current.IsBuildingInProgress || current.BuildingRemainingSeconds <= 0f) return;
+        string outcome = current.BuildingStatus == BuildingRuntimeStatus.UPGRADING ? "中止后恢复升级前的等级。" : "中止后移除在建建筑，保留地块。";
+        ShowBuildingActionConfirmation("BUILDING_CANCEL", "中止当前任务", outcome + "\n按开始任务时记录的实际消耗及退款比例返还资源，到账以服务器结算为准。\n确认中止？", CommitCancelAction);
+    }
+
+    private void CommitCancelAction()
     {
         if (buildingManager == null) buildingManager = BuildingManager.EnsureInstance();
         if (buildingManager == null || current == null) return;
@@ -839,9 +930,38 @@ public sealed class LandInfoPanel : MonoBehaviour
                 NpcConfig captured = config;
                 Button itemButton = CreateTextButton($"NPC Item {i + 1}", npcListContent, label, new Vector2(0f, 0f), new Vector2(180f, 64f), 15f, () => SelectNpc(captured));
                 ApplyListItemSkin(itemButton, "ListItem");
+                ConfigureNpcListItem(itemButton, config);
                 if (!npcManager.CanAssignToSlot(current, config, out _)) itemButton.interactable = false;
             }
         });
+    }
+
+    private void ConfigureNpcListItem(Button button, NpcConfig config)
+    {
+        GameObject portraitObject = new GameObject("Resident Portrait", typeof(RectTransform), typeof(Image));
+        portraitObject.transform.SetParent(button.transform, false);
+        Image portrait = portraitObject.GetComponent<Image>();
+        portrait.sprite = config.npcSprite;
+        portrait.preserveAspect = true;
+        portrait.raycastTarget = false;
+        portrait.enabled = portrait.sprite != null;
+        RectTransform portraitRect = portrait.rectTransform;
+        portraitRect.anchorMin = portraitRect.anchorMax = new Vector2(0f, 0.5f);
+        portraitRect.pivot = new Vector2(0f, 0.5f);
+        portraitRect.anchoredPosition = new Vector2(12f, 0f);
+        portraitRect.sizeDelta = new Vector2(64f, 64f);
+        TMP_Text label = button.GetComponentInChildren<TMP_Text>(true);
+        label.rectTransform.anchorMin = Vector2.zero;
+        label.rectTransform.anchorMax = Vector2.one;
+        label.rectTransform.offsetMin = new Vector2(86f, 10f);
+        label.rectTransform.offsetMax = new Vector2(-12f, -10f);
+        label.margin = Vector4.zero;
+        label.alignment = TextAlignmentOptions.MidlineLeft;
+        label.overflowMode = TextOverflowModes.Ellipsis;
+        float width = Mathf.Max(100f, ((RectTransform)button.transform.parent).rect.width - 98f);
+        LayoutElement layout = button.GetComponent<LayoutElement>();
+        layout.preferredHeight = Mathf.Max(90f, label.GetPreferredValues(label.text, width, Mathf.Infinity).y + 20f);
+        button.GetComponent<RectTransform>().SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, layout.preferredHeight);
     }
 
     private void SelectNpc(NpcConfig config)
@@ -862,7 +982,7 @@ public sealed class LandInfoPanel : MonoBehaviour
             RefreshProductionStatus();
             RefreshNpcStatus();
             RefreshProductionControls();
-            PlayerOnboardingGameplayBridge.NotifyBusinessSucceeded();
+            PlayerOnboardingGameplayBridge.NotifyActionSucceeded("OPEN_NPC_SETTLEMENT");
         }, out string reason))
         {
             SetText(npcText, "居民操作失败：" + FrontendTextLocalization.NormalizePlayerMessage(reason));
@@ -974,6 +1094,7 @@ public sealed class LandInfoPanel : MonoBehaviour
 
         if (!current.HasBuilding)
         {
+            SetProductionRowCount(0);
             SetText(productionText, CardLead("暂无产出") + "\n建成后开始生产");
             RefreshProductionControls();
             return;
@@ -982,18 +1103,13 @@ public sealed class LandInfoPanel : MonoBehaviour
         IReadOnlyList<ProductionResponse> productions = current.LatestProductions;
         if (productions == null || productions.Count == 0)
         {
+            SetProductionRowCount(0);
             SetText(productionText, current.IsBuildingCompleted ? "正在查看产出……" : "生产已暂停");
             RefreshProductionControls();
             return;
         }
 
-        string status = FormatProductionStatus(current, productions);
-        string workState = FormatWorkState(BackendGameService.Instance != null
-            ? BackendGameService.Instance.CurrentWorkState
-            : null);
-        if (!string.IsNullOrEmpty(workState)) status += "\n" + workState;
-        if (!string.IsNullOrEmpty(productionActionMessage)) status += "\n" + FrontendTextLocalization.NormalizePlayerMessage(productionActionMessage);
-        SetText(productionText, status);
+        RefreshProductionRows(productions);
         RefreshProductionControls();
     }
 
@@ -1010,39 +1126,12 @@ public sealed class LandInfoPanel : MonoBehaviour
 
     private void EnsureProductionControls()
     {
-        if (panelRect == null) return;
-
-        if (recipeButton == null)
-        {
-            recipeButton = CreateTextButton(
-                "Production Recipe Button",
-                panelRect,
-                "读取配方",
-                new Vector2(190f, -214f),
-                new Vector2(145f, 38f),
-                16f,
-                OnRecipeButtonClicked);
-        }
-
-        ConfigureButtonRect(recipeButton, ArtPoint(1024f, 1101f), new Vector2(116f, 27f));
-        ApplyButtonSkin(recipeButton, "ButtonCompact");
-        RefreshProductionControls();
+        if (recipeButton != null) recipeButton.gameObject.SetActive(false);
     }
 
     private void RefreshProductionControls()
     {
-        if (recipeButton == null) return;
-
-        BackendGameService service = BackendGameService.Instance;
-        bool canUseProduction = current != null
-            && current.HasBuilding
-            && current.IsBuildingCompleted
-            && service != null
-            && service.IsAuthenticated;
-        bool recipesBusy = recipesRequestRunning || recipeSwitchRequestRunning;
-        SetButtonVisible(recipeButton, canUseProduction, !recipesBusy);
-
-        SetButtonLabel(recipeButton, productionRecipes != null ? "切换配方" : "读取配方");
+        if (recipeButton != null) recipeButton.gameObject.SetActive(false);
     }
 
     private void OnRecipeButtonClicked()
@@ -1239,6 +1328,7 @@ public sealed class LandInfoPanel : MonoBehaviour
 
         for (int i = npcListContent.childCount - 1; i >= 0; i--)
         {
+            npcListContent.GetChild(i).gameObject.SetActive(false);
             Destroy(npcListContent.GetChild(i).gameObject);
         }
     }
@@ -1266,10 +1356,10 @@ public sealed class LandInfoPanel : MonoBehaviour
         BuildingConfig building = slot.CurrentBuilding;
         if (building == null) return "尚未建造";
 
-        string text = $"{CardLead(building.buildingName)}  <color=#865519>等级 {slot.BuildingLevel}/{building.maxLevel}</color>\n{FormatBuildingRuntimeStatus(slot.BuildingStatus)}";
+        string text = $"{CardLead(building.buildingName)}  <color=#865519>Lv.{slot.BuildingLevel}/{building.maxLevel}</color> · {FormatBuildingRuntimeStatus(slot.BuildingStatus)}";
         if (slot.IsBuildingInProgress)
         {
-            text += $"\n剩余 {FormatDuration(Mathf.CeilToInt(slot.BuildingRemainingSeconds))}\n进度 {Mathf.RoundToInt(slot.BuildingProgress * 100f)}%";
+            text += $" · {LandProductionProgress.FormatTime(slot.BuildingRemainingSeconds)}";
         }
         return text;
     }
@@ -1288,13 +1378,21 @@ public sealed class LandInfoPanel : MonoBehaviour
             string itemName = SimResourceText.Format(production.itemKey, production.itemName, null, production.icon);
 
             string collectState = production.canCollect ? "可收取" : FormatRemaining(production.remainingSeconds);
-            string bonus = production.npcProduceBonusRate > 0f && (slot == null || !slot.HasNpc || !(slot.CurrentNpc.role ?? "").Contains($"{Mathf.RoundToInt(production.npcProduceBonusRate * 100f)}%"))
-                ? $"\n居民加成 +{Mathf.RoundToInt(production.npcProduceBonusRate * 100f)}%" : string.Empty;
+            string bonus = FormatProductionBonus(production);
             string cost = string.IsNullOrEmpty(costText) ? string.Empty : $"\n每轮消耗 {costText}";
-            lines.Add($"{CardLead(itemName)}  {production.storedAmount:N0}/{production.storageCapacity:N0}\n每{FormatCardInterval(production.produceIntervalSeconds)} +{production.produceAmount:N0}{cost}\n{collectState}{bonus}");
+            lines.Add($"{CardLead(itemName)}  {production.storedAmount:N0}/{production.storageCapacity:N0}\n每{FormatCardInterval(production.produceIntervalSeconds)} +{production.produceAmount:N0} · {collectState}{bonus}{cost}");
         }
 
         return lines.Count == 0 ? "暂无产出" : string.Join("\n\n", lines);
+    }
+
+    private static string FormatProductionBonus(ProductionResponse production)
+    {
+        if (production.npcProduceBonusRate <= 0f) return string.Empty;
+        string bonus = $"\n居民加成 +{production.npcProduceBonusRate * 100f:0.##}%（已计入）";
+        if (production.baseProduceAmount > 0 && production.produceAmount >= production.baseProduceAmount)
+            bonus += $"\n基础 {production.baseProduceAmount:N0} + 增产 {production.produceAmount - production.baseProduceAmount:N0}";
+        return bonus;
     }
 
     private static string FormatProductionCosts(BuildingConfig building)
@@ -1330,10 +1428,9 @@ public sealed class LandInfoPanel : MonoBehaviour
 
     private static string FormatNpcLabel(NpcConfig config)
     {
-        string role = IsBlank(config.role) ? "居民" : TranslateDisplayLabel(config.role, "居民");
         string requirement = IsBlank(config.requiredBuildingType) ? "任意建筑" : $"需要{TranslateDisplayLabel(config.requiredBuildingType, "该类型建筑")}";
         string suffix = config.canAssign ? string.Empty : $"（{TranslateDisplayLabel(config.disabledReason, "暂不可分配")}）";
-        return $"{config.npcName} - {role} - {requirement}{suffix}";
+        return $"<size=16><b>{config.npcName}</b></size>\n{config.ProductionBonusLabel}\n{requirement}{suffix}";
     }
 
     private static string FormatBuildingRuntimeStatus(BuildingRuntimeStatus status)
@@ -1471,7 +1568,6 @@ public sealed class LandInfoPanel : MonoBehaviour
             SetText(titleText, "地块档案");
         }
         if (productionText == null) productionText = CreatePanelText("Production Status", panelRect);
-        if (npcText == null) npcText = CreatePanelText("NPC Status", panelRect);
 
         ConfigureTextRect(titleText, ArtPoint(1024f, 70f), new Vector2(160f, 30f), 22f);
         ConfigureTextRect(nameText, ArtPoint(885f, 207f), new Vector2(460f, 34f), 23f);
@@ -1500,12 +1596,18 @@ public sealed class LandInfoPanel : MonoBehaviour
         SetVerticalAlignment(productionText, VerticalAlignmentOptions.Top);
         SetVerticalAlignment(npcText, VerticalAlignmentOptions.Top);
 
-        ConfigureInformationText(descText, new Rect(780f, 394f, 375f, 204f));
-        ConfigureInformationText(buildingText, new Rect(1236f, 394f, 375f, 204f));
-        ConfigureInformationText(productionText, new Rect(780f, 740f, 375f, 240f));
-        ConfigureInformationText(npcText, new Rect(1236f, 740f, 375f, 240f));
-
-        if (levelText != null) levelText.transform.SetAsLastSibling();
+        ConfigureTextRect(buildingText, ArtPoint(1192.5f, 425f), new Vector2(282f, 27f), 14f);
+        if (buildingText != null)
+        {
+            buildingText.enableWordWrapping = true;
+            buildingText.fontStyle = FontStyles.Normal;
+            buildingText.overflowMode = TextOverflowModes.Ellipsis;
+        }
+        ConfigureTextRect(productionText, ArtPoint(1192.5f, 620f), new Vector2(282f, 100f), 15f);
+        EnsureProductionRows();
+        if (descText != null) descText.gameObject.SetActive(false);
+        if (npcText != null) npcText.gameObject.SetActive(false);
+        if (levelText != null) levelText.gameObject.SetActive(false);
     }
 
     private Vector2 ArtPoint(float horizontal, float vertical)
@@ -1593,8 +1695,8 @@ public sealed class LandInfoPanel : MonoBehaviour
     private void ConfigureSelectionList(RectTransform list, RectTransform content, string title, bool npc)
     {
         list.pivot = new Vector2(0.5f, 0.5f);
-        list.anchoredPosition = new Vector2(0f, npc ? -8f : 0f);
-        list.sizeDelta = npc ? new Vector2(240f, 324f) : new Vector2(380f, 380f);
+        list.anchoredPosition = Vector2.zero;
+        list.sizeDelta = new Vector2(380f, 380f);
         if (list.GetComponent<ScrollRect>() != null) return;
 
         VerticalLayoutGroup layout = content.GetComponent<VerticalLayoutGroup>();
@@ -1754,8 +1856,8 @@ public sealed class LandInfoPanel : MonoBehaviour
         ShowInstantFinishPopup("正在查询加速费用……", false);
         service.GetBuildingInstantFinishQuote(slot, result =>
         {
-            instantFinishBusy = false;
             if (serial != instantFinishRequestSerial || current != slot) return;
+            instantFinishBusy = false;
             if (result == null || !result.Success || result.Data == null)
             {
                 if (result != null && result.Code == 409) service.SyncMap();
@@ -1781,12 +1883,13 @@ public sealed class LandInfoPanel : MonoBehaviour
         ShowInstantFinishPopup("正在加速……", false);
         service.ConfirmBuildingInstantFinish(slot, quote, result =>
         {
-            instantFinishBusy = false;
             if (serial != instantFinishRequestSerial) return;
+            instantFinishBusy = false;
             instantFinishQuote = null;
             if (result != null && result.Success && result.Data != null)
             {
                 HideInstantFinishPopup();
+                PlayerOnboardingGameplayBridge.NotifyActionSucceeded("FOCUS_BUILDING");
                 if (current == slot)
                 {
                     RefreshBuildingStatus();
@@ -1897,7 +2000,7 @@ public sealed class LandInfoPanel : MonoBehaviour
 
         // 按钮：透明热区正好盖在美术的两块按钮底板上，文字用底板配色
         instantFinishConfirmButton = CreateConfirmPlateButton("Instant Finish Confirm", "确认加速", ConfirmArtPoint(163.5f, 321.5f), new Color(0.45f, 0.26f, 0.08f, 1f), false, OnInstantFinishConfirmClicked);
-        CreateConfirmPlateButton("Instant Finish Cancel", "关闭", ConfirmArtPoint(395f, 321.5f), Color.white, true, () =>
+        instantFinishCancelButton = CreateConfirmPlateButton("Instant Finish Cancel", "关闭", ConfirmArtPoint(395f, 321.5f), Color.white, true, () =>
         {
             if (!instantFinishBusy) HideInstantFinishPopup();
         });
@@ -1942,6 +2045,7 @@ public sealed class LandInfoPanel : MonoBehaviour
         instantFinishPopup.SetAsLastSibling();
         if (instantFinishTitle != null) instantFinishTitle.text = InstantFinishTitle();
         if (instantFinishText != null) instantFinishText.text = FrontendTextLocalization.Normalize(message);
+        if (instantFinishCancelButton != null) instantFinishCancelButton.interactable = !instantFinishBusy;
         if (instantFinishConfirmButton != null)
         {
             bool interactable = canConfirm && !instantFinishBusy;
@@ -1967,6 +2071,7 @@ public sealed class LandInfoPanel : MonoBehaviour
     private void HideInstantFinishPopup()
     {
         instantFinishRequestSerial++;
+        instantFinishBusy = false;
         instantFinishQuote = null;
         if (instantFinishPopup != null) instantFinishPopup.gameObject.SetActive(false);
     }
@@ -2114,40 +2219,37 @@ public sealed class LandInfoPanel : MonoBehaviour
 
     private void PositionNearSlot(LandSlotController slot)
     {
+        PositionInScreenArea(slot, Screen.safeArea);
+    }
+
+    private void PositionInScreenArea(LandSlotController slot, Rect screenSafeArea)
+    {
         if (slot == null || panelRect == null || canvasRect == null) return;
 
         lastCanvasSize = canvasRect.rect.size;
-        Vector2 availableSize = lastCanvasSize - screenPadding * 2f;
+        nextPlacementRefreshAt = Time.unscaledTime + .15f;
         float preferredScale = Mathf.Max(1.30f, Mathf.Min(lastCanvasSize.x * 0.60f / panelSize.x, lastCanvasSize.y * 0.67f / panelSize.y));
-        float scale = Mathf.Min(preferredScale, availableSize.x / panelSize.x, availableSize.y / panelSize.y);
-        panelRect.localScale = Vector3.one * Mathf.Max(0.1f, scale);
-
         if (worldCamera == null) worldCamera = Camera.main;
         Camera uiCamera = rootCanvas != null && rootCanvas.renderMode != RenderMode.ScreenSpaceOverlay ? rootCanvas.worldCamera : null;
-        Vector3 screenPosition = worldCamera != null ? worldCamera.WorldToScreenPoint(slot.CenterWorld) : Input.mousePosition;
-
-        if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, screenPosition, uiCamera, out Vector2 localPosition)) return;
-
-        Vector2 target = localPosition + panelOffset;
-        panelRect.anchoredPosition = ClampToCanvas(target);
-    }
-
-    private Vector2 ClampToCanvas(Vector2 anchoredPosition)
-    {
-        Rect canvas = canvasRect.rect;
-        Vector2 halfPanel = Vector2.Scale(panelRect.rect.size, panelRect.localScale) * 0.5f;
-
-        float minX = canvas.xMin + halfPanel.x + screenPadding.x;
-        float maxX = canvas.xMax - halfPanel.x - screenPadding.x;
-        float minY = canvas.yMin + halfPanel.y + screenPadding.y;
-        float maxY = canvas.yMax - halfPanel.y - screenPadding.y;
-
-        if (minX > maxX) anchoredPosition.x = 0f;
-        else anchoredPosition.x = Mathf.Clamp(anchoredPosition.x, minX, maxX);
-
-        if (minY > maxY) anchoredPosition.y = 0f;
-        else anchoredPosition.y = Mathf.Clamp(anchoredPosition.y, minY, maxY);
-
-        return anchoredPosition;
+        Rect canvasBounds = LandPanelPlacement.ScreenBounds(canvasRect, uiCamera);
+        Rect safe = screenSafeArea;
+        float pixelsPerUnit = canvasBounds.width / Mathf.Max(1f, canvasRect.rect.width);
+        Vector2 padding = screenPadding * pixelsPerUnit;
+        Rect available = Rect.MinMaxRect(Mathf.Max(canvasBounds.xMin, safe.xMin) + padding.x,
+            Mathf.Max(canvasBounds.yMin, safe.yMin) + padding.y,
+            Mathf.Min(canvasBounds.xMax, safe.xMax) - padding.x,
+            Mathf.Min(canvasBounds.yMax, safe.yMax) - padding.y);
+        Vector2 target = worldCamera != null ? (Vector2)worldCamera.WorldToScreenPoint(slot.CenterWorld) : canvasBounds.center;
+        target += panelOffset * pixelsPerUnit;
+        LandPanelPlacement.CollectButtonBounds(panelRect, placementObstacles, 10f * pixelsPerUnit);
+        if (!LandPanelPlacement.TryPlace(available, panelSize * (preferredScale * pixelsPerUnit), target, placementObstacles, out Rect placement))
+        {
+            Hide();
+            return;
+        }
+        panelRect.localScale = Vector3.one * (placement.width / (panelSize.x * pixelsPerUnit));
+        RectTransform parent = panelRect.parent as RectTransform;
+        if (parent != null && RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, placement.center, uiCamera, out Vector2 localPosition))
+            panelRect.anchoredPosition = localPosition - parent.rect.center;
     }
 }

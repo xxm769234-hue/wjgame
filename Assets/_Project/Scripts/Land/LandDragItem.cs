@@ -32,6 +32,8 @@ public sealed class LandDragItem : MonoBehaviour, IBeginDragHandler, IDragHandle
     private Image trayFrontImage;
     private RectTransform trayFrontImageRect;
     private LandPreview preview;
+    private int dragPointerId;
+    private RectTransform onboardingTarget;
     private bool hasBackendConfig;
     private bool hasVisibleIcon;
     private static Sprite trayFrontSprite;
@@ -54,8 +56,31 @@ public sealed class LandDragItem : MonoBehaviour, IBeginDragHandler, IDragHandle
 
     public LandConfig Config => hasBackendConfig ? config : null;
 
+    public RectTransform OnboardingTarget
+    {
+        get
+        {
+            if (!hasVisibleIcon || iconImage == null || iconImage.sprite == null) return null;
+            if (onboardingTarget == null)
+            {
+                onboardingTarget = new GameObject("Paint Can Guide Target", typeof(RectTransform)).GetComponent<RectTransform>();
+                onboardingTarget.SetParent(iconRect, false);
+            }
+            Rect visible = LandTypeIconCatalog.GetUiVisibleBounds(config.LandTypeKey);
+            onboardingTarget.anchorMin = visible.min;
+            onboardingTarget.anchorMax = visible.max;
+            onboardingTarget.offsetMin = onboardingTarget.offsetMax = Vector2.zero;
+            return onboardingTarget;
+        }
+    }
+
     public void SetBackendConfig(LandConfig value)
     {
+        if (preview != null && (value == null || config == null || value.landId != config.landId || !value.canPlace))
+        {
+            preview.Cancel();
+            preview = null;
+        }
         config = value;
         hasBackendConfig = value != null;
         hasVisibleIcon = false;
@@ -76,6 +101,7 @@ public sealed class LandDragItem : MonoBehaviour, IBeginDragHandler, IDragHandle
 
     public void OnBeginDrag(PointerEventData eventData)
     {
+        if (eventData == null || eventData.button != PointerEventData.InputButton.Left || preview != null) return;
         if (!hasBackendConfig || config == null)
         {
             Debug.LogWarning("Land drag ignored because backend land config is not loaded.", this);
@@ -96,17 +122,27 @@ public sealed class LandDragItem : MonoBehaviour, IBeginDragHandler, IDragHandle
             return;
         }
         preview = BuildManager.Instance.BeginDrag(config);
+        dragPointerId = eventData.pointerId;
+        if (preview != null) preview.FollowPointer(eventData.position);
     }
 
     public void OnDrag(PointerEventData eventData)
     {
-        if (preview != null) preview.FollowPointer();
+        if (preview != null && eventData != null && eventData.pointerId == dragPointerId)
+            preview.FollowPointer(eventData.position);
     }
 
     public void OnEndDrag(PointerEventData eventData)
     {
-        if (preview == null) return;
+        if (preview == null || eventData == null || eventData.pointerId != dragPointerId) return;
+        preview.FollowPointer(eventData.position);
         preview.RequestPlacement();
+        preview = null;
+    }
+
+    private void OnDisable()
+    {
+        if (preview != null) preview.Cancel();
         preview = null;
     }
 
@@ -135,7 +171,7 @@ public sealed class LandDragItem : MonoBehaviour, IBeginDragHandler, IDragHandle
         iconObject.transform.SetParent(transform, false);
         iconImage = iconObject.GetComponent<Image>();
         iconRect = iconImage.rectTransform;
-        iconImage.raycastTarget = false;
+        iconImage.raycastTarget = true;
     }
 
     private void ApplyTypeIcon(LandConfig land)
@@ -149,7 +185,7 @@ public sealed class LandDragItem : MonoBehaviour, IBeginDragHandler, IDragHandle
         iconImage.enabled = icon != null;
         iconImage.type = Image.Type.Simple;
         iconImage.preserveAspect = true;
-        iconImage.raycastTarget = false;
+        iconImage.raycastTarget = true;
         EnsureTrayLayers();
         if (contactShadowImage != null) contactShadowImage.enabled = icon != null;
 

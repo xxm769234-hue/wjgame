@@ -282,6 +282,7 @@ public sealed class BuildSceneHomeNavigation : MonoBehaviour
         Vector2 shortcutSize = shortcutSizeOverride ?? originalSize;
         Vector2 originalPivot = buttonRect.pivot;
         button.transform.SetParent(navigationRoot, false);
+        UiButtonSoundScope.Set(button.transform, UiButtonSoundKind.Navigation);
         button.name = shortcutName;
         buttonRect.localScale = Vector3.one;
         buttonRect.localRotation = Quaternion.identity;

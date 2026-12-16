@@ -24,7 +24,6 @@ public sealed class StarterCharacterSelectionView : MonoBehaviour
     private Image seamImage;
     private Image compass;
     private TMP_Text availability;
-    private Button closeButton;
     private Button returnButton;
     private TMP_Text previewCaption;
     private Button confirmButton;
@@ -123,7 +122,6 @@ public sealed class StarterCharacterSelectionView : MonoBehaviour
         title = Text("StarterTitle", header, "选择执笔之人", 38f, Ink, true);
         subtitle = Text("StarterSubtitle", header, "这本书的故事，将由谁写下？", 18f, SecondaryInk);
         availability = Text("StarterAvailability", root, "初始伙伴选择尚未开放 · 当前可预览角色与启程效果", 19f, Ink);
-        closeButton = Button("StarterClose", root, "稍后再选", Close, false);
         returnButton = Button("PreviewReturn", root, "返回选择", ReturnToSelection, false);
         returnButton.gameObject.SetActive(false);
         previewCaption = Text("PreviewCaption", root, string.Empty, 30f, Ink, true);
@@ -400,7 +398,7 @@ public sealed class StarterCharacterSelectionView : MonoBehaviour
             Place(side.name.rectTransform, (sideWidth - cardWidth) * .5f + 36f, 764f, cardWidth - 72f, 58f);
             Place(side.description.rectTransform, 38f, 878f, sideWidth - 76f, 30f);
             float buttonWidth = Mathf.Min(432f, sideWidth * .49f);
-            Place(side.selectButton.transform as RectTransform, (sideWidth - buttonWidth) * .5f, 928f, buttonWidth, 88f);
+            PlaceButton(side.selectButton, (sideWidth - buttonWidth) * .5f, 928f, buttonWidth, 88f);
             float chibiWidth = halfWidth < 850f ? 148f : 195f;
             float chibiCenter = halfWidth < 850f ? 91f : 175f;
             if (index == 1) chibiCenter = sideWidth - chibiCenter;
@@ -426,11 +424,10 @@ public sealed class StarterCharacterSelectionView : MonoBehaviour
         compass.color = new Color(1f, 1f, 1f, 1f - expansion);
         Place(availability.rectTransform, Mathf.Max(240f, width * .16f), height - (liveMode ? 70f : 42f), width - Mathf.Max(480f, width * .32f), liveMode ? 60f : 32f);
         availability.enableWordWrapping = liveMode;
-        Place(closeButton.transform as RectTransform, 24f, 22f, 188f, 52f);
-        Place(returnButton.transform as RectTransform, 24f, 88f, 188f, 52f);
+        PlaceButton(returnButton, 24f, 88f, 188f, 52f);
         Place(previewCaption.rectTransform, width * .2f, height - (liveMode ? 238f : 130f), width * .6f, 58f);
-        Place(confirmButton.transform as RectTransform, (width - 432f) * .5f, height - 172f, 432f, 88f);
-        Place(refreshButton.transform as RectTransform, width - 220f, 22f, 196f, 52f);
+        PlaceButton(confirmButton, (width - 432f) * .5f, height - 172f, 432f, 88f);
+        PlaceButton(refreshButton, width - 220f, 22f, 196f, 52f);
     }
 
     private void OnDisable()
@@ -529,8 +526,24 @@ public sealed class StarterCharacterSelectionView : MonoBehaviour
         button.onClick.AddListener(() => action());
         TMP_Text text = Text("Label", image.transform, label, artwork ? 27f : 21f, new Color(1f, .965f, .87f, 1f), true);
         Stretch(text.rectTransform);
-        text.margin = new Vector4(28f, 5f, 28f, 5f);
+        text.margin = new Vector4(20f, 0f, 20f, 0f);
+        text.alignment = TextAlignmentOptions.Midline;
+        text.overflowMode = TextOverflowModes.Truncate;
         return button;
+    }
+
+    private static void PlaceButton(Button button, float left, float top, float width, float height)
+    {
+        Image art = button.targetGraphic as Image;
+        float actualHeight = art != null && art.sprite != null
+            ? Mathf.Min(height, width * art.sprite.rect.height / art.sprite.rect.width) : height;
+        Place(button.transform as RectTransform, left, top + (height - actualHeight) * .5f, width, actualHeight);
+        TMP_Text label = button.GetComponentInChildren<TMP_Text>(true);
+        if (label == null) return;
+        Stretch(label.rectTransform);
+        label.rectTransform.pivot = new Vector2(.5f, .5f);
+        label.fontSizeMax = Mathf.Min(width > 300f ? 27f : 21f, actualHeight * .55f);
+        label.fontSizeMin = label.fontSizeMax * .78f;
     }
 
     private static void AddPointerEvent(EventTrigger trigger, EventTriggerType type, Action action)

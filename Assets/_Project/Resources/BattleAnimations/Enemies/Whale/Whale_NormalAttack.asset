@@ -21,6 +21,7 @@ MonoBehaviour:
     left: {x: -0.2500, y: -0.1900}
     right: {x: 0.5500, y: -0.1900}
   sequenceId: Whale_NormalAttack
+  audioMasterGain: 1.25780055
   sourceFolder: D:\动画演示\动画演示\Assets\Animations\WhaleAttack\WhaleAttack.anim
   action: 2
   frames:

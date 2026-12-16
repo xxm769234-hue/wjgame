@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Swordsman_NormalAttack_01
   m_EditorClassIdentifier: 
   sequenceId: Swordsman_NormalAttack_01
+  audioMasterGain: 1.05265923
   sourceFolder: "D:\\unity\u76F8\u5173\\\u52A8\u753B\u5E27\u5E8F\u5217\\\u666E\u901A\u653B\u51FB\\\u5251\u58EB\u6280\u80FD\u52A8\u753B\\\u5251\u58EB"
   action: 2
   frameRate: 24
@@ -118,7 +119,7 @@ MonoBehaviour:
     arcHeight: 0
     flipX: 1
   audioCues:
-  - clip: {fileID: 8300000, guid: da2b8b80720c5204bdbe83b5099fabf8, type: 3}
+  - clip: {fileID: 8300000, guid: b96c9729f2055740a7cf916559da4d3a, type: 3}
     startFrame: 40
     endFrame: 64
     volume: 0.8

@@ -1,0 +1,749 @@
+fileFormatVersion: 2
+guid: 2d276ad3b5f85a6188cc270e4292b4b1
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 100
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BossDragon_Lightning_Effect_0000
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1605
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 217.8994524639124
+        y: -767.3822797411648
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4685d49754050a1b2b0e4900d307bed
+      internalID: 21300000
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Lightning_Effect_0001
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 1517
+        width: 397
+        height: 89
+      alignment: 9
+      pivot:
+        x: 0.4984872858033058
+        y: -6.667216626305223
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83e08cb79df6520abadb9635581471c5
+      internalID: 21300002
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Lightning_Effect_0002
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 1530
+        width: 375
+        height: 76
+      alignment: 9
+      pivot:
+        x: 0.46639853990376645
+        y: -7.965556312383747
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea4c7bf44c8f588c938c76c443b6a4ce
+      internalID: 21300004
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Lightning_Effect_0003
+      rect:
+        serializedVersion: 2
+        x: 787
+        y: 1419
+        width: 405
+        height: 187
+      alignment: 9
+      pivot:
+        x: 0.4911097591701541
+        y: -3.0501726189367098
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4060d8d51185aabbd6b5c9674255682
+      internalID: 21300006
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Lightning_Effect_0004
+      rect:
+        serializedVersion: 2
+        x: 1196
+        y: 1413
+        width: 402
+        height: 193
+      alignment: 9
+      pivot:
+        x: 0.49477475737291643
+        y: -2.9553485996951543
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8866e59846d5905addce435929a60bd
+      internalID: 21300008
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Lightning_Effect_0005
+      rect:
+        serializedVersion: 2
+        x: 1602
+        y: 1408
+        width: 409
+        height: 198
+      alignment: 9
+      pivot:
+        x: 0.4911967052907394
+        y: -2.855466059298812
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24c3f40b4d195cabb05a7c7b6417b099
+      internalID: 21300010
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Lightning_Effect_0006
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1202
+        width: 414
+        height: 202
+      alignment: 9
+      pivot:
+        x: 0.4852643779321556
+        y: -2.7791201967384396
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 088385dd6fc95863bdced0772be33e80
+      internalID: 21300012
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Lightning_Effect_0007
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 1207
+        width: 398
+        height: 197
+      alignment: 9
+      pivot:
+        x: 0.4746217398590764
+        y: -2.8750369530008366
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ddef86f1fe55851ac9a664d0963305b
+      internalID: 21300014
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Lightning_Effect_0008
+      rect:
+        serializedVersion: 2
+        x: 822
+        y: 1211
+        width: 411
+        height: 193
+      alignment: 9
+      pivot:
+        x: 0.4912395437078161
+        y: -2.8983537810423043
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6f06be68dd3518f99856710f6aaf274
+      internalID: 21300016
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Lightning_Effect_0009
+      rect:
+        serializedVersion: 2
+        x: 1237
+        y: 1204
+        width: 414
+        height: 200
+      alignment: 9
+      pivot:
+        x: 0.499757131555344
+        y: -2.786911398705824
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb54893f6d115617bb58ea538f94b4e5
+      internalID: 21300018
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Lightning_Effect_0010
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 997
+        width: 415
+        height: 201
+      alignment: 9
+      pivot:
+        x: 0.4985528975034034
+        y: -2.7730461678664913
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba19237131f4588780ef9289bc7c21c3
+      internalID: 21300020
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Lightning_Effect_0011
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 998
+        width: 402
+        height: 200
+      alignment: 9
+      pivot:
+        x: 0.4723866976714239
+        y: -2.786911398705824
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5670312026a50098687c0db1e94b057
+      internalID: 21300022
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Lightning_Effect_0012
+      rect:
+        serializedVersion: 2
+        x: 827
+        y: 998
+        width: 402
+        height: 200
+      alignment: 9
+      pivot:
+        x: 0.4723866976714239
+        y: -2.786911398705824
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1eb9797fadb35b5092ce8d6471a1f552
+      internalID: 21300024
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Lightning_Effect_0013
+      rect:
+        serializedVersion: 2
+        x: 1233
+        y: 998
+        width: 426
+        height: 200
+      alignment: 9
+      pivot:
+        x: 0.4997639729199822
+        y: -2.786911398705824
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad0c2a0a4f375e9bb776125ff6ebfa62
+      internalID: 21300026
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Lightning_Effect_0014
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 793
+        width: 429
+        height: 200
+      alignment: 9
+      pivot:
+        x: 0.5032621269555068
+        y: -2.786911398705824
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da22a06e5398555e987e5282256dadb7
+      internalID: 21300028
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Lightning_Effect_0015
+      rect:
+        serializedVersion: 2
+        x: 435
+        y: 793
+        width: 434
+        height: 200
+      alignment: 9
+      pivot:
+        x: 0.49746417618412997
+        y: -2.786911398705824
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51b1cdda693d52ad8d8b16c1cc69b5d3
+      internalID: 21300030
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Lightning_Effect_0016
+      rect:
+        serializedVersion: 2
+        x: 873
+        y: 793
+        width: 429
+        height: 200
+      alignment: 9
+      pivot:
+        x: 0.5032621269555068
+        y: -2.786911398705824
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eabb76609bd75cc9883daddcd0c17d7a
+      internalID: 21300032
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Lightning_Effect_0017
+      rect:
+        serializedVersion: 2
+        x: 1306
+        y: 721
+        width: 419
+        height: 272
+      alignment: 9
+      pivot:
+        x: 0.5081132517038482
+        y: -1.7844936755189882
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f77094e7110a5439b161e9278fe32034
+      internalID: 21300034
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Lightning_Effect_0018
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 273
+        width: 420
+        height: 444
+      alignment: 9
+      pivot:
+        x: 0.5069034582474105
+        y: -0.7058159453629838
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8388a7f605625059a820047bb970570c
+      internalID: 21300036
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Lightning_Effect_0019
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 4
+        width: 431
+        height: 713
+      alignment: 9
+      pivot:
+        x: 0.4939662470160381
+        y: -0.07206490847288194
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7ec3ead01c358d8b3082adff3253ead
+      internalID: 21300038
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Lightning_Effect_0020
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 42
+        width: 425
+        height: 675
+      alignment: 9
+      pivot:
+        x: 0.48682224109155864
+        y: -0.13241819220913298
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64360e25bdb75a2ca604ef3a27c9cb02
+      internalID: 21300040
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossDragon_Lightning_Effect_0021
+      rect:
+        serializedVersion: 2
+        x: 1290
+        y: 37
+        width: 425
+        height: 680
+      alignment: 9
+      pivot:
+        x: 0.48682224109155864
+        y: -0.12703276432524224
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3382f3cdf4b05c2c980b632e6133f3d7
+      internalID: 21300042
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 896a50e93fc750d8b5624e00a5342368
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      BossDragon_Lightning_Effect_0000: 21300000
+      BossDragon_Lightning_Effect_0001: 21300002
+      BossDragon_Lightning_Effect_0002: 21300004
+      BossDragon_Lightning_Effect_0003: 21300006
+      BossDragon_Lightning_Effect_0004: 21300008
+      BossDragon_Lightning_Effect_0005: 21300010
+      BossDragon_Lightning_Effect_0006: 21300012
+      BossDragon_Lightning_Effect_0007: 21300014
+      BossDragon_Lightning_Effect_0008: 21300016
+      BossDragon_Lightning_Effect_0009: 21300018
+      BossDragon_Lightning_Effect_0010: 21300020
+      BossDragon_Lightning_Effect_0011: 21300022
+      BossDragon_Lightning_Effect_0012: 21300024
+      BossDragon_Lightning_Effect_0013: 21300026
+      BossDragon_Lightning_Effect_0014: 21300028
+      BossDragon_Lightning_Effect_0015: 21300030
+      BossDragon_Lightning_Effect_0016: 21300032
+      BossDragon_Lightning_Effect_0017: 21300034
+      BossDragon_Lightning_Effect_0018: 21300036
+      BossDragon_Lightning_Effect_0019: 21300038
+      BossDragon_Lightning_Effect_0020: 21300040
+      BossDragon_Lightning_Effect_0021: 21300042
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

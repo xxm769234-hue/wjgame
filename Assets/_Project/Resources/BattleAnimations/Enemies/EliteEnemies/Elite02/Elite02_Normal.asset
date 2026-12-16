@@ -17,6 +17,7 @@ MonoBehaviour:
   m_Name: Elite02_Normal
   m_EditorClassIdentifier: 
   sequenceId: Elite02_Normal
+  audioMasterGain: 0.80486914
   action: 3
   frameRate: 67.59259
   playbackDuration: 0.993452
@@ -196,18 +197,18 @@ MonoBehaviour:
     launchEffectFrame: 0
     contactEffectFrame: 10
     impactIndex: 0
-    width: 6.4
+    width: 4.2
     opacity: 1
     sourceOffset: {x: -0.24, y: 0.64}
     targetBodyOffset: {x: 0, y: 0}
     arcHeight: 0
-    projectileDirection: {x: 0, y: 0}
-    projectileDistance: 0
+    projectileDirection: {x: -0.6, y: -1}
+    projectileDistance: 2.5
     formationOffset: {x: 0, y: 0}
     formationCoverage: {x: 0, y: 0}
   approachDistance: 0
   audioCues:
-  - clip: {fileID: 8300000, guid: 49298aa83ae6f141ec6147c420e4fd93, type: 3}
+  - clip: {fileID: 8300000, guid: df306d0d99c4545398bbb7867ed4e860, type: 3}
     startFrame: 0
     endFrame: 73
     volume: 0.8

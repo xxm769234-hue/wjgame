@@ -12,6 +12,7 @@ public static class ApiRuntimeConfig
 
     private static ApiConfigData cachedConfig;
     private static bool configLoaded;
+    public static string LoginChannelOverride { get; set; }
 
     public static bool TryGetBaseUrl(out string baseUrl, out string error)
     {
@@ -56,6 +57,13 @@ public static class ApiRuntimeConfig
 
     public static string GetClientChannel()
     {
+        if (!string.IsNullOrEmpty(LoginChannelOverride)) return LoginChannelOverride;
+        if (!string.IsNullOrEmpty(GameSession.LoginChannel)) return GameSession.LoginChannel;
+        return GetConfiguredClientChannel();
+    }
+
+    public static string GetConfiguredClientChannel()
+    {
         string channel = LoadConfig().clientChannel;
         return string.IsNullOrWhiteSpace(channel)
             ? DefaultClientChannel
@@ -93,6 +101,9 @@ public static class ApiRuntimeConfig
         string normalizedPath = string.IsNullOrEmpty(path)
             ? string.Empty
             : (path[0] == '/' ? path : "/" + path);
+        if (baseUrl.EndsWith("/api", StringComparison.OrdinalIgnoreCase)
+            && (normalizedPath == "/api" || normalizedPath.StartsWith("/api/", StringComparison.OrdinalIgnoreCase)))
+            normalizedPath = normalizedPath.Substring(4);
         url = baseUrl + normalizedPath;
         return true;
     }

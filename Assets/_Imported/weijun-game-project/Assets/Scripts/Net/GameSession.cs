@@ -69,6 +69,21 @@ public static class GameSession
 
     public static string Token => PlayerPrefs.GetString(AuthTokenKey, string.Empty);
     public static int PlayerId => PlayerPrefs.GetInt(PlayerIdKey, 0);
+    public static string LoginChannel => PlayerPrefs.GetInt(LoginStateKey, 0) == 1
+        ? PlayerPrefs.GetString("weijun.auth.channel", string.Empty) : string.Empty;
+    public static bool IsSteamSession => LoginChannel == "STEAM";
+    public static string SteamId => PlayerPrefs.GetString("weijun.auth.steamId", string.Empty);
+    public static string SteamEnvironment => PlayerPrefs.GetString("weijun.auth.steamEnvironment", string.Empty);
+    public static uint SteamAppId => uint.TryParse(PlayerPrefs.GetString("weijun.auth.steamAppId", "0"), out uint appId) ? appId : 0;
+
+    public static void SetLoginChannel(string channel, string steamId = "", uint steamAppId = 0, string environment = "")
+    {
+        PlayerPrefs.SetString("weijun.auth.channel", channel ?? string.Empty);
+        PlayerPrefs.SetString("weijun.auth.steamId", steamId ?? string.Empty);
+        PlayerPrefs.SetString("weijun.auth.steamAppId", steamAppId.ToString(System.Globalization.CultureInfo.InvariantCulture));
+        PlayerPrefs.SetString("weijun.auth.steamEnvironment", environment ?? string.Empty);
+        PlayerPrefs.Save();
+    }
 
     public static bool IsAuthenticated
     {
@@ -159,6 +174,8 @@ public static class GameSession
         PlayerPrefs.DeleteKey(TokenExpiresAtKey);
         PlayerPrefs.SetInt("TokenExpiresIn", 0);
         PlayerPrefs.DeleteKey(PlayerIdKey);
+        SetLoginChannel(string.Empty);
+        ApiRuntimeConfig.LoginChannelOverride = null;
         SaveBackendSession(string.Empty, 0, false);
         PlayerPrefs.Save();
     }

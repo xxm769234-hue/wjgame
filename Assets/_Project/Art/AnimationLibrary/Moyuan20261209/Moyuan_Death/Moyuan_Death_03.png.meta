@@ -1,0 +1,749 @@
+fileFormatVersion: 2
+guid: 3c6ea48fd0005fda8c4a02d8f0ab8aea
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 140
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Moyuan_Death_0051
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1080
+        width: 435
+        height: 314
+      alignment: 9
+      pivot:
+        x: 0.47561279601163275
+        y: 0.043511626122323954
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60ad6fd02dce595c8fd746c4ba34f172
+      internalID: 21300102
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Death_0052
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 1119
+        width: 443
+        height: 275
+      alignment: 9
+      pivot:
+        x: 0.4625091789279012
+        y: -0.09213581599123732
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00514fc9a8a05327b90cf42ff7635df5
+      internalID: 21300104
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Death_0053
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 1130
+        width: 438
+        height: 264
+      alignment: 9
+      pivot:
+        x: 0.46778896407548004
+        y: -0.13764147499087231
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffd2979f78465c549f4c9b1bc4b0c80b
+      internalID: 21300106
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Death_0054
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 1117
+        width: 444
+        height: 277
+      alignment: 9
+      pivot:
+        x: 0.4614674915879735
+        y: -0.08425035883606613
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a3ec5da735d506490a6603f3bf5320f
+      internalID: 21300108
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Death_0055
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 813
+        width: 451
+        height: 263
+      alignment: 9
+      pivot:
+        x: 0.45430502497796066
+        y: -0.14957167071327104
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7070a1d768ae5320b51c3c98a1d2492f
+      internalID: 21300110
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Death_0056
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 815
+        width: 359
+        height: 261
+      alignment: 9
+      pivot:
+        x: 0.32281773332885866
+        y: -0.23117758389881327
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02bc0e0934885ac18d85bd48b7ca05db
+      internalID: 21300112
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Death_0057
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 732
+        width: 418
+        height: 344
+      alignment: 9
+      pivot:
+        x: 0.3825157087680867
+        y: -0.1259806668534602
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92e61d4e55355c228fdc060d2af2661e
+      internalID: 21300114
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Death_0058
+      rect:
+        serializedVersion: 2
+        x: 1242
+        y: 722
+        width: 429
+        height: 354
+      alignment: 9
+      pivot:
+        x: 0.3447355856994411
+        y: -0.16761963106663913
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5104e9f50e3c5449ab4c1f7e98414d6c
+      internalID: 21300116
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Death_0059
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 335
+        width: 444
+        height: 383
+      alignment: 9
+      pivot:
+        x: 0.3601161402366222
+        y: -0.13665104281355167
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 530d36af7dcb5014b5c356f07120c627
+      internalID: 21300118
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Death_0060
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 313
+        width: 427
+        height: 405
+      alignment: 9
+      pivot:
+        x: 0.33932451115939166
+        y: -0.1884872824631858
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dcb7458348b5df38bcc1f79051ba196
+      internalID: 21300120
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Death_0061
+      rect:
+        serializedVersion: 2
+        x: 881
+        y: 403
+        width: 388
+        height: 315
+      alignment: 9
+      pivot:
+        x: 0.3708545522295367
+        y: -0.25186460126219146
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dce104d8edb5c2ca6bebbd33d391565
+      internalID: 21300122
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Death_0062
+      rect:
+        serializedVersion: 2
+        x: 1273
+        y: 366
+        width: 324
+        height: 352
+      alignment: 9
+      pivot:
+        x: 0.27127026625018597
+        y: -0.14868565169769976
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 538eaf5e6cc150cfa17bb033e45e710d
+      internalID: 21300124
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Death_0063
+      rect:
+        serializedVersion: 2
+        x: 1601
+        y: 356
+        width: 359
+        height: 362
+      alignment: 9
+      pivot:
+        x: 0.37017149377454106
+        y: -0.14457831325301185
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9dbdaccaad45c62836d2ff393539fea
+      internalID: 21300126
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Death_0064
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 44
+        width: 278
+        height: 265
+      alignment: 9
+      pivot:
+        x: 0.27658836785992896
+        y: -0.42391452602864255
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7df2c1c5fe95ae5ac27a6a781d3fa92
+      internalID: 21300128
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Death_0065
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 13
+        width: 275
+        height: 296
+      alignment: 9
+      pivot:
+        x: 0.28324205914567363
+        y: -0.3626261803972646
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0356d7edda8c5b9e88a4e941acf00f0c
+      internalID: 21300130
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Death_0066
+      rect:
+        serializedVersion: 2
+        x: 563
+        y: 24
+        width: 287
+        height: 285
+      alignment: 9
+      pivot:
+        x: 0.278367826707527
+        y: -0.4362714013950537
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 185253089acc5b5aa2a98b1f5604d1b9
+      internalID: 21300132
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Death_0067
+      rect:
+        serializedVersion: 2
+        x: 854
+        y: 15
+        width: 306
+        height: 294
+      alignment: 9
+      pivot:
+        x: 0.29049531459170014
+        y: -0.4331202360462254
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0bee378a5945b96aa6cb5adf4c41289
+      internalID: 21300134
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Death_0068
+      rect:
+        serializedVersion: 2
+        x: 1164
+        y: 21
+        width: 296
+        height: 288
+      alignment: 9
+      pivot:
+        x: 0.3476066427873657
+        y: -0.4907546854082996
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cfcb816802c5e93bfac684c741095d7
+      internalID: 21300136
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Death_0069
+      rect:
+        serializedVersion: 2
+        x: 1464
+        y: 19
+        width: 161
+        height: 290
+      alignment: 9
+      pivot:
+        x: 0.3657861258699394
+        y: -0.5287494806813458
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ccdce815fed5b3ab4c1ba921e2f0e7f
+      internalID: 21300138
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Death_0070
+      rect:
+        serializedVersion: 2
+        x: 1629
+        y: 4
+        width: 116
+        height: 305
+      alignment: 9
+      pivot:
+        x: 0.2576859160781056
+        y: -0.4568437685166895
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 725317e61cdf56bd84cb27532a76a344
+      internalID: 21300140
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Death_0071
+      rect:
+        serializedVersion: 2
+        x: 1749
+        y: 62
+        width: 118
+        height: 247
+      alignment: 9
+      pivot:
+        x: 0.2533183581784767
+        y: -0.5641188234720254
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c6ad74ddea65ac090c922ddb4502963
+      internalID: 21300142
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moyuan_Death_0072
+      rect:
+        serializedVersion: 2
+        x: 1871
+        y: 224
+        width: 107
+        height: 85
+      alignment: 9
+      pivot:
+        x: 0.27936043238374064
+        y: -3.545145287030474
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65ec1d36c85452babc4e892b1929e54b
+      internalID: 21300144
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 52a3a903c875519286cb8fec46efa70f
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Moyuan_Death_0051: 21300102
+      Moyuan_Death_0052: 21300104
+      Moyuan_Death_0053: 21300106
+      Moyuan_Death_0054: 21300108
+      Moyuan_Death_0055: 21300110
+      Moyuan_Death_0056: 21300112
+      Moyuan_Death_0057: 21300114
+      Moyuan_Death_0058: 21300116
+      Moyuan_Death_0059: 21300118
+      Moyuan_Death_0060: 21300120
+      Moyuan_Death_0061: 21300122
+      Moyuan_Death_0062: 21300124
+      Moyuan_Death_0063: 21300126
+      Moyuan_Death_0064: 21300128
+      Moyuan_Death_0065: 21300130
+      Moyuan_Death_0066: 21300132
+      Moyuan_Death_0067: 21300134
+      Moyuan_Death_0068: 21300136
+      Moyuan_Death_0069: 21300138
+      Moyuan_Death_0070: 21300140
+      Moyuan_Death_0071: 21300142
+      Moyuan_Death_0072: 21300144
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

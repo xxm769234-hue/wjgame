@@ -1,0 +1,693 @@
+fileFormatVersion: 2
+guid: ff625ad83e4a56e6b9f63d56ee5b0db4
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 133.33333333333334
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BossWhale_Hit_0000
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1348
+        width: 364
+        height: 326
+      alignment: 9
+      pivot:
+        x: 0.6167582417582418
+        y: -0.1199107640825432
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc920dc402995e8a99c806e352ff2add
+      internalID: 21300000
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_Hit_0001
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 1367
+        width: 438
+        height: 307
+      alignment: 9
+      pivot:
+        x: 0.4600456621004566
+        y: -0.1664198993189221
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7acb26d44fa65ee196f05b55a7f5e9f9
+      internalID: 21300002
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_Hit_0002
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 1374
+        width: 397
+        height: 300
+      alignment: 9
+      pivot:
+        x: 0.45465994962216627
+        y: -0.15030303030303016
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a2c040846e858c9893a259908dcf975
+      internalID: 21300004
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_Hit_0003
+      rect:
+        serializedVersion: 2
+        x: 1213
+        y: 1374
+        width: 405
+        height: 300
+      alignment: 9
+      pivot:
+        x: 0.4185185185185185
+        y: -0.16030303030303017
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 552b30cc381f571c9b0e047851df4895
+      internalID: 21300006
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_Hit_0004
+      rect:
+        serializedVersion: 2
+        x: 1622
+        y: 1368
+        width: 408
+        height: 306
+      alignment: 9
+      pivot:
+        x: 0.4056372549019608
+        y: -0.15062388591800357
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e934ff8c63c5326b7dc9ef5ec1d9749
+      internalID: 21300008
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_Hit_0005
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1044
+        width: 407
+        height: 300
+      alignment: 9
+      pivot:
+        x: 0.40417690417690416
+        y: -0.14030303030303015
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7b85e4bd315595e88cb4f4053f1d58e
+      internalID: 21300010
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_Hit_0006
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 1038
+        width: 405
+        height: 306
+      alignment: 9
+      pivot:
+        x: 0.41358024691358025
+        y: -0.1212121212121211
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4c96d09e0755b8ca358dbf4c70ccddd
+      internalID: 21300012
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_Hit_0007
+      rect:
+        serializedVersion: 2
+        x: 822
+        y: 1035
+        width: 423
+        height: 309
+      alignment: 9
+      pivot:
+        x: 0.42671394799054374
+        y: -0.11356281259193879
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b0fde348fbb5d6f85ff30fdeac80254
+      internalID: 21300014
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_Hit_0008
+      rect:
+        serializedVersion: 2
+        x: 1249
+        y: 1031
+        width: 441
+        height: 313
+      alignment: 9
+      pivot:
+        x: 0.4501133786848073
+        y: -0.10891664246296817
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38b775f8aebb519089316ebb66e9d5b7
+      internalID: 21300016
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_Hit_0009
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 713
+        width: 456
+        height: 314
+      alignment: 9
+      pivot:
+        x: 0.4682017543859649
+        y: -0.11493920092646204
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 620204bc319c536ba1aec21d7e52698d
+      internalID: 21300018
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_Hit_0010
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 711
+        width: 465
+        height: 316
+      alignment: 9
+      pivot:
+        x: 0.478494623655914
+        y: -0.11421173762945913
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86698dafe13c56eeb7d2eb82ffcd1cd8
+      internalID: 21300020
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_Hit_0011
+      rect:
+        serializedVersion: 2
+        x: 931
+        y: 712
+        width: 452
+        height: 315
+      alignment: 9
+      pivot:
+        x: 0.5011061946902655
+        y: -0.12092352092352088
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17978daf35ce5863b331cf908490ee49
+      internalID: 21300022
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_Hit_0012
+      rect:
+        serializedVersion: 2
+        x: 1387
+        y: 711
+        width: 439
+        height: 316
+      alignment: 9
+      pivot:
+        x: 0.5182232346241458
+        y: -0.1205408515535098
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ef7af9392305fa0b625ec9b5ab1b7fa
+      internalID: 21300024
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_Hit_0013
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 388
+        width: 439
+        height: 319
+      alignment: 9
+      pivot:
+        x: 0.5159453302961275
+        y: -0.11627244229125089
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc6130a91789535fa0ea632debc49854
+      internalID: 21300026
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_Hit_0014
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 401
+        width: 440
+        height: 306
+      alignment: 9
+      pivot:
+        x: 0.5147727272727273
+        y: -0.1212121212121211
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f70733dd415580ead592ff066ac4719
+      internalID: 21300028
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_Hit_0015
+      rect:
+        serializedVersion: 2
+        x: 889
+        y: 379
+        width: 418
+        height: 328
+      alignment: 9
+      pivot:
+        x: 0.5394736842105263
+        y: -0.11613082039911293
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c9d035643fb595794153d8d89797f2e
+      internalID: 21300030
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_Hit_0016
+      rect:
+        serializedVersion: 2
+        x: 1311
+        y: 355
+        width: 375
+        height: 352
+      alignment: 9
+      pivot:
+        x: 0.6013333333333334
+        y: -0.11105371900826433
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd78059a1fb957d5bb625b27b0319922
+      internalID: 21300032
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_Hit_0017
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 5
+        width: 363
+        height: 346
+      alignment: 9
+      pivot:
+        x: 0.6212121212121212
+        y: -0.11297950604308982
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cac382855b6654249dad67332d2160e3
+      internalID: 21300034
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_Hit_0018
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 17
+        width: 363
+        height: 334
+      alignment: 9
+      pivot:
+        x: 0.6184573002754821
+        y: -0.11703864997278157
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e0ddf6e3242572bbbea6a4cb4eef1a7
+      internalID: 21300036
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossWhale_Hit_0019
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 24
+        width: 364
+        height: 327
+      alignment: 9
+      pivot:
+        x: 0.6167582417582418
+        y: -0.11954406449819288
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad3314bc635853cc8e205a9eb9c90cd7
+      internalID: 21300038
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5495139a968654bab503e27384f4d727
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      BossWhale_Hit_0000: 21300000
+      BossWhale_Hit_0001: 21300002
+      BossWhale_Hit_0002: 21300004
+      BossWhale_Hit_0003: 21300006
+      BossWhale_Hit_0004: 21300008
+      BossWhale_Hit_0005: 21300010
+      BossWhale_Hit_0006: 21300012
+      BossWhale_Hit_0007: 21300014
+      BossWhale_Hit_0008: 21300016
+      BossWhale_Hit_0009: 21300018
+      BossWhale_Hit_0010: 21300020
+      BossWhale_Hit_0011: 21300022
+      BossWhale_Hit_0012: 21300024
+      BossWhale_Hit_0013: 21300026
+      BossWhale_Hit_0014: 21300028
+      BossWhale_Hit_0015: 21300030
+      BossWhale_Hit_0016: 21300032
+      BossWhale_Hit_0017: 21300034
+      BossWhale_Hit_0018: 21300036
+      BossWhale_Hit_0019: 21300038
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

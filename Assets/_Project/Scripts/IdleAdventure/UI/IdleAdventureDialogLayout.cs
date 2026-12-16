@@ -14,8 +14,22 @@ public sealed class IdleAdventureDialogLayout : MonoBehaviour
     private string lastBody;
     private RectTransform structuredContent;
     private float lastContentHeight;
+    private Vector2 panelSize = new Vector2(850f, 520f);
+    private bool compactLayout;
 
     public static void Apply(TextMeshProUGUI title, TextMeshProUGUI message, Button primary, Button secondary, RectTransform content = null)
+    {
+        ApplyInternal(title, message, primary, secondary, content, new Vector2(850f, 520f), false);
+    }
+
+    public static void ApplyCompact(TextMeshProUGUI title, TextMeshProUGUI message, Button primary, Button secondary,
+        RectTransform content, Vector2 size)
+    {
+        ApplyInternal(title, message, primary, secondary, content, size, true);
+    }
+
+    private static void ApplyInternal(TextMeshProUGUI title, TextMeshProUGUI message, Button primary, Button secondary,
+        RectTransform content, Vector2 size, bool compact)
     {
         if (title == null || message == null || primary == null || secondary == null) return;
         RectTransform panel = title.transform.parent as RectTransform;
@@ -23,17 +37,20 @@ public sealed class IdleAdventureDialogLayout : MonoBehaviour
         IdleAdventureDialogLayout layout = panel.GetComponent<IdleAdventureDialogLayout>();
         if (layout == null) layout = panel.gameObject.AddComponent<IdleAdventureDialogLayout>();
         layout.structuredContent = content;
-        layout.Configure(panel, title, message, primary, secondary);
+        layout.Configure(panel, title, message, primary, secondary, size, compact);
     }
 
-    private void Configure(RectTransform panel, TextMeshProUGUI title, TextMeshProUGUI message, Button primary, Button secondary)
+    private void Configure(RectTransform panel, TextMeshProUGUI title, TextMeshProUGUI message, Button primary, Button secondary,
+        Vector2 size, bool compact)
     {
         paper = panel;
         availableArea = paper.parent as RectTransform;
+        panelSize = new Vector2(Mathf.Max(480f, size.x), Mathf.Max(360f, size.y));
+        compactLayout = compact;
         body = message;
         paper.anchorMin = paper.anchorMax = paper.pivot = new Vector2(0.5f, 0.5f);
         paper.anchoredPosition = Vector2.zero;
-        paper.sizeDelta = new Vector2(850f, 520f);
+        paper.sizeDelta = panelSize;
         Image background = paper.GetComponent<Image>();
         if (background != null)
         {
@@ -45,15 +62,18 @@ public sealed class IdleAdventureDialogLayout : MonoBehaviour
                 background.color = Color.white;
             }
         }
-        Place(title.rectTransform, 160f, 31f, 530f, 52f);
+        Place(title.rectTransform, compactLayout ? 36f : 160f, compactLayout ? 24f : 31f,
+            compactLayout ? panelSize.x - 72f : 530f, compactLayout ? 48f : 52f);
         StyleText(title, 32f, true);
         title.alignment = TextAlignmentOptions.Center;
         title.enableAutoSizing = true;
         title.fontSizeMin = 24f;
         title.fontSizeMax = 32f;
         title.overflowMode = TextOverflowModes.Ellipsis;
-        ConfigureButton(primary, "ButtonPrimary", 165f);
-        ConfigureButton(secondary, "ButtonSecondary", 449f);
+        ConfigureButton(primary, "ButtonPrimary", compactLayout ? 76f : 165f,
+            compactLayout ? panelSize.y - 112f : 393f, compactLayout ? 240f : 236f);
+        ConfigureButton(secondary, "ButtonSecondary", compactLayout ? panelSize.x - 316f : 449f,
+            compactLayout ? panelSize.y - 112f : 393f, compactLayout ? 240f : 236f);
         EnsureBodyScroll();
         RefreshGeometry();
     }
@@ -68,7 +88,9 @@ public sealed class IdleAdventureDialogLayout : MonoBehaviour
             viewport.SetParent(paper, false);
         }
         else viewport = (RectTransform)existing;
-        Place(viewport, 115f, 116f, 620f, structuredContent != null ? 250f : 232f);
+        Place(viewport, compactLayout ? 54f : 115f, compactLayout ? 90f : 116f,
+            compactLayout ? panelSize.x - 108f : 620f,
+            compactLayout ? panelSize.y - 240f : (structuredContent != null ? 250f : 232f));
         Image hit = viewport.GetComponent<Image>();
         hit.color = Color.clear;
         hit.raycastTarget = true;
@@ -106,7 +128,8 @@ public sealed class IdleAdventureDialogLayout : MonoBehaviour
         {
             RectTransform barRect = new GameObject("Dialog Scrollbar", typeof(RectTransform), typeof(Image), typeof(Scrollbar)).GetComponent<RectTransform>();
             barRect.SetParent(paper, false);
-            Place(barRect, 740f, 120f, 7f, 224f);
+            Place(barRect, compactLayout ? panelSize.x - 42f : 740f, compactLayout ? 94f : 120f, 7f,
+                compactLayout ? panelSize.y - 250f : 224f);
             barRect.GetComponent<Image>().color = new Color(0.38f, 0.27f, 0.16f, 0.12f);
             RectTransform handle = new GameObject("Handle", typeof(RectTransform), typeof(Image)).GetComponent<RectTransform>();
             handle.SetParent(barRect, false);
@@ -134,11 +157,12 @@ public sealed class IdleAdventureDialogLayout : MonoBehaviour
     {
         if (paper == null || availableArea == null || body == null) return;
         lastAreaSize = availableArea.rect.size;
-        paper.localScale = Vector3.one * Mathf.Clamp(Mathf.Min((lastAreaSize.x - 48f) / 850f, (lastAreaSize.y - 48f) / 520f), 0.1f, 1f);
+        paper.localScale = Vector3.one * Mathf.Clamp(Mathf.Min((lastAreaSize.x - 48f) / panelSize.x,
+            (lastAreaSize.y - 48f) / panelSize.y), 0.1f, 1f);
         Canvas.ForceUpdateCanvases();
-        float height = structuredContent != null ? structuredContent.rect.height : body.GetPreferredValues(body.text, 606f, Mathf.Infinity).y + 12f;
+        float height = structuredContent != null ? structuredContent.rect.height : body.GetPreferredValues(body.text, body.rectTransform.rect.width, Mathf.Infinity).y + 12f;
         if (structuredContent == null)
-            body.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, Mathf.Max(232f, height));
+            body.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, Mathf.Max(scroll.viewport.rect.height, height));
         bool hasOverflow = height > scroll.viewport.rect.height + .5f;
         body.alignment = structuredContent != null || !hasOverflow ? TextAlignmentOptions.Center : TextAlignmentOptions.TopLeft;
         if (scroll.verticalScrollbar != null) scroll.verticalScrollbar.gameObject.SetActive(hasOverflow);
@@ -152,9 +176,9 @@ public sealed class IdleAdventureDialogLayout : MonoBehaviour
         LayoutRebuilder.ForceRebuildLayoutImmediate(scroll.GetComponent<RectTransform>());
     }
 
-    private static void ConfigureButton(Button button, string spriteName, float left)
+    private static void ConfigureButton(Button button, string spriteName, float left, float top, float width)
     {
-        Place(button.GetComponent<RectTransform>(), left, 393f, 236f, 66f);
+        Place(button.GetComponent<RectTransform>(), left, top, width, 66f);
         Image image = button.targetGraphic as Image;
         if (image != null)
         {

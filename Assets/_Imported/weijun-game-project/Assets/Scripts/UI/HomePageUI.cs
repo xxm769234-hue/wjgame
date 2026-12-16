@@ -188,6 +188,7 @@ public partial class HomePageUI : MonoBehaviour
     {
         boundBookView = view;
         mainPageTransform = view.MainPage;
+        ClearLegacyUiShadows(mainPageTransform);
         view.ApplyApprovedEntryIcons();
         ConfigureHomeFeatureButtonHitAreas(view);
         avatarButton = view.AvatarButton;
@@ -1702,9 +1703,14 @@ public partial class HomePageUI : MonoBehaviour
             return;
         }
 
-        Image shadow = CreateImage("TaskPanelShadow", mainPageTransform, new Color(0.10f, 0.05f, 0.02f, 0.48f));
-        SetRect(shadow.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(256f, -110f), new Vector2(1418f, 808f));
-        shadow.raycastTarget = false;
+        Image shadow = CreateImage("TaskPanelShadow", mainPageTransform, HomePageScenePanel.DialogBackdropColor);
+        Canvas canvas = shadow.GetComponentInParent<Canvas>();
+        RectTransform page = (RectTransform)mainPageTransform;
+        Rect bounds = canvas != null && canvas.rootCanvas.transform is RectTransform viewport
+            ? HomePageBookLayout.BoundsInViewport(viewport, page) : page.rect;
+        Vector2 center = new Vector2(.5f, .5f);
+        SetRect(shadow.rectTransform, center, center, center, bounds.center - page.rect.center, bounds.size);
+        shadow.raycastTarget = true;
 
         Image panel = CreateImage("TaskPanel", mainPageTransform, new Color(0.42f, 0.22f, 0.10f, 1f));
         taskPanelObject = panel.gameObject;
@@ -1744,10 +1750,7 @@ public partial class HomePageUI : MonoBehaviour
         AddTaskCategoryButton(sidebar.transform, "growth", "成长任务", new Vector2(16f, -232f), category == "growth");
         AddTaskCategoryButton(sidebar.transform, "activity", "活动任务", new Vector2(16f, -336f), category == "activity");
 
-        for (int i = 0; i < tasks.Length; i++)
-        {
-            AddTaskRow(panel.transform, tasks[i], i, new Vector2(258f, -184f - i * 131f));
-        }
+        BuildFallbackTaskRows(panel.transform, tasks);
 
         Image footer = CreateImage("TaskFooter", panel.transform, new Color(0.54f, 0.28f, 0.12f, 0.90f));
         SetRect(footer.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(258f, -718f), new Vector2(1092f, 42f));
@@ -1764,7 +1767,7 @@ public partial class HomePageUI : MonoBehaviour
         Button button = CreateButton(parent, "TaskCategory_" + category, label, buttonColor, labelColor);
         SetRect(button.GetComponent<RectTransform>(), TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), position, new Vector2(178f, 84f));
         ConfigureClearButtonLabel(button, 22);
-        button.onClick.AddListener(() => ShowTaskPanel(category, $"已切换到{label}"));
+        button.onClick.AddListener(() => ShowTaskPanel(category, string.Empty));
 
         if (selected)
         {
@@ -1774,7 +1777,40 @@ public partial class HomePageUI : MonoBehaviour
         }
     }
 
-    private void AddTaskRow(Transform parent, TaskDisplayItem task, int index, Vector2 position)
+    private void BuildFallbackTaskRows(Transform parent, TaskDisplayItem[] tasks)
+    {
+        Vector2 viewportSize = new Vector2(1092f, 534f);
+        Vector2 topLeft = TopLeftAnchor();
+        Image viewport = CreateImage("TaskRowsViewport", parent, Color.clear);
+        SetRect(viewport.rectTransform, topLeft, topLeft, topLeft, new Vector2(258f, -184f), viewportSize);
+        viewport.gameObject.AddComponent<RectMask2D>();
+
+        float rowHeight = GetTaskRowHeight(viewportSize.y);
+        RectTransform content = (RectTransform)new GameObject("TaskRowsContent", typeof(RectTransform)).transform;
+        content.SetParent(viewport.transform, false);
+        SetRect(content, topLeft, topLeft, topLeft, Vector2.zero, viewportSize);
+
+        const float baseRowHeight = 138f;
+        float scale = rowHeight / baseRowHeight;
+        Vector2 rowSize = new Vector2(viewportSize.x / scale, baseRowHeight);
+        float contentHeight = 0f;
+        for (int index = 0; index < tasks.Length; index++)
+        {
+            if (index > 0) contentHeight += taskRowSpacing;
+            contentHeight += AddTaskRow(content, tasks[index], index, new Vector2(0f, -contentHeight), rowSize, scale);
+        }
+        content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, Mathf.Max(viewportSize.y, contentHeight));
+
+        ScrollRect scroll = viewport.gameObject.AddComponent<ScrollRect>();
+        scroll.viewport = viewport.rectTransform;
+        scroll.content = content;
+        scroll.horizontal = false;
+        scroll.movementType = ScrollRect.MovementType.Clamped;
+        scroll.scrollSensitivity = 28f;
+        ConfigureTaskScroll(scroll, contentHeight > viewportSize.y + .01f);
+    }
+
+    private float AddTaskRow(Transform parent, TaskDisplayItem task, int index, Vector2 position, Vector2 size, float scale)
     {
         bool claimed = IsTaskClaimed(task);
         Color rowColor = claimed
@@ -1785,15 +1821,12 @@ public partial class HomePageUI : MonoBehaviour
                     ? new Color(1f, 0.93f, 0.76f, 1f)
                     : new Color(0.96f, 0.86f, 0.66f, 1f);
 
-        Image rowShadow = CreateImage("TaskRowShadow_" + task.id, parent, new Color(0.26f, 0.12f, 0.05f, 0.24f));
-        SetRect(rowShadow.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), position + new Vector2(5f, -6f), new Vector2(1092f, 118f));
-        rowShadow.raycastTarget = false;
-
         Image row = CreateImage("TaskRow_" + task.id, parent, rowColor);
-        SetRect(row.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), position, new Vector2(1092f, 118f));
+        SetRect(row.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), position, size);
+        row.rectTransform.localScale = new Vector3(scale, scale, 1f);
 
         Image accent = CreateImage("TaskRowAccent", row.transform, task.IsComplete ? new Color(0.35f, 0.58f, 0.23f, 1f) : new Color(0.82f, 0.35f, 0.16f, 1f));
-        SetRect(accent.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), Vector2.zero, new Vector2(9f, 118f));
+        SetRect(accent.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), Vector2.zero, new Vector2(9f, size.y));
         accent.raycastTarget = false;
 
         Text taskTitle = CreateMailText("TaskItemTitle", row.transform, task.title, 22, FontStyle.Bold, new Color(0.30f, 0.13f, 0.06f, 1f), TextAnchor.MiddleLeft);
@@ -1805,7 +1838,7 @@ public partial class HomePageUI : MonoBehaviour
         Text progressTitle = CreateMailText("TaskProgressTitle", row.transform, task.IsComplete ? "任务完成" : "任务进度", 16, FontStyle.Bold, new Color(0.40f, 0.22f, 0.10f, 1f), TextAnchor.MiddleCenter);
         SetRect(progressTitle.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(494f, -15f), new Vector2(190f, 24f));
 
-        Image progressBg = CreateImage("TaskProgressBg", row.transform, new Color(0.34f, 0.20f, 0.11f, 0.65f));
+        Image progressBg = CreateImage("TaskProgressBackground", row.transform, new Color(0.34f, 0.20f, 0.11f, 0.65f));
         SetRect(progressBg.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(494f, -49f), new Vector2(190f, 18f));
         float progressRatio = Mathf.Clamp01(task.current / (float)Mathf.Max(1, task.target));
         Image progressFill = CreateImage("TaskProgressFill", row.transform, task.IsComplete ? new Color(0.42f, 0.70f, 0.23f, 1f) : new Color(0.95f, 0.58f, 0.18f, 1f));
@@ -1843,6 +1876,11 @@ public partial class HomePageUI : MonoBehaviour
         {
             actionButton.interactable = false;
         }
+
+        ConfigureTaskRowPresentation(row.transform, null);
+        RectTransform fillRect = progressFill.rectTransform;
+        fillRect.sizeDelta = new Vector2(fillRect.sizeDelta.x * progressRatio, fillRect.sizeDelta.y);
+        return row.rectTransform.rect.height * scale;
     }
 
     private void AddTaskRewardIcon(Transform parent, string rewardKey, Vector2 position, Vector2 size)
@@ -3277,6 +3315,11 @@ public partial class HomePageUI : MonoBehaviour
 
     private void HandleRechargeProductSelected(PaymentProductResponse product, string productName, string rewardName, int rewardQuantity, int bonus, bool disabled)
     {
+        if (GameSession.IsSteamSession)
+        {
+            if (!disabled) ConfirmSteamPurchase(product);
+            return;
+        }
         if (disabled)
         {
             SetStatus("充值暂不可用，请先登录账号后重试。");
@@ -3425,6 +3468,8 @@ public partial class HomePageUI : MonoBehaviour
 
     private string FormatRechargePrice(PaymentProductResponse product)
     {
+        if (product != null && product.steamProduct != null)
+            return SteamPaymentRules.FormatMoney(product.steamProduct.amount, product.steamProduct.currency);
         if (product == null || product.priceFen <= 0)
         {
             return "价格异常";
@@ -3450,6 +3495,7 @@ public partial class HomePageUI : MonoBehaviour
 
     private PaymentProductResponse[] GetAvailableRechargeProducts(PaymentProductResponse[] products)
     {
+        if (GameSession.IsSteamSession) return products ?? Array.Empty<PaymentProductResponse>();
         if (products == null || products.Length == 0)
         {
             return Array.Empty<PaymentProductResponse>();
@@ -4206,6 +4252,7 @@ public partial class HomePageUI : MonoBehaviour
 
             Image mark = CreateImage("UnreadMark", card.transform, mail.readFlag ? new Color(0.62f, 0.56f, 0.48f, 1f) : new Color(0.90f, 0.22f, 0.16f, 1f));
             SetRect(mark.rectTransform, TopLeftAnchor(), TopLeftAnchor(), TopLeftAnchor(), new Vector2(14f, -20f), new Vector2(14f, 14f));
+            NotificationBadgeStyle.Apply(mark, 20f, !mail.readFlag || mail.hasAttachment && !mail.attachmentClaimed);
 
             string title = string.IsNullOrEmpty(mail.title) ? "系统邮件" : mail.title;
             Text itemTitle = CreateMailText("Title", card.transform, title, 19, FontStyle.Bold, InkColor, TextAnchor.MiddleLeft);
@@ -4717,6 +4764,17 @@ public partial class HomePageUI : MonoBehaviour
 
     private IEnumerator GetPaymentProducts()
     {
+        yield return ClientChannelAccess.RefreshNow();
+        if (GameSession.IsSteamSession)
+        {
+            yield return LoadSteamRecharge();
+            yield break;
+        }
+        if (!ClientChannelAccess.PaymentAllowed)
+        {
+            ShowRechargePanel(Array.Empty<PaymentProductResponse>(), "新购买暂未开放，已有订单可在退款/进度中查询", true);
+            yield break;
+        }
         UnityWebRequest request = CreateAuthorizedGet("/payment/product/list");
         if (request == null)
         {
@@ -5459,6 +5517,7 @@ public partial class HomePageUI : MonoBehaviour
         obj.transform.SetParent(parent, false);
         Image image = obj.GetComponent<Image>();
         image.color = color;
+        ClearLegacyUiShadow(image);
         return image;
     }
 
@@ -5770,6 +5829,9 @@ public partial class HomePageUI : MonoBehaviour
     [Serializable]
     private class PaymentProductResponse
     {
+        public SteamPaymentProduct steamProduct;
+        public long steamCatalogVersion;
+        public string steamEnvironment;
         public string productCode;
         public string name;
         public int priceFen;

@@ -14,6 +14,8 @@ public sealed class IdleAdventurePreviewIconCatalog : ScriptableObject
 
     public Sprite Find(string key)
     {
+        Sprite equipment = EquipmentAssetIcons.Find(key);
+        if (equipment != null) return equipment;
         if (icons == null || string.IsNullOrWhiteSpace(key)) return null;
         string normalized = key.Trim();
         foreach (Entry entry in icons)

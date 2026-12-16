@@ -11,6 +11,7 @@ public sealed class PageTurnTransition : MonoBehaviour
 {
     public static bool Enabled = true;
     public static float Duration = 0.9f;
+    public static event System.Action Turning;
     /// <summary>仅调试：设置后翻页期间每帧截图保存到该目录（编辑器截图工具用），翻完自动清空。</summary>
     public static string DebugCaptureDir;
 
@@ -38,9 +39,12 @@ public sealed class PageTurnTransition : MonoBehaviour
     /// <summary>在帧末截下当前画面并冻结在最上层（遮住加载过程）。必须在切换场景之前调用。</summary>
     public static IEnumerator Capture()
     {
+        if (!Enabled) yield break;
         EnsureInstance();
         yield return new WaitForEndOfFrame();
-        instance.ShowSnapshot(ScreenCapture.CaptureScreenshotAsTexture());
+        Texture2D texture = ScreenCapture.CaptureScreenshotAsTexture();
+        texture.Apply(false, true);
+        instance.ShowSnapshot(texture);
         Debug.Log("[PageTurn] captured " + Screen.width + "x" + Screen.height);
     }
 
@@ -48,7 +52,8 @@ public sealed class PageTurnTransition : MonoBehaviour
     public static void Reveal()
     {
         if (instance == null || instance.snapshot == null) return;
-        if (instance.running != null) instance.StopCoroutine(instance.running);
+        if (!Enabled) { instance.Hide(); return; }
+        if (instance.running != null) return;
         instance.running = instance.StartCoroutine(instance.TurnRoutine(Duration, 2));
     }
 
@@ -82,6 +87,7 @@ public sealed class PageTurnTransition : MonoBehaviour
     public static void PlayFromSnapshot(Texture2D shot, float duration)
     {
         if (shot == null) return;
+        if (!Enabled || duration <= 0f) { Destroy(shot); return; }
         EnsureInstance();
         if (instance.running != null) { instance.StopCoroutine(instance.running); instance.running = null; }
         instance.ShowSnapshot(shot);
@@ -153,6 +159,17 @@ public sealed class PageTurnTransition : MonoBehaviour
     {
         // 等几帧：新场景的 UI 完成布局、首帧渲染后再翻
         for (int i = 0; i < waitFrames; i++) yield return null;
+        if (!Enabled || duration <= 0f || snapshot == null || material == null
+            || material.shader == null || !material.shader.isSupported
+            || !canvas.isActiveAndEnabled || !page.isActiveAndEnabled)
+        {
+            running = null;
+            Hide();
+            yield break;
+        }
+        // The shared entry point covers both scene reveals and panel page curls.
+        // Waiting for loading/layout, canceled transitions and plain navigation stay silent.
+        Turning?.Invoke();
         Debug.Log("[PageTurn] turning, shader=" + (material.shader != null ? material.shader.name : "null") + " supported=" + (material.shader != null && material.shader.isSupported));
         float t = 0f;
         int shot = 0;

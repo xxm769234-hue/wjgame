@@ -1,0 +1,693 @@
+fileFormatVersion: 2
+guid: 6787f9924faa521e86698e6595daf40f
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 133.33333333333334
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BossStaffMage_Idle_0000
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1270
+        width: 403
+        height: 404
+      alignment: 9
+      pivot:
+        x: 0.49007444168734493
+        y: 0.007425742574257432
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbaa0911ba655ca99cdb4f22f5e8f3fd
+      internalID: 21300000
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Idle_0001
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 1269
+        width: 372
+        height: 405
+      alignment: 9
+      pivot:
+        x: 0.5336021505376344
+        y: 0.007407407407407418
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 114a9894139552b18df83764382b0d33
+      internalID: 21300002
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Idle_0002
+      rect:
+        serializedVersion: 2
+        x: 785
+        y: 1270
+        width: 372
+        height: 404
+      alignment: 9
+      pivot:
+        x: 0.5336021505376344
+        y: 0.004950495049504955
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1a0967bc10f5678894905549ee8cc23
+      internalID: 21300004
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Idle_0003
+      rect:
+        serializedVersion: 2
+        x: 1161
+        y: 1270
+        width: 371
+        height: 404
+      alignment: 9
+      pivot:
+        x: 0.532345013477089
+        y: 0.007425742574257432
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1815b63ccd75f7d9dda2083d879df8c
+      internalID: 21300006
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Idle_0004
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1271
+        width: 371
+        height: 403
+      alignment: 9
+      pivot:
+        x: 0.532345013477089
+        y: 0.00496277915632759
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c042108ffba85040afe47f48b9e6a2cc
+      internalID: 21300008
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Idle_0005
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 861
+        width: 369
+        height: 404
+      alignment: 9
+      pivot:
+        x: 0.535230352303523
+        y: 0.007425742574257432
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26e646f5997a58ccbeb2f13e1f9d9858
+      internalID: 21300010
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Idle_0006
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 861
+        width: 367
+        height: 404
+      alignment: 9
+      pivot:
+        x: 0.5381471389645777
+        y: 0.004950495049504955
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7617118c4b9d58f88d09bed1d4b15ffe
+      internalID: 21300012
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Idle_0007
+      rect:
+        serializedVersion: 2
+        x: 746
+        y: 862
+        width: 364
+        height: 403
+      alignment: 9
+      pivot:
+        x: 0.5425824175824175
+        y: 0.00496277915632759
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdac5727da41574e9ad98d2f5e9dde21
+      internalID: 21300014
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Idle_0008
+      rect:
+        serializedVersion: 2
+        x: 1114
+        y: 862
+        width: 375
+        height: 403
+      alignment: 9
+      pivot:
+        x: 0.524
+        y: 0.00496277915632759
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f07c8fd32aa593f86e8fb3865422991
+      internalID: 21300016
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Idle_0009
+      rect:
+        serializedVersion: 2
+        x: 1493
+        y: 863
+        width: 358
+        height: 402
+      alignment: 9
+      pivot:
+        x: 0.5460893854748603
+        y: 0.00497512437810943
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4a6eaf8a5ba5f8592e52367ad602d3f
+      internalID: 21300018
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Idle_0010
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 454
+        width: 356
+        height: 403
+      alignment: 9
+      pivot:
+        x: 0.5407303370786517
+        y: 0.00496277915632759
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1aff49cff6375b2f9bfbb127f6465273
+      internalID: 21300020
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Idle_0011
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 454
+        width: 406
+        height: 403
+      alignment: 9
+      pivot:
+        x: 0.47413793103448276
+        y: 0.00496277915632759
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f011fdffb805a6293cb55c222d4dd95
+      internalID: 21300022
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Idle_0012
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 454
+        width: 408
+        height: 403
+      alignment: 9
+      pivot:
+        x: 0.47671568627450983
+        y: 0.00496277915632759
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16eba9a3ea7a5d45a301f6beecfff1e1
+      internalID: 21300024
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Idle_0013
+      rect:
+        serializedVersion: 2
+        x: 1184
+        y: 454
+        width: 371
+        height: 403
+      alignment: 9
+      pivot:
+        x: 0.5269541778975741
+        y: 0.00496277915632759
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32b78ced049d572396e49f064087bf27
+      internalID: 21300026
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Idle_0014
+      rect:
+        serializedVersion: 2
+        x: 1559
+        y: 454
+        width: 376
+        height: 403
+      alignment: 9
+      pivot:
+        x: 0.5226063829787234
+        y: 0.00496277915632759
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 184e522cfbaa570bac64dc99bf080255
+      internalID: 21300028
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Idle_0015
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 47
+        width: 381
+        height: 403
+      alignment: 9
+      pivot:
+        x: 0.5183727034120735
+        y: 0.00496277915632759
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69ce1afa603758cfb192cc34c734f683
+      internalID: 21300030
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Idle_0016
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 5
+        width: 384
+        height: 445
+      alignment: 9
+      pivot:
+        x: 0.5169270833333334
+        y: 0.09887640449438206
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eafcb89c6cb85f0c98d766d721e1653e
+      internalID: 21300032
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Idle_0017
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 48
+        width: 387
+        height: 402
+      alignment: 9
+      pivot:
+        x: 0.5180878552971576
+        y: 0.00497512437810943
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ed01ed0c0b859028a69f202a5f2ddf8
+      internalID: 21300034
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Idle_0018
+      rect:
+        serializedVersion: 2
+        x: 1166
+        y: 47
+        width: 384
+        height: 403
+      alignment: 9
+      pivot:
+        x: 0.51953125
+        y: 0.00496277915632759
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6cac344d71f53e79c0632751797dfc6
+      internalID: 21300036
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_Idle_0019
+      rect:
+        serializedVersion: 2
+        x: 1554
+        y: 47
+        width: 379
+        height: 403
+      alignment: 9
+      pivot:
+        x: 0.5263852242744064
+        y: 0.00496277915632759
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8b2be6afdd858b7887992868e2abb89
+      internalID: 21300038
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: d08195f02f3152dfa06747508817ab4f
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      BossStaffMage_Idle_0000: 21300000
+      BossStaffMage_Idle_0001: 21300002
+      BossStaffMage_Idle_0002: 21300004
+      BossStaffMage_Idle_0003: 21300006
+      BossStaffMage_Idle_0004: 21300008
+      BossStaffMage_Idle_0005: 21300010
+      BossStaffMage_Idle_0006: 21300012
+      BossStaffMage_Idle_0007: 21300014
+      BossStaffMage_Idle_0008: 21300016
+      BossStaffMage_Idle_0009: 21300018
+      BossStaffMage_Idle_0010: 21300020
+      BossStaffMage_Idle_0011: 21300022
+      BossStaffMage_Idle_0012: 21300024
+      BossStaffMage_Idle_0013: 21300026
+      BossStaffMage_Idle_0014: 21300028
+      BossStaffMage_Idle_0015: 21300030
+      BossStaffMage_Idle_0016: 21300032
+      BossStaffMage_Idle_0017: 21300034
+      BossStaffMage_Idle_0018: 21300036
+      BossStaffMage_Idle_0019: 21300038
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

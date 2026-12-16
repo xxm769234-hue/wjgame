@@ -1,0 +1,861 @@
+fileFormatVersion: 2
+guid: d0a6ce8771a156f49e6624636a1d5f2b
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 140
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Xiazhi_NormalAttack_0029
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1284
+        width: 302
+        height: 422
+      alignment: 9
+      pivot:
+        x: 0.24235665511443585
+        y: 0.0035360852589445546
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95d493062b3c5710ae3f8bd4b55bf11c
+      internalID: 21300058
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_NormalAttack_0030
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 1284
+        width: 301
+        height: 422
+      alignment: 9
+      pivot:
+        x: 0.23983956758989908
+        y: 0.006114480760258223
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89711987a4b5526eafe690e3c66cbf9c
+      internalID: 21300060
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_NormalAttack_0031
+      rect:
+        serializedVersion: 2
+        x: 613
+        y: 1285
+        width: 296
+        height: 421
+      alignment: 9
+      pivot:
+        x: 0.24051253325864738
+        y: 0.006129004467527177
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 252f95a06d4b59d3aab9398c5a4014d5
+      internalID: 21300062
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_NormalAttack_0032
+      rect:
+        serializedVersion: 2
+        x: 913
+        y: 1285
+        width: 293
+        height: 421
+      alignment: 9
+      pivot:
+        x: 0.23956214964013525
+        y: 0.006129004467527177
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95a4244d304d5bcb8c049888d4dd169a
+      internalID: 21300064
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_NormalAttack_0033
+      rect:
+        serializedVersion: 2
+        x: 1210
+        y: 1285
+        width: 292
+        height: 421
+      alignment: 9
+      pivot:
+        x: 0.24038256796082064
+        y: 0.006129004467527177
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6819e57e61c0530a905eda74048fd3d2
+      internalID: 21300066
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_NormalAttack_0034
+      rect:
+        serializedVersion: 2
+        x: 1506
+        y: 1285
+        width: 294
+        height: 421
+      alignment: 9
+      pivot:
+        x: 0.25575411511754975
+        y: 0.006129004467527177
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 048f2c4c34e755bea819f34675e5566b
+      internalID: 21300068
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_NormalAttack_0035
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 859
+        width: 297
+        height: 421
+      alignment: 9
+      pivot:
+        x: 0.27000575705238933
+        y: 0.006129004467527177
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be3ec429ab185e8291aad85f3ede89b4
+      internalID: 21300070
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_NormalAttack_0036
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 859
+        width: 301
+        height: 421
+      alignment: 9
+      pivot:
+        x: 0.28967345463308847
+        y: 0.006129004467527177
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6f7207be0d3540e9de7a9e5d270e501
+      internalID: 21300072
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_NormalAttack_0037
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 859
+        width: 301
+        height: 421
+      alignment: 9
+      pivot:
+        x: 0.3062847503141516
+        y: 0.006129004467527177
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1efc18872405caf9222a9745c4062ef
+      internalID: 21300074
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_NormalAttack_0038
+      rect:
+        serializedVersion: 2
+        x: 913
+        y: 859
+        width: 304
+        height: 421
+      alignment: 9
+      pivot:
+        x: 0.3262885192255251
+        y: 0.006129004467527177
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bfe9e34c0cb56ae84535e04d5426c8c
+      internalID: 21300076
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_NormalAttack_0039
+      rect:
+        serializedVersion: 2
+        x: 1221
+        y: 859
+        width: 306
+        height: 421
+      alignment: 9
+      pivot:
+        x: 0.3404957838057504
+        y: 0.006129004467527177
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66dc37f9634153a48024973a75fe7ce7
+      internalID: 21300078
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_NormalAttack_0040
+      rect:
+        serializedVersion: 2
+        x: 1531
+        y: 859
+        width: 306
+        height: 421
+      alignment: 9
+      pivot:
+        x: 0.3601036269430053
+        y: 0.006129004467527177
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f15e79a3044a5ae4bce8b0e5edb64ff3
+      internalID: 21300080
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_NormalAttack_0041
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 434
+        width: 305
+        height: 421
+      alignment: 9
+      pivot:
+        x: 0.3711203601460971
+        y: 0.006129004467527177
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77f897e42c905e70bbe8bf6fca82c457
+      internalID: 21300082
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_NormalAttack_0042
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 434
+        width: 305
+        height: 421
+      alignment: 9
+      pivot:
+        x: 0.39079249129363813
+        y: 0.006129004467527177
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4df78cda4c36548da4b09d0c4de8dd71
+      internalID: 21300084
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_NormalAttack_0043
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 433
+        width: 303
+        height: 422
+      alignment: 9
+      pivot:
+        x: 0.3966723097180186
+        y: 0.006114480760258223
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4668aaa92035def9f28b534b8ad6d8d
+      internalID: 21300086
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_NormalAttack_0044
+      rect:
+        serializedVersion: 2
+        x: 927
+        y: 433
+        width: 298
+        height: 422
+      alignment: 9
+      pivot:
+        x: 0.40668359008241484
+        y: 0.006114480760258223
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d20dfdd393015876a7cc62d8e5d78faf
+      internalID: 21300088
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_NormalAttack_0045
+      rect:
+        serializedVersion: 2
+        x: 1229
+        y: 433
+        width: 292
+        height: 422
+      alignment: 9
+      pivot:
+        x: 0.41504010220739596
+        y: 0.006114480760258223
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 201957caa4ff59329941c25141a2306c
+      internalID: 21300090
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_NormalAttack_0046
+      rect:
+        serializedVersion: 2
+        x: 1525
+        y: 432
+        width: 289
+        height: 423
+      alignment: 9
+      pivot:
+        x: 0.42626889219570807
+        y: 0.006100025722999947
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03ac0ff12e7c5db7a601c73ab298af32
+      internalID: 21300092
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_NormalAttack_0047
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 5
+        width: 282
+        height: 423
+      alignment: 9
+      pivot:
+        x: 0.43330393561900576
+        y: 0.006100025722999947
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 398692de716c5dbcb94e96798870eea3
+      internalID: 21300094
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_NormalAttack_0048
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 4
+        width: 275
+        height: 424
+      alignment: 9
+      pivot:
+        x: 0.44069712670748956
+        y: 0.006085638869879673
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c4ea6ab35c356c382e9719f1b0a9718
+      internalID: 21300096
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_NormalAttack_0049
+      rect:
+        serializedVersion: 2
+        x: 567
+        y: 4
+        width: 266
+        height: 424
+      alignment: 9
+      pivot:
+        x: 0.44432973625774297
+        y: 0.006085638869879673
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfc9e75e6e00522ba563a9a9f391c75e
+      internalID: 21300098
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_NormalAttack_0050
+      rect:
+        serializedVersion: 2
+        x: 837
+        y: 3
+        width: 254
+        height: 425
+      alignment: 9
+      pivot:
+        x: 0.44169964505732134
+        y: 0.006071319719597512
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19262adca8515397905ed649ca56139d
+      internalID: 21300100
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_NormalAttack_0051
+      rect:
+        serializedVersion: 2
+        x: 1095
+        y: 3
+        width: 245
+        height: 425
+      alignment: 9
+      pivot:
+        x: 0.44976208099820253
+        y: 0.006071319719597512
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b084d6fe35845ff89d09cc616b0a21b9
+      internalID: 21300102
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_NormalAttack_0052
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 3
+        width: 229
+        height: 425
+      alignment: 9
+      pivot:
+        x: 0.44625200805484555
+        y: 0.006071319719597512
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cdd941f3d3659f7a1a7af3f07e1fe1f
+      internalID: 21300104
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_NormalAttack_0053
+      rect:
+        serializedVersion: 2
+        x: 1577
+        y: 3
+        width: 218
+        height: 425
+      alignment: 9
+      pivot:
+        x: 0.4504206873603653
+        y: 0.006071319719597512
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6545de4d881d51f59274f192e97505a8
+      internalID: 21300106
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_NormalAttack_0054
+      rect:
+        serializedVersion: 2
+        x: 1799
+        y: 2
+        width: 201
+        height: 426
+      alignment: 9
+      pivot:
+        x: 0.4536900987291524
+        y: 0.006057067795373183
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bcf7ce5fe2f5b568dd16eae80aa7b2c
+      internalID: 21300108
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: d9ccc9eb20895cae9eb7f1b66003863d
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Xiazhi_NormalAttack_0029: 21300058
+      Xiazhi_NormalAttack_0030: 21300060
+      Xiazhi_NormalAttack_0031: 21300062
+      Xiazhi_NormalAttack_0032: 21300064
+      Xiazhi_NormalAttack_0033: 21300066
+      Xiazhi_NormalAttack_0034: 21300068
+      Xiazhi_NormalAttack_0035: 21300070
+      Xiazhi_NormalAttack_0036: 21300072
+      Xiazhi_NormalAttack_0037: 21300074
+      Xiazhi_NormalAttack_0038: 21300076
+      Xiazhi_NormalAttack_0039: 21300078
+      Xiazhi_NormalAttack_0040: 21300080
+      Xiazhi_NormalAttack_0041: 21300082
+      Xiazhi_NormalAttack_0042: 21300084
+      Xiazhi_NormalAttack_0043: 21300086
+      Xiazhi_NormalAttack_0044: 21300088
+      Xiazhi_NormalAttack_0045: 21300090
+      Xiazhi_NormalAttack_0046: 21300092
+      Xiazhi_NormalAttack_0047: 21300094
+      Xiazhi_NormalAttack_0048: 21300096
+      Xiazhi_NormalAttack_0049: 21300098
+      Xiazhi_NormalAttack_0050: 21300100
+      Xiazhi_NormalAttack_0051: 21300102
+      Xiazhi_NormalAttack_0052: 21300104
+      Xiazhi_NormalAttack_0053: 21300106
+      Xiazhi_NormalAttack_0054: 21300108
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

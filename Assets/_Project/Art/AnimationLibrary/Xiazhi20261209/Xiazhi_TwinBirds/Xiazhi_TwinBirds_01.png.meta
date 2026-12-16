@@ -1,0 +1,2429 @@
+fileFormatVersion: 2
+guid: fe639ebb852f50c5bc95787e0f2e0509
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 100
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0000
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1977
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fed95b491f645ae3882b482135d9a86b
+      internalID: 21300000
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0001
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 1977
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31e5aadddf1c5259aeb14863b10e511c
+      internalID: 21300002
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0002
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 1977
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fca5e48395e5d47b1b918c33dd899e1
+      internalID: 21300004
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0003
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 1977
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a547e2e69e35deba69d2b6002124c76
+      internalID: 21300006
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0004
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 1977
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6c054444d7250c89153d456ad54e985
+      internalID: 21300008
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0005
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 1977
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12c5093622155d2cb9682c57e84349d2
+      internalID: 21300010
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0006
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 1977
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc0545960b3754438e0bc8c907854b12
+      internalID: 21300012
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0007
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 1977
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8e2159a0ea054ee9b4ac0ea18f2f2b4
+      internalID: 21300014
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0008
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 1977
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 100bcbf95bf95d25a4e512ba1799a2da
+      internalID: 21300016
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0009
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 1977
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff7ca86df7135bd4aaffc68575f92dcd
+      internalID: 21300018
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0010
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 1977
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a15dda7889d45d74990d659455909833
+      internalID: 21300020
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0011
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 1977
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a54b13a1b75a5f29bbb934cd768ea0ca
+      internalID: 21300022
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0012
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 1977
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 581611ccdfa5585780e541045f39f9ad
+      internalID: 21300024
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0013
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 1977
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0247c6df2385f37a20d00ce33cbe4a8
+      internalID: 21300026
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0014
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 1977
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4747a48f7b895d8c90de573456b69279
+      internalID: 21300028
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0015
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 1977
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44f41a0d1b5157f1b7ea3337bebbb52d
+      internalID: 21300030
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0016
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 1977
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4b82be5517b5aa6bd4351a797b8a96c
+      internalID: 21300032
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0017
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 1977
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 160eaad8c0605ff0bf591be529f42505
+      internalID: 21300034
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0018
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 1977
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbe76904cf8b525c92d07d60a75c371a
+      internalID: 21300036
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0019
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 1977
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f61dd683726753fdad51ec5a8675ac93
+      internalID: 21300038
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0020
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 1977
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a188d87d5545fd1819d143a48e23bea
+      internalID: 21300040
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0021
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 1944
+        width: 95
+        height: 34
+      alignment: 9
+      pivot:
+        x: 4.021052631578947
+        y: 0.47058823529411764
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f65955d8f745872b5461b76f08d8bd2
+      internalID: 21300042
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0022
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 1939
+        width: 95
+        height: 39
+      alignment: 9
+      pivot:
+        x: 4.031578947368421
+        y: 0.46153846153846156
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7feeaf355cc85d2781e72bebf6535005
+      internalID: 21300044
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0023
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 1930
+        width: 96
+        height: 48
+      alignment: 9
+      pivot:
+        x: 3.9895833333333335
+        y: 0.375
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e34ca39773d589dbe3e3778cec9f58a
+      internalID: 21300046
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0024
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 1919
+        width: 98
+        height: 59
+      alignment: 9
+      pivot:
+        x: 3.9081632653061225
+        y: 0.47457627118644063
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c43d3450bd85c6ba18f83a8ac1a4b24
+      internalID: 21300048
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0025
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 1903
+        width: 136
+        height: 75
+      alignment: 9
+      pivot:
+        x: 2.9705882352941178
+        y: 0.6
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b22ca2f3040b536188e434a6d9c4ab29
+      internalID: 21300050
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0026
+      rect:
+        serializedVersion: 2
+        x: 647
+        y: 1906
+        width: 151
+        height: 72
+      alignment: 9
+      pivot:
+        x: 2.7549668874172184
+        y: 0.5833333333333333
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e7ade678bdc5d599a65571addec3d86
+      internalID: 21300052
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0027
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 1904
+        width: 167
+        height: 74
+      alignment: 9
+      pivot:
+        x: 2.5748502994011977
+        y: 0.5810810810810811
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a562525ed62c5075bdd632fcffb2628e
+      internalID: 21300054
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0028
+      rect:
+        serializedVersion: 2
+        x: 973
+        y: 1888
+        width: 179
+        height: 90
+      alignment: 9
+      pivot:
+        x: 2.458100558659218
+        y: 0.5444444444444445
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfce375a45a151d3ab3c6c80fc07dfd9
+      internalID: 21300056
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0029
+      rect:
+        serializedVersion: 2
+        x: 1156
+        y: 1875
+        width: 189
+        height: 103
+      alignment: 9
+      pivot:
+        x: 2.3703703703703702
+        y: 0.49514563106796117
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20b1fe898b485fc4b5bac4e4da3f2ebe
+      internalID: 21300058
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0030
+      rect:
+        serializedVersion: 2
+        x: 1349
+        y: 1866
+        width: 200
+        height: 112
+      alignment: 9
+      pivot:
+        x: 2.285
+        y: 0.4285714285714286
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ad5fccdf4e15963a77f95e5fa1cddd6
+      internalID: 21300060
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0031
+      rect:
+        serializedVersion: 2
+        x: 1553
+        y: 1859
+        width: 242
+        height: 119
+      alignment: 9
+      pivot:
+        x: 2.049586776859504
+        y: 0.3529411764705882
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73fb0ae0417e54e4b13cbac39ed0484f
+      internalID: 21300062
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0032
+      rect:
+        serializedVersion: 2
+        x: 1799
+        y: 1842
+        width: 242
+        height: 136
+      alignment: 9
+      pivot:
+        x: 2.0371900826446283
+        y: 0.32352941176470584
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fc4ef77788b5adb96a684a4190ef6e9
+      internalID: 21300064
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0033
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1679
+        width: 238
+        height: 159
+      alignment: 9
+      pivot:
+        x: 2.033613445378151
+        y: 0.3207547169811321
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ad6591e07ad59508f66115f9af5fdc1
+      internalID: 21300066
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0034
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 1660
+        width: 230
+        height: 178
+      alignment: 9
+      pivot:
+        x: 2.0434782608695654
+        y: 0.3202247191011236
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8929504e9b4548291237a60abf4e710
+      internalID: 21300068
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0035
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 1650
+        width: 219
+        height: 188
+      alignment: 9
+      pivot:
+        x: 2.0639269406392695
+        y: 0.3351063829787234
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e498f808e5e55ec896bffa5f85cede6
+      internalID: 21300070
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0036
+      rect:
+        serializedVersion: 2
+        x: 701
+        y: 1659
+        width: 207
+        height: 179
+      alignment: 9
+      pivot:
+        x: 2.0917874396135265
+        y: 0.36871508379888274
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5cbd012d46a535091ecec97020c3ca6
+      internalID: 21300072
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0037
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 1698
+        width: 203
+        height: 140
+      alignment: 9
+      pivot:
+        x: 2.0689655172413794
+        y: 0.48571428571428577
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff2803bc141857bf91f4e4460aea7318
+      internalID: 21300074
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0038
+      rect:
+        serializedVersion: 2
+        x: 1119
+        y: 1701
+        width: 212
+        height: 137
+      alignment: 9
+      pivot:
+        x: 1.9858490566037736
+        y: 0.4744525547445255
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ee095ce79cc5459a593a7f6dfdf9f07
+      internalID: 21300076
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0039
+      rect:
+        serializedVersion: 2
+        x: 1335
+        y: 1698
+        width: 233
+        height: 140
+      alignment: 9
+      pivot:
+        x: 1.854077253218884
+        y: 0.5
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9177581478bb5ae886d3f25ddf459d08
+      internalID: 21300078
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0040
+      rect:
+        serializedVersion: 2
+        x: 1572
+        y: 1665
+        width: 244
+        height: 173
+      alignment: 9
+      pivot:
+        x: 1.7745901639344261
+        y: 0.5838150289017341
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ac0927c14e458eca53d5bcc0aec5a85
+      internalID: 21300080
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0041
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1464
+        width: 250
+        height: 182
+      alignment: 9
+      pivot:
+        x: 1.708
+        y: 0.5989010989010989
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d5cf665604458a3b6eb7c044bc9a28b
+      internalID: 21300082
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0042
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1464
+        width: 258
+        height: 182
+      alignment: 9
+      pivot:
+        x: 1.624031007751938
+        y: 0.5879120879120879
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d77e6831f3ca51259ffe99e8ec5097da
+      internalID: 21300084
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0043
+      rect:
+        serializedVersion: 2
+        x: 518
+        y: 1471
+        width: 263
+        height: 175
+      alignment: 9
+      pivot:
+        x: 1.55893536121673
+        y: 0.5714285714285714
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3874e0c545d52d999f38ca68e4ffdea
+      internalID: 21300086
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0044
+      rect:
+        serializedVersion: 2
+        x: 785
+        y: 1479
+        width: 269
+        height: 167
+      alignment: 9
+      pivot:
+        x: 1.4907063197026023
+        y: 0.5389221556886228
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 940b202b972b51f2b5fe7bd4792959a7
+      internalID: 21300088
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0045
+      rect:
+        serializedVersion: 2
+        x: 1058
+        y: 1484
+        width: 277
+        height: 162
+      alignment: 9
+      pivot:
+        x: 1.4368231046931408
+        y: 0.5185185185185186
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 304b61dc70b754a18b273cb41ee3ebf3
+      internalID: 21300090
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0046
+      rect:
+        serializedVersion: 2
+        x: 1339
+        y: 1486
+        width: 287
+        height: 160
+      alignment: 9
+      pivot:
+        x: 1.3797909407665505
+        y: 0.50625
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 277840a08cd65ffbb499d7d0bf092d9d
+      internalID: 21300092
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0047
+      rect:
+        serializedVersion: 2
+        x: 1630
+        y: 1482
+        width: 295
+        height: 164
+      alignment: 9
+      pivot:
+        x: 1.3322033898305086
+        y: 0.5060975609756098
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6df6386b19454cdb82c40ec7ac85874
+      internalID: 21300094
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0048
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1293
+        width: 301
+        height: 167
+      alignment: 9
+      pivot:
+        x: 1.2956810631229236
+        y: 0.5089820359281437
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47caccc416ad5009b13e4b078e730a59
+      internalID: 21300096
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0049
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 1291
+        width: 305
+        height: 169
+      alignment: 9
+      pivot:
+        x: 1.2622950819672132
+        y: 0.5029585798816568
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dccedd57e4654e79b702b2e40455173
+      internalID: 21300098
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0050
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 1305
+        width: 315
+        height: 155
+      alignment: 9
+      pivot:
+        x: 1.2031746031746031
+        y: 0.4516129032258065
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee4fe0c95e3959dcb91a06a2c0a3c299
+      internalID: 21300100
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0051
+      rect:
+        serializedVersion: 2
+        x: 935
+        y: 1299
+        width: 326
+        height: 161
+      alignment: 9
+      pivot:
+        x: 1.1411042944785277
+        y: 0.40372670807453415
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ea1787f5d475789b92c6f7b3726be7c
+      internalID: 21300102
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0052
+      rect:
+        serializedVersion: 2
+        x: 1265
+        y: 1254
+        width: 318
+        height: 206
+      alignment: 9
+      pivot:
+        x: 1.1477987421383649
+        y: 0.383495145631068
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87871d8cd6f9532bbaba66635a082731
+      internalID: 21300104
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0053
+      rect:
+        serializedVersion: 2
+        x: 1587
+        y: 1240
+        width: 324
+        height: 220
+      alignment: 9
+      pivot:
+        x: 1.1080246913580247
+        y: 0.3727272727272727
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab534d313c6b548d89a4745c8958db39
+      internalID: 21300106
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0054
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 990
+        width: 330
+        height: 246
+      alignment: 9
+      pivot:
+        x: 1.0696969696969696
+        y: 0.426829268292683
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3ed45ec30eb58d2bda800f8e9aa589d
+      internalID: 21300108
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0055
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 980
+        width: 336
+        height: 256
+      alignment: 9
+      pivot:
+        x: 1.0297619047619047
+        y: 0.46875
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75448b4505d95309b999168615d39bba
+      internalID: 21300110
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0056
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 1020
+        width: 345
+        height: 216
+      alignment: 9
+      pivot:
+        x: 0.9855072463768116
+        y: 0.5648148148148149
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3278c2e7dd3450d8a6787c2dc071c901
+      internalID: 21300112
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0057
+      rect:
+        serializedVersion: 2
+        x: 1025
+        y: 1028
+        width: 353
+        height: 208
+      alignment: 9
+      pivot:
+        x: 0.9461756373937678
+        y: 0.5576923076923077
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23cef5fefb675dcd817e62e4614d37c8
+      internalID: 21300114
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0058
+      rect:
+        serializedVersion: 2
+        x: 1382
+        y: 1040
+        width: 360
+        height: 196
+      alignment: 9
+      pivot:
+        x: 0.9083333333333333
+        y: 0.5255102040816326
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1daa2dcda44547d939a4e38f4eaa007
+      internalID: 21300116
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0059
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 792
+        width: 369
+        height: 184
+      alignment: 9
+      pivot:
+        x: 0.8699186991869918
+        y: 0.48913043478260865
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6413c84290775c5f967e1991823ca380
+      internalID: 21300118
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0060
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 788
+        width: 377
+        height: 188
+      alignment: 9
+      pivot:
+        x: 0.8328912466843501
+        y: 0.4893617021276596
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5942d98093645d6fb9ab098ab8028292
+      internalID: 21300120
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0061
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 788
+        width: 383
+        height: 188
+      alignment: 9
+      pivot:
+        x: 0.8015665796344648
+        y: 0.48404255319148937
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49cbc65a11cd5e309afb99e720eef798
+      internalID: 21300122
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0062
+      rect:
+        serializedVersion: 2
+        x: 1143
+        y: 800
+        width: 383
+        height: 176
+      alignment: 9
+      pivot:
+        x: 0.783289817232376
+        y: 0.44886363636363635
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: faad2b48741a522cb422712af99b2922
+      internalID: 21300124
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0063
+      rect:
+        serializedVersion: 2
+        x: 1530
+        y: 798
+        width: 384
+        height: 178
+      alignment: 9
+      pivot:
+        x: 0.7578125
+        y: 0.4438202247191011
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09b665dfa4a0513c82cbdcfaafaadc08
+      internalID: 21300126
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0064
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 604
+        width: 387
+        height: 180
+      alignment: 9
+      pivot:
+        x: 0.7286821705426356
+        y: 0.4444444444444444
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1e764a26bbe5ce188396d3e06cdb03e
+      internalID: 21300128
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0065
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 591
+        width: 387
+        height: 193
+      alignment: 9
+      pivot:
+        x: 0.7028423772609819
+        y: 0.4818652849740933
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f16abd422bc5b2992f5fb09e5df269c
+      internalID: 21300130
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0066
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 536
+        width: 385
+        height: 248
+      alignment: 9
+      pivot:
+        x: 0.6753246753246753
+        y: 0.38306451612903225
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12331966c9c15e278a537d38f4af101b
+      internalID: 21300132
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0067
+      rect:
+        serializedVersion: 2
+        x: 1173
+        y: 523
+        width: 388
+        height: 261
+      alignment: 9
+      pivot:
+        x: 0.6417525773195877
+        y: 0.3716475095785441
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bba47e026dbf591db2f9b0a7867d68b3
+      internalID: 21300134
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0068
+      rect:
+        serializedVersion: 2
+        x: 1565
+        y: 529
+        width: 383
+        height: 255
+      alignment: 9
+      pivot:
+        x: 0.608355091383812
+        y: 0.38431372549019605
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14e96e2f728d5a21bb8be55cd838c596
+      internalID: 21300136
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0069
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 277
+        width: 377
+        height: 242
+      alignment: 9
+      pivot:
+        x: 0.583554376657825
+        y: 0.4132231404958677
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df03e4d2363a53a890754c79f9e59c8e
+      internalID: 21300138
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0070
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 257
+        width: 364
+        height: 262
+      alignment: 9
+      pivot:
+        x: 0.5631868131868132
+        y: 0.5038167938931297
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29ceb9633f045d90aa1fd507ea28ab93
+      internalID: 21300140
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0071
+      rect:
+        serializedVersion: 2
+        x: 751
+        y: 274
+        width: 348
+        height: 245
+      alignment: 9
+      pivot:
+        x: 0.5517241379310345
+        y: 0.6285714285714286
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68077355bb035c848d4f41f6acb4e6de
+      internalID: 21300142
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0072
+      rect:
+        serializedVersion: 2
+        x: 1103
+        y: 273
+        width: 207
+        height: 246
+      alignment: 9
+      pivot:
+        x: 0.2608695652173913
+        y: 0.6178861788617886
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bcf930ecc215d208964842d089af4db
+      internalID: 21300144
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0073
+      rect:
+        serializedVersion: 2
+        x: 1314
+        y: 284
+        width: 212
+        height: 235
+      alignment: 9
+      pivot:
+        x: 0.23113207547169812
+        y: 0.5872340425531914
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3b1fe13bad75a388dbcba2f98844477
+      internalID: 21300146
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0074
+      rect:
+        serializedVersion: 2
+        x: 1530
+        y: 302
+        width: 223
+        height: 217
+      alignment: 9
+      pivot:
+        x: 0.19730941704035873
+        y: 0.5483870967741935
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dde4619485b5a23a2392166f32f34ff
+      internalID: 21300148
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0075
+      rect:
+        serializedVersion: 2
+        x: 1757
+        y: 314
+        width: 238
+        height: 205
+      alignment: 9
+      pivot:
+        x: 0.15966386554621848
+        y: 0.4878048780487805
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9041537d96925e53aba2a6fea2f95d21
+      internalID: 21300150
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0076
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 41
+        width: 257
+        height: 212
+      alignment: 9
+      pivot:
+        x: 0.12062256809338522
+        y: 0.46698113207547165
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ab874873b5b5531bb883080bb6343dc
+      internalID: 21300152
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0077
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 31
+        width: 282
+        height: 222
+      alignment: 9
+      pivot:
+        x: 0.09574468085106383
+        y: 0.4369369369369369
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b4dee7656eb5823aa81add5731cac5c
+      internalID: 21300154
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0078
+      rect:
+        serializedVersion: 2
+        x: 549
+        y: 15
+        width: 301
+        height: 238
+      alignment: 9
+      pivot:
+        x: 0.0664451827242525
+        y: 0.39495798319327735
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6905de9f3d45ec0887922506ff3c897
+      internalID: 21300156
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0079
+      rect:
+        serializedVersion: 2
+        x: 854
+        y: 3
+        width: 316
+        height: 250
+      alignment: 9
+      pivot:
+        x: 0.03481012658227848
+        y: 0.364
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e09948c47465505a9de79884f4c6d461
+      internalID: 21300158
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0080
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 3
+        width: 319
+        height: 250
+      alignment: 9
+      pivot:
+        x: -0.003134796238244514
+        y: 0.33199999999999996
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bb4d1363bbb5d62959c7bd5182080cd
+      internalID: 21300160
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_TwinBirds_0081
+      rect:
+        serializedVersion: 2
+        x: 1497
+        y: 28
+        width: 332
+        height: 225
+      alignment: 9
+      pivot:
+        x: -0.04216867469879518
+        y: 0.33777777777777773
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b30528054ed58c585a206aab83e0f71
+      internalID: 21300162
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: f4c11d91c4e05803a78dde72813e2034
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Xiazhi_TwinBirds_0000: 21300000
+      Xiazhi_TwinBirds_0001: 21300002
+      Xiazhi_TwinBirds_0002: 21300004
+      Xiazhi_TwinBirds_0003: 21300006
+      Xiazhi_TwinBirds_0004: 21300008
+      Xiazhi_TwinBirds_0005: 21300010
+      Xiazhi_TwinBirds_0006: 21300012
+      Xiazhi_TwinBirds_0007: 21300014
+      Xiazhi_TwinBirds_0008: 21300016
+      Xiazhi_TwinBirds_0009: 21300018
+      Xiazhi_TwinBirds_0010: 21300020
+      Xiazhi_TwinBirds_0011: 21300022
+      Xiazhi_TwinBirds_0012: 21300024
+      Xiazhi_TwinBirds_0013: 21300026
+      Xiazhi_TwinBirds_0014: 21300028
+      Xiazhi_TwinBirds_0015: 21300030
+      Xiazhi_TwinBirds_0016: 21300032
+      Xiazhi_TwinBirds_0017: 21300034
+      Xiazhi_TwinBirds_0018: 21300036
+      Xiazhi_TwinBirds_0019: 21300038
+      Xiazhi_TwinBirds_0020: 21300040
+      Xiazhi_TwinBirds_0021: 21300042
+      Xiazhi_TwinBirds_0022: 21300044
+      Xiazhi_TwinBirds_0023: 21300046
+      Xiazhi_TwinBirds_0024: 21300048
+      Xiazhi_TwinBirds_0025: 21300050
+      Xiazhi_TwinBirds_0026: 21300052
+      Xiazhi_TwinBirds_0027: 21300054
+      Xiazhi_TwinBirds_0028: 21300056
+      Xiazhi_TwinBirds_0029: 21300058
+      Xiazhi_TwinBirds_0030: 21300060
+      Xiazhi_TwinBirds_0031: 21300062
+      Xiazhi_TwinBirds_0032: 21300064
+      Xiazhi_TwinBirds_0033: 21300066
+      Xiazhi_TwinBirds_0034: 21300068
+      Xiazhi_TwinBirds_0035: 21300070
+      Xiazhi_TwinBirds_0036: 21300072
+      Xiazhi_TwinBirds_0037: 21300074
+      Xiazhi_TwinBirds_0038: 21300076
+      Xiazhi_TwinBirds_0039: 21300078
+      Xiazhi_TwinBirds_0040: 21300080
+      Xiazhi_TwinBirds_0041: 21300082
+      Xiazhi_TwinBirds_0042: 21300084
+      Xiazhi_TwinBirds_0043: 21300086
+      Xiazhi_TwinBirds_0044: 21300088
+      Xiazhi_TwinBirds_0045: 21300090
+      Xiazhi_TwinBirds_0046: 21300092
+      Xiazhi_TwinBirds_0047: 21300094
+      Xiazhi_TwinBirds_0048: 21300096
+      Xiazhi_TwinBirds_0049: 21300098
+      Xiazhi_TwinBirds_0050: 21300100
+      Xiazhi_TwinBirds_0051: 21300102
+      Xiazhi_TwinBirds_0052: 21300104
+      Xiazhi_TwinBirds_0053: 21300106
+      Xiazhi_TwinBirds_0054: 21300108
+      Xiazhi_TwinBirds_0055: 21300110
+      Xiazhi_TwinBirds_0056: 21300112
+      Xiazhi_TwinBirds_0057: 21300114
+      Xiazhi_TwinBirds_0058: 21300116
+      Xiazhi_TwinBirds_0059: 21300118
+      Xiazhi_TwinBirds_0060: 21300120
+      Xiazhi_TwinBirds_0061: 21300122
+      Xiazhi_TwinBirds_0062: 21300124
+      Xiazhi_TwinBirds_0063: 21300126
+      Xiazhi_TwinBirds_0064: 21300128
+      Xiazhi_TwinBirds_0065: 21300130
+      Xiazhi_TwinBirds_0066: 21300132
+      Xiazhi_TwinBirds_0067: 21300134
+      Xiazhi_TwinBirds_0068: 21300136
+      Xiazhi_TwinBirds_0069: 21300138
+      Xiazhi_TwinBirds_0070: 21300140
+      Xiazhi_TwinBirds_0071: 21300142
+      Xiazhi_TwinBirds_0072: 21300144
+      Xiazhi_TwinBirds_0073: 21300146
+      Xiazhi_TwinBirds_0074: 21300148
+      Xiazhi_TwinBirds_0075: 21300150
+      Xiazhi_TwinBirds_0076: 21300152
+      Xiazhi_TwinBirds_0077: 21300154
+      Xiazhi_TwinBirds_0078: 21300156
+      Xiazhi_TwinBirds_0079: 21300158
+      Xiazhi_TwinBirds_0080: 21300160
+      Xiazhi_TwinBirds_0081: 21300162
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

@@ -1260,6 +1260,10 @@ public sealed class IdleAdventureActiveBuffResponse
     public float effect_value;
     public string icon;
     public string buff_instance_id;
+    public string source_runtime_id;
+    public long source_skill_id;
+    public string target_runtime_id;
+    public string target_scope;
     public string duration_unit;
     public int remaining_actions;
 }
@@ -1325,6 +1329,7 @@ public sealed class IdleAdventureBattleTargetResponse
     public long healed_amount;
     public bool defeated;
     public string defender_attribute;
+    public IdleAdventureDamageFormulaResponse damage_formula;
     // JsonUtility cannot represent nullable numbers. The session decoder restores presence.
     [NonSerialized] public bool has_health_after = true;
     [NonSerialized] public bool has_defeated = true;
@@ -1355,6 +1360,18 @@ public sealed class IdleAdventureAnimationResponse
 [Serializable]
 public sealed class IdleAdventureRewardItemResponse
 {
+    public int cleared_stage;
+    public string source_key;
+    public long drop_result_id;
+    public string pool_key;
+    public string pool_name;
+    public int draw_index;
+    public string icon;
+    public string item_type;
+    public string quality;
+    public string reward_quality;
+    public long probability_units;
+    [NonSerialized] public decimal probability_percent;
     public string item_key;
     public string itemKey;
     public string display_name;
@@ -1409,6 +1426,10 @@ public sealed class IdleAdventureRewardItemResponse
 
     public string ResolvedRewardType => string.IsNullOrEmpty(rewardType) ? reward_type : rewardType;
     public long ResolvedAssetId => assetId > 0L ? assetId : asset_id;
+    public string ResolvedIcon => !string.IsNullOrEmpty(rewardIcon) ? rewardIcon : !string.IsNullOrEmpty(reward_icon) ? reward_icon : icon;
+    public string ResolvedQuality => !string.IsNullOrEmpty(reward_quality) ? reward_quality : quality;
+    public string ResolvedScope => !string.IsNullOrEmpty(grantScope) ? grantScope : grant_scope;
+    public string AssetIdentity => (ResolvedRewardType ?? "ITEM") + ":" + (ResolvedAssetId > 0 ? ResolvedAssetId.ToString() : item_id > 0 ? item_id.ToString() : ResolvedItemKey);
 }
 
 [Serializable]

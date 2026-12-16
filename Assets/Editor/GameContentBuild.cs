@@ -22,6 +22,8 @@ public static class GameContentBuild
         public int textureMaxSize = 1024;
         public int animationMaxSize = 512;
         public int resourceIconMaxSize = 512;
+        public int mobileSpriteMaxSize = 1024;
+        public int mobileBackgroundMaxSize = 2048;
         public bool buildPlayer = true;
     }
 
@@ -60,6 +62,8 @@ public static class GameContentBuild
         public string bundle;
         public bool scene;
     }
+
+    private static string[] remoteSpritePaths = Array.Empty<string>();
 
     [MenuItem("Tools/Content/Write Dependency Audit")]
     public static void Audit()
@@ -104,6 +108,7 @@ public static class GameContentBuild
             ProjectStartupPolicy.ValidateStartup();
             Type registryBuilder = Type.GetType("ProjectSpriteRegistryBuilder, WeijunGameProject.Editor", true);
             registryBuilder.GetMethod("Rebuild", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static).Invoke(null, null);
+            remoteSpritePaths = (string[])registryBuilder.GetMethod("PrepareRemoteEntries").Invoke(null, null);
             OptimizeImports(profile);
             List<Root> roots = CollectRoots();
             string working = Path.Combine(output, "bundle-build");
@@ -213,7 +218,8 @@ public static class GameContentBuild
         if (path.EndsWith(".shader", StringComparison.OrdinalIgnoreCase)) return true;
         if (path.StartsWith("Assets/TextMesh Pro/Resources/", StringComparison.Ordinal)) return true;
         string key = Key(path);
-        return key == "ApiConfig" || key == "GameContentSettings" || key == "GameContentCatalog"
+        return key == "ApiConfig" || key == "GameContentSettings" || key == "GameContentCatalog" || key == "ContentLoadingTheme"
+            || key == "Audio/UI/ButtonClick" || key == "Audio/UI/ButtonClickPanel"
             || key == "UI/SourceHanSansSC-Normal SDF" || key == "Avatars/avatar_001"
             || key == "IdleAdventureUI/RoundedPanel" || key == "IdleAdventureUI/Afk/Panel"
             || key == "IdleAdventureUI/Afk/ButtonPrimary" || key == "IdleAdventureUI/Afk/ButtonSecondary"
@@ -227,7 +233,9 @@ public static class GameContentBuild
     {
         if (key.StartsWith("Audio/BackgroundMusic/", StringComparison.Ordinal)) return "audio";
         if (key.StartsWith("UI/SummonBook/Reveal/", StringComparison.Ordinal)) return "summon";
-        if (key.StartsWith("Battle", StringComparison.Ordinal) || key.StartsWith("IdleAdventure/Backgrounds/", StringComparison.Ordinal)) return "battle";
+        if (key.StartsWith("Battle", StringComparison.Ordinal) || key.StartsWith("IdleAdventure/Backgrounds/", StringComparison.Ordinal)
+            || key == "IdleAdventureBackground" || key == "IdleAdventureCharacter"
+            || key.StartsWith("IdleAdventureEnemy", StringComparison.Ordinal) || key.StartsWith("UI/BattleBookHud/", StringComparison.Ordinal)) return "battle";
         if (key.StartsWith("Land", StringComparison.Ordinal) || key.StartsWith("Simulation", StringComparison.Ordinal)) return "land";
         return "home";
     }
@@ -252,6 +260,12 @@ public static class GameContentBuild
         }
         foreach (EditorBuildSettingsScene scene in EditorBuildSettings.scenes.Where(scene => scene.enabled && scene.path != ProjectStartupPolicy.LaunchScenePath))
             roots.Add(new Root { path = scene.path, key = Path.GetFileNameWithoutExtension(scene.path), scene = true, bundle = "scene_" + Hash(scene.path) });
+        foreach (string path in remoteSpritePaths.Distinct(StringComparer.Ordinal))
+        {
+            string relative = path.Substring("Assets/".Length);
+            string key = "ProjectSprites/" + relative.Substring(0, relative.Length - Path.GetExtension(relative).Length);
+            roots.Add(new Root { path = path, key = key, kind = "object", group = "home", bundle = "sprites_" + Hash(Path.GetDirectoryName(path)) });
+        }
         return roots;
     }
 
@@ -379,11 +393,19 @@ public static class GameContentBuild
                 if (localDependencies.Contains(path)) maximumSize = Math.Min(maximumSize, profile.textureMaxSize);
                 if (texture.spriteImportMode != SpriteImportMode.Multiple)
                 {
+                    bool background = path.Contains("/背景/") || path.Contains("/Backgrounds/")
+                        || Path.GetFileNameWithoutExtension(path).Contains("背景")
+                        || Path.GetFileNameWithoutExtension(path).IndexOf("Background", StringComparison.OrdinalIgnoreCase) >= 0;
+                    maximumSize = Math.Min(maximumSize, background ? profile.mobileBackgroundMaxSize : profile.mobileSpriteMaxSize);
+                    if (texture.isReadable) maximumSize = Math.Min(maximumSize, profile.mobileSpriteMaxSize);
                     if (path.Contains("AnimationLibrary/")) maximumSize = Math.Min(maximumSize, profile.animationMaxSize);
-                    if (path.Contains("/资源图标/")) maximumSize = Math.Min(maximumSize, profile.resourceIconMaxSize);
+                    if (path.Contains("/资源图标/") || path.Contains("/装备图标/") || path.Contains("/图标/")
+                        || path.Contains("/好友头像/") || path.Contains("/Avatars/") || path.Contains("/充值/")
+                        || path.Contains("/角色/") || path.Contains("/Icons/") || path.Contains("/SmallIcons/"))
+                        maximumSize = Math.Min(maximumSize, profile.resourceIconMaxSize);
                 }
-                TextureImporterFormat format = texture.isReadable ? TextureImporterFormat.RGBA32
-                    : texture.DoesSourceTextureHaveAlpha() ? TextureImporterFormat.ETC2_RGBA8 : TextureImporterFormat.ETC2_RGB4;
+                TextureImporterFormat format = texture.textureType == TextureImporterType.SingleChannel ? TextureImporterFormat.Alpha8
+                    : texture.isReadable ? TextureImporterFormat.RGBA32 : TextureImporterFormat.ASTC_6x6;
                 if (platform.overridden && platform.maxTextureSize == maximumSize && platform.format == format
                     && platform.compressionQuality == 70) continue;
                 platform.overridden = true;
@@ -403,7 +425,8 @@ public static class GameContentBuild
                 audio.SaveAndReimport();
             }
         }
-        Debug.Log("[GameContent] Optimized WebGL textures: " + optimizedTextures + "; remote atlases retain their authored dimensions.");
+        Debug.Log("[GameContent] Optimized WebGL textures: " + optimizedTextures + "; mobile sprites=" + profile.mobileSpriteMaxSize
+            + ", icons=" + profile.resourceIconMaxSize + ", backgrounds=" + profile.mobileBackgroundMaxSize + "; sliced atlases retain their authored dimensions.");
     }
 
     private static void WriteLinkerPreservation(List<Root> roots)

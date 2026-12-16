@@ -3,6 +3,32 @@ using UnityEngine;
 
 public partial class HomePageUI
 {
+    private static bool IsRejectedCardDraw(long httpStatus, int code)
+    {
+        return (httpStatus == 200 || httpStatus >= 400 && httpStatus < 500)
+            && httpStatus != 408 && httpStatus != 429 && code >= 6301 && code <= 6304;
+    }
+
+    private static bool IsConfirmedCardDraw(CardDrawData data, string option)
+    {
+        return data != null && data.drawBatchId > 0 && data.optionCode == option && data.drawCount > 0
+            && data.results != null && data.results.Length == data.drawCount
+            && Array.TrueForAll(data.results, result => result != null && result.drawResultId > 0);
+    }
+
+    private static string CardDrawFailureText(bool rejected, string reason)
+    {
+        return rejected ? "召唤未完成：" + reason
+            : "本次结果待确认：" + reason + "。请点击重试，核对同一次召唤结果";
+    }
+
+    private static string CardDrawDiagnosticValue(string value)
+    {
+        if (string.IsNullOrWhiteSpace(value)) return "none";
+        string safe = value.Replace('\r', ' ').Replace('\n', ' ');
+        return safe.Length > 180 ? safe.Substring(0, 180) : safe;
+    }
+
     private int pendingCardDrawPlayerId;
     private string pendingCardDrawJson;
     private string pendingCardDrawPath;

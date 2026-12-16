@@ -187,27 +187,35 @@ public sealed class NpcManager : MonoBehaviour
     public static NpcConfig CreateRuntimeNpc(NpcResponse response)
     {
         if (response == null) return null;
-        return CreateRuntimeNpc(response.npcId, response.name, response.npcCode, response.produceBonusRate);
+        return CreateRuntimeNpc(response.npcId, response.name, response.npcCode, response.produceBonusRate, response.modelKey, response.icon);
     }
 
     public static NpcConfig CreateRuntimeNpc(SettledNpcResponse response)
     {
         if (response == null) return null;
-        return CreateRuntimeNpc(response.npcId, response.name, response.npcCode, response.produceBonusRate);
+        return CreateRuntimeNpc(response.npcId, response.name, response.npcCode, response.produceBonusRate, response.modelKey, response.icon);
     }
 
-    private static NpcConfig CreateRuntimeNpc(int npcId, string npcName, string npcCode, float produceBonusRate)
+    private static NpcConfig CreateRuntimeNpc(int npcId, string npcName, string npcCode, float produceBonusRate, string modelKey, string icon)
     {
         NpcConfig config = ScriptableObject.CreateInstance<NpcConfig>();
         config.npcId = npcId;
         config.npcName = string.IsNullOrEmpty(npcName) ? npcCode : npcName;
-        config.role = produceBonusRate > 0f ? $"+{Mathf.RoundToInt(produceBonusRate * 100f)}%产出" : "居民";
+        config.produceBonusRate = Mathf.Max(0f, produceBonusRate);
+        config.role = config.ProductionBonusLabel;
         config.description = npcCode;
+        config.npcSprite = ResolvePortrait(npcId, npcName, npcCode, modelKey, icon);
         config.fallbackColor = new Color(0.34f, 0.66f, 0.96f, 1f);
         config.visualScale = 0.85f;
         config.visualOffset = new Vector2(0.85f, 0.15f);
         config.canAssign = true;
         return config;
+    }
+
+    private static Sprite ResolvePortrait(int npcId, string npcName, string npcCode, string modelKey, string icon)
+    {
+        CharacterAppearanceCatalog.Entry appearance = CharacterAppearanceCatalog.Find(npcCode, npcName, modelKey, icon, npcId.ToString());
+        return appearance != null ? appearance.residentPortrait != null ? appearance.residentPortrait : appearance.portrait : null;
     }
 
     private bool CanRequestAvailableNpcs(LandSlotController slot, out string reason)
@@ -269,8 +277,11 @@ public sealed class NpcManager : MonoBehaviour
         NpcConfig runtime = Instantiate(config);
         runtime.npcId = response.npcId;
         runtime.npcName = string.IsNullOrEmpty(response.name) ? config.npcName : response.name;
-        runtime.role = response.produceBonusRate > 0f ? $"+{Mathf.RoundToInt(response.produceBonusRate * 100f)}%产出" : config.role;
+        runtime.produceBonusRate = Mathf.Max(0f, response.produceBonusRate);
+        runtime.role = runtime.ProductionBonusLabel;
         runtime.description = response.npcCode;
+        Sprite portrait = ResolvePortrait(response.npcId, runtime.npcName, response.npcCode, response.modelKey, response.icon);
+        if (portrait != null) runtime.npcSprite = portrait;
         runtime.canAssign = true;
         return runtime;
     }

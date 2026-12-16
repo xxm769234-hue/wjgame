@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: MinorMoth_NormalAttack
   m_EditorClassIdentifier: ''
   sequenceId: MinorMoth_NormalAttack
+  audioMasterGain: 0.78872110
   sourceFolder: C:\Users\KMYF\Documents\Codex\2026-11-05\wei\outputs\普通攻击后收回_00339接00343.mp4
   action: 2
   frameRate: 30.0
@@ -131,7 +132,7 @@ MonoBehaviour:
   approachDistance: 2.0
   releaseFrame: 28
   audioCues:
-  - clip: {fileID: 8300000, guid: 9519ec6f12dace6e9715a894adc7a03f, type: 3}
+  - clip: {fileID: 8300000, guid: b1cd346be59a5f5196111bd62ee3f91e, type: 3}
     startFrame: 0
     endFrame: 51
     volume: 0.8

@@ -251,9 +251,13 @@ internal sealed class PlayerOnboardingPresentationFx
         ghostT = 0f;
     }
 
-    private void DestroyGhost()
+    internal void DestroyGhost()
     {
-        if (ghost != null) UnityEngine.Object.Destroy(ghost);
+        if (ghost != null)
+        {
+            ghost.SetActive(false);
+            UnityEngine.Object.Destroy(ghost);
+        }
         ghost = null;
         ghostGroup = null;
     }

@@ -203,9 +203,7 @@ public partial class HomePageUI
             Image unreadMark = FindSceneComponent<Image>(row.transform, "UnreadMark");
             if (unreadMark != null)
             {
-                unreadMark.color = notification.readFlag
-                    ? new Color(0.62f, 0.56f, 0.48f, 1f)
-                    : new Color(0.90f, 0.22f, 0.16f, 1f);
+                NotificationBadgeStyle.Apply(unreadMark, 20f, !notification.readFlag);
             }
             SetSceneText(row.transform, "MailItemTitle", string.IsNullOrEmpty(notification.title) ? "领地提醒" : notification.title);
             SetSceneText(row.transform, "MailItemMeta", $"{GetNotificationTypeLabel(notification.type)}  {notification.createTime}");

@@ -37,9 +37,9 @@ MonoBehaviour:
   contactGain: 0.25
   windupSounds: []
   contactSounds:
-  - {fileID: 8300000, guid: 2417c835a8d35e3f90e9ed12f6cd23bb, type: 3}
-  - {fileID: 8300000, guid: f242df24558658d8b613d571f07273c6, type: 3}
-  - {fileID: 8300000, guid: 6308e2f413f051cd90a0337d8fd19b7d, type: 3}
+  - {fileID: 8300000, guid: 03b7d95769075beaa1faa3febd09bf10, type: 3}
+  - {fileID: 8300000, guid: 2e13a6c829eb5d06aa81694ea994ed9d, type: 3}
+  - {fileID: 8300000, guid: c36cd485053756a8903470778b921dc1, type: 3}
   tailSounds: []
   sustainSound: {fileID: 0}
   windupLead: 0.12

@@ -11,9 +11,20 @@ using UnityEngine.UI;
 
 public static class ValidateTaskPanelInteraction
 {
+    private static int checkCount;
+    private static string output;
+    [Serializable] private sealed class Profile { public string outputDirectory; }
+    [Serializable] private sealed class Report { public bool passed; public int checks; public string error; }
+    public static void Run()
+    {
+        output = Path.Combine(Path.GetDirectoryName(JsonUtility.FromJson<Profile>(File.ReadAllText("ProjectSettings/WindowsRelease.json")).outputDirectory), "Checks");
+        try { Validate(); File.WriteAllText(Path.Combine(output,"task-scroll-check.json"),JsonUtility.ToJson(new Report { passed = true, checks = checkCount },true)); }
+        catch (Exception error) { File.WriteAllText(Path.Combine(output,"task-scroll-check.json"),JsonUtility.ToJson(new Report { checks = checkCount, error = error.ToString() },true)); throw; }
+    }
+
     public static void Validate()
     {
-        if (!File.Exists("ProjectSettings/ContentStaging.json"))
+        if (!File.Exists("ProjectSettings/ContentStaging.json") && !File.Exists("ProjectSettings/WindowsRelease.json"))
             throw new BuildFailedException("Interaction validation requires the isolated staging project.");
         var scene = EditorSceneManager.OpenScene("Assets/_Project/Scenes/HomeScene.unity");
         GameObject panels = GameObject.Find("HomePanelsCanvas");
@@ -63,7 +74,15 @@ public static class ValidateTaskPanelInteraction
         Canvas.ForceUpdateCanvases();
         camera.Render();
         Check(scroll.content.rect.height > scroll.viewport.rect.height, "Long task lists must overflow the viewport.");
+        Check((int)homeType.GetField("TaskVisibleRows", BindingFlags.Static | BindingFlags.NonPublic).GetRawConstantValue() == 3,
+            "Task viewport uses three visible rows.");
+        RectTransform firstRow = (RectTransform)scroll.content.Find("TaskRowRuntime1");
+        float spacing = (float)homeType.GetField("taskRowSpacing", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(home);
+        Check(Mathf.Abs(firstRow.rect.height * firstRow.localScale.y * 3f + spacing * 2f - scroll.viewport.rect.height) < 1f,
+            "Three normal rows and two gaps fill the viewport without clipping.");
         Check(scroll.GetComponent<Image>().color.a == 0f, "The input surface must not cover the task artwork.");
+        CheckScrollbar(scroll);
+        Capture(camera, "task-scroll-top");
         Drag(events, scroll, ScreenPoint(scroll.viewport, rowPoint, camera));
         Reset(scroll);
         Drag(events, scroll, ScreenPoint(scroll.viewport, gapPoint, camera));
@@ -96,6 +115,9 @@ public static class ValidateTaskPanelInteraction
         float contentTop = scroll.viewport.InverseTransformPoint(
             scroll.content.TransformPoint(new Vector3(0f, scroll.content.rect.yMax, 0f))).y;
         Check(Mathf.Abs(contentTop - scroll.viewport.rect.yMax) < 0.1f, "Category changes must reset scrolling to the top.");
+        CheckScrollbar(scroll);
+        Check(scroll.verticalScrollbar.size > .999f,"Short task category fills the scroll track");
+        Check(!scroll.vertical, "A short task category does not scroll into empty space.");
         Check(scroll.GetComponents<Graphic>().Length == 1, "Repeated refreshes must not duplicate the input surface.");
         render.Invoke(home, new object[] { panel.transform, Tasks(taskType, 0) });
         Check(scroll.content.Cast<Transform>().All(child => !child.gameObject.activeSelf), "Empty categories must hide task rows.");
@@ -105,6 +127,20 @@ public static class ValidateTaskPanelInteraction
             setVisible.Invoke(panel, new object[] { visible });
             Check(panel.gameObject.activeSelf == visible, "Panel visibility changes must be immediate.");
         }
+        foreach (Vector2 size in new[] { new Vector2(1280,720), new Vector2(1440,1080), new Vector2(2560,1080) })
+        {
+            canvasRect.sizeDelta = size;
+            Canvas.ForceUpdateCanvases();
+            render.Invoke(home, new object[] { panel.transform, Tasks(taskType, 12) });
+            Canvas.ForceUpdateCanvases();
+            CheckScrollbar(scroll);
+            scroll.verticalScrollbar.value = .35f;
+            Canvas.ForceUpdateCanvases();
+            Check(Mathf.Abs(scroll.verticalNormalizedPosition-.35f)<.01f,
+                "Scrollbar controls the task list after resizing " + size + " position=" + scroll.verticalNormalizedPosition
+                + " value=" + scroll.verticalScrollbar.value + " content=" + scroll.content.rect + " viewport=" + scroll.viewport.rect);
+        }
+        canvasRect.sizeDelta = new Vector2(1920,1080);
         Check(UnityEngine.Object.FindObjectsOfType<ComicPanelTransition>(true).Length == 0
             && UnityEngine.Object.FindObjectsOfType<PageTurnTransition>(true).Length == 0,
             "Panel changes must not create a transition overlay.");
@@ -176,5 +212,32 @@ public static class ValidateTaskPanelInteraction
     private static void Check(bool condition, string message)
     {
         if (!condition) throw new BuildFailedException(message);
+        checkCount++;
+    }
+
+    private static void CheckScrollbar(ScrollRect scroll)
+    {
+        Scrollbar bar = scroll.verticalScrollbar;
+        Check(bar != null && bar.direction == Scrollbar.Direction.BottomToTop,"Task scrollbar has a top-start direction");
+        Check(Mathf.Abs(bar.value-1)<.001f,"Task scrollbar starts at the top");
+        Image handle = bar.handleRect.GetComponent<Image>();
+        Check(!handle.preserveAspect,"Handle artwork stretches to its actual scrolling bounds");
+        var correction = handle.GetComponent(Type.GetType("ScreenSpaceIconAspect, WeijunGameProject",true)) as Behaviour;
+        Check(correction == null || !correction.enabled,"Icon aspect correction cannot shrink task scrollbar geometry");
+        RectTransform track = (RectTransform)bar.handleRect.parent;
+        Vector3[] corners = new Vector3[4]; bar.handleRect.GetWorldCorners(corners);
+        Check(Mathf.Abs(track.InverseTransformPoint(corners[1]).y-track.rect.yMax)<.1f,"Top of handle reaches the top of the track");
+        Check(Mathf.Abs(bar.size-Mathf.Clamp01(scroll.viewport.rect.height/scroll.content.rect.height))<.01f,"Handle length reflects visible task content");
+    }
+
+    private static void Capture(Camera camera, string name)
+    {
+        if (string.IsNullOrEmpty(output)) return;
+        camera.Render();
+        var previous = RenderTexture.active; RenderTexture.active = camera.targetTexture;
+        var picture = new Texture2D(camera.targetTexture.width,camera.targetTexture.height,TextureFormat.RGB24,false);
+        picture.ReadPixels(new Rect(0,0,picture.width,picture.height),0,0); picture.Apply();
+        File.WriteAllBytes(Path.Combine(output,name+".png"),picture.EncodeToPNG());
+        RenderTexture.active=previous; UnityEngine.Object.DestroyImmediate(picture);
     }
 }

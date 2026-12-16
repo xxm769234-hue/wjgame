@@ -19,6 +19,8 @@ public sealed class IdleAdventureStageEndPanel : MonoBehaviour
     private RectTransform rewardContent;
     private TextMeshProUGUI rewardHeading;
     private bool showRewards;
+    private IReadOnlyDictionary<string,IdleAdventureRewardItemResponse> assetMetadata;
+    public void SetAssetMetadata(IReadOnlyDictionary<string,IdleAdventureRewardItemResponse> value) => assetMetadata=value;
 
     public Button ContinueButton => continueButton;
     public Button EndModeButton => endModeButton;
@@ -126,7 +128,8 @@ public sealed class IdleAdventureStageEndPanel : MonoBehaviour
     private void ConfigureTextLayout()
     {
         if (showRewards && titleText != null && bodyText != null) EnsureRewardContent();
-        IdleAdventureDialogLayout.Apply(titleText, bodyText, continueButton, endModeButton, showRewards ? rewardContent : null);
+        IdleAdventureDialogLayout.ApplyCompact(titleText, bodyText, continueButton, endModeButton,
+            showRewards ? rewardContent : null, new Vector2(720f, 460f));
         if (showRewards) LayoutRewardCards();
     }
 
@@ -145,11 +148,11 @@ public sealed class IdleAdventureStageEndPanel : MonoBehaviour
             RectTransform cardRoot = new GameObject("Reward Card " + index, typeof(RectTransform), typeof(Image), typeof(Outline)).GetComponent<RectTransform>();
             cardRoot.SetParent(rewardContent, false);
             Image background = cardRoot.GetComponent<Image>();
-            background.color = new Color(0.83f, 0.72f, 0.51f, 0.24f);
+            background.color = Color.clear;
+            background.enabled = false;
             background.raycastTarget = false;
             Outline border = cardRoot.GetComponent<Outline>();
-            border.effectColor = new Color(0.52f, 0.36f, 0.19f, 0.3f);
-            border.effectDistance = new Vector2(1f, -1f);
+            border.enabled = false;
             Image icon = new GameObject("Reward Icon", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
             icon.transform.SetParent(cardRoot, false);
             icon.preserveAspect = true;
@@ -167,29 +170,35 @@ public sealed class IdleAdventureStageEndPanel : MonoBehaviour
     private void LayoutRewardCards()
     {
         if (rewardContent == null || bodyText == null) return;
-        const float contentWidth = 606f;
-        const float cardWidth = 190f;
-        const float cardHeight = 84f;
+        float contentWidth = rewardContent.rect.width;
+        float cardWidth = (contentWidth - 24f) / 3f;
+        const float cardHeight = 64f;
         const float gap = 12f;
-        const float gridTop = 64f;
-        Place(bodyText.rectTransform, 0f, 0f, contentWidth, 30f);
         bodyText.fontSize = 21f;
         bodyText.lineSpacing = 0f;
         bodyText.margin = Vector4.zero;
         bodyText.alignment = TextAlignmentOptions.Center;
-        Place(rewardHeading.rectTransform, 0f, 32f, contentWidth, 26f);
-        rewardHeading.text = rewards.Count > 0 ? "待领取奖励" : "本次暂无待领取奖励";
+        float bodyHeight = Mathf.Max(46f, bodyText.GetPreferredValues(bodyText.text, contentWidth, Mathf.Infinity).y + 4f);
+        float gridTop = bodyHeight + 32f;
+        Place(bodyText.rectTransform, 0f, 0f, contentWidth, bodyHeight);
+        Place(rewardHeading.rectTransform, 0f, bodyHeight + 2f, contentWidth, 26f);
+        rewardHeading.text = rewards.Count > 0 ? "累计待领取" : "暂无待领取奖励";
         int columns = Mathf.Min(3, Mathf.Max(1, rewards.Count));
         float gridLeft = (contentWidth - (columns * cardWidth + (columns - 1) * gap)) * 0.5f;
         for (int index = 0; index < rewardCards.Count; index++)
         {
             RewardCard card = rewardCards[index];
             card.root.gameObject.SetActive(index < rewards.Count);
+            Image cardBackground = card.root.GetComponent<Image>();
+            if (cardBackground != null) cardBackground.enabled = false;
+            Outline cardBorder = card.root.GetComponent<Outline>();
+            if (cardBorder != null) cardBorder.enabled = false;
             if (index >= rewards.Count) continue;
             KeyValuePair<string, int> reward = rewards[index];
             string name = rewardNames.TryGetValue(reward.Key, out string displayName) && !string.IsNullOrWhiteSpace(displayName)
                 ? displayName : "奖励";
             Sprite icon = rewardIcons != null ? rewardIcons.Find(reward.Key) ?? rewardIcons.Find(name) : null;
+            if(assetMetadata!=null&&assetMetadata.TryGetValue(reward.Key,out IdleAdventureRewardItemResponse asset)) icon=AdventureRewardPresentation.Icon(asset);
             Place(card.root, gridLeft + (index % columns) * (cardWidth + gap), gridTop + (index / columns) * (cardHeight + gap), cardWidth, cardHeight);
             card.icon.sprite = icon;
             card.icon.gameObject.SetActive(icon != null);
@@ -202,8 +211,8 @@ public sealed class IdleAdventureStageEndPanel : MonoBehaviour
             card.quantity.alignment = TextAlignmentOptions.MidlineLeft;
             if (icon != null)
             {
-                Place(card.icon.rectTransform, 10f, 16f, 52f, 52f);
-                Place(card.quantity.rectTransform, 69f, 15f, 113f, 54f);
+                Place(card.icon.rectTransform, 10f, 6f, 52f, 52f);
+                Place(card.quantity.rectTransform, 69f, 5f, cardWidth - 77f, 54f);
             }
             else
             {
@@ -212,13 +221,13 @@ public sealed class IdleAdventureStageEndPanel : MonoBehaviour
                 card.fallbackName.enableAutoSizing = true;
                 card.fallbackName.fontSizeMin = 16f;
                 card.fallbackName.fontSizeMax = 20f;
-                Place(card.fallbackName.rectTransform, 9f, 8f, 172f, 34f);
-                Place(card.quantity.rectTransform, 9f, 44f, 172f, 31f);
+                Place(card.fallbackName.rectTransform, 9f, 2f, cardWidth - 18f, 30f);
+                Place(card.quantity.rectTransform, 9f, 32f, cardWidth - 18f, 30f);
                 card.quantity.alignment = TextAlignmentOptions.Center;
             }
         }
         int rows = rewards.Count == 0 ? 0 : (rewards.Count + columns - 1) / columns;
-        float contentHeight = Mathf.Max(232f, gridTop + rows * (cardHeight + gap));
+        float contentHeight = Mathf.Max(96f, gridTop + rows * (cardHeight + gap) - gap);
         rewardContent.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, contentHeight);
     }
 

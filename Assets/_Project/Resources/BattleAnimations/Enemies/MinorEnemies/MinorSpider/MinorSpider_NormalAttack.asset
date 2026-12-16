@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: MinorSpider_NormalAttack
   m_EditorClassIdentifier: ''
   sequenceId: MinorSpider_NormalAttack
+  audioMasterGain: 0.82945940
   sourceFolder: Docs\怪物动画\普攻_三只怪物_预览x3.mp4
   action: 2
   frameRate: 24.0
@@ -309,7 +310,7 @@ MonoBehaviour:
   drawInFrontOfTarget: 1
   releaseFrame: 54
   audioCues:
-  - clip: {fileID: 8300000, guid: e7e206266ec79d847b29cff27389cef6, type: 3}
+  - clip: {fileID: 8300000, guid: 1debb9fd6771544fb543f9ec4843a8ff, type: 3}
     startFrame: 0
     endFrame: 73
     volume: 0.8

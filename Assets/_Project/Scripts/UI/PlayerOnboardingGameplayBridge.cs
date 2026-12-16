@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Reflection;
 using UnityEngine;
@@ -11,13 +11,14 @@ using UnityEngine.UI;
 /// Invoked by the imported UI assembly through its reflection boundary.
 /// </summary>
 [Preserve]
-public sealed class PlayerOnboardingGameplayBridge : MonoBehaviour
+public sealed partial class PlayerOnboardingGameplayBridge : MonoBehaviour
 {
     private static PlayerOnboardingGameplayBridge _instance;
     private Step _step;
     private LandSlotController _slot;
     private LandConfig _land;
     private RectTransform _worldTarget;
+    private RectTransform _dragSource;
     private Canvas _canvas;
     private Button _placeButton;
     private Image _targetImage;
@@ -37,6 +38,27 @@ public sealed class PlayerOnboardingGameplayBridge : MonoBehaviour
     [Preserve]
     public static string CurrentHint => _instance != null ? _instance._hint : null;
     private static MethodInfo notifyBusinessSucceeded;
+    private static MethodInfo notifyActionSucceeded;
+
+    [Preserve]
+    public static RectTransform DragDestination => _instance != null && _instance._step != null
+        && _instance._step.stepCode == "PLACE_FARM_LAND" && _instance._worldTarget != null
+        && _instance._worldTarget.gameObject.activeInHierarchy && !_instance._worldTargetClickable
+        ? _instance._worldTarget : null;
+
+    public static void NotifyActionSucceeded(string actionKey)
+    {
+        if (notifyActionSucceeded == null)
+            foreach (Assembly assembly in AppDomain.CurrentDomain.GetAssemblies())
+            {
+                Type manager = assembly.GetType("PlayerOnboardingManager", false);
+                if (manager == null) continue;
+                notifyActionSucceeded = manager.GetMethod("NotifyActionSucceeded", BindingFlags.Public | BindingFlags.Static);
+                break;
+            }
+        try { notifyActionSucceeded?.Invoke(null, new object[] { actionKey }); }
+        catch (Exception exception) { Debug.LogWarning("Onboarding refresh failed: " + exception.GetBaseException().Message); }
+    }
 
     [Preserve]
     public static bool OpenPage(string actionKey, int playerId, string token)
@@ -75,12 +97,49 @@ public sealed class PlayerOnboardingGameplayBridge : MonoBehaviour
     }
 
     [Preserve]
+    public static void OpenBuildingReminder(long buildingConfigId,int playerId,string token)
+    {
+        var service=BackendGameService.EnsureInstance();
+        service.StartCoroutine(OpenBuildingReminderRoutine(buildingConfigId,playerId,token));
+    }
+    private static IEnumerator OpenBuildingReminderRoutine(long buildingConfigId,int playerId,string token)
+    {
+        if(!IsSessionCurrent(playerId,token)) yield break;
+        if(SceneManager.GetActiveScene().name!="Simulation management mode")
+        {
+            ContentRequest request=GameContent.LoadSceneAsync("Simulation management mode");
+            while(!request.isDone) yield return null;
+        }
+        float deadline=Time.realtimeSinceStartup+12;
+        while(IsSessionCurrent(playerId,token)&&Time.realtimeSinceStartup<deadline)
+        {
+            BuildingManager manager=BuildingManager.Instance;
+            LandInfoPanel panel=LandInfoPanel.Instance;
+            if(manager!=null&&panel!=null)
+            {
+                BuildingConfig desired=null;
+                foreach(BuildingConfig config in manager.AvailableBuildings) if(config!=null&&config.buildingId==buildingConfigId) desired=config;
+                foreach(LandSlotController slot in FindObjectsOfType<LandSlotController>())
+                    if(slot.IsBuilt&&!slot.HasBuilding&&(desired==null||slot.AllowsBuildingType(desired)))
+                    { panel.Show(slot); panel.OpenReminderBuildingList(buildingConfigId); yield break; }
+            }
+            yield return null;
+        }
+        if(IsSessionCurrent(playerId,token))
+        {
+            var button=GameObject.Find("BuildButton")?.GetComponent<Button>();
+            if(button!=null) button.onClick.Invoke();
+        }
+    }
+
+    [Preserve]
     public static bool IsPresentationSuspended(string stepJson, int playerId, string token)
     {
         if (!IsSessionCurrent(playerId, token)) return false;
         Step step = JsonUtility.FromJson<Step>(stepJson);
-        if (step == null || step.actionKey != "OPEN_ADVENTURE") return false;
+        if (step == null) return false;
         IdleAdventureModeController controller = FindFirstObjectByType<IdleAdventureModeController>();
+        if (controller != null && string.IsNullOrEmpty(step.actionKey)) return controller.IsOnboardingPagePlaybackActive;
         return controller != null && controller.IsOnboardingBattlePresentationActive;
     }
 
@@ -134,8 +193,33 @@ public sealed class PlayerOnboardingGameplayBridge : MonoBehaviour
     public static bool IsStepReady(string stepCode, int playerId, string token)
     {
         if (!IsSessionCurrent(playerId, token)) return false;
+        if (stepCode == "OPEN_HOME_MAP" && (_instance == null || !_instance.isActiveAndEnabled))
+        {
+            MapManager map = MapManager.Instance;
+            if (map == null || !map.isActiveAndEnabled || map.gameObject.scene.name != "Simulation management mode") return false;
+            _instance = map.GetComponent<PlayerOnboardingGameplayBridge>() ?? map.gameObject.AddComponent<PlayerOnboardingGameplayBridge>();
+            _instance._playerId = playerId;
+            _instance._token = token;
+        }
         if (_instance == null || !_instance.isActiveAndEnabled || !_instance.IsHomeMapReady()) return false;
         if (stepCode == "OPEN_HOME_MAP") return true;
+        if (_instance._step != null && _instance._step.stepCode == stepCode && stepCode == "INTRO")
+        {
+            if (_instance._step.actionKey == "OPEN_EXPANSION")
+                return LandSlotPurchasePanel.Instance != null && LandSlotPurchasePanel.Instance.IsOnboardingReady(_instance._slot);
+            if (_instance._step.actionKey == "OPEN_NPC_SETTLEMENT")
+            {
+                RectTransform target = LandInfoPanel.Instance != null
+                    ? LandInfoPanel.Instance.ResolveSettlementOnboardingTarget(_instance._slot) : null;
+                return target != null && target.name.StartsWith("NPC Item ", StringComparison.Ordinal);
+            }
+        }
+        if (_instance._step != null && _instance._step.stepCode == stepCode
+            && _instance._step.actionKey == "OPEN_SUPPLY" && _instance._step.completionType == "CLIENT_ACK")
+        {
+            ProductionWorkTimePanel panel = FindFirstObjectByType<ProductionWorkTimePanel>();
+            return panel != null && panel.IsOnboardingOverviewReady;
+        }
         return stepCode == "FOCUS_FREE_LAND" && _instance._step != null
             && _instance._step.stepCode == stepCode && _instance._worldTarget != null
             && _instance._worldTarget.gameObject.activeInHierarchy && _instance._slot != null;
@@ -143,9 +227,15 @@ public sealed class PlayerOnboardingGameplayBridge : MonoBehaviour
 
     private RectTransform Resolve(Step step)
     {
-        if (_step == null || _step.stepCode != step.stepCode || _step.actionKey != step.actionKey)
+        if (_step == null || _step.stepCode != step.stepCode || _step.actionKey != step.actionKey
+            || JsonUtility.ToJson(_step.businessContext) != JsonUtility.ToJson(step.businessContext))
         {
-            _slot = null;
+            bool keepFeatureSlot = _step != null && _step.actionKey == step.actionKey
+                && JsonUtility.ToJson(_step.businessContext) == JsonUtility.ToJson(step.businessContext)
+                && MatchesFeatureSlot(_slot, step.actionKey);
+            _hint = null;
+            _worldTargetClickable = false;
+            if (!keepFeatureSlot) _slot = null;
             _land = null;
             _focusedStep = null;
             _settlementLookupVersion++;
@@ -154,11 +244,31 @@ public sealed class PlayerOnboardingGameplayBridge : MonoBehaviour
             if (_worldTarget != null) _worldTarget.gameObject.SetActive(false);
         }
         _step = step;
+        long targetScene = step.businessContext?.landSlotTarget?.sceneId ?? 0;
+        if (targetScene > 0 && BackendGameService.Instance?.CurrentSceneId != targetScene)
+        {
+            if (_worldTarget != null) _worldTarget.gameObject.SetActive(false);
+            _hint = "先关闭建筑窗口，再用场景切换按钮前往目标场景";
+            if (LandInfoPanel.Instance != null && LandInfoPanel.Instance.HasOpenPanel)
+                return LandInfoPanel.Instance.ResolveOnboardingCloseTarget();
+            return SimulationSceneSwitcher.Instance?.ResolveSceneGuideTarget(targetScene);
+        }
         if (!EnsureHomeMap()) return null;
+        if (step.actionKey == "OPEN_EXPANSION" && LandInfoPanel.Instance != null && LandInfoPanel.Instance.HasOpenPanel)
+        {
+            // The synthetic world hit area renders above map windows. Do not
+            // enable it until the player dismisses the previous building window.
+            _worldTargetClickable = false;
+            if (_worldTarget != null) _worldTarget.gameObject.SetActive(false);
+            _hint = "先点击「×」关闭当前建筑窗口，再解锁新的地块";
+            return LandInfoPanel.Instance.ResolveOnboardingCloseTarget();
+        }
         if (step.actionKey == "OPEN_SUPPLY")
         {
             ProductionWorkTimePanel supply = FindFirstObjectByType<ProductionWorkTimePanel>();
-            return supply != null ? supply.ResolveOnboardingTarget() : null;
+            RectTransform target = supply != null ? supply.ResolveOnboardingTarget(step.completionType == "CLIENT_ACK") : null;
+            _hint = supply != null ? supply.OnboardingHint : "正在准备补充工时入口";
+            return target;
         }
         if (step.actionKey == "OPEN_PRODUCTION" || step.actionKey == "OPEN_EXPANSION" || step.actionKey == "OPEN_NPC_SETTLEMENT")
             return ResolveFeatureTarget(step);
@@ -169,7 +279,7 @@ public sealed class PlayerOnboardingGameplayBridge : MonoBehaviour
         if (!freeLand && !start && !complete) return null;
         Context context = step.businessContext;
         if (!freeLand && (context == null || context.playerLandId <= 0
-            || context.buildingConfigId <= 0 || (complete && context.playerBuildingId <= 0))) return null;
+            || context.buildingConfigId <= 0)) return null;
         if (step.stepCode == "PLACE_FARM_LAND")
         {
             if (context == null || context.landConfigId <= 0) return null;
@@ -192,14 +302,20 @@ public sealed class PlayerOnboardingGameplayBridge : MonoBehaviour
         _hint = null;
         if (!freeLand)
         {
+            // A successful build response can arrive before the next guide snapshot. Continue
+            // against that same server-owned farm instead of pointing at the now-hidden Build button.
+            complete |= start && _slot.CurrentBuilding != null;
             LandInfoPanel panel = LandInfoPanel.Instance;
-            if (complete)
+            if (complete && _slot.CurrentBuilding == null)
             {
-                // 建造倒计时结束后客户端会自动完成；这里只提示等待，到点时再补一次完成请求
                 if (_worldTarget != null) _worldTarget.gameObject.SetActive(false);
-                _hint = _slot.IsBuildingInProgress && _slot.BuildingRemainingSeconds > 0f
-                    ? "农场建造中，还需 " + Mathf.CeilToInt(_slot.BuildingRemainingSeconds) + " 秒，完成后自动进入下一步"
-                    : "农场即将完成，请稍候";
+                _hint = "正在同步农场建造状态，请稍候";
+                return null;
+            }
+            if (complete && (!_slot.IsBuildingInProgress || _slot.BuildingRemainingSeconds <= 0f))
+            {
+                if (_worldTarget != null) _worldTarget.gameObject.SetActive(false);
+                _hint = _slot.IsBuildingInProgress ? "农场即将完成，请稍候" : "农场已建成，正在同步引导进度";
                 if (_slot.IsBuildingInProgress && _slot.BuildingRemainingSeconds <= 0f && BuildingManager.Instance != null
                     && Time.unscaledTime >= _nextAutoCompleteAt)
                 {
@@ -211,11 +327,11 @@ public sealed class PlayerOnboardingGameplayBridge : MonoBehaviour
             if (panel != null && panel.IsShowing(_slot))
             {
                 if (_worldTarget != null) _worldTarget.gameObject.SetActive(false);
-                RectTransform control = panel.ResolveOnboardingTarget(_slot, context.buildingConfigId, false, out _hint);
+                RectTransform control = panel.ResolveOnboardingTarget(_slot, context.buildingConfigId, complete, out _hint);
                 return control;
             }
             // 地块档案还没打开：高亮这块地，玩家点它打开档案
-            _hint = "点击刚放好的地块，打开地块档案";
+            _hint = complete ? "点击正在建造的农场，学习使用万能彩墨加速建造" : "点击刚放好的地块，打开地块档案";
             EnsureWorldTarget();
             _worldTargetClickable = true;
             _worldTarget.gameObject.SetActive(true);
@@ -226,17 +342,19 @@ public sealed class PlayerOnboardingGameplayBridge : MonoBehaviour
         if (step.stepCode == "PLACE_FARM_LAND")
         {
             BuildPanelController buildPanel = FindFirstObjectByType<BuildPanelController>();
+            _dragSource = null;
             if (buildPanel != null && !buildPanel.IsOpen)
             {
                 // 第一下：点「建造」打开地块栏
                 if (_worldTarget != null) _worldTarget.gameObject.SetActive(false);
                 GameObject build = GameObject.Find("BuildButton");
                 _hint = "点击「建造」，打开地块栏";
-                return build != null ? build.transform as RectTransform : null;
+                return build != null ? (build.transform.Find("SmallIcon") ?? build.transform) as RectTransform : null;
             }
             RectTransform item = buildPanel != null && context != null ? buildPanel.FindLandItem(context.landConfigId) : null;
             if (item != null)
             {
+                _dragSource = item;
                 // 第二下：按住颜料罐拖到空地上。空地只做落点提示，不接收点击，以免挡住拖拽
                 EnsureWorldTarget();
                 _worldTargetClickable = false;
@@ -246,6 +364,9 @@ public sealed class PlayerOnboardingGameplayBridge : MonoBehaviour
                 _hint = "按住「" + (_land != null ? _land.landName : "地块") + "」颜料罐，拖到发光的空地上松开";
                 return item;
             }
+            if (_worldTarget != null) _worldTarget.gameObject.SetActive(false);
+            _hint = "正在等待可用地块列表，颜料罐显示后即可拖动";
+            return null;
         }
         EnsureWorldTarget();
         _worldTargetClickable = step.stepCode != "PLACE_FARM_LAND";
@@ -270,18 +391,65 @@ public sealed class PlayerOnboardingGameplayBridge : MonoBehaviour
                 foreach (LandSlotController candidate in FindObjectsOfType<LandSlotController>())
                 {
                     if (!MatchesFeatureSlot(candidate, step.actionKey)) continue;
-                    if (_slot == null || candidate.SlotId < _slot.SlotId) _slot = candidate;
+                    bool preferred = step.actionKey == "OPEN_EXPANSION" && LandSlotPurchasePanel.CanAfford(candidate);
+                    bool currentPreferred = _slot != null && step.actionKey == "OPEN_EXPANSION" && LandSlotPurchasePanel.CanAfford(_slot);
+                    if (_slot == null || preferred && !currentPreferred || preferred == currentPreferred && candidate.SlotId < _slot.SlotId)
+                        _slot = candidate;
                 }
             }
         }
-        if (_slot == null) return null;
+        if (_slot == null)
+        {
+            _hint = step.actionKey == "OPEN_PRODUCTION" ? "等待农场产物成熟；出现悬浮产物后，点击产物即可收取" : step.actionKey == "OPEN_EXPANSION" ? "当前没有满足等级和开放条件的待解锁地块。提升等级或完成前置解锁后，再继续学习解锁。"
+                : "正在查找已建成且可入驻的建筑与居民，请稍候";
+            if (_worldTarget != null) _worldTarget.gameObject.SetActive(false);
+            return null;
+        }
         PlayerPrefs.SetInt("weijun.onboarding.slotId", _slot.SlotId);
         FocusSlotOnce();
         if (step.actionKey == "OPEN_EXPANSION")
-            return LandSlotPurchasePanel.EnsureInstance().ResolveOnboardingTarget(_slot);
+        {
+            LandSlotPurchasePanel purchase = LandSlotPurchasePanel.Instance;
+            if (purchase != null && purchase.IsShowing(_slot))
+            {
+                if (_worldTarget != null) _worldTarget.gameObject.SetActive(false);
+                RectTransform target = purchase.ResolveOnboardingTarget(_slot);
+                _hint = purchase.OnboardingHint;
+                return target;
+            }
+            _hint = _slot.IsPurificationAvailable
+                ? "点击箭头指向的污染地块，先查看净化所需材料和持有数量"
+                : "点击箭头指向的未解锁地块，先查看购买费用和当前余额";
+            EnsureWorldTarget();
+            _worldTargetClickable = true;
+            _worldTarget.gameObject.SetActive(true);
+            _placeButton.interactable = true;
+            UpdateWorldTarget();
+            return _worldTarget;
+        }
         if (step.actionKey == "OPEN_NPC_SETTLEMENT")
-            return LandInfoPanel.Instance != null ? LandInfoPanel.Instance.ResolveSettlementOnboardingTarget(_slot) : null;
+        {
+            if (LandInfoPanel.Instance != null && LandInfoPanel.Instance.IsShowing(_slot))
+            {
+                if (_worldTarget != null) _worldTarget.gameObject.SetActive(false);
+                RectTransform resident = LandInfoPanel.Instance.ResolveSettlementOnboardingTarget(_slot);
+                _hint = resident != null && resident.name.StartsWith("NPC Item ", StringComparison.Ordinal)
+                    ? "点击这位居民的头像，安排到当前建筑"
+                    : resident != null ? "点击「分配居民」，打开可入驻的居民列表" : "正在读取可入驻居民，请稍候";
+                return resident;
+            }
+            _hint = "点击高亮建筑，打开地块档案，再分配居民";
+            EnsureWorldTarget();
+            _worldTargetClickable = true;
+            _worldTarget.gameObject.SetActive(true);
+            _placeButton.interactable = true;
+            UpdateWorldTarget();
+            return _worldTarget;
+        }
+        _hint = "点击农场上方发光的悬浮产物，收取本次收成";
+        if (!_slot.TryGetReadyResourceBounds(out _)) return null;
         EnsureWorldTarget();
+        _worldTargetClickable = true;
         _worldTarget.gameObject.SetActive(true);
         _placeButton.interactable = _slot.HasResourceReady;
         UpdateWorldTarget();
@@ -319,19 +487,21 @@ public sealed class PlayerOnboardingGameplayBridge : MonoBehaviour
     private bool MatchesFeatureSlot(LandSlotController slot, string actionKey)
     {
         if (slot == null || !slot.gameObject.activeInHierarchy || slot.gameObject.scene != gameObject.scene) return false;
+        if (actionKey != "OPEN_EXPANSION" && _step?.businessContext?.playerBuildingId > 0
+            && slot.PlayerBuildingId != _step.businessContext.playerBuildingId) return false;
+        SlotTarget target = _step?.businessContext?.landSlotTarget;
+        if (actionKey == "OPEN_EXPANSION" && target != null && target.sceneId > 0)
+        {
+            if (target.minimumClientVersionCode > BackendClientMetadata.GetClientVersionCode()
+                || BackendGameService.Instance?.CurrentSceneId != target.sceneId
+                || slot.GridPosition.x != target.positionX || slot.GridPosition.y != target.positionY) return false;
+            if (_step.uiTargetKey == "LAND_PURIFICATION" && !slot.IsPurificationAvailable) return false;
+            if (_step.businessContext.eventType == "LAND_SLOT_PURCHASED" && !slot.IsPurchaseAvailable) return false;
+        }
         if (actionKey == "OPEN_PRODUCTION") return slot.IsBuildingCompleted && slot.HasResourceReady;
         if (actionKey == "OPEN_NPC_SETTLEMENT") return slot.IsBuildingCompleted && !slot.HasNpc;
-        if (actionKey != "OPEN_EXPANSION" || slot.IsBuilt || !slot.IsPurificationAvailable || slot.PurificationItemAmount <= 0) return false;
-        BackendGameService service = BackendGameService.Instance;
-        if (service == null || service.CurrentInventory == null) return false;
-        foreach (InventoryItemResponse item in service.CurrentInventory)
-        {
-            if (item == null || item.quantity < slot.PurificationItemAmount) continue;
-            if (slot.PurificationItemId > 0 && item.itemId == slot.PurificationItemId
-                || !string.IsNullOrEmpty(slot.PurificationItemKey) && string.Equals(item.itemKey, slot.PurificationItemKey, StringComparison.OrdinalIgnoreCase))
-                return true;
-        }
-        return false;
+        return actionKey == "OPEN_EXPANSION" && !slot.IsBuilt && !slot.IsPlacementUnlocked
+            && (slot.IsPurificationAvailable && slot.PurificationItemAmount > 0 || slot.IsPurchaseAvailable);
     }
 
     private bool MatchesSlot(LandSlotController slot, Context context, bool freeLand)
@@ -363,7 +533,11 @@ public sealed class PlayerOnboardingGameplayBridge : MonoBehaviour
         if (_sceneRequestPending || service == null || !service.IsAuthenticated || service.LandScenes == null) return false;
         foreach (LandSceneResponse scene in service.LandScenes)
             if (scene != null && scene.ResolvedSceneId == service.CurrentSceneId
-                && string.Equals(scene.ResolvedSceneKey, "HOME", StringComparison.OrdinalIgnoreCase)) return true;
+                && (_step?.businessContext?.landSlotTarget?.sceneId > 0
+                    ? scene.ResolvedSceneId == _step.businessContext.landSlotTarget.sceneId
+                    : _step?.actionKey == "OPEN_PRODUCTION" || _step?.actionKey == "OPEN_SUPPLY"
+                        || _step?.actionKey == "OPEN_NPC_SETTLEMENT" || _step?.actionKey == "OPEN_EXPANSION"
+                        || string.Equals(scene.ResolvedSceneKey, "HOME", StringComparison.OrdinalIgnoreCase))) return true;
         return false;
     }
 
@@ -439,6 +613,13 @@ public sealed class PlayerOnboardingGameplayBridge : MonoBehaviour
 
     private void PlaceLand()
     {
+        if (_step != null && _step.actionKey == "OPEN_EXPANSION" && IsHomeMapReady()
+            && MatchesFeatureSlot(_slot, "OPEN_EXPANSION")
+            && PlayerOnboardingInputLock.IsInputAllowed("OPEN_EXPANSION", "LAND_UNLOCK"))
+        {
+            LandSlotPurchasePanel.EnsureInstance().Show(_slot);
+            return;
+        }
         if (_step != null && _step.actionKey == "OPEN_PRODUCTION" && IsHomeMapReady()
             && MatchesFeatureSlot(_slot, _step.actionKey)
             && PlayerOnboardingInputLock.IsInputAllowed("OPEN_PRODUCTION", "PRODUCTION_COLLECT"))
@@ -447,7 +628,8 @@ public sealed class PlayerOnboardingGameplayBridge : MonoBehaviour
             return;
         }
         // 建农场：点高亮的地块 = 打开这块地的档案（和平时点地块一样），不再替玩家直接放地块
-        if (_step != null && _step.stepCode == "START_FARM_BUILD" && _slot != null && LandInfoPanel.Instance != null)
+        if (_step != null && (_step.stepCode == "START_FARM_BUILD" || _step.stepCode == "COMPLETE_FARM_BUILD" || _step.actionKey == "OPEN_NPC_SETTLEMENT")
+            && _slot != null && LandInfoPanel.Instance != null)
             LandInfoPanel.Instance.Show(_slot);
     }
 
@@ -457,12 +639,18 @@ public sealed class PlayerOnboardingGameplayBridge : MonoBehaviour
         bool active = _step != null && PlayerPrefs.GetString("weijun.onboarding.stepCode", string.Empty) == _step.stepCode
             && PlayerPrefs.GetString("weijun.onboarding.actionKey", string.Empty) == (_step.actionKey ?? string.Empty)
             && (_step.stepCode == "PLACE_FARM_LAND" || _step.stepCode == "FOCUS_FREE_LAND" || _step.actionKey == "OPEN_PRODUCTION"
-                || _step.stepCode == "START_FARM_BUILD" && _worldTargetClickable && (LandInfoPanel.Instance == null || !LandInfoPanel.Instance.IsShowing(_slot)))
+                || _step.actionKey == "OPEN_EXPANSION" && _worldTargetClickable
+                    && (LandInfoPanel.Instance == null || !LandInfoPanel.Instance.HasOpenPanel)
+                    && (LandSlotPurchasePanel.Instance == null || !LandSlotPurchasePanel.Instance.IsShowing(_slot))
+                || (_step.stepCode == "START_FARM_BUILD" || _step.stepCode == "COMPLETE_FARM_BUILD" || _step.actionKey == "OPEN_NPC_SETTLEMENT")
+                    && _worldTargetClickable && (LandInfoPanel.Instance == null || !LandInfoPanel.Instance.IsShowing(_slot)))
             && IsHomeMapReady();
+        if (_step != null && _step.actionKey == "OPEN_PRODUCTION")
+            active &= _slot != null && _slot.TryGetReadyResourceBounds(out _);
         if (_step != null && _step.stepCode == "PLACE_FARM_LAND")
         {
             BuildPanelController panel = FindFirstObjectByType<BuildPanelController>();
-            active &= panel != null && panel.IsOpen;   // 地块栏打开后才显示落点
+            active &= panel != null && panel.IsOpen && _dragSource != null && _dragSource.gameObject.activeInHierarchy;
         }
         _worldTarget.gameObject.SetActive(active);
         if (active) UpdateWorldTarget();
@@ -477,8 +665,13 @@ public sealed class PlayerOnboardingGameplayBridge : MonoBehaviour
 
     private void UpdateWorldTarget()
     {
+        if (_targetImage != null) _targetImage.raycastTarget = _worldTargetClickable;
         if (_worldTarget == null || _slot == null || Camera.main == null) return;
         Bounds bounds = _slot.Collider != null ? _slot.Collider.bounds : new Bounds(_slot.CenterWorld, Vector3.one);
+        if (_step != null && _step.actionKey == "OPEN_PRODUCTION")
+        {
+            if (!_slot.TryGetReadyResourceBounds(out bounds)) return;
+        }
         Vector3 minimum = Camera.main.WorldToScreenPoint(bounds.min);
         Vector3 maximum = Camera.main.WorldToScreenPoint(bounds.max);
         _worldTarget.anchoredPosition = (minimum + maximum) * 0.5f;
@@ -495,15 +688,28 @@ public sealed class PlayerOnboardingGameplayBridge : MonoBehaviour
     {
         public string stepCode;
         public string actionKey;
+        public string uiTargetKey;
+        public string completionType;
         public Context businessContext;
     }
 
     [Serializable]
     private sealed class Context
     {
+        public string eventType;
         public long landConfigId;
         public long buildingConfigId;
         public long playerLandId;
         public long playerBuildingId;
+        public SlotTarget landSlotTarget;
+    }
+
+    [Serializable]
+    private sealed class SlotTarget
+    {
+        public long sceneId;
+        public int positionX;
+        public int positionY;
+        public long minimumClientVersionCode;
     }
 }

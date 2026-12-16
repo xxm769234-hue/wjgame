@@ -66,7 +66,8 @@ public partial class GameBoot : MonoBehaviour
             PlayerPrefs.Save();
             ShowError(complianceBlockedMessage);
         }
-        StartCoroutine(LoadClientRuntimePolicy());
+        InitializeChannelButtons();
+        StartCoroutine(InitializeLoginChannels());
     }
 
     private void Update()
@@ -560,6 +561,8 @@ public partial class GameBoot : MonoBehaviour
 
     private void TryLogin()
     {
+        if (!CanUseLegacyLogin()) return;
+        lastLoginWasSteam = false;
         lastLoginWasWeChat = false;
         if (runtimePolicyBlocked || requestRunning || !ValidatePrivacyConsentForAuthentication() || !ValidateAccountAndPassword())
         {
@@ -577,6 +580,8 @@ public partial class GameBoot : MonoBehaviour
 
     private void TryRegister()
     {
+        if (!CanUseLegacyLogin()) return;
+        lastLoginWasSteam = false;
         lastLoginWasWeChat = false;
         if (runtimePolicyBlocked || requestRunning || !ValidatePrivacyConsentForAuthentication() || !ValidateAccountAndPassword())
         {
@@ -603,6 +608,8 @@ public partial class GameBoot : MonoBehaviour
 
     private void TryWeChatLogin()
     {
+        if (!CanUseLegacyLogin()) return;
+        lastLoginWasSteam = false;
         if (runtimePolicyBlocked || requestRunning || !ValidatePrivacyConsentForAuthentication())
         {
             return;
@@ -760,6 +767,13 @@ public partial class GameBoot : MonoBehaviour
 
     private IEnumerator SendAuthRequestCore(string path, string json)
     {
+        if (path != "/user/steam-login")
+        {
+            yield return LoadClientRuntimePolicy(ApiRuntimeConfig.GetConfiguredClientChannel());
+            if (runtimePolicyBlocked || !ClientChannelAccess.LegacyLoginAllowed || !ValidatePrivacyConsentForAuthentication()) yield break;
+        }
+        GameSession.Clear();
+        ApiRuntimeConfig.LoginChannelOverride = path == "/user/steam-login" ? "STEAM" : ApiRuntimeConfig.GetConfiguredClientChannel();
         SetBusyState(true, "正在验证登录信息...");
 
         if (!ApiRequestUtility.TryCreateJsonRequest(
@@ -779,6 +793,11 @@ public partial class GameBoot : MonoBehaviour
             float startedAt = Time.realtimeSinceStartup;
             Debug.Log("[LoginTiming] Backend request started: " + path);
             yield return request.SendWebRequest();
+            if (path == "/user/steam-login" && !IsSteamLoginIdentityCurrent())
+            {
+                SetBusyState(false, "Steam 账号已变化，请重新登录");
+                yield break;
+            }
             Debug.Log($"[LoginTiming] Backend request completed in {Time.realtimeSinceStartup - startedAt:F2}s; HTTP {request.responseCode}; result {request.result}.");
 
             ApiResponse response = null;
@@ -904,7 +923,7 @@ public partial class GameBoot : MonoBehaviour
         }
     }
 
-    private IEnumerator LoadClientRuntimePolicy()
+    private IEnumerator LoadClientRuntimePolicy(string channel = null)
     {
         if (runtimePolicyBlocked)
         {
@@ -915,7 +934,7 @@ public partial class GameBoot : MonoBehaviour
         string path = string.Format(
             CultureInfo.InvariantCulture,
             "/client/runtime-policy?platform=UNITY&channel={0}&versionCode={1}",
-            UnityWebRequest.EscapeURL(ApiRuntimeConfig.GetClientChannel()),
+            UnityWebRequest.EscapeURL(channel ?? ApiRuntimeConfig.GetClientChannel()),
             ApiRuntimeConfig.GetClientVersionCode());
         if (!ApiRequestUtility.TryCreateGet(path, false, out UnityWebRequest request, out string error))
         {
@@ -925,6 +944,7 @@ public partial class GameBoot : MonoBehaviour
 
         using (request)
         {
+            if (!string.IsNullOrEmpty(channel)) request.SetRequestHeader("X-Client-Channel", channel);
             yield return request.SendWebRequest();
             ClientRuntimePolicyApiResponse response = null;
             try
@@ -1065,6 +1085,10 @@ public partial class GameBoot : MonoBehaviour
             Mathf.Clamp(user.experienceProgressBps, 0, 10000),
             user.maxLevel,
             user.economyFrozen);
+        GameSession.SetLoginChannel(lastLoginWasSteam ? "STEAM" : ApiRuntimeConfig.GetConfiguredClientChannel(),
+            lastLoginWasSteam ? steamLoginUser : string.Empty, lastLoginWasSteam ? steamLoginAppId : 0,
+            lastLoginWasSteam ? steamLoginEnvironment : string.Empty);
+        ApiRuntimeConfig.LoginChannelOverride = null;
         PlayerPrefs.SetString("PlayerAvatarUrl", user.avatarUrl ?? string.Empty);
         PlayerPrefs.SetString("PlayerAvatarSource", user.avatarSource ?? "DEFAULT");
         PlayerPrefs.SetString("PlayerAvatarCode", user.avatarCode ?? string.Empty);
@@ -1103,6 +1127,7 @@ public partial class GameBoot : MonoBehaviour
         if (weChatButton != null) weChatButton.interactable = !busy;
         if (privacyConsentToggle != null) privacyConsentToggle.interactable = !busy && !runtimePolicyBlocked;
         if (privacyPolicyButton != null) privacyPolicyButton.interactable = !busy;
+        ApplyChannelAvailability();
 
         SetStatus(message, busy ? MutedTextColor : ErrorColor);
     }

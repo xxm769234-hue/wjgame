@@ -1,0 +1,2177 @@
+fileFormatVersion: 2
+guid: 6c86a98dca7354df8a765ba40a761d2f
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 100
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0000
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1001
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 913a129961d155e79572e3f19c2dfa94
+      internalID: 21300000
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0001
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 1001
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f0aeae4da525be8b65681a515b27ea1
+      internalID: 21300002
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0002
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 1001
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9823314c5d8f53bea2d563826414069d
+      internalID: 21300004
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0003
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 1001
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1340f4c6c8c255f5b39e08312b533004
+      internalID: 21300006
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0004
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 1001
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc685848bde2574a94a6904576936662
+      internalID: 21300008
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0005
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 1001
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abe943d7e2ff52a691a9d5345ef2c018
+      internalID: 21300010
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0006
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 1001
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31466092faca5de5b51f76aae1dfc645
+      internalID: 21300012
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0007
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 1001
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5f8e9d1baf751dd8e8854aa02fddf52
+      internalID: 21300014
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0008
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 1001
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c04e114cb575465a7af242387019c40
+      internalID: 21300016
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0009
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 1001
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bba89df1fbf854e4ac6646332f5f3f10
+      internalID: 21300018
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0010
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 1001
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9b806b1f00154589a4f6335cc806a2f
+      internalID: 21300020
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0011
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 1001
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a2ba9f7b464570e8b0a922d438186fd
+      internalID: 21300022
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0012
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 1001
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24f306d452c75d6894fc7ee5bda5a1d0
+      internalID: 21300024
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0013
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 1001
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfe87820a3b252f180c0cf64a1f1f36d
+      internalID: 21300026
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0014
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 987
+        width: 21
+        height: 15
+      alignment: 9
+      pivot:
+        x: 2.9047619047619047
+        y: -3.1333333333333337
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41300120ee385912b715b367cd0a2c23
+      internalID: 21300028
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0015
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 686
+        width: 230
+        height: 316
+      alignment: 9
+      pivot:
+        x: 0.21739130434782608
+        y: 0.3322784810126582
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95203582d03e5e0eb1d9a99d9170a4e1
+      internalID: 21300030
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0016
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 869
+        width: 174
+        height: 133
+      alignment: 9
+      pivot:
+        x: 0.1781609195402299
+        y: 0.06766917293233088
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa4caceb7cbb594d8a26381adf90c4b2
+      internalID: 21300032
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0017
+      rect:
+        serializedVersion: 2
+        x: 509
+        y: 894
+        width: 176
+        height: 108
+      alignment: 9
+      pivot:
+        x: 0.08522727272727272
+        y: 0.0092592592592593
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3fcae5af4ae5ff89fdd232e2bb50095
+      internalID: 21300034
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0018
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 926
+        width: 188
+        height: 76
+      alignment: 9
+      pivot:
+        x: 0.03723404255319149
+        y: -0.23684210526315796
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a970dbf7ed352179ee9ae4ec447b3ae
+      internalID: 21300036
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0019
+      rect:
+        serializedVersion: 2
+        x: 881
+        y: 926
+        width: 210
+        height: 76
+      alignment: 9
+      pivot:
+        x: 0.06666666666666667
+        y: -0.23684210526315796
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 578bd0f5893e57c580a4292fe0a3855f
+      internalID: 21300038
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0020
+      rect:
+        serializedVersion: 2
+        x: 1095
+        y: 927
+        width: 218
+        height: 75
+      alignment: 9
+      pivot:
+        x: 0.03669724770642202
+        y: -0.24
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0e8c7d566ab5876a23b38cc5b38a9c5
+      internalID: 21300040
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0021
+      rect:
+        serializedVersion: 2
+        x: 1317
+        y: 931
+        width: 226
+        height: 71
+      alignment: 9
+      pivot:
+        x: 0.008849557522123894
+        y: -0.23943661971830976
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3252aef2c36f53ceb2f5fb3e6acb85eb
+      internalID: 21300042
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0022
+      rect:
+        serializedVersion: 2
+        x: 1547
+        y: 931
+        width: 249
+        height: 71
+      alignment: 9
+      pivot:
+        x: 0.040160642570281124
+        y: -0.23943661971830976
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c896661c749584284fa61c5e02396d7
+      internalID: 21300044
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0023
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 613
+        width: 251
+        height: 69
+      alignment: 9
+      pivot:
+        x: 0.0
+        y: -0.2318840579710144
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6ba431b82f25026a82cb7451201711a
+      internalID: 21300046
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0024
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 613
+        width: 261
+        height: 69
+      alignment: 9
+      pivot:
+        x: -0.019157088122605363
+        y: -0.2318840579710144
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbb6a2cc6e25557faede053d40b705ef
+      internalID: 21300048
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0025
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 613
+        width: 262
+        height: 69
+      alignment: 9
+      pivot:
+        x: -0.061068702290076333
+        y: -0.2318840579710144
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63ed04bd47ec560f80e0b501ce05f3ea
+      internalID: 21300050
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0026
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 612
+        width: 265
+        height: 70
+      alignment: 9
+      pivot:
+        x: -0.10566037735849057
+        y: -0.22857142857142865
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a02b6ab909853db858b3c6c091a502d
+      internalID: 21300052
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0027
+      rect:
+        serializedVersion: 2
+        x: 1057
+        y: 611
+        width: 272
+        height: 71
+      alignment: 9
+      pivot:
+        x: -0.1213235294117647
+        y: -0.21126760563380276
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a9d05b5d9cf5765b8d21121fa93b8aa
+      internalID: 21300054
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0028
+      rect:
+        serializedVersion: 2
+        x: 1333
+        y: 610
+        width: 274
+        height: 72
+      alignment: 9
+      pivot:
+        x: -0.16423357664233576
+        y: -0.20833333333333326
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d6ae8b4a221597ba3e760709adb03a6
+      internalID: 21300056
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0029
+      rect:
+        serializedVersion: 2
+        x: 1611
+        y: 609
+        width: 277
+        height: 73
+      alignment: 9
+      pivot:
+        x: -0.19855595667870035
+        y: -0.20547945205479445
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 080821375e48514ea983702d82c54337
+      internalID: 21300058
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0030
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 530
+        width: 281
+        height: 75
+      alignment: 9
+      pivot:
+        x: -0.2313167259786477
+        y: -0.19999999999999996
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a47ae3fc3895a5da8ee7aeadab8aa35
+      internalID: 21300060
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0031
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 526
+        width: 279
+        height: 79
+      alignment: 9
+      pivot:
+        x: -0.2867383512544803
+        y: -0.1898734177215189
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9285e804c9f8555fa0ce8c1b0ad1e9f6
+      internalID: 21300062
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0032
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 525
+        width: 275
+        height: 80
+      alignment: 9
+      pivot:
+        x: -0.3527272727272727
+        y: -0.1875
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a4ce737c26b5dc3bdb8d66185c23f88
+      internalID: 21300064
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0033
+      rect:
+        serializedVersion: 2
+        x: 849
+        y: 523
+        width: 273
+        height: 82
+      alignment: 9
+      pivot:
+        x: -0.42124542124542125
+        y: -0.18292682926829262
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0adcc1627c2b5e97978aa690e96f8d87
+      internalID: 21300066
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0034
+      rect:
+        serializedVersion: 2
+        x: 1126
+        y: 523
+        width: 268
+        height: 82
+      alignment: 9
+      pivot:
+        x: -0.4925373134328358
+        y: -0.18292682926829262
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99c8a0dd71c05c9d8a1db00112d73232
+      internalID: 21300068
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0035
+      rect:
+        serializedVersion: 2
+        x: 1398
+        y: 524
+        width: 260
+        height: 81
+      alignment: 9
+      pivot:
+        x: -0.5846153846153846
+        y: -0.18518518518518512
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 304b8f6f49ca588c81129c5bfad946aa
+      internalID: 21300070
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0036
+      rect:
+        serializedVersion: 2
+        x: 1662
+        y: 524
+        width: 258
+        height: 81
+      alignment: 9
+      pivot:
+        x: -0.6472868217054264
+        y: -0.1728395061728396
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82dec9a72d0e5308914eedaeb8c86783
+      internalID: 21300072
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0037
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 438
+        width: 254
+        height: 81
+      alignment: 9
+      pivot:
+        x: -0.7204724409448819
+        y: -0.1728395061728396
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0542c256dde855d09ba4bf9c9cc5c53a
+      internalID: 21300074
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0038
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 436
+        width: 185
+        height: 83
+      alignment: 9
+      pivot:
+        x: -1.4
+        y: -0.15662650602409633
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b174eea970e5abea4b12a22fbae84aa
+      internalID: 21300076
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0039
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 397
+        width: 218
+        height: 122
+      alignment: 9
+      pivot:
+        x: -1.114678899082569
+        y: 0.040983606557377095
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64a31d7922bb533a9b1cf4b3edc05eb6
+      internalID: 21300078
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0040
+      rect:
+        serializedVersion: 2
+        x: 671
+        y: 381
+        width: 211
+        height: 138
+      alignment: 9
+      pivot:
+        x: -1.2180094786729858
+        y: 0.09420289855072461
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecb09c0ff4c5527a8d189da2762fc89d
+      internalID: 21300080
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0041
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 374
+        width: 209
+        height: 145
+      alignment: 9
+      pivot:
+        x: -1.2344497607655502
+        y: 0.1103448275862069
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb248f1a224a57b2a2574bc00986b28c
+      internalID: 21300082
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0042
+      rect:
+        serializedVersion: 2
+        x: 1099
+        y: 366
+        width: 195
+        height: 153
+      alignment: 9
+      pivot:
+        x: -1.3435897435897435
+        y: 0.13725490196078427
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94786b5157655ee48b46724566f99dda
+      internalID: 21300084
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0043
+      rect:
+        serializedVersion: 2
+        x: 1298
+        y: 363
+        width: 199
+        height: 156
+      alignment: 9
+      pivot:
+        x: -1.2964824120603016
+        y: 0.14743589743589747
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 147a564eb338587cb1b51044968cbb5b
+      internalID: 21300086
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0044
+      rect:
+        serializedVersion: 2
+        x: 1501
+        y: 370
+        width: 199
+        height: 149
+      alignment: 9
+      pivot:
+        x: -1.2964824120603016
+        y: 0.16778523489932884
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f0b7f81f2bb5c81b4b383b291f30656
+      internalID: 21300088
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0045
+      rect:
+        serializedVersion: 2
+        x: 1704
+        y: 353
+        width: 178
+        height: 166
+      alignment: 9
+      pivot:
+        x: -1.5617977528089888
+        y: 0.1686746987951807
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1de457d4d68b5d129fc886767f77b5a6
+      internalID: 21300090
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0046
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 181
+        width: 180
+        height: 168
+      alignment: 9
+      pivot:
+        x: -1.5333333333333334
+        y: 0.17261904761904767
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d231cabeb6de59079309be9096f801dd
+      internalID: 21300092
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0047
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 178
+        width: 182
+        height: 171
+      alignment: 9
+      pivot:
+        x: -1.5054945054945055
+        y: 0.18128654970760238
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e56796d8b48f5a80a68c603245fb6b4b
+      internalID: 21300094
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0048
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 173
+        width: 186
+        height: 176
+      alignment: 9
+      pivot:
+        x: -1.456989247311828
+        y: 0.1875
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8807cda7bcfc5674aae91d5130017858
+      internalID: 21300096
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0049
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 173
+        width: 187
+        height: 176
+      alignment: 9
+      pivot:
+        x: -1.4438502673796791
+        y: 0.1875
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bd4baa8583a5329a2efa4c451a47d9c
+      internalID: 21300098
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0050
+      rect:
+        serializedVersion: 2
+        x: 753
+        y: 191
+        width: 187
+        height: 158
+      alignment: 9
+      pivot:
+        x: -1.4331550802139037
+        y: 0.2215189873417721
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3947424168156ada190d6d38c66ec36
+      internalID: 21300100
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0051
+      rect:
+        serializedVersion: 2
+        x: 944
+        y: 166
+        width: 187
+        height: 183
+      alignment: 9
+      pivot:
+        x: -1.427807486631016
+        y: 0.20218579234972678
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f1c63663eab5300a14cd1a216121d34
+      internalID: 21300102
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0052
+      rect:
+        serializedVersion: 2
+        x: 1135
+        y: 164
+        width: 179
+        height: 185
+      alignment: 9
+      pivot:
+        x: -1.541899441340782
+        y: 0.20540540540540542
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f90e71d79865e02864ac4b4f28b9b1a
+      internalID: 21300104
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0053
+      rect:
+        serializedVersion: 2
+        x: 1318
+        y: 185
+        width: 180
+        height: 164
+      alignment: 9
+      pivot:
+        x: -1.5277777777777777
+        y: 0.23780487804878048
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 595dc66d36fc5b4f98e9105aac766812
+      internalID: 21300106
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0054
+      rect:
+        serializedVersion: 2
+        x: 1502
+        y: 160
+        width: 181
+        height: 189
+      alignment: 9
+      pivot:
+        x: -1.5138121546961325
+        y: 0.21164021164021163
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc5177200f425ba4bcb3edec31c5166a
+      internalID: 21300108
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0055
+      rect:
+        serializedVersion: 2
+        x: 1687
+        y: 201
+        width: 183
+        height: 148
+      alignment: 9
+      pivot:
+        x: -1.4918032786885247
+        y: 0.14864864864864868
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a38022d68ff579bb49dd4fec40e846f
+      internalID: 21300110
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0056
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 6
+        width: 181
+        height: 150
+      alignment: 9
+      pivot:
+        x: -1.5193370165745856
+        y: 0.15333333333333332
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43aa9d169a175b0cbe91e22f36c0125e
+      internalID: 21300112
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0057
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 4
+        width: 184
+        height: 152
+      alignment: 9
+      pivot:
+        x: -1.4782608695652173
+        y: 0.1578947368421053
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a76960828455e469f395df9217f5564
+      internalID: 21300114
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0058
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 4
+        width: 183
+        height: 152
+      alignment: 9
+      pivot:
+        x: -1.4918032786885247
+        y: 0.1578947368421053
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 304abb54010552fe9331109c9f287813
+      internalID: 21300116
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0059
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 7
+        width: 183
+        height: 149
+      alignment: 9
+      pivot:
+        x: -1.4918032786885247
+        y: 0.13422818791946312
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53a8c65114bc558aa0fb7c6f8b432a32
+      internalID: 21300118
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0060
+      rect:
+        serializedVersion: 2
+        x: 749
+        y: 9
+        width: 184
+        height: 147
+      alignment: 9
+      pivot:
+        x: -1.4782608695652173
+        y: 0.1428571428571429
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1def42d7d980583bad2e7a849d8cc5f2
+      internalID: 21300120
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0061
+      rect:
+        serializedVersion: 2
+        x: 937
+        y: 15
+        width: 183
+        height: 141
+      alignment: 9
+      pivot:
+        x: -1.4863387978142077
+        y: 0.14893617021276595
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dc979d2ce7757b38a6ca25899042eb9
+      internalID: 21300122
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0062
+      rect:
+        serializedVersion: 2
+        x: 1124
+        y: 14
+        width: 184
+        height: 142
+      alignment: 9
+      pivot:
+        x: -1.4728260869565217
+        y: 0.147887323943662
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a54167c7b45a53eb8f37e79e89b6623b
+      internalID: 21300124
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0063
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 29
+        width: 163
+        height: 127
+      alignment: 9
+      pivot:
+        x: -1.7852760736196318
+        y: 0.055118110236220486
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9c1453cd05457d5881c0794667f27da
+      internalID: 21300126
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0064
+      rect:
+        serializedVersion: 2
+        x: 1479
+        y: 28
+        width: 164
+        height: 128
+      alignment: 9
+      pivot:
+        x: -1.7682926829268293
+        y: 0.0546875
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 486c4283669f5d3f9c5ba8d8fa736224
+      internalID: 21300128
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0065
+      rect:
+        serializedVersion: 2
+        x: 1647
+        y: 101
+        width: 157
+        height: 55
+      alignment: 9
+      pivot:
+        x: -1.8598726114649682
+        y: -0.05454545454545445
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f68f4341e6655bdeaf57c36f38cab152
+      internalID: 21300130
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0066
+      rect:
+        serializedVersion: 2
+        x: 1808
+        y: 152
+        width: 4
+        height: 4
+      alignment: 9
+      pivot:
+        x: -90.0
+        y: -6.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11dec041efe05c4a9866f729b9e6e66e
+      internalID: 21300132
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0067
+      rect:
+        serializedVersion: 2
+        x: 1816
+        y: 155
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85d709b85ebf538d86b16e19b5b26852
+      internalID: 21300134
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0068
+      rect:
+        serializedVersion: 2
+        x: 1821
+        y: 155
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7ee5e2ebeb65745aaef208a4c859f1d
+      internalID: 21300136
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0069
+      rect:
+        serializedVersion: 2
+        x: 1826
+        y: 155
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 617cfd00d3e2570e87b17f6d06d1f809
+      internalID: 21300138
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0070
+      rect:
+        serializedVersion: 2
+        x: 1831
+        y: 155
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17f0e85977455bde902a755cb0f51cf3
+      internalID: 21300140
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0071
+      rect:
+        serializedVersion: 2
+        x: 1836
+        y: 155
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1272acc1a48c5e07bed5ff4c033c29f6
+      internalID: 21300142
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xiazhi_InkArrow_0072
+      rect:
+        serializedVersion: 2
+        x: 1841
+        y: 155
+        width: 1
+        height: 1
+      alignment: 9
+      pivot:
+        x: 536.0
+        y: -303.0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fde8e81451805f24a96f6ba71ef86552
+      internalID: 21300144
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: b279d9479bb256c9a8df1c4402c52fd9
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Xiazhi_InkArrow_0000: 21300000
+      Xiazhi_InkArrow_0001: 21300002
+      Xiazhi_InkArrow_0002: 21300004
+      Xiazhi_InkArrow_0003: 21300006
+      Xiazhi_InkArrow_0004: 21300008
+      Xiazhi_InkArrow_0005: 21300010
+      Xiazhi_InkArrow_0006: 21300012
+      Xiazhi_InkArrow_0007: 21300014
+      Xiazhi_InkArrow_0008: 21300016
+      Xiazhi_InkArrow_0009: 21300018
+      Xiazhi_InkArrow_0010: 21300020
+      Xiazhi_InkArrow_0011: 21300022
+      Xiazhi_InkArrow_0012: 21300024
+      Xiazhi_InkArrow_0013: 21300026
+      Xiazhi_InkArrow_0014: 21300028
+      Xiazhi_InkArrow_0015: 21300030
+      Xiazhi_InkArrow_0016: 21300032
+      Xiazhi_InkArrow_0017: 21300034
+      Xiazhi_InkArrow_0018: 21300036
+      Xiazhi_InkArrow_0019: 21300038
+      Xiazhi_InkArrow_0020: 21300040
+      Xiazhi_InkArrow_0021: 21300042
+      Xiazhi_InkArrow_0022: 21300044
+      Xiazhi_InkArrow_0023: 21300046
+      Xiazhi_InkArrow_0024: 21300048
+      Xiazhi_InkArrow_0025: 21300050
+      Xiazhi_InkArrow_0026: 21300052
+      Xiazhi_InkArrow_0027: 21300054
+      Xiazhi_InkArrow_0028: 21300056
+      Xiazhi_InkArrow_0029: 21300058
+      Xiazhi_InkArrow_0030: 21300060
+      Xiazhi_InkArrow_0031: 21300062
+      Xiazhi_InkArrow_0032: 21300064
+      Xiazhi_InkArrow_0033: 21300066
+      Xiazhi_InkArrow_0034: 21300068
+      Xiazhi_InkArrow_0035: 21300070
+      Xiazhi_InkArrow_0036: 21300072
+      Xiazhi_InkArrow_0037: 21300074
+      Xiazhi_InkArrow_0038: 21300076
+      Xiazhi_InkArrow_0039: 21300078
+      Xiazhi_InkArrow_0040: 21300080
+      Xiazhi_InkArrow_0041: 21300082
+      Xiazhi_InkArrow_0042: 21300084
+      Xiazhi_InkArrow_0043: 21300086
+      Xiazhi_InkArrow_0044: 21300088
+      Xiazhi_InkArrow_0045: 21300090
+      Xiazhi_InkArrow_0046: 21300092
+      Xiazhi_InkArrow_0047: 21300094
+      Xiazhi_InkArrow_0048: 21300096
+      Xiazhi_InkArrow_0049: 21300098
+      Xiazhi_InkArrow_0050: 21300100
+      Xiazhi_InkArrow_0051: 21300102
+      Xiazhi_InkArrow_0052: 21300104
+      Xiazhi_InkArrow_0053: 21300106
+      Xiazhi_InkArrow_0054: 21300108
+      Xiazhi_InkArrow_0055: 21300110
+      Xiazhi_InkArrow_0056: 21300112
+      Xiazhi_InkArrow_0057: 21300114
+      Xiazhi_InkArrow_0058: 21300116
+      Xiazhi_InkArrow_0059: 21300118
+      Xiazhi_InkArrow_0060: 21300120
+      Xiazhi_InkArrow_0061: 21300122
+      Xiazhi_InkArrow_0062: 21300124
+      Xiazhi_InkArrow_0063: 21300126
+      Xiazhi_InkArrow_0064: 21300128
+      Xiazhi_InkArrow_0065: 21300130
+      Xiazhi_InkArrow_0066: 21300132
+      Xiazhi_InkArrow_0067: 21300134
+      Xiazhi_InkArrow_0068: 21300136
+      Xiazhi_InkArrow_0069: 21300138
+      Xiazhi_InkArrow_0070: 21300140
+      Xiazhi_InkArrow_0071: 21300142
+      Xiazhi_InkArrow_0072: 21300144
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

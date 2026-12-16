@@ -17,6 +17,7 @@ MonoBehaviour:
   m_Name: Elite04_Skill
   m_EditorClassIdentifier: 
   sequenceId: Elite04_Skill
+  audioMasterGain: 0.81938105
   action: 3
   frameRate: 64.84848
   playbackDuration: 1.650000
@@ -149,9 +150,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 4ca690a3749d511c85307105ac5c4389, type: 2}
   effects:
   - effect: {fileID: 11400000, guid: f46cd655f11ff78b07f5d9ac244f9f24, type: 2}
-    placement: 7
-    sortWithCombatants: 0
-    formationCoverage: {x: 2.6, y: 2.8}
+    placement: 2
+    sortWithCombatants: 1
+    formationCoverage: {x: 0, y: 0}
     startFrame: 18
     launchFrame: 18
     contactFrame: 51
@@ -160,11 +161,12 @@ MonoBehaviour:
     launchEffectFrame: 18
     contactEffectFrame: 51
     impactIndex: 0
-    width: 6.3
+    width: 3.6
     opacity: 1
+    targetBodyOffset: {x: 0, y: 0.5}
     sourceOffset: {x: -0.24, y: 0.64}
   audioCues:
-  - clip: {fileID: 8300000, guid: 8198aa4f35d4c34929c525748da727d5, type: 3}
+  - clip: {fileID: 8300000, guid: 8a4bc39f71dc5468acfc8d8884b84fe3, type: 3}
     startFrame: 0
     endFrame: 107
     volume: 0.8

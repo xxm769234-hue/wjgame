@@ -1017,7 +1017,11 @@ public partial class GameBoot
         CloseAccountManagementPanel();
         pendingCancellationRecovery = false;
         SetBusyState(false, "请重新登录。");
-        if (lastLoginWasWeChat)
+        if (lastLoginWasSteam)
+        {
+            TrySteamLogin();
+        }
+        else if (lastLoginWasWeChat)
         {
             TryWeChatLogin();
         }

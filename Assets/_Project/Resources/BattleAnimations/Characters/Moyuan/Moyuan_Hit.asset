@@ -1,0 +1,339 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2f55ee33e8e3374b901744e6748bcf7, type: 3}
+  m_Name: Moyuan_Hit
+  m_EditorClassIdentifier: ''
+  sequenceId: Moyuan_Hit
+  sourceFolder: 男主.zip/男主/受击.mp4
+  action: 5
+  frameRate: 24
+  playbackDuration: 0.46
+  loop: 0
+  targetsEnemy: 0
+  frames:
+  - {fileID: 21300000, guid: 29f8db2edab452dcab051e54a1bbf1a4, type: 3}
+  - {fileID: 21300002, guid: 29f8db2edab452dcab051e54a1bbf1a4, type: 3}
+  - {fileID: 21300004, guid: 29f8db2edab452dcab051e54a1bbf1a4, type: 3}
+  - {fileID: 21300006, guid: 29f8db2edab452dcab051e54a1bbf1a4, type: 3}
+  - {fileID: 21300008, guid: 29f8db2edab452dcab051e54a1bbf1a4, type: 3}
+  - {fileID: 21300010, guid: 29f8db2edab452dcab051e54a1bbf1a4, type: 3}
+  - {fileID: 21300012, guid: 29f8db2edab452dcab051e54a1bbf1a4, type: 3}
+  - {fileID: 21300014, guid: 29f8db2edab452dcab051e54a1bbf1a4, type: 3}
+  - {fileID: 21300016, guid: 29f8db2edab452dcab051e54a1bbf1a4, type: 3}
+  - {fileID: 21300018, guid: 29f8db2edab452dcab051e54a1bbf1a4, type: 3}
+  - {fileID: 21300020, guid: 29f8db2edab452dcab051e54a1bbf1a4, type: 3}
+  - {fileID: 21300022, guid: 29f8db2edab452dcab051e54a1bbf1a4, type: 3}
+  - {fileID: 21300024, guid: 29f8db2edab452dcab051e54a1bbf1a4, type: 3}
+  - {fileID: 21300026, guid: 29f8db2edab452dcab051e54a1bbf1a4, type: 3}
+  - {fileID: 21300028, guid: 29f8db2edab452dcab051e54a1bbf1a4, type: 3}
+  - {fileID: 21300030, guid: 29f8db2edab452dcab051e54a1bbf1a4, type: 3}
+  - {fileID: 21300032, guid: 29f8db2edab452dcab051e54a1bbf1a4, type: 3}
+  - {fileID: 21300034, guid: 29f8db2edab452dcab051e54a1bbf1a4, type: 3}
+  - {fileID: 21300036, guid: 29f8db2edab452dcab051e54a1bbf1a4, type: 3}
+  - {fileID: 21300038, guid: 29f8db2edab452dcab051e54a1bbf1a4, type: 3}
+  - {fileID: 21300040, guid: 29f8db2edab452dcab051e54a1bbf1a4, type: 3}
+  - {fileID: 21300042, guid: 29f8db2edab452dcab051e54a1bbf1a4, type: 3}
+  - {fileID: 21300044, guid: 29f8db2edab452dcab051e54a1bbf1a4, type: 3}
+  - {fileID: 21300046, guid: 29f8db2edab452dcab051e54a1bbf1a4, type: 3}
+  - {fileID: 21300048, guid: 29f8db2edab452dcab051e54a1bbf1a4, type: 3}
+  - {fileID: 21300050, guid: 29f8db2edab452dcab051e54a1bbf1a4, type: 3}
+  - {fileID: 21300052, guid: 1847f7899e935cf99eccab1a1512e9f5, type: 3}
+  - {fileID: 21300054, guid: 1847f7899e935cf99eccab1a1512e9f5, type: 3}
+  - {fileID: 21300056, guid: 1847f7899e935cf99eccab1a1512e9f5, type: 3}
+  - {fileID: 21300058, guid: 1847f7899e935cf99eccab1a1512e9f5, type: 3}
+  - {fileID: 21300060, guid: 1847f7899e935cf99eccab1a1512e9f5, type: 3}
+  - {fileID: 21300062, guid: 1847f7899e935cf99eccab1a1512e9f5, type: 3}
+  - {fileID: 21300064, guid: 1847f7899e935cf99eccab1a1512e9f5, type: 3}
+  - {fileID: 21300066, guid: 1847f7899e935cf99eccab1a1512e9f5, type: 3}
+  - {fileID: 21300068, guid: 1847f7899e935cf99eccab1a1512e9f5, type: 3}
+  - {fileID: 21300070, guid: 1847f7899e935cf99eccab1a1512e9f5, type: 3}
+  - {fileID: 21300072, guid: 1847f7899e935cf99eccab1a1512e9f5, type: 3}
+  - {fileID: 21300074, guid: 1847f7899e935cf99eccab1a1512e9f5, type: 3}
+  - {fileID: 21300076, guid: 1847f7899e935cf99eccab1a1512e9f5, type: 3}
+  restartTargetHitOnImpact: 0
+  footContacts:
+  - frame: 0
+    left:
+      x: -0.25
+      y: 0
+    right:
+      x: 0.25
+      y: 0
+  - frame: 1
+    left:
+      x: -0.25
+      y: 0
+    right:
+      x: 0.25
+      y: 0
+  - frame: 2
+    left:
+      x: -0.25
+      y: 0
+    right:
+      x: 0.25
+      y: 0
+  - frame: 3
+    left:
+      x: -0.25
+      y: 0
+    right:
+      x: 0.25
+      y: 0
+  - frame: 4
+    left:
+      x: -0.25
+      y: 0
+    right:
+      x: 0.25
+      y: 0
+  - frame: 5
+    left:
+      x: -0.25
+      y: 0
+    right:
+      x: 0.25
+      y: 0
+  - frame: 6
+    left:
+      x: -0.25
+      y: 0
+    right:
+      x: 0.25
+      y: 0
+  - frame: 7
+    left:
+      x: -0.25
+      y: 0
+    right:
+      x: 0.25
+      y: 0
+  - frame: 8
+    left:
+      x: -0.25
+      y: 0
+    right:
+      x: 0.25
+      y: 0
+  - frame: 9
+    left:
+      x: -0.25
+      y: 0
+    right:
+      x: 0.25
+      y: 0
+  - frame: 10
+    left:
+      x: -0.25
+      y: 0
+    right:
+      x: 0.25
+      y: 0
+  - frame: 11
+    left:
+      x: -0.25
+      y: 0
+    right:
+      x: 0.25
+      y: 0
+  - frame: 12
+    left:
+      x: -0.25
+      y: 0
+    right:
+      x: 0.25
+      y: 0
+  - frame: 13
+    left:
+      x: -0.25
+      y: 0
+    right:
+      x: 0.25
+      y: 0
+  - frame: 14
+    left:
+      x: -0.25
+      y: 0
+    right:
+      x: 0.25
+      y: 0
+  - frame: 15
+    left:
+      x: -0.25
+      y: 0
+    right:
+      x: 0.25
+      y: 0
+  - frame: 16
+    left:
+      x: -0.25
+      y: 0
+    right:
+      x: 0.25
+      y: 0
+  - frame: 17
+    left:
+      x: -0.25
+      y: 0
+    right:
+      x: 0.25
+      y: 0
+  - frame: 18
+    left:
+      x: -0.25
+      y: 0
+    right:
+      x: 0.25
+      y: 0
+  - frame: 19
+    left:
+      x: -0.25
+      y: 0
+    right:
+      x: 0.25
+      y: 0
+  - frame: 20
+    left:
+      x: -0.25
+      y: 0
+    right:
+      x: 0.25
+      y: 0
+  - frame: 21
+    left:
+      x: -0.25
+      y: 0
+    right:
+      x: 0.25
+      y: 0
+  - frame: 22
+    left:
+      x: -0.25
+      y: 0
+    right:
+      x: 0.25
+      y: 0
+  - frame: 23
+    left:
+      x: -0.25
+      y: 0
+    right:
+      x: 0.25
+      y: 0
+  - frame: 24
+    left:
+      x: -0.25
+      y: 0
+    right:
+      x: 0.25
+      y: 0
+  - frame: 25
+    left:
+      x: -0.25
+      y: 0
+    right:
+      x: 0.25
+      y: 0
+  - frame: 26
+    left:
+      x: -0.25
+      y: 0
+    right:
+      x: 0.25
+      y: 0
+  - frame: 27
+    left:
+      x: -0.25
+      y: 0
+    right:
+      x: 0.25
+      y: 0
+  - frame: 28
+    left:
+      x: -0.25
+      y: 0
+    right:
+      x: 0.25
+      y: 0
+  - frame: 29
+    left:
+      x: -0.25
+      y: 0
+    right:
+      x: 0.25
+      y: 0
+  - frame: 30
+    left:
+      x: -0.25
+      y: 0
+    right:
+      x: 0.25
+      y: 0
+  - frame: 31
+    left:
+      x: -0.25
+      y: 0
+    right:
+      x: 0.25
+      y: 0
+  - frame: 32
+    left:
+      x: -0.25
+      y: 0
+    right:
+      x: 0.25
+      y: 0
+  - frame: 33
+    left:
+      x: -0.25
+      y: 0
+    right:
+      x: 0.25
+      y: 0
+  - frame: 34
+    left:
+      x: -0.25
+      y: 0
+    right:
+      x: 0.25
+      y: 0
+  - frame: 35
+    left:
+      x: -0.25
+      y: 0
+    right:
+      x: 0.25
+      y: 0
+  - frame: 36
+    left:
+      x: -0.25
+      y: 0
+    right:
+      x: 0.25
+      y: 0
+  - frame: 37
+    left:
+      x: -0.25
+      y: 0
+    right:
+      x: 0.25
+      y: 0
+  - frame: 38
+    left:
+      x: -0.25
+      y: 0
+    right:
+      x: 0.25
+      y: 0
+  defenseFrame: 5
+  releaseFrame: 25
+  hitPlaybackDuration: 0.46

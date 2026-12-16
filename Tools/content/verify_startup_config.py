@@ -103,6 +103,10 @@ catalog_bytes = catalog.read_bytes()
 assert catalog_bytes == (args.release / 'cdn/catalog.json').read_bytes()
 api_config = json.loads(api.read_text(encoding='utf-8-sig'))
 assert api_config['productionBaseUrl'] == 'https://api.shuyumengxing.com/api'
+loading_theme = args.staging / 'Assets/_Project/Resources/ContentLoadingTheme.asset'
+if loading_theme.is_file():
+    assert b'ContentLoadingTheme' in unpacked, 'Custom loading theme is missing from startup resources'
+    assert b'ProgressTrack' in unpacked, 'Custom loading progress artwork is missing from startup resources'
 result = {
     'unityArchiveVersion': version,
     'decompressedUnityAssetBytes': len(unpacked),
@@ -111,6 +115,7 @@ result = {
     'embeddedCatalogMatchesCdnCatalog': True,
     'embeddedCatalogSha256': hashlib.sha256(catalog_bytes).hexdigest(),
     'serializedClientVersionCode': api_config['clientVersionCode'],
+    'embeddedLoadingThemeVerified': loading_theme.is_file(),
 }
 (args.release / 'startup-validation.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
 print(json.dumps(result, indent=2))

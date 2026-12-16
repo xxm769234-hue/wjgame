@@ -17,6 +17,10 @@ public sealed class NpcConfig : ScriptableObject
 
     [Header("Residence")]
     public string requiredBuildingType;
+    [Min(0f)] public float produceBonusRate;
     public bool canAssign = true;
     public string disabledReason;
+
+    public string ProductionBonusLabel => produceBonusRate > 0f
+        ? $"产量加成 +{produceBonusRate * 100f:0.##}%" : "无额外增产";
 }

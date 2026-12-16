@@ -1,6 +1,17 @@
 using System;
 
 [Serializable]
+public sealed class IdleAdventureSettledNpcResponse
+{
+    public long player_npc_id;
+    public long definition_id;
+    public string name;
+    public int scene_id;
+    public long player_building_id;
+    public string building_name;
+}
+
+[Serializable]
 public sealed class IdleAdventureBuffPresetResponse
 {
     public long buff_preset_id;
@@ -84,6 +95,15 @@ public sealed class IdleAdventureAttributeRestraintConfigResponse
 public sealed class IdleAdventureStageRewardResponse
 {
     public int stage;
+    public bool first_clear_completed;
+    public IdleAdventureRewardItemResponse[] rewards;
+    public IdleAdventureRandomPoolResponse[] random_pools;
+}
+
+[Serializable]
+public sealed class IdleAdventureRandomPoolResponse
+{
+    public string pool_key; public string pool_name; public string grant_scope; public int draw_count;
     public IdleAdventureRewardItemResponse[] rewards;
 }
 

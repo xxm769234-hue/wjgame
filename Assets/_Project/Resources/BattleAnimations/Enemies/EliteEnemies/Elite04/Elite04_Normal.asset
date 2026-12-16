@@ -17,6 +17,7 @@ MonoBehaviour:
   m_Name: Elite04_Normal
   m_EditorClassIdentifier: 
   sequenceId: Elite04_Normal
+  audioMasterGain: 0.83022589
   action: 2
   frameRate: 67.59259
   playbackDuration: 1.080000
@@ -125,7 +126,7 @@ MonoBehaviour:
     opacity: 1
     sourceOffset: {x: -0.24, y: 0.64}
   audioCues:
-  - clip: {fileID: 8300000, guid: dd853ec03080eb2787dd81a8a7eadda5, type: 3}
+  - clip: {fileID: 8300000, guid: afee1a717f705bbca402899b81da73f7, type: 3}
     startFrame: 0
     endFrame: 73
     volume: 0.8

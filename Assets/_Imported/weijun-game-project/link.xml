@@ -3,5 +3,9 @@
     <type fullname="PlayerFeatureAccess" preserve="all" />
     <type fullname="PlayerFeatureButton" preserve="all" />
     <type fullname="PlayerFeatureGrayGraphic" preserve="all" />
+    <type fullname="InventoryPanelView" preserve="all" />
+  </assembly>
+  <assembly fullname="BookDream.SteamWindows" ignoreIfMissing="1">
+    <type fullname="SteamWindowsAdapter" preserve="all" />
   </assembly>
 </linker>

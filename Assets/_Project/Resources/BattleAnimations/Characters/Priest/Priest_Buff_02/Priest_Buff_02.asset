@@ -125,7 +125,7 @@ MonoBehaviour:
     projectileDistance: 0
     formationOffset: {x: 0, y: 0}
   audioCues:
-  - clip: {fileID: 8300000, guid: e67b525ac9c8daa723e9eee9c317cd0f, type: 3}
+  - clip: {fileID: 8300000, guid: 4a675c143afd51cbb1bf7f44a5865684, type: 3}
     startFrame: 0
     endFrame: 56
     volume: 0.55

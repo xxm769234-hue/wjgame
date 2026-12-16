@@ -43,7 +43,6 @@ public sealed class IdleAdventureActorView : MonoBehaviour
     private readonly TextMeshProUGUI[] buffFallbackLabels = new TextMeshProUGUI[MaxVisibleBuffIcons];
     private readonly TextMeshProUGUI[] buffDirectionLabels = new TextMeshProUGUI[MaxVisibleBuffIcons];
     private BattleHealthBar bladeBar;
-    private Vector2 headerSoleOffset;
     private RectTransform labelsAnchor;
     private RectTransform LabelParent => labelsAnchor != null ? labelsAnchor : actorRoot;
 
@@ -51,6 +50,7 @@ public sealed class IdleAdventureActorView : MonoBehaviour
     public RectTransform ActorRoot => actorRoot;
     public Image Body => body;
     public BattleActorAnimation Animation => battleAnimation;
+    public RectTransform OnboardingBuffTarget => buffIconRow != null && buffIconRow.gameObject.activeInHierarchy ? buffIconRow : null;
     public bool HasViewBindings => actorRoot != null && body != null && healthFill != null && nameText != null && healthText != null && HasBuffIconBindings() && emptyText != null;
 
     public void SetPauseQuery(Func<bool> query) { pauseQuery = query; }
@@ -91,9 +91,7 @@ public sealed class IdleAdventureActorView : MonoBehaviour
             bool visible = actorRoot.gameObject.activeInHierarchy;
             if (labelsAnchor.gameObject.activeSelf != visible) labelsAnchor.gameObject.SetActive(visible);
             if (visible)
-                labelsAnchor.position = battleAnimation != null && battleAnimation.IsBound
-                    ? battleAnimation.GroundFootPosition() - actorRoot.TransformVector(headerSoleOffset)
-                    : actorRoot.position;
+                labelsAnchor.position = battleAnimation != null ? battleAnimation.LabelPosition : actorRoot.position;
         }
         if (groundShadow != null) UpdateGroundShadow();
     }
@@ -332,6 +330,11 @@ public sealed class IdleAdventureActorView : MonoBehaviour
         float bodyHeight = animated ? battleAnimation.BodyHeight : body.rectTransform.rect.height;
         headerBodyHeight = bodyHeight;
         float scale = Mathf.Max(.01f, battleAnimation.PresentationScale);
+        if (animated && battleAnimation.Appearance.IsBoss)
+        {
+            float formationBodyHeight = BattleActorAnimation.ReferenceBodyHeight * scale * 2f;
+            root.anchoredPosition = Vector2.down * Mathf.Max(0f, bodyHeight - formationBodyHeight) * .5f;
+        }
         Vector2 sole;
         if (animated)
         {
@@ -360,7 +363,6 @@ public sealed class IdleAdventureActorView : MonoBehaviour
         float height = barSize.y;
         float gap = Mathf.Clamp(bodyHeight * .06f, 8f * scale, 16f * scale);
         Vector2 bottom = sole - Vector2.up * (gap + height);
-        headerSoleOffset = sole;
         ConfigureHeaderRect(healthBar, width, height, bottom);
         buffRowPosition = bottom - Vector2.up * (4f * scale);
         if (buffIconRow != null) buffIconRow.anchoredPosition = buffRowPosition;
@@ -662,24 +664,19 @@ public sealed class IdleAdventureActorView : MonoBehaviour
         { "buff_fire_field", new[] { "02_fire_field_up_candidate", "01_fire_damage_down_candidate" } },   // 烈焰场地
     };
 
-    /// <summary>
-    /// 选出这个 BUFF 的图标（已包含升降方向）。顺序：服务端 icon 键 → 规则 2 效果类型 → 旧规则固定数值。
-    /// 伤害类（全伤害 / 克制伤害）用攻击图标；火属性伤害用火焰图标；找不到时才用通用升降箭头。
-    /// </summary>
     private static string ResolveBuffIconKey(IdleAdventureBattleBuff buff, string direction)
     {
         bool up = direction != "↓";
-        if (!string.IsNullOrEmpty(buff.IconKey) && ServerBuffIcons.TryGetValue(buff.IconKey.Trim(), out string[] mapped))
-            return up ? mapped[0] : mapped[1];
         string suffix = up ? "Up" : "Down";
         if (buff.RateEffect != null)
         {
             switch (buff.RateEffect)
             {
                 case "ATTACK_RATE":
+                    return "Attack" + suffix;
                 case "ALL_DAMAGE":
                 case "RESTRAINT_DAMAGE":
-                    return "Attack" + suffix;
+                    return "Stat" + suffix;
                 case "DEFENSE_RATE": return "Defense" + suffix;
                 case "SPEED_RATE": return "Speed" + suffix;
                 case "ATTRIBUTE_DAMAGE":
@@ -689,6 +686,9 @@ public sealed class IdleAdventureActorView : MonoBehaviour
                 default: return "Stat" + suffix;
             }
         }
+
+        if (!string.IsNullOrEmpty(buff.IconKey) && ServerBuffIcons.TryGetValue(buff.IconKey.Trim(), out string[] mapped))
+            return up ? mapped[0] : mapped[1];
 
         // 旧规则：固定数值
         int modifiedStats = (buff.AttackModifier != 0 ? 1 : 0) + (buff.DefenseModifier != 0 ? 1 : 0) + (buff.SpeedModifier != 0 ? 1 : 0);

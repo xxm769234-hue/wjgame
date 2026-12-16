@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73ed26b8c6494784ad81c5a85ddbe407, type: 3}
+  m_Name: ContentLoadingTheme
+  m_EditorClassIdentifier:
+  background: {fileID: 21300000, guid: 3cd97568b9a94fd4ba524d75303ac1e5, type: 3}
+  logo: {fileID: 21300000, guid: 6374f082671a48d1b7acb96f59eb0aef, type: 3}
+  progressTrack: {fileID: 21300000, guid: f091f198474340a48cbb839e0a18a913, type: 3}
+  progressFill: {fileID: 21300000, guid: 672c66a2816249c6b9e0b7f8164bbdc1, type: 3}
+  button: {fileID: 21300000, guid: a00f44a8b83f48709b37436902e651c9, type: 3}

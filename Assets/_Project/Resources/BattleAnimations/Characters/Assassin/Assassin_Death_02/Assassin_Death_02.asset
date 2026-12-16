@@ -181,7 +181,7 @@ MonoBehaviour:
   - 1.648842
   - 1.669953
   audioCues:
-  - clip: {fileID: 8300000, guid: 2356cafb63275ff3b87bff6a092c88a5, type: 3}
+  - clip: {fileID: 8300000, guid: 6cf9aa8cb2625009af53fec95cd2f274, type: 3}
     startFrame: 51
     endFrame: 76
     volume: 0.8

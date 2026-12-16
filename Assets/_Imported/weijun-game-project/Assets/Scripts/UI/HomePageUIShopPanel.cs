@@ -1541,6 +1541,8 @@ public partial class HomePageUI
     [Serializable]
     private class CoinShopProductResponse
     {
+        public string activityCode;
+        public bool activityOpen;
         public long productId;
         public string productCode;
         public string displayName;

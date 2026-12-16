@@ -10,5 +10,8 @@
   "limitBytes": 30000000,
   "textureMaxSize": 1024,
   "animationMaxSize": 512,
+  "mobileSpriteMaxSize": 1024,
+  "mobileBackgroundMaxSize": 2048,
+  "resourceIconMaxSize": 512,
   "buildPlayer": true
 }

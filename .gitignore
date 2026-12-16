@@ -49,3 +49,7 @@ sysinfo.txt
 __pycache__/
 *.py[cod]
 *.tmp
+
+# Local processing outputs and Office lock files
+/outputs/
+~$*

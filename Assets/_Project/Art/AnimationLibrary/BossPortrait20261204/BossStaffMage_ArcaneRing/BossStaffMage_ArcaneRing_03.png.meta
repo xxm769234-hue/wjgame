@@ -1,0 +1,609 @@
+fileFormatVersion: 2
+guid: 7c339fab19e6510e8d678f3ac2b12afb
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 133.33333333333334
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BossStaffMage_ArcaneRing_0032
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1560
+        width: 559
+        height: 386
+      alignment: 9
+      pivot:
+        x: 0.6896243291592129
+        y: -0.08031088082901561
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b627587537657f3af63f340bf756a93
+      internalID: 21300064
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_ArcaneRing_0033
+      rect:
+        serializedVersion: 2
+        x: 565
+        y: 1559
+        width: 559
+        height: 387
+      alignment: 9
+      pivot:
+        x: 0.6896243291592129
+        y: -0.08010335917312661
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 125f55ffe2b45e39a00c822b36a7f891
+      internalID: 21300066
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_ArcaneRing_0034
+      rect:
+        serializedVersion: 2
+        x: 1128
+        y: 1557
+        width: 559
+        height: 389
+      alignment: 9
+      pivot:
+        x: 0.6896243291592129
+        y: -0.07969151670951158
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b14a96b0ef715f97b5a721919f88d96d
+      internalID: 21300068
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_ArcaneRing_0035
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1178
+        width: 559
+        height: 375
+      alignment: 9
+      pivot:
+        x: 0.6896243291592129
+        y: -0.07733333333333325
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 170259097c6e58c3b3e503c75d27724d
+      internalID: 21300070
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_ArcaneRing_0036
+      rect:
+        serializedVersion: 2
+        x: 565
+        y: 1177
+        width: 570
+        height: 376
+      alignment: 9
+      pivot:
+        x: 0.6956140350877194
+        y: -0.07446808510638303
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96ab7237b20f5a0e96bc6c82b8b59839
+      internalID: 21300072
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_ArcaneRing_0037
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 1167
+        width: 576
+        height: 386
+      alignment: 9
+      pivot:
+        x: 0.6987847222222222
+        y: -0.07253886010362698
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3a939726e355c03814b0b4e2d0d45d3
+      internalID: 21300074
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_ArcaneRing_0038
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 777
+        width: 528
+        height: 386
+      alignment: 9
+      pivot:
+        x: 0.6714015151515151
+        y: -0.07253886010362698
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 648c117effc95c8191eebc63fe4735f5
+      internalID: 21300076
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_ArcaneRing_0039
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 776
+        width: 506
+        height: 387
+      alignment: 9
+      pivot:
+        x: 0.6571146245059288
+        y: -0.07235142118863047
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a327801b5f15f219aadeb34204333a2
+      internalID: 21300078
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_ArcaneRing_0040
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 776
+        width: 494
+        height: 387
+      alignment: 9
+      pivot:
+        x: 0.6487854251012146
+        y: -0.07235142118863047
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 261a966b34d25da6a55f7f1ba694cf72
+      internalID: 21300080
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_ArcaneRing_0041
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 387
+        width: 519
+        height: 385
+      alignment: 9
+      pivot:
+        x: 0.617533718689788
+        y: -0.07272727272727275
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bfdb544a69f5c8f9adbddd09a1fbbe0
+      internalID: 21300082
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_ArcaneRing_0042
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 387
+        width: 494
+        height: 385
+      alignment: 9
+      pivot:
+        x: 0.6487854251012146
+        y: -0.07272727272727275
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ae2c417391b5745a614a52f0d0510a4
+      internalID: 21300084
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_ArcaneRing_0043
+      rect:
+        serializedVersion: 2
+        x: 1023
+        y: 393
+        width: 494
+        height: 379
+      alignment: 9
+      pivot:
+        x: 0.6487854251012146
+        y: -0.07387862796833766
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8874f1e9dd3d546bb4c392c318866572
+      internalID: 21300086
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_ArcaneRing_0044
+      rect:
+        serializedVersion: 2
+        x: 1521
+        y: 392
+        width: 494
+        height: 380
+      alignment: 9
+      pivot:
+        x: 0.6487854251012146
+        y: -0.0736842105263158
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5e866789d33504ea554e30432c88ff8
+      internalID: 21300088
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_ArcaneRing_0045
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 4
+        width: 494
+        height: 379
+      alignment: 9
+      pivot:
+        x: 0.6487854251012146
+        y: -0.07651715039577844
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b76170bf1c152d9acf705935c0cdefa
+      internalID: 21300090
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_ArcaneRing_0046
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 4
+        width: 494
+        height: 379
+      alignment: 9
+      pivot:
+        x: 0.6487854251012146
+        y: -0.07651715039577844
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49a492d0b36e550a93cecb0ce8f1275d
+      internalID: 21300092
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_ArcaneRing_0047
+      rect:
+        serializedVersion: 2
+        x: 998
+        y: 5
+        width: 494
+        height: 378
+      alignment: 9
+      pivot:
+        x: 0.6487854251012146
+        y: -0.07671957671957674
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 821bf652761c5e4c82c4a5df3443759b
+      internalID: 21300094
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossStaffMage_ArcaneRing_0048
+      rect:
+        serializedVersion: 2
+        x: 1496
+        y: 39
+        width: 493
+        height: 344
+      alignment: 9
+      pivot:
+        x: 0.6480730223123732
+        y: -0.08139534883720922
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a33ce8c90b454fd998d37d150dca128
+      internalID: 21300096
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 7260f3e7338e5e02bae5fd08d5127060
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      BossStaffMage_ArcaneRing_0032: 21300064
+      BossStaffMage_ArcaneRing_0033: 21300066
+      BossStaffMage_ArcaneRing_0034: 21300068
+      BossStaffMage_ArcaneRing_0035: 21300070
+      BossStaffMage_ArcaneRing_0036: 21300072
+      BossStaffMage_ArcaneRing_0037: 21300074
+      BossStaffMage_ArcaneRing_0038: 21300076
+      BossStaffMage_ArcaneRing_0039: 21300078
+      BossStaffMage_ArcaneRing_0040: 21300080
+      BossStaffMage_ArcaneRing_0041: 21300082
+      BossStaffMage_ArcaneRing_0042: 21300084
+      BossStaffMage_ArcaneRing_0043: 21300086
+      BossStaffMage_ArcaneRing_0044: 21300088
+      BossStaffMage_ArcaneRing_0045: 21300090
+      BossStaffMage_ArcaneRing_0046: 21300092
+      BossStaffMage_ArcaneRing_0047: 21300094
+      BossStaffMage_ArcaneRing_0048: 21300096
+  mipmapLimitGroupName: null
+  pSDRemoveMatte: 0
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

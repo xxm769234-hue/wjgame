@@ -46,6 +46,11 @@ public sealed class MapManager : MonoBehaviour
     private int runtimePlayerLevel = 1;
     private int runtimeUnlockedUnitCount;
     private int runtimePlacedLandCount;
+    private bool hasAuthoritativeCameraFocus;
+    private int cameraFocusSceneId;
+    private bool hasRemoteMapSnapshot;
+    private int remoteMapSceneId;
+    private int remoteMapPlayerId;
 
     public Vector2Int MapSize => mapSize;
     public float CellSize => cellSize;
@@ -88,6 +93,7 @@ public sealed class MapManager : MonoBehaviour
         if (buildEighteenUnitLayoutOnStart) BuildRuntimeLandslotLayout();
         if (autoRegisterSceneSlots) RebuildSlotCache();
         ConfigureCameraController();
+        FocusCameraOnUnlockedLand(false, 0);
         ResourceCollectionManager.EnsureInstance();
         BackendGameService.EnsureInstance().Connect();
     }
@@ -236,12 +242,32 @@ public sealed class MapManager : MonoBehaviour
         int resolvedHeight = mapData.landGridHeight > 0 ? mapData.landGridHeight : mapData.height;
         mapSize = new Vector2Int(Mathf.Max(1, resolvedWidth), Mathf.Max(1, resolvedHeight));
         RebuildSlotCache();
-        ClearRemoteSlotState();
+        BackendGameService service = BackendGameService.Instance;
+        int sceneId = mapData.sceneId > 0 ? mapData.sceneId : service != null ? service.CurrentSceneId : 0;
+        int playerId = mapData.playerId > 0 ? mapData.playerId : service != null ? service.PlayerId : 0;
+        if (!hasRemoteMapSnapshot || remoteMapSceneId != sceneId || remoteMapPlayerId != playerId)
+            ClearRemoteSlotState();
+        hasRemoteMapSnapshot = true;
+        remoteMapSceneId = sceneId;
+        remoteMapPlayerId = playerId;
+        occupiedSlots.Clear();
+        runtimePlacedLandCount = 0;
+        foreach (LandSlotController slot in slotsByGrid.Values)
+            if (slot != null) slot.ResetRemotePurchaseState();
 
         ApplyRemoteLandSlotStates(mapData.landSlots);
         ApplyRemoteLands(mapData.lands);
-
+        foreach (LandSlotController slot in slotsByGrid.Values)
+            if (slot != null && !occupiedSlots.Contains(slot.GridPosition)) slot.ClearLandStateFromBackend();
         ApplyRemoteBuildings(mapData.buildings);
+        HashSet<LandSlotController> buildingSlots = new HashSet<LandSlotController>();
+        if (mapData.buildings != null)
+            foreach (BuildingResponse building in mapData.buildings)
+                if (building != null) buildingSlots.Add(FindSlotForBuilding(building));
+        foreach (LandSlotController slot in slotsByGrid.Values)
+            if (slot != null && slot.HasBuilding && !buildingSlots.Contains(slot))
+                slot.ClearBuildingStateFromBackend();
+        FocusCameraOnUnlockedLand(true, sceneId);
     }
 
     private void ApplyRemoteLands(LandTileResponse[] lands)
@@ -261,7 +287,7 @@ public sealed class MapManager : MonoBehaviour
             if (land == null) continue;
 
             Vector2Int position = new Vector2Int(land.positionX, land.positionY);
-            if (!TryGetSlot(position, out LandSlotController slot) || slot.IsBuilt)
+            if (!TryGetSlot(position, out LandSlotController slot) || occupiedSlots.Contains(position))
             {
                 legacyCoordinateLands.Add(land);
                 continue;
@@ -279,7 +305,7 @@ public sealed class MapManager : MonoBehaviour
         for (int i = 0; i < legacyCoordinateLands.Count; i++)
         {
             while (fallbackIndex < fallbackSlots.Length
-                && (fallbackSlots[fallbackIndex] == null || fallbackSlots[fallbackIndex].IsBuilt))
+                && (fallbackSlots[fallbackIndex] == null || occupiedSlots.Contains(fallbackSlots[fallbackIndex].GridPosition)))
             {
                 fallbackIndex++;
             }
@@ -535,7 +561,7 @@ public sealed class MapManager : MonoBehaviour
 
     private LandSlotController FindSlotForBuilding(BuildingResponse building)
     {
-        LandSlotController slot = FindSlotByPlayerLandId(building.landId);
+        LandSlotController slot = FindSlotByPlayerLandId(building.playerLandId > 0 ? building.playerLandId : building.landId);
         if (slot != null) return slot;
 
         Vector2Int position = new Vector2Int(building.positionX, building.positionY);
@@ -912,6 +938,44 @@ public sealed class MapManager : MonoBehaviour
         if (controller == null) controller = camera.gameObject.AddComponent<MapCameraController>();
         controller.Configure(runtimeMapBounds, runtimeUnitWidth, runtimeUnitHeight);
         ResizeMapBackground(runtimeMapBounds);
+        SpriteRenderer background = FindMapBackgroundRenderer();
+        if (background != null && background.sprite != null) controller.SetBackgroundBounds(background.bounds);
+    }
+
+    private void FocusCameraOnUnlockedLand(bool authoritative, int sceneId)
+    {
+        if (authoritative && hasAuthoritativeCameraFocus && cameraFocusSceneId == sceneId) return;
+        Camera camera = Camera.main;
+        MapCameraController controller = camera != null ? camera.GetComponent<MapCameraController>() : null;
+        if (controller == null) return;
+        bool sceneChanged = hasAuthoritativeCameraFocus && cameraFocusSceneId != sceneId;
+        // A late first map response must not undo a pan/zoom the player already made.
+        if (!sceneChanged && controller.HasUserAdjustedView)
+        {
+            if (authoritative) { hasAuthoritativeCameraFocus = true; cameraFocusSceneId = sceneId; }
+            return;
+        }
+        if (!TryGetUnlockedLandBounds(out Bounds bounds)) return;
+        controller.FocusUnlockedArea(bounds);
+        if (authoritative) { hasAuthoritativeCameraFocus = true; cameraFocusSceneId = sceneId; }
+    }
+
+    public bool TryGetUnlockedLandBounds(out Bounds bounds)
+    {
+        bounds = default;
+        bool found = false;
+        foreach (LandSlotController slot in slotsByGrid.Values)
+        {
+            // Level eligibility alone still includes clouded, unpurchased land.
+            if (slot == null || !slot.isActiveAndEnabled || (!slot.IsPlacementUnlocked && !slot.IsBuilt)) continue;
+            Bounds slotBounds = slot.Collider != null ? slot.Collider.bounds
+                : new Bounds(slot.CenterWorld, new Vector3(cellSize, cellSize, 0f));
+            if (slotBounds.size.x <= 0f || slotBounds.size.y <= 0f) continue;
+            if (!found) bounds = slotBounds;
+            else bounds.Encapsulate(slotBounds);
+            found = true;
+        }
+        return found;
     }
 
     private void ApplySimulationLandShapeLayout(Transform mapRoot)

@@ -8,8 +8,6 @@ using UnityEngine.UI;
 public sealed class HomePageBookLayout : MonoBehaviour
 {
     public static readonly Vector2 DesignSize = new Vector2(1920f, 1080f);
-    private RectTransform backdrop;
-    private bool backdropLoadRequested;
     private readonly Dictionary<RectTransform, Vector2> controlPositions = new Dictionary<RectTransform, Vector2>();
     private Rect lastParentRect;
     private float nextSafeAreaCheck;
@@ -51,50 +49,16 @@ public sealed class HomePageBookLayout : MonoBehaviour
         RectTransform root = (RectTransform)transform;
         RectTransform parent = transform.parent as RectTransform;
         if (parent == null || parent.rect.width <= 0f || parent.rect.height <= 0f) return;
-        float scale = Mathf.Min(parent.rect.width / DesignSize.x, parent.rect.height / DesignSize.y);
         root.anchorMin = root.anchorMax = root.pivot = new Vector2(0.5f, 0.5f);
         root.sizeDelta = DesignSize;
         root.anchoredPosition = Vector2.zero;
-        root.localScale = new Vector3(scale, scale, 1f);
+        root.localScale = new Vector3(parent.rect.width / DesignSize.x, parent.rect.height / DesignSize.y, 1f);
 
-        if (backdrop == null)
-        {
-            GameObject background = new GameObject("HomeViewportBackdrop", typeof(RectTransform), typeof(Image));
-            background.layer = gameObject.layer;
-            background.transform.SetParent(root, false);
-            backdrop = background.GetComponent<RectTransform>();
-            Image image = background.GetComponent<Image>();
-            image.color = new Color(0.70f, 0.48f, 0.27f, 1f);
-            image.raycastTarget = false;
-        }
-        Image backdropImage = backdrop.GetComponent<Image>();
-        if (backdropImage.sprite == null)
-        {
-            Sprite desk = GameContent.Load<Sprite>("UI/SidebarWoodBackdrop");
-            if (desk != null)
-            {
-                backdropImage.sprite = desk;
-                backdropImage.color = Color.white;
-            }
-            else if (!backdropLoadRequested && Application.isPlaying)
-            {
-                backdropLoadRequested = true;
-                ContentRequest request = GameContent.LoadAsync<Sprite>("UI/SidebarWoodBackdrop");
-                request.completed += completed =>
-                {
-                    if (completed.asset is Sprite sprite && backdrop != null)
-                    {
-                        Image image = backdrop.GetComponent<Image>();
-                        image.sprite = sprite;
-                        image.color = Color.white;
-                    }
-                };
-            }
-        }
-        backdrop.SetAsFirstSibling();
-        backdrop.anchorMin = backdrop.anchorMax = backdrop.pivot = new Vector2(0.5f, 0.5f);
-        backdrop.sizeDelta = parent.rect.size / scale;
-        backdrop.anchoredPosition = -root.anchoredPosition / scale;
+        Transform page = root.Find("MainBookPage");
+        Image background = page != null ? page.GetComponent<Image>() : null;
+        if (background != null) background.preserveAspect = false;
+        ScreenSpaceIconAspect.ApplyTo(root);
+        ScreenSpaceTextAspect.ApplyTo(root);
         KeepControlsVisible(root, parent, safe, capsule, controlPositions);
         AlignSidebarButtons(root);
         lastParentRect = parent.rect;
@@ -150,7 +114,10 @@ public sealed class HomePageBookLayout : MonoBehaviour
         foreach (Selectable control in root.GetComponentsInChildren<Selectable>(true))
         {
             RectTransform rectangle = control.transform as RectTransform;
-            if (rectangle == null || !control.gameObject.activeInHierarchy || control.GetComponentInParent<ScrollRect>() != null) continue;
+            if (rectangle == null || HomePageModalBackdrop.IsModalRoot(rectangle)
+                || !control.gameObject.activeInHierarchy || control.GetComponentInParent<ScrollRect>() != null) continue;
+            HomePageModalBackdrop backdrop = control.GetComponentInParent<HomePageModalBackdrop>();
+            if (backdrop != null && backdrop.DialogCard != null && rectangle.IsChildOf(backdrop.DialogCard)) continue;
             if (!positions.TryGetValue(rectangle, out Vector2 original))
                 positions.Add(rectangle, rectangle.anchoredPosition);
             else rectangle.anchoredPosition = original;

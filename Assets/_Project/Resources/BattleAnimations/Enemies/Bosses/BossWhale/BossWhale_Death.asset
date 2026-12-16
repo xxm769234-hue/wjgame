@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2f55ee33e8e3374b901744e6748bcf7, type: 3}
+  m_Name: BossWhale_Death
+  m_EditorClassIdentifier: ''
+  sequenceId: BossWhale_Death
+  sourceFolder: D:\unity相关\BOOS鲸鱼（定）\死亡动画 2
+  action: 6
+  frameRate: 12
+  playbackDuration: 1.5
+  loop: 0
+  targetsEnemy: 0
+  frames:
+  - {fileID: 21300000, guid: b07f846372a45cb980a7bfac7ea0bf84, type: 3}
+  - {fileID: 21300002, guid: b07f846372a45cb980a7bfac7ea0bf84, type: 3}
+  - {fileID: 21300004, guid: b07f846372a45cb980a7bfac7ea0bf84, type: 3}
+  - {fileID: 21300006, guid: b07f846372a45cb980a7bfac7ea0bf84, type: 3}
+  - {fileID: 21300008, guid: b07f846372a45cb980a7bfac7ea0bf84, type: 3}
+  - {fileID: 21300010, guid: b07f846372a45cb980a7bfac7ea0bf84, type: 3}
+  - {fileID: 21300012, guid: b07f846372a45cb980a7bfac7ea0bf84, type: 3}
+  - {fileID: 21300014, guid: b07f846372a45cb980a7bfac7ea0bf84, type: 3}
+  - {fileID: 21300016, guid: c047a28cc86257c6b61ec2b59299fcb8, type: 3}
+  - {fileID: 21300018, guid: c047a28cc86257c6b61ec2b59299fcb8, type: 3}
+  - {fileID: 21300020, guid: c047a28cc86257c6b61ec2b59299fcb8, type: 3}
+  - {fileID: 21300022, guid: c047a28cc86257c6b61ec2b59299fcb8, type: 3}
+  - {fileID: 21300024, guid: c047a28cc86257c6b61ec2b59299fcb8, type: 3}
+  - {fileID: 21300026, guid: c047a28cc86257c6b61ec2b59299fcb8, type: 3}
+  - {fileID: 21300028, guid: c047a28cc86257c6b61ec2b59299fcb8, type: 3}
+  - {fileID: 21300030, guid: c047a28cc86257c6b61ec2b59299fcb8, type: 3}
+  - {fileID: 21300032, guid: 8ea89f590e5a50018fd198a194609b45, type: 3}
+  - {fileID: 21300034, guid: 8ea89f590e5a50018fd198a194609b45, type: 3}
+  - {fileID: 21300036, guid: 8ea89f590e5a50018fd198a194609b45, type: 3}
+  - {fileID: 21300038, guid: 8ea89f590e5a50018fd198a194609b45, type: 3}
+  - {fileID: 21300040, guid: 8ea89f590e5a50018fd198a194609b45, type: 3}
+  - {fileID: 21300042, guid: 8ea89f590e5a50018fd198a194609b45, type: 3}
+  - {fileID: 21300044, guid: 8ea89f590e5a50018fd198a194609b45, type: 3}
+  - {fileID: 21300046, guid: 8ea89f590e5a50018fd198a194609b45, type: 3}
+  - {fileID: 21300048, guid: c97412a2755c520b97306979c82228e1, type: 3}
+  - {fileID: 21300050, guid: c97412a2755c520b97306979c82228e1, type: 3}
+  - {fileID: 21300052, guid: c97412a2755c520b97306979c82228e1, type: 3}
+  - {fileID: 21300054, guid: c97412a2755c520b97306979c82228e1, type: 3}
+  - {fileID: 21300056, guid: c97412a2755c520b97306979c82228e1, type: 3}
+  - {fileID: 21300058, guid: c97412a2755c520b97306979c82228e1, type: 3}
+  - {fileID: 21300060, guid: c97412a2755c520b97306979c82228e1, type: 3}
+  - {fileID: 21300062, guid: c97412a2755c520b97306979c82228e1, type: 3}
+  - {fileID: 21300064, guid: ab6b113028af5c79bec22f781cf44fff, type: 3}
+  - {fileID: 21300066, guid: ab6b113028af5c79bec22f781cf44fff, type: 3}
+  - {fileID: 21300068, guid: ab6b113028af5c79bec22f781cf44fff, type: 3}
+  - {fileID: 21300070, guid: ab6b113028af5c79bec22f781cf44fff, type: 3}
+  - {fileID: 21300072, guid: ab6b113028af5c79bec22f781cf44fff, type: 3}
+  defenseFrame: 5
+  releaseFrame: 32
+  hitPlaybackDuration: 0
+  restartTargetHitOnImpact: 0

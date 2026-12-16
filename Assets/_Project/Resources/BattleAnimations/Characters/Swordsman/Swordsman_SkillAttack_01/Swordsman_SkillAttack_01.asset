@@ -102,6 +102,7 @@ MonoBehaviour:
     left: {x: -0.4550, y: 0.0000}
     right: {x: 0.0551, y: 0.0147}
   sequenceId: Swordsman_SkillAttack_01
+  audioMasterGain: 0.83646117
   sourceFolder: "Unity剑光特效_第三击复用首段飞行_20261109"
   action: 3
   alignFeetOnReturn: 1
@@ -735,17 +736,17 @@ MonoBehaviour:
     preserveSourceScale: 1
     sourceOffset: {x: 0.734, y: 1.151}
   audioCues:
-  - clip: {fileID: 8300000, guid: 8ef592402af07c4033317b30abd546cf, type: 3}
+  - clip: {fileID: 8300000, guid: 78fd99535ab25a819d0956f7ef878b94, type: 3}
     startFrame: 75
     endFrame: 148
     volume: 0.8
     preservePitch: 1
-  - clip: {fileID: 8300000, guid: 8ef592402af07c4033317b30abd546cf, type: 3}
+  - clip: {fileID: 8300000, guid: 78fd99535ab25a819d0956f7ef878b94, type: 3}
     startFrame: 133
     endFrame: 202
     volume: 0.8
     preservePitch: 1
-  - clip: {fileID: 8300000, guid: 8ef592402af07c4033317b30abd546cf, type: 3}
+  - clip: {fileID: 8300000, guid: 78fd99535ab25a819d0956f7ef878b94, type: 3}
     startFrame: 230
     endFrame: 302
     volume: 0.8
